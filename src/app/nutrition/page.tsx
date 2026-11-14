@@ -1,5 +1,5 @@
-import { NutritionCalculator } from '@/components/nutrition/NutritionCalculator';
+import { NutritionSection } from '@/components/nutrition/NutritionSection';
 
 export default function NutritionPage() {
-  return <NutritionCalculator />;
+  return <NutritionSection />;
 }

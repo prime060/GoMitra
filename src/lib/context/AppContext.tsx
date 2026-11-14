@@ -11,14 +11,21 @@ interface AppContextType {
   isOnline: boolean;
   lowDataMode: boolean;
   setLowDataMode: (enabled: boolean) => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  activeAudioId: string | null;
+  playSpeech: (id: string, text: string) => void;
+  stopSpeech: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<SupportedLanguage>('te'); // Telugu first default as requested by book origin
+  const [language, setLanguageState] = useState<SupportedLanguage>('te'); // Telugu first default
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [lowDataMode, setLowDataMode] = useState<boolean>(false);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [activeAudioId, setActiveAudioId] = useState<string | null>(null);
 
   useEffect(() => {
     // Read persisted language preference from localStorage
@@ -54,6 +61,37 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('gomitra_low_data', String(val));
   };
 
+  // Text-to-speech audio player
+  const playSpeech = (id: string, text: string) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+    if (activeAudioId === id) {
+      window.speechSynthesis.cancel();
+      setActiveAudioId(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/[*#_`•]/g, ' ');
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+
+    utterance.lang = language === 'te' ? 'te-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
+    utterance.rate = 0.88; // gentle, steady pace suitable for rural listeners
+
+    utterance.onend = () => setActiveAudioId(null);
+    utterance.onerror = () => setActiveAudioId(null);
+
+    setActiveAudioId(id);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const stopSpeech = () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setActiveAudioId(null);
+  };
+
   const t = getTranslation(language);
 
   return (
@@ -64,7 +102,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         t,
         isOnline,
         lowDataMode,
-        setLowDataMode: handleSetLowData
+        setLowDataMode: handleSetLowData,
+        searchQuery,
+        setSearchQuery,
+        activeAudioId,
+        playSpeech,
+        stopSpeech,
       }}
     >
       {children}

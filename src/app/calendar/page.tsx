@@ -1,5 +1,5 @@
-import { HealthCalendar } from '@/components/calendar/HealthCalendar';
+import { ReminderCalendar } from '@/components/calendar/ReminderCalendar';
 
 export default function CalendarPage() {
-  return <HealthCalendar />;
+  return <ReminderCalendar />;
 }

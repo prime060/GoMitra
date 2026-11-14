@@ -1,0 +1,43 @@
+import { ConversationHistorySession } from '../types';
+
+export const SAMPLE_CONVERSATION_HISTORY: ConversationHistorySession[] = [
+  {
+    id: "session-1",
+    title_en: "Mild bloat inquiry for 4yo Ongole cow",
+    title_te: "4 ఏళ్ల ఒంగోలు ఆవు కడుపుబ్బరం సలహా",
+    date_label: "Yesterday, 4:30 PM",
+    symptoms: ["కడుపు ఉబ్బరం", "నెమరు మందగించడం"],
+    resolved_book_page: 18,
+    was_emergency: false,
+    messages_count: 4
+  },
+  {
+    id: "session-2",
+    title_en: "Natural neem tick wash preparation",
+    title_te: "వేప కషాయం తయారీ విధానం",
+    date_label: "Nov 10, 2026",
+    symptoms: ["గోమార్లు", "చర్మ దురద"],
+    resolved_book_page: 52,
+    was_emergency: false,
+    messages_count: 6
+  },
+  {
+    id: "session-3",
+    title_en: "Lactation booster with sprouted fenugreek",
+    title_te: "పాల ఉత్పత్తి పెరుగుదలకు మెంతుల దాణా",
+    date_label: "Nov 08, 2026",
+    symptoms: ["పాల తగ్గుదల", "బలహీనత"],
+    resolved_book_page: 95,
+    was_emergency: false,
+    messages_count: 3
+  },
+  {
+    id: "session-4",
+    title_en: "Emergency breathing distress check (Vet 1962 triggered)",
+    title_te: "తీవ్ర శ్వాస సమస్య - 1962 కు సిఫార్సు చేయబడింది",
+    date_label: "Nov 02, 2026",
+    symptoms: ["తీవ్ర శ్వాస కష్టం", "నాలుక బయటకు రావడం"],
+    was_emergency: true,
+    messages_count: 2
+  }
+];

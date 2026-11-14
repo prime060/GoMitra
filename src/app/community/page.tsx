@@ -1,5 +1,5 @@
-import { CommunityForum } from '@/components/community/CommunityForum';
+import { CommunitySection } from '@/components/community/CommunitySection';
 
 export default function CommunityPage() {
-  return <CommunityForum />;
+  return <CommunitySection />;
 }

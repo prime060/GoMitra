@@ -1,5 +1,5 @@
-import { evaluateTriage } from './src/lib/ai/triage-rules.ts';
-import { findMatchingChunks } from './src/lib/data/seed-book.ts';
+import { evaluateTriage } from '../src/lib/ai/triage-rules';
+import { findMatchingChunks } from '../src/lib/data/seed-book';
 
 console.log("=== GOMITRA SAFETY & GROUNDING AUTOMATED SUITE ===");
 
