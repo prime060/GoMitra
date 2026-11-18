@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { PhoneCall, WifiOff, Search, X, Globe, User } from 'lucide-react';
 import Link from 'next/link';
+import { FontSizeController } from './FontSizeController';
 
 export function Navbar() {
   const { language, setLanguage, t, isOnline, searchQuery, setSearchQuery } = useApp();
@@ -37,7 +38,10 @@ export function Navbar() {
         </Link>
 
         {/* Action Controls */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1.5 flex-wrap justify-end gap-y-1">
+          {/* Font-Size Controller: 2px per click, clamped between -3 and +3 steps */}
+          <FontSizeController />
+
           {/* User Profile Icon */}
           <Link
             href="/cows"

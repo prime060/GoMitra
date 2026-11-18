@@ -53,6 +53,13 @@
   --secondary-brown: #79513A;
   --muted-gold: #D89B42;
   --soft-border: #E9D4AE;
+  --font-scale-delta: 0px;
+  --lang-font-offset: 0px;
+}
+
+html {
+  font-size: calc(16px + var(--lang-font-offset, 0px) + var(--font-scale-delta, 0px));
+  transition: font-size 0.15s ease-out;
 }
 
 body {
@@ -70,27 +77,32 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Language-Specific Global Font Bindings */
+/* Language-Specific Global Font Bindings & Default Font Size Boost (+2px for Telugu & Hindi) */
 html[lang="te"], :lang(te) {
+  --lang-font-offset: 2px;
   font-family: 'Noto Sans Telugu', 'Comic Relief', sans-serif;
 }
 
 html[lang="hi"], :lang(hi) {
+  --lang-font-offset: 2px;
   font-family: 'Tiro Devanagari Hindi', 'Comic Relief', sans-serif;
 }
 
 html[lang="en"], :lang(en) {
+  --lang-font-offset: 0px;
   font-family: 'Comic Relief', cursive, sans-serif;
 }
 
 /* Unicode Telugu, Hindi & English Specific Typography Classes */
 .font-telugu {
   font-family: 'Noto Sans Telugu', 'Comic Relief', sans-serif;
+  font-size: calc(1em + 2px);
   line-height: 1.6;
 }
 
 .font-hindi {
   font-family: 'Tiro Devanagari Hindi', 'Comic Relief', sans-serif;
+  font-size: calc(1em + 2px);
   line-height: 1.6;
 }
 

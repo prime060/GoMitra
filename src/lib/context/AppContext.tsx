@@ -4,6 +4,9 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { SupportedLanguage } from '../types';
 import { translations, getTranslation } from '../i18n';
 
+export const MAX_STEPS = 3;
+export const STEP_DELTA_PX = 2;
+
 interface AppContextType {
   language: SupportedLanguage;
   setLanguage: (lang: SupportedLanguage) => void;
@@ -16,6 +19,11 @@ interface AppContextType {
   activeAudioId: string | null;
   playSpeech: (id: string, text: string) => void;
   stopSpeech: () => void;
+  fontSizeStep: number;
+  maxSteps: number;
+  increaseFontSize: () => void;
+  decreaseFontSize: () => void;
+  resetFontSize: () => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -26,6 +34,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lowDataMode, setLowDataMode] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeAudioId, setActiveAudioId] = useState<string | null>(null);
+  const [fontSizeStep, setFontSizeStep] = useState<number>(0);
+
+  // Apply font scale helper: clamps current step count strictly between -MAX_STEPS (-3) and MAX_STEPS (3)
+  const applyFontStep = (nextStep: number) => {
+    const clamped = Math.min(MAX_STEPS, Math.max(-MAX_STEPS, nextStep));
+    setFontSizeStep(clamped);
+    if (typeof document !== 'undefined') {
+      const deltaPx = clamped * STEP_DELTA_PX;
+      document.documentElement.style.setProperty('--font-scale-delta', `${deltaPx}px`);
+    }
+    localStorage.setItem('gomitra_font_step', String(clamped));
+  };
+
+  const increaseFontSize = () => {
+    applyFontStep(fontSizeStep + 1);
+  };
+
+  const decreaseFontSize = () => {
+    applyFontStep(fontSizeStep - 1);
+  };
+
+  const resetFontSize = () => {
+    applyFontStep(0);
+  };
 
   useEffect(() => {
     // Read persisted language preference from localStorage
@@ -35,6 +67,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setLanguageState(savedLang);
     }
     document.documentElement.setAttribute('lang', activeLang);
+
+    // Read persisted font size step (clamped between -3 and 3)
+    const savedStep = Number(localStorage.getItem('gomitra_font_step'));
+    if (!isNaN(savedStep)) {
+      applyFontStep(savedStep);
+    } else {
+      applyFontStep(0);
+    }
 
     const savedLowData = localStorage.getItem('gomitra_low_data') === 'true';
     setLowDataMode(savedLowData);
@@ -113,6 +153,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         activeAudioId,
         playSpeech,
         stopSpeech,
+        fontSizeStep,
+        maxSteps: MAX_STEPS,
+        increaseFontSize,
+        decreaseFontSize,
+        resetFontSize,
       }}
     >
       {children}
