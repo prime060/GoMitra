@@ -166,7 +166,7 @@ export function SurabhiAssistant() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-125px)] max-w-2xl mx-auto bg-[#FFFAED] relative">
+    <div className="flex flex-col h-[calc(100vh-125px)] max-w-2xl mx-auto bg-transparent relative">
       {/* Top Header Bar with Surabhi Branding, History & Guided Buttons */}
       <div className="bg-[#614337] text-white px-4 py-3 shadow-md flex items-center justify-between border-b border-[#4E352B]">
         <div className="flex items-center space-x-2.5">
@@ -366,7 +366,7 @@ export function SurabhiAssistant() {
       )}
 
       {/* Prominent Farmer Input Console */}
-      <div className="p-3 bg-[#FFFAED] border-t border-[#E9D4AE] shadow-elevated">
+      <div className="p-3 bg-[#FFFAED]/95 backdrop-blur-md border-t border-[#E9D4AE] shadow-elevated">
         <div className="flex items-center space-x-2">
           {/* Camera / Photo Upload */}
           <input

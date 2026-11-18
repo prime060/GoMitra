@@ -29,9 +29,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="te">
-      <body className="bg-[#FFFAED] min-h-screen text-[#382820] antialiased selection:bg-[#FFBC4C] selection:text-[#382820]">
+      <body className="min-h-screen text-[#382820] antialiased selection:bg-[#FFBC4C] selection:text-[#382820] bg-fixed bg-cover bg-center bg-no-repeat font-sans" style={{ backgroundImage: "url('/images/bg.png')" }}>
+        {/* Fixed Permanent Background Underlay */}
+        <div 
+          className="fixed inset-0 -z-50 pointer-events-none bg-fixed bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/bg.png')" }}
+          aria-hidden="true"
+        />
         <AppProvider>
-          <div className="min-h-screen flex flex-col bg-[#FFFAED]">
+          <div className="min-h-screen flex flex-col relative z-0">
             <Navbar />
             <main className="flex-1 max-w-2xl w-full mx-auto">
               {children}

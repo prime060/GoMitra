@@ -76,13 +76,11 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
+          "'Comic Relief'",
+          "'Noto Sans Telugu'",
+          "'Tiro Devanagari Hindi'",
           "-apple-system",
           "BlinkMacSystemFont",
-          "'Segoe UI'",
-          "Roboto",
-          "'Noto Sans'",
-          "'Noto Sans Telugu'",
-          "'Noto Sans Devanagari'",
           "sans-serif",
         ],
         serif: [
@@ -92,7 +90,8 @@ const config: Config = {
           "serif",
         ],
         telugu: ["'Noto Sans Telugu'", "sans-serif"],
-        hindi: ["'Noto Sans Devanagari'", "sans-serif"],
+        hindi: ["'Tiro Devanagari Hindi'", "sans-serif"],
+        comic: ["'Comic Relief'", "cursive", "sans-serif"],
       },
       boxShadow: {
         card: "0 2px 8px -1px rgba(56, 40, 32, 0.07), 0 1px 3px -1px rgba(56, 40, 32, 0.04)",

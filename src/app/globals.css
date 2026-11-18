@@ -1,6 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief&family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Local Offline Font Declarations */
+@font-face {
+  font-family: 'Comic Relief';
+  src: url('/fonts/ComicRelief-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  src: url('/fonts/NotoSansTelugu-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  src: url('/fonts/NotoSansTelugu-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tiro Devanagari Hindi';
+  src: url('/fonts/TiroDevanagariHindi-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --background: #FFFAED;
@@ -21,23 +56,46 @@
 }
 
 body {
+  font-family: 'Comic Relief', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', cursive, sans-serif;
   color: var(--foreground);
-  background-color: var(--background);
+  background-color: #F8E2C2;
+  background-image: url('/images/bg.png');
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-rendering: optimizeLegibility;
 }
 
-/* Unicode Telugu & Devanagari Clean Text Rendering */
+/* Language-Specific Global Font Bindings */
+html[lang="te"], :lang(te) {
+  font-family: 'Noto Sans Telugu', 'Comic Relief', sans-serif;
+}
+
+html[lang="hi"], :lang(hi) {
+  font-family: 'Tiro Devanagari Hindi', 'Comic Relief', sans-serif;
+}
+
+html[lang="en"], :lang(en) {
+  font-family: 'Comic Relief', cursive, sans-serif;
+}
+
+/* Unicode Telugu, Hindi & English Specific Typography Classes */
 .font-telugu {
-  font-family: 'Noto Sans Telugu', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Noto Sans Telugu', 'Comic Relief', sans-serif;
   line-height: 1.6;
 }
 
 .font-hindi {
-  font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Tiro Devanagari Hindi', 'Comic Relief', sans-serif;
   line-height: 1.6;
+}
+
+.font-english {
+  font-family: 'Comic Relief', cursive, sans-serif;
 }
 
 /* Touch-friendly target standards for rural mobile farming use */

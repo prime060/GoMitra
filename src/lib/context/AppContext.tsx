@@ -30,9 +30,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Read persisted language preference from localStorage
     const savedLang = localStorage.getItem('gomitra_lang') as SupportedLanguage;
+    const activeLang = savedLang && ['en', 'te', 'hi'].includes(savedLang) ? savedLang : 'te';
     if (savedLang && ['en', 'te', 'hi'].includes(savedLang)) {
       setLanguageState(savedLang);
     }
+    document.documentElement.setAttribute('lang', activeLang);
 
     const savedLowData = localStorage.getItem('gomitra_low_data') === 'true';
     setLowDataMode(savedLowData);
@@ -54,6 +56,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = (lang: SupportedLanguage) => {
     setLanguageState(lang);
     localStorage.setItem('gomitra_lang', lang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('lang', lang);
+    }
   };
 
   const handleSetLowData = (val: boolean) => {
