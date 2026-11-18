@@ -28,7 +28,7 @@ export function CowManager() {
   const [newMilkYield, setNewMilkYield] = useState<number>(8);
   const [newVaccinationStatus, setNewVaccinationStatus] = useState('FMD & HS vaccinated');
   const [newMedicalNotes, setNewMedicalNotes] = useState('');
-  const [newPhotoUrl, setNewPhotoUrl] = useState<string>('https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=600&q=80');
+  const [newPhotoUrl, setNewPhotoUrl] = useState<string>('/images/logo.png');
 
   // New Record form state
   const [incidentSymptoms, setIncidentSymptoms] = useState('');
@@ -60,7 +60,7 @@ export function CowManager() {
               daily_milk_yield_liters: 9,
               vaccination_status: 'FMD & HS Done (Due Dec 2026)',
               medical_notes: 'Healthy active rumination. Mild tick wash applied in October.',
-              photo_url: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=600&q=80',
+              photo_url: '/images/logo.png',
               is_active: true
             },
             {
@@ -77,7 +77,7 @@ export function CowManager() {
               daily_milk_yield_liters: 12,
               vaccination_status: 'Routine FMD booster pending',
               medical_notes: 'Good body condition score. Sprouted fenugreek fed during early lactation.',
-              photo_url: 'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=600&q=80',
+              photo_url: '/images/logo.png',
               is_active: true
             }
           ];
@@ -181,22 +181,22 @@ export function CowManager() {
       {/* Header Bar */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="inline-flex items-center space-x-1 text-nature-800 text-[11px] font-bold uppercase tracking-wider mb-0.5">
-            <span>🐄</span>
+          <div className="inline-flex items-center space-x-1.5 text-[#79513A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
+            <HeartPulse className="w-3.5 h-3.5 text-[#B85A2B]" />
             <span>{t.sampleDataBadge}</span>
           </div>
-          <h2 className="text-xl font-extrabold text-charcoal-900 leading-tight">
+          <h2 className="text-xl font-extrabold text-[#382820] leading-tight mt-1">
             {t.cows.title}
           </h2>
-          <p className="text-xs text-charcoal-500 font-medium">
+          <p className="text-xs text-[#79513A] font-medium">
             {cows.length} {language === 'te' ? 'పశువుల రికార్డులు భద్రపరచబడ్డాయి' : 'individual cattle profiles active'}
           </p>
         </div>
         <button
           onClick={() => setShowAddCowModal(true)}
-          className="flex items-center space-x-1.5 bg-nature-700 hover:bg-nature-800 text-white px-3.5 py-2.5 rounded-2xl text-xs font-bold shadow-tactile transition touch-target active:scale-95"
+          className="flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-3.5 py-2.5 rounded-2xl text-xs font-black shadow-tactile transition touch-target active:scale-95"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-[#382820]" />
           <span>{t.actions.addCow}</span>
         </button>
       </div>
@@ -211,29 +211,27 @@ export function CowManager() {
               onClick={() => setSelectedCow(cow)}
               className={`flex-shrink-0 w-48 p-3 rounded-3xl border-2 transition cursor-pointer shadow-card ${
                 isSelected
-                  ? 'border-nature-700 bg-ivory-100 ring-2 ring-nature-400/30'
-                  : 'border-earth-200 bg-white hover:border-earth-400'
+                  ? 'border-[#B85A2B] bg-[#FFFDF7] ring-2 ring-[#FFBC4C]/40'
+                  : 'border-[#E9D4AE] bg-[#FFFAED] hover:border-[#D76A2E]'
               }`}
             >
-              <div className="w-full h-28 rounded-2xl overflow-hidden bg-earth-100 mb-2.5 relative border border-earth-200">
+              <div className="w-full h-28 rounded-2xl overflow-hidden bg-[#FFF8B4] mb-2.5 relative border border-[#E9D4AE] flex items-center justify-center p-2">
                 {cow.photo_url ? (
-                  <img src={cow.photo_url} alt={cow.name} className="w-full h-full object-cover" />
+                  <img src={cow.photo_url} alt={cow.name} className="w-full h-full object-contain" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-3xl">
-                    🐄
-                  </div>
+                  <HeartPulse className="w-8 h-8 text-[#B85A2B]" />
                 )}
-                <span className="absolute bottom-1.5 right-1.5 bg-charcoal-900/80 backdrop-blur text-white text-[9px] px-2 py-0.5 rounded-lg font-mono font-bold">
+                <span className="absolute bottom-1.5 right-1.5 bg-[#382820]/90 backdrop-blur text-white text-[9px] px-2 py-0.5 rounded-lg font-mono font-bold">
                   {cow.tag_number}
                 </span>
               </div>
-              <h3 className="font-extrabold text-sm text-charcoal-900 truncate">{cow.name}</h3>
-              <p className="text-[11px] text-charcoal-500 truncate">{cow.breed}</p>
-              <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-earth-200 text-[10px]">
-                <span className="font-semibold text-nature-800 bg-nature-100 px-2 py-0.5 rounded-md">
+              <h3 className="font-extrabold text-sm text-[#382820] truncate">{cow.name}</h3>
+              <p className="text-[11px] text-[#79513A] truncate font-medium">{cow.breed}</p>
+              <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-[#E9D4AE] text-[10px]">
+                <span className="font-bold text-[#79513A] bg-[#FFF8B4] px-2 py-0.5 rounded-md border border-[#E9D4AE]">
                   {cow.lactation_stage}
                 </span>
-                <span className="text-charcoal-600 font-bold">
+                <span className="text-[#382820] font-bold">
                   {cow.age_years || 4} yrs
                 </span>
               </div>
@@ -244,60 +242,60 @@ export function CowManager() {
 
       {/* Selected Cow Full Dossier & Health Timeline */}
       {selectedCow && (
-        <div className="bg-white rounded-3xl border border-earth-200 p-5 shadow-card space-y-4">
-          <div className="flex items-start justify-between border-b border-earth-100 pb-4">
+        <div className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-5 shadow-card space-y-4">
+          <div className="flex items-start justify-between border-b border-[#E9D4AE] pb-4">
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono font-bold text-nature-800 bg-nature-50 border border-nature-200 px-2 py-0.5 rounded-lg">
+                <span className="text-xs font-mono font-bold text-[#382820] bg-[#FFF8B4] border border-[#E9D4AE] px-2 py-0.5 rounded-lg">
                   {selectedCow.tag_number}
                 </span>
-                <span className="text-xs text-charcoal-400">•</span>
-                <span className="text-xs text-charcoal-600 font-semibold">
-                  {selectedCow.species}
+                <span className="text-xs text-[#79513A]">•</span>
+                <span className="text-xs text-[#79513A] font-bold">
+                  {selectedCow.species === 'indigenous_cow' ? 'Indian Desi Cow' : selectedCow.species}
                 </span>
               </div>
-              <h3 className="text-xl font-black text-charcoal-900">
+              <h3 className="text-xl font-black text-[#382820]">
                 {selectedCow.name}
               </h3>
-              <p className="text-xs text-charcoal-600">
+              <p className="text-xs text-[#79513A] font-medium">
                 {selectedCow.breed} • {selectedCow.age_years || 4} {language === 'te' ? 'సంవత్సరాలు' : 'Years Old'} • {selectedCow.calving_count} {language === 'te' ? 'ఈతలు' : 'Calvings'}
               </p>
             </div>
 
             <Link
               href="/surabhi"
-              className="flex items-center space-x-1.5 bg-nature-50 hover:bg-nature-100 text-nature-800 border border-nature-300 px-3.5 py-2 rounded-2xl text-xs font-bold transition shadow-sm"
+              className="flex items-center space-x-1.5 bg-[#FFF8B4] hover:bg-[#FFBC4C] text-[#382820] border border-[#E9D4AE] px-3.5 py-2 rounded-2xl text-xs font-bold transition shadow-sm"
             >
-              <Sparkles className="w-3.5 h-3.5 text-nature-700" />
+              <Sparkles className="w-3.5 h-3.5 text-[#D76A2E]" />
               <span>{t.actions.askSurabhi}</span>
             </Link>
           </div>
 
           {/* Quick Stats Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-            <div className="p-3 rounded-2xl bg-ivory-100 border border-earth-200">
-              <span className="text-[10px] uppercase font-bold text-charcoal-500 block">
+            <div className="p-3 rounded-2xl bg-[#FFFDF7] border border-[#E9D4AE]">
+              <span className="text-[10px] uppercase font-bold text-[#79513A] block">
                 {t.cows.lactation}
               </span>
-              <span className="font-extrabold text-nature-900 text-sm capitalize">
+              <span className="font-extrabold text-[#382820] text-sm capitalize">
                 {selectedCow.lactation_stage}
               </span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-ivory-100 border border-earth-200">
-              <span className="text-[10px] uppercase font-bold text-charcoal-500 block">
+            <div className="p-3 rounded-2xl bg-[#FFFDF7] border border-[#E9D4AE]">
+              <span className="text-[10px] uppercase font-bold text-[#79513A] block">
                 {t.cows.milkYield}
               </span>
-              <span className="font-extrabold text-nature-900 text-sm">
+              <span className="font-extrabold text-[#382820] text-sm">
                 {selectedCow.daily_milk_yield_liters || 8} L / day
               </span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-ivory-100 border border-earth-200 col-span-2 sm:col-span-1">
-              <span className="text-[10px] uppercase font-bold text-charcoal-500 block">
+            <div className="p-3 rounded-2xl bg-[#FFFDF7] border border-[#E9D4AE] col-span-2 sm:col-span-1">
+              <span className="text-[10px] uppercase font-bold text-[#79513A] block">
                 {t.cows.vaccinationStatus}
               </span>
-              <span className="font-bold text-charcoal-800 text-xs truncate block">
+              <span className="font-bold text-[#382820] text-xs truncate block">
                 {selectedCow.vaccination_status || 'Up to date'}
               </span>
             </div>
@@ -305,11 +303,11 @@ export function CowManager() {
 
           {/* Medical Notes */}
           {selectedCow.medical_notes && (
-            <div className="p-3 bg-earth-50 rounded-2xl border border-earth-200 text-xs space-y-1">
-              <span className="font-bold text-charcoal-700 block">
+            <div className="p-3 bg-[#F5E1BA]/50 rounded-2xl border border-[#E9D4AE] text-xs space-y-1">
+              <span className="font-bold text-[#382820] block">
                 {t.cows.medicalNotes}:
               </span>
-              <p className="text-charcoal-600 leading-relaxed">
+              <p className="text-[#79513A] leading-relaxed font-medium">
                 {selectedCow.medical_notes}
               </p>
             </div>
@@ -318,13 +316,13 @@ export function CowManager() {
           {/* Health Records Timeline Section */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-charcoal-600 flex items-center space-x-1.5">
-                <Clock className="w-3.5 h-3.5 text-nature-700" />
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#79513A] flex items-center space-x-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#B85A2B]" />
                 <span>{t.cows.recentIncidents}</span>
               </h4>
               <button
                 onClick={() => setShowAddRecordModal(true)}
-                className="text-xs text-nature-700 font-bold hover:underline flex items-center space-x-1"
+                className="text-xs text-[#B85A2B] font-bold hover:underline flex items-center space-x-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{t.cows.addRecord}</span>
@@ -332,8 +330,8 @@ export function CowManager() {
             </div>
 
             {healthRecords.length === 0 ? (
-              <div className="bg-nature-50/60 border border-dashed border-nature-200 rounded-2xl p-4 text-center">
-                <p className="text-xs text-charcoal-600">
+              <div className="bg-[#FFFDF7] border border-dashed border-[#E9D4AE] rounded-2xl p-4 text-center">
+                <p className="text-xs text-[#79513A] font-medium">
                   {language === 'te' 
                     ? 'ఈ పశువుకు ఎలాంటి అనారోగ్య సమస్యలు నమోదు కాలేదు. అంతా ఆరోగ్యంగా ఉంది!'
                     : 'No health incidents logged for this animal. All is healthy and stable!'}
@@ -342,20 +340,20 @@ export function CowManager() {
             ) : (
               <div className="space-y-2.5">
                 {healthRecords.map(rec => (
-                  <div key={rec.id} className="p-3.5 rounded-2xl bg-ivory-100 border border-earth-200 text-xs space-y-1.5">
+                  <div key={rec.id} className="p-3.5 rounded-2xl bg-[#FFFDF7] border border-[#E9D4AE] text-xs space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="font-extrabold text-charcoal-900">
+                      <span className="font-extrabold text-[#382820]">
                         {rec.symptoms.join(', ')}
                       </span>
-                      <span className="text-[10px] text-charcoal-400 font-mono">{rec.incident_date}</span>
+                      <span className="text-[10px] text-[#79513A] font-mono">{rec.incident_date}</span>
                     </div>
-                    <p className="text-charcoal-700">
+                    <p className="text-[#5C3A27]">
                       <strong>Treatment Applied:</strong> {rec.treatment_applied}
                     </p>
                     <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md ${
                       rec.is_traditional_treatment 
-                        ? 'bg-earth-200 text-earth-900 border border-earth-300' 
-                        : 'bg-blue-100 text-blue-900 border border-blue-200'
+                        ? 'bg-[#FFF8B4] text-[#79513A] border border-[#E9D4AE]' 
+                        : 'bg-[#F9ECE4] text-[#B85A2B] border border-[#E8B49B]'
                     }`}>
                       {rec.is_traditional_treatment ? '🌿 Go Sanjeevani Traditional Care' : '🏥 Clinical Veterinary Care'}
                     </span>
@@ -370,10 +368,10 @@ export function CowManager() {
       {/* Add New Cow Modal */}
       {showAddCowModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-earth-200 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-earth-100 pb-2.5">
-              <h3 className="font-extrabold text-base text-charcoal-900">{t.actions.addCow}</h3>
-              <button onClick={() => setShowAddCowModal(false)} className="text-charcoal-400 hover:text-charcoal-700">
+          <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2.5">
+              <h3 className="font-extrabold text-base text-[#382820]">{t.actions.addCow}</h3>
+              <button onClick={() => setShowAddCowModal(false)} className="text-[#79513A] hover:text-[#382820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -381,16 +379,16 @@ export function CowManager() {
             <form onSubmit={handleSaveCow} className="space-y-3 text-xs">
               {/* Photo Input */}
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Cattle Photograph</label>
+                <label className="font-bold text-[#382820] block mb-1">Cattle Photograph</label>
                 <div className="flex items-center space-x-3">
-                  <div className="w-14 h-14 rounded-2xl overflow-hidden bg-earth-100 border border-earth-300 flex items-center justify-center flex-shrink-0">
+                  <div className="w-14 h-14 rounded-2xl overflow-hidden bg-[#FFF8B4] border border-[#E9D4AE] flex items-center justify-center flex-shrink-0 p-1">
                     {newPhotoUrl ? (
-                      <img src={newPhotoUrl} alt="Preview" className="w-full h-full object-cover" />
+                      <img src={newPhotoUrl} alt="Preview" className="w-full h-full object-contain" />
                     ) : (
-                      <Camera className="w-6 h-6 text-charcoal-400" />
+                      <Camera className="w-6 h-6 text-[#79513A]" />
                     )}
                   </div>
-                  <label className="cursor-pointer bg-earth-100 hover:bg-earth-200 text-charcoal-800 font-bold px-3 py-2 rounded-xl text-xs border border-earth-300 transition">
+                  <label className="cursor-pointer bg-[#F5E1BA] hover:bg-[#E9D4AE] text-[#382820] font-bold px-3 py-2 rounded-xl text-xs border border-[#E9D4AE] transition">
                     Upload Photo
                     <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
                   </label>
@@ -398,66 +396,65 @@ export function CowManager() {
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">{t.cows.name} *</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.cows.name} *</label>
                 <input
                   type="text"
                   required
                   value={newCowName}
                   onChange={(e) => setNewCowName(e.target.value)}
                   placeholder="e.g. Ganga / గంగ"
-                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">{t.cows.tag}</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.cows.tag}</label>
                 <input
                   type="text"
                   value={newCowTag}
                   onChange={(e) => setNewCowTag(e.target.value)}
                   placeholder="e.g. IN-AP-1024"
-                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300 font-mono"
+                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820] font-mono"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-bold text-charcoal-700 block mb-1">{t.cows.breed}</label>
+                  <label className="font-bold text-[#382820] block mb-1">{t.cows.breed}</label>
                   <select
                     value={newCowBreed}
                     onChange={(e) => setNewCowBreed(e.target.value)}
-                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                   >
                     <option value="Ongole (ఒంగోలు)">Ongole (ఒంగోలు)</option>
                     <option value="Gir (గీర్)">Gir (గీర్)</option>
                     <option value="Sahiwal (సాహివాల్)">Sahiwal (సాహివాల్)</option>
                     <option value="Murrah Buffalo (ముర్రా గేదె)">Murrah Buffalo (ముర్రా గేదె)</option>
                     <option value="Hallikar (హళ్లికార్)">Hallikar (హళ్లికార్)</option>
-                    <option value="Crossbred HF/Jersey">Crossbred (హెచ్.ఎఫ్/జెర్సీ)</option>
                     <option value="Desi / Local (నాటు)">Desi / Local (నాటు)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="font-bold text-charcoal-700 block mb-1">{t.cows.age}</label>
+                  <label className="font-bold text-[#382820] block mb-1">{t.cows.age}</label>
                   <input
                     type="number"
                     min={1}
                     max={20}
                     value={newCowAge}
                     onChange={(e) => setNewCowAge(Number(e.target.value))}
-                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-bold text-charcoal-700 block mb-1">{t.cows.lactation}</label>
+                  <label className="font-bold text-[#382820] block mb-1">{t.cows.lactation}</label>
                   <select
                     value={newLactation}
                     onChange={(e) => setNewLactation(e.target.value as any)}
-                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                   >
                     <option value="early">Early Lactation</option>
                     <option value="mid">Mid Lactation</option>
@@ -468,26 +465,26 @@ export function CowManager() {
                 </div>
 
                 <div>
-                  <label className="font-bold text-charcoal-700 block mb-1">{t.cows.milkYield}</label>
+                  <label className="font-bold text-[#382820] block mb-1">{t.cows.milkYield}</label>
                   <input
                     type="number"
                     min={0}
                     max={30}
                     value={newMilkYield}
                     onChange={(e) => setNewMilkYield(Number(e.target.value))}
-                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                    className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">{t.cows.medicalNotes}</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.cows.medicalNotes}</label>
                 <textarea
                   rows={2}
                   value={newMedicalNotes}
                   onChange={(e) => setNewMedicalNotes(e.target.value)}
                   placeholder="e.g. Vaccinated for FMD in October, good appetite"
-                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
 
@@ -495,13 +492,13 @@ export function CowManager() {
                 <button
                   type="button"
                   onClick={() => setShowAddCowModal(false)}
-                  className="flex-1 py-3 bg-earth-100 text-charcoal-700 font-bold rounded-2xl text-xs"
+                  className="flex-1 py-3 bg-[#F5E1BA] text-[#79513A] font-bold rounded-2xl text-xs border border-[#E9D4AE]"
                 >
                   {t.actions.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-nature-700 text-white font-bold rounded-2xl text-xs hover:bg-nature-800 shadow-tactile transition active:scale-95"
+                  className="flex-1 py-3 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] font-black rounded-2xl text-xs shadow-tactile transition active:scale-95"
                 >
                   {t.actions.save}
                 </button>
@@ -514,35 +511,35 @@ export function CowManager() {
       {/* Add Health Event Modal */}
       {showAddRecordModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-earth-200">
-            <div className="flex items-center justify-between border-b border-earth-100 pb-2.5">
-              <h3 className="font-extrabold text-base text-charcoal-900">{t.cows.addRecord}</h3>
-              <button onClick={() => setShowAddRecordModal(false)} className="text-charcoal-400 hover:text-charcoal-700">
+          <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE]">
+            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2.5">
+              <h3 className="font-extrabold text-base text-[#382820]">{t.cows.addRecord}</h3>
+              <button onClick={() => setShowAddRecordModal(false)} className="text-[#79513A] hover:text-[#382820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSaveRecord} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Observed Symptoms *</label>
+                <label className="font-bold text-[#382820] block mb-1">Observed Symptoms *</label>
                 <input
                   type="text"
                   required
                   value={incidentSymptoms}
                   onChange={(e) => setIncidentSymptoms(e.target.value)}
                   placeholder="e.g. Mild indigestion, slight left flank gas"
-                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Care & Treatment Given *</label>
+                <label className="font-bold text-[#382820] block mb-1">Care & Treatment Given *</label>
                 <textarea
                   rows={2}
                   required
                   value={incidentTreatment}
                   onChange={(e) => setIncidentTreatment(e.target.value)}
                   placeholder="e.g. Asafoetida (10g) + Ginger paste as per Go Sanjeevani Page 18"
-                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-nature-600 outline-none bg-ivory-50 border-earth-300"
+                  className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
 
@@ -552,9 +549,9 @@ export function CowManager() {
                   id="tradCheckbox"
                   checked={isTraditional}
                   onChange={(e) => setIsTraditional(e.target.checked)}
-                  className="w-4 h-4 text-nature-700 rounded accent-nature-700"
+                  className="w-4 h-4 text-[#B85A2B] rounded accent-[#B85A2B]"
                 />
-                <label htmlFor="tradCheckbox" className="font-medium text-charcoal-700">
+                <label htmlFor="tradCheckbox" className="font-medium text-[#382820]">
                   Go Sanjeevani Verified Traditional Home Care
                 </label>
               </div>
@@ -563,13 +560,13 @@ export function CowManager() {
                 <button
                   type="button"
                   onClick={() => setShowAddRecordModal(false)}
-                  className="flex-1 py-3 bg-earth-100 text-charcoal-700 font-bold rounded-2xl text-xs"
+                  className="flex-1 py-3 bg-[#F5E1BA] text-[#79513A] font-bold rounded-2xl text-xs border border-[#E9D4AE]"
                 >
                   {t.actions.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-nature-700 text-white font-bold rounded-2xl text-xs hover:bg-nature-800 shadow-tactile transition active:scale-95"
+                  className="flex-1 py-3 bg-[#B85A2B] hover:bg-[#9E4920] text-white font-bold rounded-2xl text-xs shadow-[0_3px_0_0_#79513A] transition active:scale-95"
                 >
                   {t.actions.save}
                 </button>

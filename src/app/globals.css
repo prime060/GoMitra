@@ -3,13 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --background: #faf7f2;
-  --foreground: #1a1d20;
+  --background: #FFFAED;
+  --foreground: #382820;
+  --primary-gold: #FFBC4C;
+  --soft-yellow: #FFF8B4;
+  --terracotta: #B85A2B;
+  --burnt-orange: #D76A2E;
+  --warm-cream: #F5E1BA;
+  --light-ivory: #FFFAED;
+  --dark-cocoa: #382820;
+  --secondary-brown: #79513A;
+  --muted-gold: #D89B42;
+  --soft-border: #E9D4AE;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background-color: var(--background);
   min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -27,7 +37,7 @@ body {
   line-height: 1.6;
 }
 
-/* Touch-friendly target standards for mobile farming use */
+/* Touch-friendly target standards for rural mobile farming use */
 .touch-target {
   min-height: 48px;
   min-width: 48px;
@@ -43,4 +53,59 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* GoMitra Theme Component Standards */
+.btn-primary {
+  background-color: #FFBC4C;
+  color: #382820;
+  font-weight: 800;
+  border-radius: 1rem;
+  box-shadow: 0 3px 0 0 #D89B42;
+  transition: all 0.15s ease-in-out;
+}
+.btn-primary:hover {
+  background-color: #FFB338;
+  box-shadow: 0 4px 14px 0 rgba(255, 188, 76, 0.4);
+}
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #D89B42;
+}
+
+.btn-secondary {
+  background-color: #B85A2B;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 1rem;
+  box-shadow: 0 3px 0 0 #79513A;
+  transition: all 0.15s ease-in-out;
+}
+.btn-secondary:hover {
+  background-color: #A34E24;
+  box-shadow: 0 4px 14px 0 rgba(184, 90, 43, 0.35);
+}
+.btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #79513A;
+}
+
+.card-warm {
+  background-color: #FFFAED;
+  border: 1px solid #E9D4AE;
+  border-radius: 1.5rem;
+  box-shadow: 0 2px 8px -1px rgba(56, 40, 32, 0.07);
+}
+
+.input-warm {
+  background-color: #FFFAED;
+  border: 1px solid #E9D4AE;
+  color: #382820;
+  border-radius: 1rem;
+  outline: none;
+  transition: all 0.15s ease-in-out;
+}
+.input-warm:focus {
+  border-color: #D76A2E;
+  box-shadow: 0 0 0 2px rgba(255, 188, 76, 0.4);
 }

@@ -5,25 +5,23 @@ import Link from 'next/link';
 import { useApp } from '@/lib/context/AppContext';
 import { 
   Sparkles, BookOpen, Calendar, Users, 
-  Calculator, PhoneCall, ShieldCheck, HeartPulse, ChevronRight, Mic, Search, Plus, ArrowRight
+  PhoneCall, HeartPulse, ChevronRight, Mic, Search, ArrowRight, Wheat
 } from 'lucide-react';
-import { SAMPLE_NUTRITION_INGREDIENTS } from '@/lib/data/sample-nutrition';
-import { SAMPLE_COMMUNITY_CASES } from '@/lib/data/sample-cases';
 
 export default function HomePage() {
   const { language, t, searchQuery, setSearchQuery } = useApp();
 
   return (
-    <div className="p-4 space-y-4 pb-28">
+    <div className="p-4 space-y-4 pb-28 max-w-2xl mx-auto">
       {/* 1. Welcome Header & Platform Identity */}
-      <div className="bg-ivory-100 rounded-3xl p-5 border border-earth-200 shadow-card relative overflow-hidden">
+      <div className="bg-[#FFFAED] rounded-3xl p-5 border border-[#E9D4AE] shadow-card relative overflow-hidden">
         <div className="space-y-2 relative z-10">
-          <div className="inline-flex items-center space-x-2 bg-nature-50 px-3 py-1 rounded-full text-xs font-bold text-nature-800 border border-nature-200">
-            <span className="w-2 h-2 rounded-full bg-nature-600 animate-pulse" />
+          <div className="inline-flex items-center space-x-2 bg-[#FFF8B4] px-3 py-1 rounded-full text-xs font-bold text-[#79513A] border border-[#E9D4AE]">
+            <span className="w-2 h-2 rounded-full bg-[#D76A2E] animate-pulse" />
             <span>{language === 'te' ? 'గో సంజీవని గ్రంథ ఆధారిత సంరక్షణ' : 'Go Sanjeevani Knowledge System'}</span>
           </div>
 
-          <h2 className="text-2xl font-black text-charcoal-900 tracking-tight leading-snug">
+          <h2 className="text-2xl font-black text-[#382820] tracking-tight leading-snug">
             {language === 'te' 
               ? 'స్వాగతం, రైతు మిత్రమా!' 
               : language === 'hi' 
@@ -31,38 +29,38 @@ export default function HomePage() {
               : 'Welcome, Livestock Caretaker!'}
           </h2>
 
-          <p className="text-xs text-charcoal-600 leading-relaxed max-w-lg">
+          <p className="text-xs text-[#79513A] leading-relaxed max-w-lg font-medium">
             {language === 'te'
               ? "'గో సంజీవని' గ్రంథం ఆధారంగా ధృవీకరించబడిన మూలికా సంరక్షణ, వ్యక్తిగత పశువుల రికార్డులు మరియు సురభి AI సలహాలు."
               : "Verified traditional ethnoveterinary wisdom from Go Sanjeevani, digital cattle records, and Surabhi health assistance."}
           </p>
         </div>
 
-        {/* Nature background graphic illustration */}
-        <div className="absolute -right-6 -bottom-8 opacity-10 pointer-events-none select-none text-9xl">
-          🌾
+        {/* Soft background watermark inspired by logo */}
+        <div className="absolute -right-4 -bottom-6 w-32 h-32 opacity-15 pointer-events-none select-none">
+          <img src="/images/logo.png" alt="" className="w-full h-full object-contain" />
         </div>
       </div>
 
       {/* 2. Prominent Cow Health Assistant ("Surabhi") Launchpad */}
-      <div className="bg-gradient-to-br from-nature-700 via-nature-800 to-nature-900 text-white rounded-3xl p-5 shadow-elevated border border-nature-600 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-[#D76A2E] via-[#B85A2B] to-[#79513A] text-white rounded-3xl p-5 shadow-elevated border border-[#E8B49B] relative overflow-hidden">
         <div className="flex items-start justify-between relative z-10 mb-3">
           <div className="space-y-1">
-            <div className="inline-flex items-center space-x-1.5 bg-nature-500/30 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-nature-200 border border-nature-400/40">
-              <Sparkles className="w-3.5 h-3.5 text-nature-300" />
+            <div className="inline-flex items-center space-x-1.5 bg-[#FFBC4C]/30 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-[#FFF8B4] border border-[#FFBC4C]/40">
+              <Sparkles className="w-3.5 h-3.5 text-[#FFF8B4]" />
               <span>Grounded AI Assistant</span>
             </div>
-            <h3 className="text-xl font-extrabold tracking-tight">
+            <h3 className="text-xl font-extrabold tracking-tight text-white">
               {language === 'te' ? 'ఆవుల ఆరోగ్య సహాయకుడు' : 'Cattle Health Assistant'}
             </h3>
-            <p className="text-xs text-nature-100/90 leading-relaxed max-w-md">
+            <p className="text-xs text-[#FFF8B4]/95 leading-relaxed max-w-md font-medium">
               {language === 'te'
                 ? "లక్షణాలను మాట్లాడండి లేదా రాయండి. 'గో సంజీవని' గ్రంథం నుండి మాత్రమే సమాధానం లభిస్తుంది."
                 : "Ask health questions using voice or text. Grounded strictly in Go Sanjeevani with emergency safety checks."}
             </p>
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-nature-600/40 border border-nature-400/30 flex items-center justify-center text-2xl flex-shrink-0 shadow-inner">
-            🐄
+          <div className="w-12 h-12 rounded-2xl bg-[#FFF8B4] border border-[#FFBC4C] flex items-center justify-center p-1 flex-shrink-0 shadow-inner overflow-hidden">
+            <img src="/images/logo.png" alt="Surabhi Logo" className="w-full h-full object-contain" />
           </div>
         </div>
 
@@ -70,16 +68,16 @@ export default function HomePage() {
         <div className="relative z-10 pt-2 flex flex-wrap gap-2.5">
           <Link
             href="/surabhi"
-            className="flex-1 inline-flex items-center justify-center space-x-2.5 bg-ivory-50 hover:bg-white text-nature-850 px-5 py-3 rounded-2xl font-black text-sm shadow-tactile transition active:scale-98"
+            className="flex-1 inline-flex items-center justify-center space-x-2.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-5 py-3 rounded-2xl font-black text-sm shadow-tactile transition active:scale-98"
           >
-            <Mic className="w-4 h-4 text-nature-700" />
+            <Mic className="w-4 h-4 text-[#382820]" />
             <span className="text-base tracking-wide">Surabhi</span>
-            <Sparkles className="w-4 h-4 text-terracotta-500 fill-terracotta-500" />
+            <Sparkles className="w-4 h-4 text-[#D76A2E] fill-[#D76A2E]" />
           </Link>
 
           <Link
             href="/surabhi?mode=guided"
-            className="inline-flex items-center space-x-1.5 bg-nature-600/80 hover:bg-nature-600 text-nature-50 px-3.5 py-3 rounded-2xl text-xs font-bold border border-nature-400/40 transition"
+            className="inline-flex items-center space-x-1.5 bg-[#FFFAED]/20 hover:bg-[#FFFAED]/30 text-white px-3.5 py-3 rounded-2xl text-xs font-bold border border-white/30 transition"
           >
             <span>{t.actions.guidedQuestions}</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -88,46 +86,46 @@ export default function HomePage() {
       </div>
 
       {/* 3. Search Quick Bar */}
-      <div className="bg-white rounded-2xl p-3 border border-earth-200 shadow-sm flex items-center space-x-2.5">
-        <Search className="w-4 h-4 text-charcoal-400 ml-1 flex-shrink-0" />
+      <div className="bg-[#FFFAED] rounded-2xl p-3 border border-[#E9D4AE] shadow-sm flex items-center space-x-2.5">
+        <Search className="w-4 h-4 text-[#79513A] ml-1 flex-shrink-0" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={t.actions.searchPlaceholder}
-          className="flex-1 text-xs text-charcoal-800 placeholder-charcoal-400 outline-none bg-transparent"
+          className="flex-1 text-xs text-[#382820] placeholder-[#9E8268] outline-none bg-transparent font-medium"
         />
         {searchQuery ? (
           <Link
             href="/library"
-            className="px-3 py-1.5 bg-nature-700 text-white rounded-xl text-xs font-bold hover:bg-nature-800 transition"
+            className="px-3 py-1.5 bg-[#B85A2B] text-white rounded-xl text-xs font-bold hover:bg-[#9E4920] transition"
           >
             Search
           </Link>
         ) : (
-          <span className="text-[10px] text-charcoal-400 px-2 py-0.5 rounded bg-earth-100 font-medium">
+          <span className="text-[10px] text-[#79513A] px-2 py-0.5 rounded-full bg-[#F5E1BA] font-bold border border-[#E9D4AE]">
             Tri-Lingual
           </span>
         )}
       </div>
 
       {/* 4. My Cows Summary Card */}
-      <div className="bg-white rounded-3xl p-4 border border-earth-200 shadow-card space-y-3">
-        <div className="flex items-center justify-between border-b border-earth-100 pb-2.5">
+      <div className="bg-[#FFFAED] rounded-3xl p-4 border border-[#E9D4AE] shadow-card space-y-3">
+        <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2.5">
           <div className="flex items-center space-x-2">
-            <span className="text-xl">🐄</span>
+            <HeartPulse className="w-5 h-5 text-[#B85A2B]" />
             <div>
-              <h3 className="font-extrabold text-sm text-charcoal-900 leading-tight">
+              <h3 className="font-extrabold text-sm text-[#382820] leading-tight">
                 {t.cows.title}
               </h3>
-              <p className="text-[11px] text-charcoal-500 font-medium">
+              <p className="text-[11px] text-[#79513A] font-medium">
                 {language === 'te' ? 'వ్యక్తిగత ఆరోగ్య పత్రాలు & టీకాలు' : 'Individual health files & vaccination status'}
               </p>
             </div>
           </div>
           <Link
             href="/cows"
-            className="text-xs font-bold text-nature-700 hover:text-nature-900 flex items-center space-x-0.5"
+            className="text-xs font-bold text-[#B85A2B] hover:text-[#D76A2E] flex items-center space-x-0.5"
           >
             <span>{t.actions.viewDetails}</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -138,15 +136,15 @@ export default function HomePage() {
         <div className="grid grid-cols-2 gap-2.5">
           <Link
             href="/cows"
-            className="p-3 rounded-2xl bg-ivory-100/70 border border-earth-200 hover:border-nature-400 transition flex items-center space-x-2.5"
+            className="p-3 rounded-2xl bg-[#FFFDF7] border border-[#E9D4AE] hover:border-[#D76A2E] transition flex items-center space-x-2.5 shadow-sm"
           >
-            <div className="w-10 h-10 rounded-xl bg-nature-100 flex items-center justify-center text-lg flex-shrink-0">
-              🐄
+            <div className="w-10 h-10 rounded-xl bg-[#FFF8B4] border border-[#E9D4AE] flex items-center justify-center text-lg flex-shrink-0">
+              <HeartPulse className="w-5 h-5 text-[#B85A2B]" />
             </div>
             <div className="overflow-hidden">
-              <h4 className="font-bold text-xs text-charcoal-900 truncate">Gauri (గౌరి)</h4>
-              <p className="text-[10px] text-charcoal-500 truncate">Ongole • Early Lactation</p>
-              <span className="text-[9px] text-nature-800 bg-nature-100/80 px-1.5 py-0.2 rounded font-semibold inline-block mt-0.5">
+              <h4 className="font-bold text-xs text-[#382820] truncate">Gauri (గౌరి)</h4>
+              <p className="text-[10px] text-[#79513A] truncate font-medium">Ongole • Early Lactation</p>
+              <span className="text-[9px] text-[#2E7D32] bg-[#E2F0E6] border border-[#2E7D32]/20 px-1.5 py-0.2 rounded font-bold inline-block mt-0.5">
                 Up to date
               </span>
             </div>
@@ -154,15 +152,15 @@ export default function HomePage() {
 
           <Link
             href="/cows"
-            className="p-3 rounded-2xl bg-ivory-100/70 border border-earth-200 hover:border-nature-400 transition flex items-center space-x-2.5"
+            className="p-3 rounded-2xl bg-[#FFFDF7] border border-[#E9D4AE] hover:border-[#D76A2E] transition flex items-center space-x-2.5 shadow-sm"
           >
-            <div className="w-10 h-10 rounded-xl bg-earth-200 flex items-center justify-center text-lg flex-shrink-0">
-              🐄
+            <div className="w-10 h-10 rounded-xl bg-[#F5E1BA] border border-[#E9D4AE] flex items-center justify-center text-lg flex-shrink-0">
+              <HeartPulse className="w-5 h-5 text-[#D76A2E]" />
             </div>
             <div className="overflow-hidden">
-              <h4 className="font-bold text-xs text-charcoal-900 truncate">Kamadhenu (కామధేను)</h4>
-              <p className="text-[10px] text-charcoal-500 truncate">Gir • Mid Lactation</p>
-              <span className="text-[9px] text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded font-semibold inline-block mt-0.5">
+              <h4 className="font-bold text-xs text-[#382820] truncate">Kamadhenu (కామధేను)</h4>
+              <p className="text-[10px] text-[#79513A] truncate font-medium">Gir • Mid Lactation</p>
+              <span className="text-[9px] text-[#D76A2E] bg-[#FFF8B4] border border-[#FFBC4C]/40 px-1.5 py-0.2 rounded font-bold inline-block mt-0.5">
                 Deworming Due
               </span>
             </div>
@@ -175,21 +173,21 @@ export default function HomePage() {
         {/* Book Knowledge (Go Sanjeevani) */}
         <Link
           href="/library"
-          className="p-4 rounded-3xl bg-white border border-earth-200 hover:border-nature-400 shadow-card transition hover:shadow-elevated space-y-2 group"
+          className="p-4 rounded-3xl bg-[#FFFAED] border border-[#E9D4AE] hover:border-[#D76A2E] shadow-card transition hover:shadow-elevated space-y-2 group"
         >
-          <div className="w-10 h-10 rounded-2xl bg-earth-100 text-earth-800 flex items-center justify-center group-hover:scale-105 transition">
-            <BookOpen className="w-5 h-5 text-nature-700" />
+          <div className="w-10 h-10 rounded-2xl bg-[#FFF8B4] text-[#B85A2B] border border-[#E9D4AE] flex items-center justify-center group-hover:scale-105 transition shadow-sm">
+            <BookOpen className="w-5 h-5 text-[#B85A2B]" />
           </div>
           <div>
             <div className="flex items-center space-x-1">
-              <h3 className="font-extrabold text-sm text-charcoal-900 group-hover:text-nature-700">
+              <h3 className="font-extrabold text-sm text-[#382820] group-hover:text-[#B85A2B] transition-colors">
                 {t.nav.library}
               </h3>
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-nature-100 text-nature-800">
+              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#FFF8B4] text-[#79513A] border border-[#E9D4AE]">
                 Verified
               </span>
             </div>
-            <p className="text-[11px] text-charcoal-500 line-clamp-2 mt-0.5">
+            <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
               {language === 'te' ? 'గ్రంథ పేజీలు & మూలికా నిధి' : 'Verified Go Sanjeevani chapters'}
             </p>
           </div>
@@ -198,16 +196,16 @@ export default function HomePage() {
         {/* Natural Nutrition */}
         <Link
           href="/nutrition"
-          className="p-4 rounded-3xl bg-white border border-earth-200 hover:border-nature-400 shadow-card transition hover:shadow-elevated space-y-2 group"
+          className="p-4 rounded-3xl bg-[#FFFAED] border border-[#E9D4AE] hover:border-[#D76A2E] shadow-card transition hover:shadow-elevated space-y-2 group"
         >
-          <div className="w-10 h-10 rounded-2xl bg-ivory-200 text-terracotta-700 flex items-center justify-center group-hover:scale-105 transition">
-            <span className="text-xl">🌾</span>
+          <div className="w-10 h-10 rounded-2xl bg-[#F5E1BA] text-[#D76A2E] border border-[#E9D4AE] flex items-center justify-center group-hover:scale-105 transition shadow-sm">
+            <Wheat className="w-5 h-5 text-[#D76A2E]" />
           </div>
           <div>
-            <h3 className="font-extrabold text-sm text-charcoal-900 group-hover:text-terracotta-600">
+            <h3 className="font-extrabold text-sm text-[#382820] group-hover:text-[#D76A2E] transition-colors">
               {t.nav.nutrition}
             </h3>
-            <p className="text-[11px] text-charcoal-500 line-clamp-2 mt-0.5">
+            <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
               {language === 'te' ? 'మేత చార్ట్ & పాల పెంపుదల' : 'Fodder cards & nutrient profiles'}
             </p>
           </div>
@@ -216,16 +214,16 @@ export default function HomePage() {
         {/* Community Cases */}
         <Link
           href="/community"
-          className="p-4 rounded-3xl bg-white border border-earth-200 hover:border-nature-400 shadow-card transition hover:shadow-elevated space-y-2 group"
+          className="p-4 rounded-3xl bg-[#FFFAED] border border-[#E9D4AE] hover:border-[#D76A2E] shadow-card transition hover:shadow-elevated space-y-2 group"
         >
-          <div className="w-10 h-10 rounded-2xl bg-earth-100 text-earth-800 flex items-center justify-center group-hover:scale-105 transition">
-            <Users className="w-5 h-5 text-charcoal-700" />
+          <div className="w-10 h-10 rounded-2xl bg-[#F9ECE4] text-[#79513A] border border-[#E8B49B] flex items-center justify-center group-hover:scale-105 transition shadow-sm">
+            <Users className="w-5 h-5 text-[#79513A]" />
           </div>
           <div>
-            <h3 className="font-extrabold text-sm text-charcoal-900 group-hover:text-nature-700">
+            <h3 className="font-extrabold text-sm text-[#382820] group-hover:text-[#B85A2B] transition-colors">
               {t.nav.community}
             </h3>
-            <p className="text-[11px] text-charcoal-500 line-clamp-2 mt-0.5">
+            <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
               {language === 'te' ? 'రైతుల కేస్ స్టడీలు & కోలుకున్న వివరాలు' : 'Case studies & recovery timelines'}
             </p>
           </div>
@@ -234,16 +232,16 @@ export default function HomePage() {
         {/* Reminders & Health Calendar */}
         <Link
           href="/calendar"
-          className="p-4 rounded-3xl bg-white border border-earth-200 hover:border-nature-400 shadow-card transition hover:shadow-elevated space-y-2 group"
+          className="p-4 rounded-3xl bg-[#FFFAED] border border-[#E9D4AE] hover:border-[#D76A2E] shadow-card transition hover:shadow-elevated space-y-2 group"
         >
-          <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center group-hover:scale-105 transition">
-            <Calendar className="w-5 h-5 text-amber-700" />
+          <div className="w-10 h-10 rounded-2xl bg-[#FFF8B4] text-[#D76A2E] border border-[#FFBC4C]/40 flex items-center justify-center group-hover:scale-105 transition shadow-sm">
+            <Calendar className="w-5 h-5 text-[#D76A2E]" />
           </div>
           <div>
-            <h3 className="font-extrabold text-sm text-charcoal-900 group-hover:text-amber-700">
+            <h3 className="font-extrabold text-sm text-[#382820] group-hover:text-[#D76A2E] transition-colors">
               {t.nav.calendar}
             </h3>
-            <p className="text-[11px] text-charcoal-500 line-clamp-2 mt-0.5">
+            <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
               {language === 'te' ? 'టీకాలు, నట్టల నివారణ & ఎద తేదీలు' : 'Schedules & vaccination alerts'}
             </p>
           </div>
@@ -251,31 +249,31 @@ export default function HomePage() {
       </div>
 
       {/* 6. Emergency 1962 Veterinary Helpline Callout */}
-      <div className="bg-red-50 border border-red-200 rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
+      <div className="bg-[#FDEDEC] border border-[#F5B7B1] rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
         <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center flex-shrink-0 animate-pulse">
+          <div className="w-9 h-9 rounded-xl bg-[#C0392B] text-white flex items-center justify-center flex-shrink-0 animate-pulse">
             <PhoneCall className="w-4 h-4" />
           </div>
           <div>
-            <h4 className="font-bold text-xs text-red-950">
+            <h4 className="font-bold text-xs text-[#78281F]">
               {t.emergencyHotline}
             </h4>
-            <p className="text-[11px] text-red-800">
+            <p className="text-[11px] text-[#922B21] font-medium">
               {language === 'te' ? 'తీవ్రమైన అత్యవసర సంక్షోభంలో వెంటనే సంప్రదించండి' : 'Free 24/7 National Veterinary Ambulance'}
             </p>
           </div>
         </div>
         <a
           href="tel:1962"
-          className="bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition active:scale-95"
+          className="bg-[#C0392B] hover:bg-[#A93226] text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition active:scale-95"
         >
           DIAL 1962
         </a>
       </div>
 
       {/* 7. Platform Safety & Educational Integrity Disclaimer */}
-      <div className="bg-ivory-200/60 rounded-2xl p-3 border border-earth-200 text-center text-[11px] text-charcoal-600 leading-relaxed">
-        🛡️ <strong className="text-charcoal-800">GoMitra Care Standard:</strong> {t.disclaimer}
+      <div className="bg-[#F5E1BA]/60 rounded-2xl p-3 border border-[#E9D4AE] text-center text-[11px] text-[#79513A] leading-relaxed font-medium">
+        🛡️ <strong className="text-[#382820]">GoMitra Care Standard:</strong> {t.disclaimer}
       </div>
     </div>
   );

@@ -9,63 +9,66 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Nature-inspired Agricultural Palette
-        nature: {
-          50: "#f0f7f4",
-          100: "#dbeef5",
-          200: "#b7decb",
-          300: "#8ac79f",
-          400: "#52b788",
-          500: "#40916c",
-          600: "#2d6a4f",
-          700: "#1b4332",
-          800: "#133124",
-          900: "#0b1d15",
+        // GoMitra Logo-Derived Design System
+        brand: {
+          gold: "#FFBC4C",          // Primary golden yellow
+          "soft-yellow": "#FFF8B4",  // Soft yellow
+          terracotta: "#B85A2B",     // Terracotta brown
+          orange: "#D76A2E",         // Burnt orange
+          cream: "#F5E1BA",          // Warm cream
+          ivory: "#FFFAED",          // Light ivory
+          cocoa: "#382820",          // Dark cocoa
+          "secondary-brown": "#79513A", // Secondary brown
+          "muted-gold": "#D89B42",   // Muted gold
+          border: "#E9D4AE",         // Soft border
+          surface: "#FFFDF7",        // Card surface
+          muted: "#9E8268",          // Muted text
         },
-        ivory: {
-          50: "#fdfbf7",
-          100: "#faf7f2",
-          200: "#f4f0ea",
-          300: "#eae3d7",
-          400: "#ded4c3",
-          500: "#cfc1ab",
-        },
-        earth: {
-          50: "#faf6f0",
-          100: "#f3ece0",
-          200: "#e9dfd1",
-          300: "#d8c7b5",
-          400: "#c2ab94",
-          500: "#a68a68",
-          600: "#8c7853",
-          700: "#6e5d3f",
-          800: "#544730",
-          900: "#3d3322",
-        },
-        charcoal: {
-          50: "#f6f7f8",
-          100: "#e8eaec",
-          200: "#d0d4d7",
-          300: "#a8b0b5",
-          400: "#79838a",
-          500: "#576066",
-          600: "#434b51",
-          700: "#343a40",
-          800: "#262a2e",
-          900: "#1a1d20",
-          950: "#121416",
+        // Semantic Token Mapping
+        primary: {
+          50: "#FFFDFA",
+          100: "#FFF8B4",
+          200: "#FFE885",
+          300: "#FFD55C",
+          400: "#FFC44D",
+          500: "#FFBC4C", // Primary Golden Yellow
+          600: "#EAA538",
+          700: "#D89B42", // Muted Gold
+          800: "#B87B28",
+          900: "#8E5B15",
         },
         terracotta: {
-          50: "#fdf6f0",
-          100: "#faebd9",
-          200: "#f4d3b3",
-          300: "#ebb485",
-          400: "#de8d54",
-          500: "#c85a17",
-          600: "#b44810",
-          700: "#92340d",
-          800: "#75280e",
-          900: "#5e200e",
+          50: "#FDF8F5",
+          100: "#F9ECE4",
+          200: "#F2D5C4",
+          300: "#E8B49B",
+          400: "#D76A2E", // Burnt Orange
+          500: "#B85A2B", // Terracotta Brown
+          600: "#9E4920",
+          700: "#79513A", // Secondary Brown
+          800: "#5C3A27",
+          900: "#382820", // Dark Cocoa
+        },
+        ivory: {
+          50: "#FFFAED", // Light Ivory
+          100: "#FFF6E5",
+          200: "#F5E1BA", // Warm Cream
+          300: "#E9D4AE", // Soft Border
+          400: "#DFC89E",
+          500: "#CFB585",
+        },
+        cocoa: {
+          700: "#79513A",
+          800: "#4A3528",
+          900: "#382820", // Dark Cocoa Headings
+        },
+        // Keeping nature for subtle botanical/success indicators only
+        nature: {
+          50: "#F2F8F4",
+          100: "#E2F0E6",
+          500: "#2E7D32", // Natural green
+          600: "#27682B",
+          700: "#1E5222",
         },
       },
       fontFamily: {
@@ -79,13 +82,22 @@ const config: Config = {
           "'Noto Sans Devanagari'",
           "sans-serif",
         ],
+        serif: [
+          "Georgia",
+          "Cambria",
+          "'Times New Roman'",
+          "serif",
+        ],
         telugu: ["'Noto Sans Telugu'", "sans-serif"],
         hindi: ["'Noto Sans Devanagari'", "sans-serif"],
       },
       boxShadow: {
-        card: "0 2px 8px -1px rgba(27, 67, 50, 0.08), 0 1px 3px -1px rgba(27, 67, 50, 0.04)",
-        elevated: "0 10px 25px -3px rgba(27, 67, 50, 0.1), 0 4px 6px -2px rgba(27, 67, 50, 0.05)",
-        tactile: "0 3px 0 0 rgba(27, 67, 50, 0.25)",
+        card: "0 2px 8px -1px rgba(56, 40, 32, 0.07), 0 1px 3px -1px rgba(56, 40, 32, 0.04)",
+        elevated: "0 10px 25px -3px rgba(56, 40, 32, 0.12), 0 4px 6px -2px rgba(56, 40, 32, 0.05)",
+        tactile: "0 3px 0 0 #D89B42",
+        "tactile-terracotta": "0 3px 0 0 #79513A",
+        "gold-glow": "0 4px 14px 0 rgba(255, 188, 76, 0.35)",
+        "warm-glow": "0 4px 14px 0 rgba(215, 106, 46, 0.25)",
       },
     },
   },

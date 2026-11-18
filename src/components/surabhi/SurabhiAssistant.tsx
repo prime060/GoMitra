@@ -7,7 +7,7 @@ import { SAMPLE_CONVERSATION_HISTORY } from '@/lib/data/sample-conversations';
 import { GUIDED_QUESTION_STEPS } from '@/lib/data/guided-questions';
 import { 
   Mic, MicOff, Volume2, VolumeX, Send, Camera, 
-  AlertTriangle, PhoneCall, BookOpen, Sparkles, History, HelpCircle, X, ChevronRight, Check
+  AlertTriangle, PhoneCall, BookOpen, Sparkles, History, HelpCircle, X, ChevronRight, ShieldCheck
 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 
@@ -122,9 +122,9 @@ export function SurabhiAssistant() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          query: query,
-          language: language,
-          imageUrl: tempImage
+          query,
+          language,
+          photoBase64: tempImage || undefined
         })
       });
 
@@ -133,8 +133,8 @@ export function SurabhiAssistant() {
       const assistantMessage: ChatMessage = {
         id: String(Date.now() + 1),
         role: 'assistant',
-        content: data.content,
-        citations: data.citations,
+        content: data.reply || t.surabhi.refusalText,
+        citations: data.citations || [],
         triageAlert: data.triageAlert,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
@@ -142,11 +142,12 @@ export function SurabhiAssistant() {
       setMessages(prev => [...prev, assistantMessage]);
 
       if (data.triageAlert?.isEmergency) {
-        playSpeech(assistantMessage.id, data.content);
+        if ('vibrate' in navigator) {
+          navigator.vibrate([200, 100, 200]);
+        }
       }
-
     } catch (err) {
-      console.error("Error communicating with Surabhi:", err);
+      console.error("Surabhi API query error:", err);
       const fallbackMsg: ChatMessage = {
         id: String(Date.now() + 1),
         role: 'assistant',
@@ -165,23 +166,23 @@ export function SurabhiAssistant() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-125px)] max-w-2xl mx-auto bg-ivory-50 relative">
+    <div className="flex flex-col h-[calc(100vh-125px)] max-w-2xl mx-auto bg-[#FFFAED] relative">
       {/* Top Header Bar with Surabhi Branding, History & Guided Buttons */}
-      <div className="bg-nature-700 text-white px-4 py-3 shadow-md flex items-center justify-between border-b border-nature-800">
+      <div className="bg-[#B85A2B] text-white px-4 py-3 shadow-md flex items-center justify-between border-b border-[#79513A]">
         <div className="flex items-center space-x-2.5">
-          <div className="w-9 h-9 rounded-xl bg-nature-600 border border-nature-400/40 flex items-center justify-center text-xl shadow-inner">
-            🐄
+          <div className="w-10 h-10 rounded-full overflow-hidden bg-[#FFF8B4] border border-[#FFBC4C] flex items-center justify-center p-1 shadow-inner flex-shrink-0">
+            <img src="/images/logo.png" alt="Surabhi" className="w-full h-full object-contain" />
           </div>
           <div>
             <div className="flex items-center space-x-1.5">
-              <h2 className="font-extrabold text-base tracking-tight leading-none">
+              <h2 className="font-serif font-black text-lg tracking-tight leading-none text-[#FFF8B4]">
                 Surabhi
               </h2>
-              <span className="bg-nature-500/40 text-nature-100 text-[10px] font-bold px-1.5 py-0.5 rounded border border-nature-400/30">
+              <span className="bg-[#FFBC4C]/30 text-[#FFF8B4] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#FFBC4C]/40">
                 Go Sanjeevani
               </span>
             </div>
-            <p className="text-[11px] text-nature-100 font-medium mt-0.5">
+            <p className="text-[11px] text-[#F5E1BA] font-medium mt-0.5">
               {language === 'te' ? 'ధృవీకరించబడిన ఆరోగ్య సహాయకుడు' : 'Verified Cattle Health Guidance'}
             </p>
           </div>
@@ -191,16 +192,16 @@ export function SurabhiAssistant() {
         <div className="flex items-center space-x-1.5">
           <button
             onClick={() => setShowGuidedModal(true)}
-            className="flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-nature-800/80 hover:bg-nature-800 text-nature-100 text-xs font-bold border border-nature-600 transition"
+            className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-[#79513A] hover:bg-[#5C3A27] text-[#FFF8B4] text-xs font-bold border border-[#E9D4AE]/30 transition shadow-sm"
             title="Step-by-step triage guide"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-nature-300" />
+            <HelpCircle className="w-3.5 h-3.5 text-[#FFBC4C]" />
             <span className="hidden sm:inline">{t.actions.guidedQuestions}</span>
           </button>
 
           <button
             onClick={() => setShowHistoryDrawer(true)}
-            className="p-2 rounded-xl bg-nature-800/80 hover:bg-nature-800 text-nature-100 border border-nature-600 transition"
+            className="p-2 rounded-xl bg-[#79513A] hover:bg-[#5C3A27] text-[#FFF8B4] border border-[#E9D4AE]/30 transition shadow-sm"
             title={t.actions.previousChats}
           >
             <History className="w-4 h-4" />
@@ -209,26 +210,26 @@ export function SurabhiAssistant() {
       </div>
 
       {/* Quick Inquiries Filter Bar */}
-      <div className="bg-ivory-100 border-b border-earth-200 px-3 py-2 flex items-center space-x-2 overflow-x-auto no-scrollbar">
-        <span className="text-[11px] font-bold text-charcoal-700 whitespace-nowrap flex items-center">
-          <Sparkles className="w-3 h-3 mr-1 text-nature-700" />
+      <div className="bg-[#F5E1BA] border-b border-[#E9D4AE] px-3 py-2 flex items-center space-x-2 overflow-x-auto no-scrollbar">
+        <span className="text-[11px] font-bold text-[#382820] whitespace-nowrap flex items-center">
+          <Sparkles className="w-3.5 h-3.5 mr-1 text-[#D76A2E]" />
           {t.surabhi.quickSymptomsTitle}
         </span>
         <button
           onClick={() => handleSendQuery(language === 'te' ? 'కడుపు ఉబ్బరం అజీర్తి' : 'mild bloat and indigestion')}
-          className="whitespace-nowrap px-3 py-1 bg-white border border-earth-300 rounded-full text-xs font-semibold text-charcoal-800 hover:bg-nature-50 hover:border-nature-400 shadow-sm transition"
+          className="whitespace-nowrap px-3 py-1 bg-[#FFFAED] border border-[#E9D4AE] rounded-full text-xs font-semibold text-[#382820] hover:bg-[#FFBC4C] hover:border-[#FFBC4C] shadow-sm transition"
         >
           {t.surabhi.symptoms.bloat}
         </button>
         <button
           onClick={() => handleSendQuery(language === 'te' ? 'గోమార్లు మరియు పేలు నివారణ వేప కషాయం' : 'tick and lice natural neem wash')}
-          className="whitespace-nowrap px-3 py-1 bg-white border border-earth-300 rounded-full text-xs font-semibold text-charcoal-800 hover:bg-nature-50 hover:border-nature-400 shadow-sm transition"
+          className="whitespace-nowrap px-3 py-1 bg-[#FFFAED] border border-[#E9D4AE] rounded-full text-xs font-semibold text-[#382820] hover:bg-[#FFBC4C] hover:border-[#FFBC4C] shadow-sm transition"
         >
           {t.surabhi.symptoms.ticks}
         </button>
         <button
           onClick={() => handleSendQuery(language === 'te' ? 'పాల ఉత్పత్తి పెంపుదల సహజ మిశ్రమం' : 'natural lactation milk booster')}
-          className="whitespace-nowrap px-3 py-1 bg-white border border-earth-300 rounded-full text-xs font-semibold text-charcoal-800 hover:bg-nature-50 hover:border-nature-400 shadow-sm transition"
+          className="whitespace-nowrap px-3 py-1 bg-[#FFFAED] border border-[#E9D4AE] rounded-full text-xs font-semibold text-[#382820] hover:bg-[#FFBC4C] hover:border-[#FFBC4C] shadow-sm transition"
         >
           {t.surabhi.symptoms.milk}
         </button>
@@ -246,22 +247,22 @@ export function SurabhiAssistant() {
             <div
               className={`max-w-[90%] rounded-3xl p-4 shadow-card text-sm ${
                 msg.role === 'user'
-                  ? 'bg-nature-700 text-white rounded-br-sm'
+                  ? 'bg-[#B85A2B] text-white rounded-br-sm'
                   : msg.triageAlert?.isEmergency
-                  ? 'bg-red-50 border-2 border-red-500 text-red-950 rounded-bl-sm'
-                  : 'bg-white border border-earth-200 text-charcoal-900 rounded-bl-sm'
+                  ? 'bg-[#FDEDEC] border-2 border-[#C0392B] text-[#78281F] rounded-bl-sm'
+                  : 'bg-[#FFFAED] border border-[#E9D4AE] text-[#382820] rounded-bl-sm'
               }`}
             >
               {/* Photo Preview if uploaded */}
               {msg.photoUrl && (
-                <div className="mb-2.5 rounded-xl overflow-hidden border border-earth-300">
+                <div className="mb-2.5 rounded-2xl overflow-hidden border border-[#E9D4AE]">
                   <img
                     src={msg.photoUrl}
                     alt="Observed symptom"
                     className="max-h-52 w-full object-cover"
                   />
-                  <div className="bg-earth-100 text-charcoal-800 text-[10px] p-2 font-medium flex items-center space-x-1 border-t border-earth-200">
-                    <span>🛡️</span>
+                  <div className="bg-[#F5E1BA] text-[#382820] text-[10px] p-2 font-medium flex items-center space-x-1.5 border-t border-[#E9D4AE]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#B85A2B] flex-shrink-0" />
                     <span>{t.surabhi.photoDisclaimer}</span>
                   </div>
                 </div>
@@ -269,7 +270,7 @@ export function SurabhiAssistant() {
 
               {/* Emergency Banner Header if red-flag detected */}
               {msg.triageAlert?.isEmergency && (
-                <div className="mb-3 p-3 bg-red-600 text-white rounded-2xl flex items-center justify-between shadow-sm">
+                <div className="mb-3 p-3 bg-[#C0392B] text-white rounded-2xl flex items-center justify-between shadow-sm">
                   <div className="flex items-center space-x-2">
                     <AlertTriangle className="w-5 h-5 flex-shrink-0 animate-bounce" />
                     <span className="font-extrabold text-xs leading-tight">
@@ -278,7 +279,7 @@ export function SurabhiAssistant() {
                   </div>
                   <a
                     href="tel:1962"
-                    className="flex-shrink-0 flex items-center space-x-1 bg-white text-red-700 px-3 py-1.5 rounded-xl font-black text-xs shadow hover:bg-red-50 active:scale-95"
+                    className="flex-shrink-0 flex items-center space-x-1 bg-white text-[#C0392B] px-3 py-1.5 rounded-full font-black text-xs shadow hover:bg-[#FDEDEC] active:scale-95"
                   >
                     <PhoneCall className="w-3.5 h-3.5" />
                     <span>DIAL 1962</span>
@@ -293,15 +294,15 @@ export function SurabhiAssistant() {
 
               {/* Verified Citations Badge */}
               {msg.citations && msg.citations.length > 0 && (
-                <div className="mt-3 pt-2.5 border-t border-nature-100 flex flex-wrap gap-1.5 items-center">
-                  <span className="text-[11px] font-bold text-nature-800 flex items-center">
-                    <BookOpen className="w-3.5 h-3.5 mr-1 text-nature-700" />
+                <div className="mt-3 pt-2.5 border-t border-[#E9D4AE] flex flex-wrap gap-1.5 items-center">
+                  <span className="text-[11px] font-bold text-[#79513A] flex items-center">
+                    <BookOpen className="w-3.5 h-3.5 mr-1 text-[#B85A2B]" />
                     {t.actions.sourceCitation}:
                   </span>
                   {msg.citations.map((c, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center px-2 py-0.5 rounded-md bg-nature-100 text-nature-900 text-[11px] font-semibold border border-nature-300"
+                      className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FFF8B4] text-[#79513A] text-[11px] font-bold border border-[#E9D4AE]"
                     >
                       {c.bookName} • Pg {c.page}
                     </span>
@@ -311,21 +312,21 @@ export function SurabhiAssistant() {
 
               {/* Message Footer: Audio Playback & Timestamp */}
               <div className="mt-2.5 flex items-center justify-between text-[11px] opacity-80 pt-1">
-                <span className="text-charcoal-400">{msg.timestamp}</span>
+                <span className={msg.role === 'user' ? 'text-white/80' : 'text-[#79513A]'}>{msg.timestamp}</span>
 
                 {msg.role === 'assistant' && (
                   <button
                     onClick={() => playSpeech(msg.id, msg.content)}
-                    className="flex items-center space-x-1 px-2.5 py-1 rounded-full bg-earth-100 hover:bg-earth-200 text-charcoal-800 font-bold transition border border-earth-300"
+                    className="flex items-center space-x-1 px-3 py-1 rounded-full bg-[#F5E1BA] hover:bg-[#FFBC4C] text-[#382820] font-bold transition border border-[#E9D4AE]"
                   >
                     {activeAudioId === msg.id ? (
                       <>
-                        <VolumeX className="w-3.5 h-3.5 text-red-600 animate-pulse" />
-                        <span className="text-red-600">{t.actions.stopAudio}</span>
+                        <VolumeX className="w-3.5 h-3.5 text-[#C0392B] animate-pulse" />
+                        <span className="text-[#C0392B]">{t.actions.stopAudio}</span>
                       </>
                     ) : (
                       <>
-                        <Volume2 className="w-3.5 h-3.5 text-nature-700" />
+                        <Volume2 className="w-3.5 h-3.5 text-[#B85A2B]" />
                         <span>{t.actions.audioListen}</span>
                       </>
                     )}
@@ -337,10 +338,10 @@ export function SurabhiAssistant() {
         ))}
 
         {loading && (
-          <div className="flex items-center space-x-2 text-nature-800 p-3 bg-white rounded-2xl shadow-sm border border-earth-200 w-fit">
-            <Sparkles className="w-4 h-4 animate-spin text-nature-600" />
+          <div className="flex items-center space-x-2 text-[#382820] p-3 bg-[#FFFAED] rounded-2xl shadow-sm border border-[#E9D4AE] w-fit">
+            <Sparkles className="w-4 h-4 animate-spin text-[#FFBC4C]" />
             <span className="text-xs font-semibold">
-              {language === 'te' ? 'గో సంజీవని గ్రంథం నుండి పరిశీలిస్తున్నాము...' : 'Retrieving verified Go Sanjeevani passages...'}
+              {language === 'te' ? 'గో సంజీవని గ్రంథం నుండి పరిశీలిస్తున్నాము...' : 'Searching verified Go Sanjeevani pages...'}
             </span>
           </div>
         )}
@@ -350,14 +351,14 @@ export function SurabhiAssistant() {
 
       {/* Attached Image Preview Bar */}
       {selectedImage && (
-        <div className="px-4 py-2 bg-ivory-100 border-t border-earth-200 flex items-center justify-between">
+        <div className="px-4 py-2 bg-[#F5E1BA] border-t border-[#E9D4AE] flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <img src={selectedImage} alt="Symptom preview" className="w-10 h-10 object-cover rounded-xl border border-earth-300" />
-            <span className="text-xs text-charcoal-800 font-semibold">Symptom photo attached</span>
+            <img src={selectedImage} alt="Symptom preview" className="w-10 h-10 object-cover rounded-xl border border-[#E9D4AE]" />
+            <span className="text-xs text-[#382820] font-semibold">Symptom photo attached</span>
           </div>
           <button
             onClick={() => setSelectedImage(null)}
-            className="text-xs text-red-600 font-bold hover:underline"
+            className="text-xs text-[#C0392B] font-bold hover:underline"
           >
             Remove
           </button>
@@ -365,7 +366,7 @@ export function SurabhiAssistant() {
       )}
 
       {/* Prominent Farmer Input Console */}
-      <div className="p-3 bg-white border-t border-earth-200 shadow-elevated">
+      <div className="p-3 bg-[#FFFAED] border-t border-[#E9D4AE] shadow-elevated">
         <div className="flex items-center space-x-2">
           {/* Camera / Photo Upload */}
           <input
@@ -378,10 +379,10 @@ export function SurabhiAssistant() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="p-3 rounded-2xl bg-earth-100 text-charcoal-700 hover:bg-earth-200 transition touch-target"
+            className="p-3 rounded-2xl bg-[#F5E1BA] text-[#79513A] hover:bg-[#E9D4AE] transition touch-target"
             title={t.actions.uploadPhoto}
           >
-            <Camera className="w-5 h-5" />
+            <Camera className="w-5 h-5 text-[#B85A2B]" />
           </button>
 
           {/* Voice Input Button */}
@@ -390,12 +391,12 @@ export function SurabhiAssistant() {
             onClick={toggleSpeechRecognition}
             className={`p-3 rounded-2xl transition touch-target ${
               isListening
-                ? 'bg-red-600 text-white animate-pulse shadow-tactile ring-4 ring-red-200'
-                : 'bg-nature-100 text-nature-800 hover:bg-nature-200 border border-nature-300'
+                ? 'bg-[#C0392B] text-white animate-pulse shadow-tactile ring-4 ring-red-200'
+                : 'bg-[#FFF8B4] text-[#B85A2B] hover:bg-[#FFBC4C] border border-[#E9D4AE]'
             }`}
             title={isListening ? t.actions.listening : t.actions.voiceInput}
           >
-            {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+            {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5 text-[#B85A2B]" />}
           </button>
 
           {/* Text Input Field */}
@@ -405,7 +406,7 @@ export function SurabhiAssistant() {
             onChange={(e) => setInputQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSendQuery()}
             placeholder={isListening ? t.actions.listening : t.surabhi.placeholder}
-            className="flex-1 bg-ivory-100 text-charcoal-900 placeholder-charcoal-400 px-4 py-3 rounded-2xl border border-earth-300 focus:outline-none focus:ring-2 focus:ring-nature-600 text-sm"
+            className="flex-1 bg-[#FFFDF7] text-[#382820] placeholder-[#9E8268] px-4 py-3 rounded-2xl border border-[#E9D4AE] focus:outline-none focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-sm"
           />
 
           {/* Send / Surabhi Action Button */}
@@ -413,7 +414,7 @@ export function SurabhiAssistant() {
             type="button"
             onClick={() => handleSendQuery()}
             disabled={loading || (!inputQuery.trim() && !selectedImage)}
-            className="p-3 rounded-2xl bg-nature-700 text-white hover:bg-nature-800 disabled:opacity-50 disabled:cursor-not-allowed shadow-tactile touch-target flex items-center justify-center transition active:scale-95"
+            className="p-3 rounded-2xl bg-[#B85A2B] text-white hover:bg-[#9E4920] disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_3px_0_0_#79513A] touch-target flex items-center justify-center transition active:scale-95"
             title="Send inquiry"
           >
             <Send className="w-5 h-5" />
@@ -424,20 +425,22 @@ export function SurabhiAssistant() {
       {/* Guided Questions Modal */}
       {showGuidedModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-earth-200">
-            <div className="flex items-center justify-between border-b border-earth-100 pb-2">
+          <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE]">
+            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2">
               <div className="flex items-center space-x-2">
-                <span className="text-xl">🐄</span>
-                <h3 className="font-extrabold text-sm text-charcoal-900">
+                <div className="w-7 h-7 rounded-full overflow-hidden bg-[#FFF8B4] border border-[#E9D4AE]">
+                  <img src="/images/logo.png" alt="Logo" className="w-full h-full object-contain" />
+                </div>
+                <h3 className="font-extrabold text-sm text-[#382820]">
                   {t.surabhi.guidedTitle}
                 </h3>
               </div>
-              <button onClick={() => setShowGuidedModal(false)} className="text-charcoal-400 hover:text-charcoal-700">
+              <button onClick={() => setShowGuidedModal(false)} className="text-[#79513A] hover:text-[#382820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="text-xs text-charcoal-600 font-medium leading-relaxed">
+            <p className="text-xs text-[#79513A] font-medium leading-relaxed">
               {GUIDED_QUESTION_STEPS[0].question_te}
             </p>
 
@@ -451,12 +454,12 @@ export function SurabhiAssistant() {
                   }}
                   className={`w-full p-3 rounded-2xl text-left border transition flex items-center justify-between text-xs font-bold ${
                     opt.is_emergency_trigger
-                      ? 'bg-red-50 text-red-900 border-red-300 hover:bg-red-100'
-                      : 'bg-ivory-100 text-charcoal-800 border-earth-200 hover:border-nature-500 hover:bg-white'
+                      ? 'bg-[#FDEDEC] text-[#78281F] border-[#F5B7B1] hover:bg-[#FADBD8]'
+                      : 'bg-[#FFFDF7] text-[#382820] border-[#E9D4AE] hover:border-[#D76A2E] hover:bg-[#FFF8B4]'
                   }`}
                 >
                   <span>{opt.label_te}</span>
-                  <ChevronRight className="w-4 h-4 text-charcoal-400 flex-shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-[#79513A] flex-shrink-0" />
                 </button>
               ))}
             </div>
@@ -467,15 +470,15 @@ export function SurabhiAssistant() {
       {/* Previous Consultations Drawer */}
       {showHistoryDrawer && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
-          <div className="bg-white w-full max-w-xs h-full p-5 space-y-4 shadow-elevated flex flex-col">
-            <div className="flex items-center justify-between border-b border-earth-200 pb-3">
+          <div className="bg-[#FFFAED] w-full max-w-xs h-full p-5 space-y-4 shadow-elevated flex flex-col border-l border-[#E9D4AE]">
+            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-3">
               <div className="flex items-center space-x-2">
-                <History className="w-4 h-4 text-nature-700" />
-                <h3 className="font-extrabold text-sm text-charcoal-900">
+                <History className="w-4 h-4 text-[#B85A2B]" />
+                <h3 className="font-extrabold text-sm text-[#382820]">
                   {t.actions.previousChats}
                 </h3>
               </div>
-              <button onClick={() => setShowHistoryDrawer(false)} className="text-charcoal-400 hover:text-charcoal-700">
+              <button onClick={() => setShowHistoryDrawer(false)} className="text-[#79513A] hover:text-[#382820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -487,19 +490,19 @@ export function SurabhiAssistant() {
                   onClick={() => handleSelectHistorySession(session)}
                   className={`p-3 rounded-2xl border transition cursor-pointer text-xs space-y-1 ${
                     session.was_emergency
-                      ? 'bg-red-50/60 border-red-200 hover:border-red-400'
-                      : 'bg-ivory-100/80 border-earth-200 hover:border-nature-500 hover:bg-white'
+                      ? 'bg-[#FDEDEC] border-[#F5B7B1] hover:border-[#C0392B]'
+                      : 'bg-[#FFFDF7] border-[#E9D4AE] hover:border-[#D76A2E] hover:bg-[#FFF8B4]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-charcoal-900 truncate">
+                    <span className="font-bold text-[#382820] truncate">
                       {language === 'te' ? session.title_te : session.title_en}
                     </span>
                   </div>
-                  <div className="text-[10px] text-charcoal-400 flex items-center justify-between pt-1">
+                  <div className="text-[10px] text-[#79513A] flex items-center justify-between pt-1">
                     <span>{session.date_label}</span>
                     {session.resolved_book_page && (
-                      <span className="text-nature-700 font-semibold">
+                      <span className="text-[#B85A2B] font-semibold">
                         Pg {session.resolved_book_page}
                       </span>
                     )}
@@ -508,8 +511,8 @@ export function SurabhiAssistant() {
               ))}
             </div>
 
-            <div className="pt-2 border-t border-earth-100 text-center">
-              <span className="text-[10px] text-charcoal-400 font-medium">
+            <div className="pt-2 border-t border-[#E9D4AE] text-center">
+              <span className="text-[10px] text-[#79513A] font-medium">
                 {t.sampleDataBadge}
               </span>
             </div>

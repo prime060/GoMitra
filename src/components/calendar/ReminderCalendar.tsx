@@ -133,33 +133,33 @@ export function ReminderCalendar() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="inline-flex items-center space-x-1 text-amber-800 text-[11px] font-bold uppercase tracking-wider mb-0.5">
-            <CalendarIcon className="w-3.5 h-3.5 text-amber-700" />
+          <div className="inline-flex items-center space-x-1.5 text-[#79513A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
+            <CalendarIcon className="w-3.5 h-3.5 text-[#B85A2B]" />
             <span>{t.sampleDataBadge}</span>
           </div>
-          <h2 className="text-xl font-black text-charcoal-900 leading-tight">
+          <h2 className="text-xl font-black text-[#382820] leading-tight mt-1">
             {t.calendar.title}
           </h2>
-          <p className="text-xs text-charcoal-500 font-medium">
+          <p className="text-xs text-[#79513A] font-medium">
             {t.calendar.upcoming}
           </p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center space-x-1.5 bg-nature-700 hover:bg-nature-800 text-white px-3.5 py-2.5 rounded-2xl text-xs font-bold shadow-tactile transition touch-target active:scale-95"
+          className="flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-3.5 py-2.5 rounded-2xl text-xs font-black shadow-tactile transition touch-target active:scale-95"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-[#382820]" />
           <span>{t.calendar.addReminder}</span>
         </button>
       </div>
 
       {/* Calendar Strip Header */}
-      <div className="bg-white rounded-3xl p-4 border border-earth-200 shadow-card space-y-3">
+      <div className="bg-[#FFFAED] rounded-3xl p-4 border border-[#E9D4AE] shadow-card space-y-3">
         <div className="flex items-center justify-between">
-          <span className="font-extrabold text-sm text-charcoal-900">
+          <span className="font-extrabold text-sm text-[#382820]">
             November - December 2026
           </span>
-          <span className="text-[10px] font-bold text-nature-800 bg-nature-100 px-2 py-0.5 rounded-full">
+          <span className="text-[10px] font-bold text-[#79513A] bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
             Active Care Schedule
           </span>
         </div>
@@ -172,17 +172,17 @@ export function ReminderCalendar() {
               <button
                 key={item.date}
                 onClick={() => setSelectedDate(item.date)}
-                className={`flex-shrink-0 w-13 py-2 px-2 rounded-2xl border text-center transition ${
+                className={`flex-shrink-0 w-13 py-2 px-2.5 rounded-2xl border text-center transition ${
                   isSelected
-                    ? 'bg-nature-700 text-white border-nature-800 shadow-sm'
-                    : 'bg-ivory-100 text-charcoal-700 border-earth-200 hover:bg-white'
+                    ? 'bg-[#FFBC4C] text-[#382820] border-[#D89B42] shadow-sm font-black'
+                    : 'bg-[#FFFDF7] text-[#79513A] border-[#E9D4AE] hover:bg-[#FFF8B4]'
                 }`}
               >
                 <div className="text-[9px] uppercase font-bold opacity-80">{item.label}</div>
                 <div className="text-sm font-black my-0.5">{item.day}</div>
                 <div className="flex justify-center">
                   {item.hasEvent && (
-                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-nature-600'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#382820]' : 'bg-[#D76A2E]'}`} />
                   )}
                 </div>
               </button>
@@ -192,11 +192,11 @@ export function ReminderCalendar() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center bg-earth-100 p-1 rounded-2xl border border-earth-200 text-xs font-bold">
+      <div className="flex items-center bg-[#F5E1BA] p-1 rounded-2xl border border-[#E9D4AE] text-xs font-bold">
         <button
           onClick={() => setFilter('all')}
           className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'all' ? 'bg-white text-charcoal-900 shadow-sm' : 'text-charcoal-600'
+            filter === 'all' ? 'bg-[#FFFAED] text-[#382820] shadow-sm font-extrabold' : 'text-[#79513A] hover:text-[#382820]'
           }`}
         >
           {t.calendar.filterAll} ({reminders.length})
@@ -204,7 +204,7 @@ export function ReminderCalendar() {
         <button
           onClick={() => setFilter('pending')}
           className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'pending' ? 'bg-white text-charcoal-900 shadow-sm' : 'text-charcoal-600'
+            filter === 'pending' ? 'bg-[#FFFAED] text-[#382820] shadow-sm font-extrabold' : 'text-[#79513A] hover:text-[#382820]'
           }`}
         >
           {t.calendar.filterPending} ({reminders.filter(r => !r.is_completed).length})
@@ -212,7 +212,7 @@ export function ReminderCalendar() {
         <button
           onClick={() => setFilter('completed')}
           className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'completed' ? 'bg-white text-charcoal-900 shadow-sm' : 'text-charcoal-600'
+            filter === 'completed' ? 'bg-[#FFFAED] text-[#382820] shadow-sm font-extrabold' : 'text-[#79513A] hover:text-[#382820]'
           }`}
         >
           {t.calendar.filterCompleted} ({reminders.filter(r => r.is_completed).length})
@@ -228,8 +228,8 @@ export function ReminderCalendar() {
               key={rem.id}
               className={`p-4 rounded-3xl border transition shadow-card flex items-start justify-between ${
                 isDone
-                  ? 'bg-ivory-100/60 border-earth-200 opacity-60'
-                  : 'bg-white border-earth-200 hover:border-nature-400'
+                  ? 'bg-[#FFFAED]/60 border-[#E9D4AE] opacity-60'
+                  : 'bg-[#FFFAED] border-[#E9D4AE] hover:border-[#D76A2E]'
               }`}
             >
               <div className="space-y-1.5 pr-3">
@@ -237,33 +237,33 @@ export function ReminderCalendar() {
                   <span
                     className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-md ${
                       rem.reminder_type === 'vaccination'
-                        ? 'bg-blue-100 text-blue-900 border border-blue-200'
+                        ? 'bg-[#E3F2FD] text-[#0D47A1] border border-[#BBDEFB]'
                         : rem.reminder_type === 'deworming'
-                        ? 'bg-amber-100 text-amber-900 border border-amber-200'
+                        ? 'bg-[#FFF8B4] text-[#B85A2B] border border-[#FFBC4C]/40'
                         : rem.reminder_type === 'heat_check'
-                        ? 'bg-purple-100 text-purple-900 border border-purple-200'
-                        : 'bg-nature-100 text-nature-900 border border-nature-200'
+                        ? 'bg-[#F3E5F5] text-[#4A148C] border border-[#E1BEE7]'
+                        : 'bg-[#F5E1BA] text-[#79513A] border border-[#E9D4AE]'
                     }`}
                   >
                     {rem.reminder_type.replace('_', ' ')}
                   </span>
                   {rem.cow_name && (
-                    <span className="text-xs font-bold text-charcoal-700">
-                      🐄 {rem.cow_name}
+                    <span className="text-xs font-bold text-[#382820]">
+                      {rem.cow_name}
                     </span>
                   )}
                 </div>
 
-                <h3 className={`font-black text-sm leading-snug ${isDone ? 'line-through text-charcoal-400' : 'text-charcoal-900'}`}>
+                <h3 className={`font-black text-sm leading-snug ${isDone ? 'line-through text-[#9E8268]' : 'text-[#382820]'}`}>
                   {rem.title}
                 </h3>
 
                 {rem.description && (
-                  <p className="text-xs text-charcoal-500 leading-relaxed">{rem.description}</p>
+                  <p className="text-xs text-[#79513A] leading-relaxed font-medium">{rem.description}</p>
                 )}
 
-                <div className="flex items-center space-x-1.5 text-xs text-nature-800 font-bold pt-1">
-                  <CalendarIcon className="w-3.5 h-3.5 text-nature-600" />
+                <div className="flex items-center space-x-1.5 text-xs text-[#B85A2B] font-bold pt-1">
+                  <CalendarIcon className="w-3.5 h-3.5 text-[#B85A2B]" />
                   <span>Scheduled: {rem.due_date}</span>
                 </div>
               </div>
@@ -272,8 +272,8 @@ export function ReminderCalendar() {
                 onClick={() => handleToggleComplete(rem.id, rem.is_completed)}
                 className={`p-2.5 rounded-2xl transition flex-shrink-0 touch-target ${
                   isDone
-                    ? 'text-nature-700 bg-nature-100'
-                    : 'text-charcoal-300 hover:text-nature-700 hover:bg-nature-50'
+                    ? 'text-[#2E7D32] bg-[#E2F0E6]'
+                    : 'text-[#9E8268] hover:text-[#B85A2B] hover:bg-[#FFF8B4]'
                 }`}
                 title="Toggle Completion"
               >
@@ -287,45 +287,45 @@ export function ReminderCalendar() {
       {/* Add Reminder Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-earth-200 text-xs">
-            <div className="flex items-center justify-between border-b border-earth-100 pb-2.5">
-              <h3 className="font-extrabold text-base text-charcoal-900">{t.calendar.addReminder}</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-charcoal-400 hover:text-charcoal-700">
+          <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE] text-xs">
+            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2.5">
+              <h3 className="font-extrabold text-base text-[#382820]">{t.calendar.addReminder}</h3>
+              <button onClick={() => setShowAddModal(false)} className="text-[#79513A] hover:text-[#382820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAddReminder} className="space-y-3">
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Cattle</label>
+                <label className="font-bold text-[#382820] block mb-1">Cattle</label>
                 <input
                   type="text"
                   required
                   value={newCowName}
                   onChange={(e) => setNewCowName(e.target.value)}
                   placeholder="e.g. Gauri / గౌరి"
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Reminder Title *</label>
+                <label className="font-bold text-[#382820] block mb-1">Reminder Title *</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. FMD vaccination booster dose"
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Care Category</label>
+                <label className="font-bold text-[#382820] block mb-1">Care Category</label>
                 <select
                   value={newType}
                   onChange={(e) => setNewType(e.target.value as any)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 >
                   <option value="vaccination">Vaccination (టీకా)</option>
                   <option value="deworming">Deworming (నట్టల నివారణ)</option>
@@ -337,13 +337,13 @@ export function ReminderCalendar() {
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Scheduled Date *</label>
+                <label className="font-bold text-[#382820] block mb-1">Scheduled Date *</label>
                 <input
                   type="date"
                   required
                   value={newDate}
                   onChange={(e) => setNewDate(e.target.value)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600 font-mono"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] font-mono text-[#382820]"
                 />
               </div>
 
@@ -351,13 +351,13 @@ export function ReminderCalendar() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="flex-1 py-3 bg-earth-100 text-charcoal-700 font-bold rounded-2xl"
+                  className="flex-1 py-3 bg-[#F5E1BA] text-[#79513A] font-bold rounded-2xl border border-[#E9D4AE]"
                 >
                   {t.actions.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-nature-700 text-white font-bold rounded-2xl hover:bg-nature-800 shadow-tactile transition active:scale-95"
+                  className="flex-1 py-3 bg-[#B85A2B] hover:bg-[#9E4920] text-white font-bold rounded-2xl shadow-[0_3px_0_0_#79513A] transition active:scale-95"
                 >
                   {t.actions.save}
                 </button>

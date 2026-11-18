@@ -21,7 +21,7 @@ export function CommunitySection() {
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newBreed, setNewBreed] = useState('Ongole (ఒంగోలు)');
-  const [newPhotoUrl, setNewPhotoUrl] = useState('https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=600&q=80');
+  const [newPhotoUrl, setNewPhotoUrl] = useState('/images/logo.png');
 
   const handleUpvote = (caseId: string) => {
     setCases(prev =>
@@ -74,30 +74,30 @@ export function CommunitySection() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="inline-flex items-center space-x-1 text-nature-800 text-[11px] font-bold uppercase tracking-wider mb-0.5">
-            <Users className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center space-x-1 text-[#79513A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
+            <Users className="w-3.5 h-3.5 text-[#B85A2B]" />
             <span>{t.sampleDataBadge}</span>
           </div>
-          <h2 className="text-xl font-black text-charcoal-900 leading-tight">
+          <h2 className="text-xl font-black text-[#382820] leading-tight mt-1">
             {t.community.title}
           </h2>
-          <p className="text-xs text-charcoal-500 font-medium">
+          <p className="text-xs text-[#79513A] font-medium">
             {t.community.subtitle}
           </p>
         </div>
         <button
           onClick={() => setShowNewCaseModal(true)}
-          className="flex items-center space-x-1.5 bg-nature-700 hover:bg-nature-800 text-white px-3.5 py-2.5 rounded-2xl text-xs font-bold shadow-tactile transition touch-target active:scale-95"
+          className="flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-3.5 py-2.5 rounded-2xl text-xs font-black shadow-tactile transition touch-target active:scale-95"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-[#382820]" />
           <span>{t.community.newPost}</span>
         </button>
       </div>
 
       {/* Mandatory Safety Notice */}
-      <div className="bg-amber-50 border border-amber-300 rounded-2xl p-3 flex items-start space-x-2 text-xs text-amber-900">
-        <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-        <p className="leading-snug">
+      <div className="bg-[#FFF8B4] border border-[#FFBC4C] rounded-2xl p-3 flex items-start space-x-2 text-xs text-[#79513A]">
+        <AlertTriangle className="w-4 h-4 text-[#D76A2E] flex-shrink-0 mt-0.5" />
+        <p className="leading-snug font-medium">
           {t.community.warningNotice}
         </p>
       </div>
@@ -112,96 +112,96 @@ export function CommunitySection() {
           return (
             <div
               key={caseItem.id}
-              className="bg-white rounded-3xl border border-earth-200 overflow-hidden shadow-card transition"
+              className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] overflow-hidden shadow-card transition"
             >
               {/* Card Header & Photo */}
               <div className="p-4 space-y-3">
                 {/* Farmer & Watermark Info */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 rounded-xl bg-nature-100 flex items-center justify-center font-bold text-xs text-nature-800">
+                    <div className="w-8 h-8 rounded-xl bg-[#FFF8B4] border border-[#E9D4AE] flex items-center justify-center font-bold text-xs text-[#79513A]">
                       👨‍🌾
                     </div>
                     <div>
-                      <h4 className="font-extrabold text-xs text-charcoal-900 leading-none">
+                      <h4 className="font-extrabold text-xs text-[#382820] leading-none">
                         {caseItem.farmer_name}
                       </h4>
-                      <p className="text-[10px] text-charcoal-400 mt-0.5">
+                      <p className="text-[10px] text-[#79513A] mt-0.5">
                         {caseItem.village_state} • {caseItem.created_at}
                       </p>
                     </div>
                   </div>
 
-                  <span className="text-[9px] font-bold text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
+                  <span className="text-[9px] font-bold text-[#D76A2E] bg-[#FFF8B4] border border-[#FFBC4C]/40 px-2 py-0.5 rounded-full">
                     ⚠️ {t.actions.unverifiedCommunityBadge}
                   </span>
                 </div>
 
                 {/* Case Title */}
-                <h3 className="font-black text-sm text-charcoal-900 leading-snug">
+                <h3 className="font-black text-sm text-[#382820] leading-snug">
                   {title}
                 </h3>
 
                 {/* Photograph Preview */}
-                <div className="w-full h-44 rounded-2xl overflow-hidden bg-earth-100 relative border border-earth-200">
+                <div className="w-full h-44 rounded-2xl overflow-hidden bg-[#FFF8B4] relative border border-[#E9D4AE] flex items-center justify-center p-2">
                   <img
                     src={caseItem.photo_url}
                     alt={title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
-                  <div className="absolute top-2 left-2 bg-charcoal-900/70 backdrop-blur text-white text-[9px] px-2 py-0.5 rounded-lg font-bold">
+                  <div className="absolute top-2 left-2 bg-[#382820]/80 backdrop-blur text-white text-[9px] px-2 py-0.5 rounded-lg font-bold">
                     🐄 {caseItem.cattle_breed}
                   </div>
-                  <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur text-nature-900 text-[10px] px-2.5 py-1 rounded-xl font-bold shadow-sm">
+                  <div className="absolute bottom-2 right-2 bg-[#FFFAED]/95 backdrop-blur text-[#B85A2B] text-[10px] px-2.5 py-1 rounded-xl font-bold shadow-sm border border-[#E9D4AE]">
                     {caseItem.condition_category}
                   </div>
                 </div>
 
                 {/* Detailed Description */}
-                <p className="text-xs text-charcoal-700 leading-relaxed bg-ivory-100 p-3 rounded-2xl border border-earth-200">
+                <p className="text-xs text-[#382820] leading-relaxed bg-[#FFFDF7] p-3 rounded-2xl border border-[#E9D4AE]">
                   {description}
                 </p>
 
                 {/* Toggle Recovery Updates Timeline */}
                 <button
                   onClick={() => setSelectedCaseId(isExpanded ? null : caseItem.id)}
-                  className="w-full py-2 px-3 rounded-2xl bg-earth-100 hover:bg-earth-200 text-charcoal-800 font-extrabold text-xs flex items-center justify-between transition"
+                  className="w-full py-2 px-3 rounded-2xl bg-[#F5E1BA] hover:bg-[#E9D4AE] text-[#382820] font-extrabold text-xs flex items-center justify-between transition border border-[#E9D4AE]"
                 >
                   <span className="flex items-center space-x-1.5">
-                    <Clock className="w-3.5 h-3.5 text-nature-700" />
+                    <Clock className="w-3.5 h-3.5 text-[#B85A2B]" />
                     <span>{t.community.recoveryTimeline} ({caseItem.recovery_updates.length} updates)</span>
                   </span>
-                  {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  {isExpanded ? <ChevronUp className="w-4 h-4 text-[#79513A]" /> : <ChevronDown className="w-4 h-4 text-[#79513A]" />}
                 </button>
               </div>
 
               {/* Expanded Recovery Updates Timeline & Community Responses */}
               {isExpanded && (
-                <div className="px-4 pb-4 pt-1 bg-ivory-50/70 border-t border-earth-100 space-y-4 text-xs">
+                <div className="px-4 pb-4 pt-1 bg-[#FFFDF7] border-t border-[#E9D4AE] space-y-4 text-xs">
                   {/* Recovery Milestones */}
                   <div className="space-y-2.5">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-charcoal-500 block">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
                       Chronological Recovery Timeline:
                     </span>
-                    <div className="space-y-2 border-l-2 border-nature-300 ml-2 pl-3">
+                    <div className="space-y-2 border-l-2 border-[#D76A2E] ml-2 pl-3">
                       {caseItem.recovery_updates.map((update, idx) => (
                         <div key={idx} className="relative space-y-0.5">
-                          <div className="w-2.5 h-2.5 rounded-full bg-nature-600 absolute -left-[17px] top-1" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-[#B85A2B] absolute -left-[17px] top-1" />
                           <div className="flex items-center justify-between">
-                            <span className="font-extrabold text-xs text-charcoal-900">
+                            <span className="font-extrabold text-xs text-[#382820]">
                               {language === 'te' ? update.title_te : update.title_en}
                             </span>
                             <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded capitalize ${
                               update.status === 'recovered'
-                                ? 'bg-nature-100 text-nature-800'
+                                ? 'bg-[#E2F0E6] text-[#2E7D32]'
                                 : update.status === 'vet_inspected'
-                                ? 'bg-blue-100 text-blue-800'
-                                : 'bg-earth-200 text-charcoal-700'
+                                ? 'bg-[#E3F2FD] text-[#1976D2]'
+                                : 'bg-[#F5E1BA] text-[#79513A]'
                             }`}>
                               {update.status.replace('_', ' ')}
                             </span>
                           </div>
-                          <p className="text-[11px] text-charcoal-600 leading-relaxed">
+                          <p className="text-[11px] text-[#5C3A27] leading-relaxed">
                             {language === 'te' ? update.description_te : update.description_en}
                           </p>
                         </div>
@@ -211,19 +211,19 @@ export function CommunitySection() {
 
                   {/* Community Responses */}
                   {caseItem.community_responses.length > 0 && (
-                    <div className="space-y-2 pt-2 border-t border-earth-200">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-charcoal-500 block">
+                    <div className="space-y-2 pt-2 border-t border-[#E9D4AE]">
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
                         {t.community.responsesTitle}:
                       </span>
                       {caseItem.community_responses.map((resp, idx) => (
-                        <div key={idx} className="p-2.5 bg-white rounded-2xl border border-earth-200 space-y-1">
+                        <div key={idx} className="p-2.5 bg-[#FFFAED] rounded-2xl border border-[#E9D4AE] space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-charcoal-800">
+                            <span className="font-bold text-[#382820]">
                               {resp.author} ({resp.role})
                             </span>
-                            <span className="text-[9px] text-charcoal-400">{resp.time_ago}</span>
+                            <span className="text-[9px] text-[#79513A]">{resp.time_ago}</span>
                           </div>
-                          <p className="text-[11px] text-charcoal-600">
+                          <p className="text-[11px] text-[#5C3A27]">
                             {resp.comment}
                           </p>
                         </div>
@@ -234,16 +234,16 @@ export function CommunitySection() {
               )}
 
               {/* Card Footer: Helpful Upvote & Meta */}
-              <div className="px-4 py-2.5 border-t border-earth-100 flex items-center justify-between bg-white text-xs">
+              <div className="px-4 py-2.5 border-t border-[#E9D4AE] flex items-center justify-between bg-[#FFFAED] text-xs">
                 <button
                   onClick={() => handleUpvote(caseItem.id)}
-                  className="flex items-center space-x-1.5 text-charcoal-700 hover:text-nature-700 font-bold px-2 py-1 rounded-xl hover:bg-nature-50 transition"
+                  className="flex items-center space-x-1.5 text-[#382820] hover:text-[#B85A2B] font-bold px-3 py-1 rounded-xl bg-[#FFF8B4] border border-[#E9D4AE] hover:bg-[#FFBC4C] transition"
                 >
-                  <ThumbsUp className="w-3.5 h-3.5 text-nature-700" />
+                  <ThumbsUp className="w-3.5 h-3.5 text-[#B85A2B]" />
                   <span>{caseItem.helpful_votes} {t.community.upvote}</span>
                 </button>
 
-                <span className="text-[10px] text-charcoal-400 font-medium">
+                <span className="text-[10px] text-[#79513A] font-medium">
                   {t.sampleDataBadge}
                 </span>
               </div>
@@ -255,45 +255,45 @@ export function CommunitySection() {
       {/* Share Case Modal */}
       {showNewCaseModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-earth-200 max-h-[90vh] overflow-y-auto text-xs">
-            <div className="flex items-center justify-between border-b border-earth-100 pb-2.5">
-              <h3 className="font-extrabold text-base text-charcoal-900">{t.community.newPost}</h3>
-              <button onClick={() => setShowNewCaseModal(false)} className="text-charcoal-400 hover:text-charcoal-700">
+          <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE] max-h-[90vh] overflow-y-auto text-xs">
+            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2.5">
+              <h3 className="font-extrabold text-base text-[#382820]">{t.community.newPost}</h3>
+              <button onClick={() => setShowNewCaseModal(false)} className="text-[#79513A] hover:text-[#382820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateCase} className="space-y-3">
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Your Name & Village</label>
+                <label className="font-bold text-[#382820] block mb-1">Your Name & Village</label>
                 <input
                   type="text"
                   required
                   value={newFarmerName}
                   onChange={(e) => setNewFarmerName(e.target.value)}
                   placeholder="e.g. Ramesh - Ongole, AP"
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Case Title</label>
+                <label className="font-bold text-[#382820] block mb-1">Case Title</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Traditional neem wash for summer ticks"
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Cattle Breed</label>
+                <label className="font-bold text-[#382820] block mb-1">Cattle Breed</label>
                 <select
                   value={newBreed}
                   onChange={(e) => setNewBreed(e.target.value)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 >
                   <option value="Ongole (ఒంగోలు)">Ongole (ఒంగోలు)</option>
                   <option value="Gir (గీర్)">Gir (గీర్)</option>
@@ -304,18 +304,18 @@ export function CommunitySection() {
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Detailed Observation & Care Given</label>
+                <label className="font-bold text-[#382820] block mb-1">Detailed Observation & Care Given</label>
                 <textarea
                   rows={3}
                   required
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
                   placeholder="Describe observed signs, preparation used, and recovery notes."
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
-              <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-[10px] text-amber-900 leading-tight">
+              <div className="p-2.5 bg-[#FFF8B4] border border-[#FFBC4C] rounded-xl text-[10px] text-[#79513A] leading-tight font-medium">
                 ⚠️ Farmer observations must not prescribe prescription drugs or invasive procedures.
               </div>
 
@@ -323,13 +323,13 @@ export function CommunitySection() {
                 <button
                   type="button"
                   onClick={() => setShowNewCaseModal(false)}
-                  className="flex-1 py-3 bg-earth-100 text-charcoal-700 font-bold rounded-2xl"
+                  className="flex-1 py-3 bg-[#F5E1BA] text-[#79513A] font-bold rounded-2xl border border-[#E9D4AE]"
                 >
                   {t.actions.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-nature-700 text-white font-bold rounded-2xl hover:bg-nature-800 shadow-tactile transition active:scale-95"
+                  className="flex-1 py-3 bg-[#B85A2B] hover:bg-[#9E4920] text-white font-bold rounded-2xl shadow-[0_3px_0_0_#79513A] transition active:scale-95"
                 >
                   {t.actions.save}
                 </button>

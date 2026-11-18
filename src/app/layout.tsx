@@ -9,7 +9,8 @@ export const metadata: Metadata = {
   description: 'Production-ready rural cattle healthcare reference grounded strictly in verified traditional knowledge from Go Sanjeevani.',
   manifest: '/manifest.json',
   icons: {
-    apple: '/icons/icon-192.png',
+    apple: '/images/logo.png',
+    icon: '/images/logo.png',
   },
 };
 
@@ -18,7 +19,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#16a34a',
+  themeColor: '#FFBC4C',
 };
 
 export default function RootLayout({
@@ -28,9 +29,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="te">
-      <body className="bg-slate-100 min-h-screen text-slate-900 antialiased selection:bg-emerald-500 selection:text-white">
+      <body className="bg-[#FFFAED] min-h-screen text-[#382820] antialiased selection:bg-[#FFBC4C] selection:text-[#382820]">
         <AppProvider>
-          <div className="min-h-screen flex flex-col bg-slate-50">
+          <div className="min-h-screen flex flex-col bg-[#FFFAED]">
             <Navbar />
             <main className="flex-1 max-w-2xl w-full mx-auto">
               {children}
