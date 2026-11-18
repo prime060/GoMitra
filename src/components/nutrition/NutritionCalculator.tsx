@@ -53,9 +53,9 @@ export function NutritionCalculator() {
             className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
           />
           <div className="flex justify-between text-[10px] text-gray-400 font-mono">
-            <span>200 kg (Small / Heifer)</span>
-            <span>380 kg (Desi)</span>
-            <span>650 kg (Crossbred / Buffalo)</span>
+            <span>200 kg (Small / Punganur)</span>
+            <span>380 kg (Ongole / Gir)</span>
+            <span>550 kg (Heavy Desi / Buffalo)</span>
           </div>
         </div>
 

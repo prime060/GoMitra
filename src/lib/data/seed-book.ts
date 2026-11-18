@@ -40,6 +40,16 @@ export const SEED_CHAPTERS: BookChapter[] = [
     description: "Critical signs requiring immediate registered veterinary intervention. When NOT to use home remedies.",
     page_start: 131,
     page_end: 160
+  },
+  {
+    id: "ch-5",
+    chapter_number: 5,
+    title_te: "సహాయక సంరక్షణ మరియు హోమియోపతి మార్గదర్శకాలు",
+    title_en: "Supportive Care and Homeopathic Indications",
+    title_hi: "सहायक देखभाल और होम्योपैथी दिशानिर्देश",
+    description: "Gentle non-invasive supportive indications for mild muscular fatigue, minor trauma, and heat stress in cattle.",
+    page_start: 161,
+    page_end: 185
   }
 ];
 
@@ -166,6 +176,35 @@ export const SEED_CHUNKS: BookChunk[] = [
       "High fever above 104°F",
       "Cow refusing to stand up",
       "Cold/blackened teat tissue (Gangrenous Mastitis)"
+    ],
+    is_verified: true
+  },
+  {
+    id: "chunk-501",
+    chapter_id: "ch-5",
+    section_title: "నడక శ్రమ, స్వల్ప బెణుకు మరియు కండరాల అలసటకు సహాయక సంరక్షణ (Muscular Fatigue & Sprain Support)",
+    page_number: 168,
+    content_te: "ఎక్కువ దూరం నడవడం లేదా బరువు లాగడం వలన పశువులలో కండరాల నొప్పి, స్వల్ప బెణుకు వచ్చినప్పుడు సాంప్రదాయ విశ్రాంతి మరియు సహాయక హోమియోపతి మార్గదర్శకాలు: పశువుకు శుభ్రమైన ఎండుగడ్డి పరిచి చల్లని నీడలో విశ్రాంతి ఇవ్వాలి. వాపు ఉన్న భాగంలో గోరువెచ్చని నీటి కాపడం పెట్టాలి.",
+    content_en: "For muscular stiffness, fatigue after plowing or walking, and minor non-fracture joint soreness: Ensure soft dry bedding, shaded rest, and gentle warm fomentation. Supportive veterinary homeopathic Arnica 200C (4-5 pills dissolved in clean water or over jaggery) or topical camphor oil massage helps comfort. Never force the animal to walk if limping severely.",
+    content_hi: "चलने या मेहनत के बाद मांसपेशियों में अकड़न और मामूली मोच में: पशु को सूखी घास पर छायादार स्थान पर विश्राम दें। सिकाई करें और पशु चिकित्सक के परामर्श से अर्निका 200C या कपूर तेल की मालिश करें।",
+    symptoms_addressed: ["joint pain", "sprain", "fatigue", "muscle stiffness", "బెణుకు", "కండరాల నొప్పి", "మోచేతి వాపు", "मोच", "अकड़न"],
+    target_conditions: ["Muscular Sprain", "Fatigue & Stiffness", "Mild Joint Soreness"],
+    ingredients: [
+      "Arnica Montana 200C (supportive)",
+      "Camphor Oil / Sesame Oil (Warm massage)",
+      "Clean Warm Water Compress"
+    ],
+    preparation_steps: [
+      "Give the cow full rest on a soft, clean dry surface.",
+      "Gently apply warm water compress with a clean cotton towel to the affected limb.",
+      "Administer supportive dose as guided by qualified ethnoveterinary practitioner."
+    ],
+    dosage_and_administration: "External warm fomentation twice daily. Supportive oral pellets given with small jaggery piece for 2 days.",
+    contraindications: "If the limb is swollen with abnormal angle, dangling, or crepitus (bone crunch sound), suspect fracture: DO NOT move, immobilize with bamboo splint and summon vet.",
+    red_flag_triggers: [
+      "Bone fracture or inability to bear any weight",
+      "Severe joint puncture with pus discharge",
+      "Cow recumbent for over 12 hours (Downer Cow)"
     ],
     is_verified: true
   }

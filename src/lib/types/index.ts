@@ -2,7 +2,7 @@ export type SupportedLanguage = 'en' | 'te' | 'hi';
 
 export type UserRole = 'farmer' | 'paravet' | 'veterinarian' | 'admin';
 
-export type CattleSpecies = 'indigenous_cow' | 'crossbred_cow' | 'buffalo';
+export type CattleSpecies = 'indigenous_cow' | 'buffalo';
 
 export type CattleGender = 'cow' | 'bull' | 'heifer' | 'calf';
 

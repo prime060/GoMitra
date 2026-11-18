@@ -129,37 +129,37 @@ export function ReminderCalendar() {
   });
 
   return (
-    <div className="max-w-2xl mx-auto p-4 space-y-4 pb-28">
+    <div className="max-w-4xl mx-auto p-4 space-y-4 pb-28">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="inline-flex items-center space-x-1 text-amber-800 text-[11px] font-bold uppercase tracking-wider mb-0.5">
-            <CalendarIcon className="w-3.5 h-3.5 text-amber-700" />
+          <div className="inline-flex items-center space-x-1 text-[#8B6E33] text-[11px] font-bold uppercase tracking-wider mb-0.5">
+            <Bell className="w-3.5 h-3.5 text-[#D4A346]" />
             <span>{t.sampleDataBadge}</span>
           </div>
-          <h2 className="text-xl font-black text-charcoal-900 leading-tight">
+          <h2 className="font-serif font-bold text-xl text-[#194A2A] leading-tight">
             {t.calendar.title}
           </h2>
-          <p className="text-xs text-charcoal-500 font-medium">
+          <p className="text-xs text-[#5D6B60] font-medium">
             {t.calendar.upcoming}
           </p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center space-x-1.5 bg-nature-700 hover:bg-nature-800 text-white px-3.5 py-2.5 rounded-2xl text-xs font-bold shadow-tactile transition touch-target active:scale-95"
+          className="flex items-center space-x-1.5 bg-[#194A2A] hover:bg-[#215E35] text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-md transition touch-target active:scale-95"
         >
-          <Plus className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-[#EEC96F]" />
           <span>{t.calendar.addReminder}</span>
         </button>
       </div>
 
-      {/* Calendar Strip Header */}
-      <div className="bg-white rounded-3xl p-4 border border-earth-200 shadow-card space-y-3">
+      {/* Calendar Strip Header from Guide */}
+      <div className="bg-[#FAF3E1] rounded-3xl p-4 border border-[#E7D6B5] shadow-card space-y-3">
         <div className="flex items-center justify-between">
-          <span className="font-extrabold text-sm text-charcoal-900">
+          <span className="font-serif font-bold text-sm text-[#194A2A]">
             November - December 2026
           </span>
-          <span className="text-[10px] font-bold text-nature-800 bg-nature-100 px-2 py-0.5 rounded-full">
+          <span className="text-[10px] font-bold text-[#194A2A] bg-[#F3E5C7] px-2.5 py-0.5 rounded-full border border-[#DFC89E]">
             Active Care Schedule
           </span>
         </div>
@@ -172,17 +172,17 @@ export function ReminderCalendar() {
               <button
                 key={item.date}
                 onClick={() => setSelectedDate(item.date)}
-                className={`flex-shrink-0 w-13 py-2 px-2 rounded-2xl border text-center transition ${
+                className={`flex-shrink-0 w-13 py-2 px-2.5 rounded-2xl border text-center transition ${
                   isSelected
-                    ? 'bg-nature-700 text-white border-nature-800 shadow-sm'
-                    : 'bg-ivory-100 text-charcoal-700 border-earth-200 hover:bg-white'
+                    ? 'bg-[#194A2A] text-[#FEE5A5] border-[#11341C] shadow-sm ring-1 ring-[#D4A346]'
+                    : 'bg-[#FAF5E7] text-[#194A2A] border-[#E7D6B5] hover:bg-[#F3E5C7]'
                 }`}
               >
                 <div className="text-[9px] uppercase font-bold opacity-80">{item.label}</div>
                 <div className="text-sm font-black my-0.5">{item.day}</div>
                 <div className="flex justify-center">
                   {item.hasEvent && (
-                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-nature-600'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#EEC96F]' : 'bg-[#E67E22]'}`} />
                   )}
                 </div>
               </button>
@@ -192,34 +192,34 @@ export function ReminderCalendar() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center bg-earth-100 p-1 rounded-2xl border border-earth-200 text-xs font-bold">
+      <div className="flex items-center bg-[#F3E5C7] p-1 rounded-full border border-[#DFC89E] text-xs font-bold">
         <button
           onClick={() => setFilter('all')}
-          className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'all' ? 'bg-white text-charcoal-900 shadow-sm' : 'text-charcoal-600'
+          className={`flex-1 py-1.5 rounded-full transition ${
+            filter === 'all' ? 'bg-[#194A2A] text-white shadow-sm' : 'text-[#6E5D3F]'
           }`}
         >
           {t.calendar.filterAll} ({reminders.length})
         </button>
         <button
           onClick={() => setFilter('pending')}
-          className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'pending' ? 'bg-white text-charcoal-900 shadow-sm' : 'text-charcoal-600'
+          className={`flex-1 py-1.5 rounded-full transition ${
+            filter === 'pending' ? 'bg-[#194A2A] text-white shadow-sm' : 'text-[#6E5D3F]'
           }`}
         >
           {t.calendar.filterPending} ({reminders.filter(r => !r.is_completed).length})
         </button>
         <button
           onClick={() => setFilter('completed')}
-          className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'completed' ? 'bg-white text-charcoal-900 shadow-sm' : 'text-charcoal-600'
+          className={`flex-1 py-1.5 rounded-full transition ${
+            filter === 'completed' ? 'bg-[#194A2A] text-white shadow-sm' : 'text-[#6E5D3F]'
           }`}
         >
           {t.calendar.filterCompleted} ({reminders.filter(r => r.is_completed).length})
         </button>
       </div>
 
-      {/* Reminders List */}
+      {/* Reminders List with Warning Dots from Guide */}
       <div className="space-y-3">
         {filteredReminders.map(rem => {
           const isDone = rem.is_completed;
@@ -228,52 +228,61 @@ export function ReminderCalendar() {
               key={rem.id}
               className={`p-4 rounded-3xl border transition shadow-card flex items-start justify-between ${
                 isDone
-                  ? 'bg-ivory-100/60 border-earth-200 opacity-60'
-                  : 'bg-white border-earth-200 hover:border-nature-400'
+                  ? 'bg-[#FAF5E7]/60 border-[#E7D6B5] opacity-60'
+                  : 'bg-[#FAF3E1] border-[#E7D6B5] hover:border-[#D4A346]'
               }`}
             >
               <div className="space-y-1.5 pr-3">
                 <div className="flex items-center space-x-2">
                   <span
-                    className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-md ${
+                    className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${
                       rem.reminder_type === 'vaccination'
-                        ? 'bg-blue-100 text-blue-900 border border-blue-200'
+                        ? 'bg-[#E67E22]'
                         : rem.reminder_type === 'deworming'
-                        ? 'bg-amber-100 text-amber-900 border border-amber-200'
+                        ? 'bg-[#D4A346]'
                         : rem.reminder_type === 'heat_check'
-                        ? 'bg-purple-100 text-purple-900 border border-purple-200'
-                        : 'bg-nature-100 text-nature-900 border border-nature-200'
+                        ? 'bg-[#8E44AD]'
+                        : 'bg-[#27AE60]'
+                    }`}
+                  />
+                  <span
+                    className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                      rem.reminder_type === 'vaccination'
+                        ? 'bg-[#FDEDEC] text-[#C0392B] border border-[#F5B7B1]'
+                        : rem.reminder_type === 'deworming'
+                        ? 'bg-[#FEF9E7] text-[#B7950B] border border-[#F9E79F]'
+                        : 'bg-[#E8F8F5] text-[#117864] border border-[#A3E4D7]'
                     }`}
                   >
                     {rem.reminder_type.replace('_', ' ')}
                   </span>
                   {rem.cow_name && (
-                    <span className="text-xs font-bold text-charcoal-700">
-                      🐄 {rem.cow_name}
+                    <span className="text-xs font-bold text-[#194A2A]">
+                      🐮 {rem.cow_name}
                     </span>
                   )}
                 </div>
 
-                <h3 className={`font-black text-sm leading-snug ${isDone ? 'line-through text-charcoal-400' : 'text-charcoal-900'}`}>
+                <h3 className={`font-serif font-bold text-sm leading-snug ${isDone ? 'line-through text-[#8B6E33]' : 'text-[#1C2820]'}`}>
                   {rem.title}
                 </h3>
 
                 {rem.description && (
-                  <p className="text-xs text-charcoal-500 leading-relaxed">{rem.description}</p>
+                  <p className="text-xs text-[#5D6B60] leading-relaxed">{rem.description}</p>
                 )}
 
-                <div className="flex items-center space-x-1.5 text-xs text-nature-800 font-bold pt-1">
-                  <CalendarIcon className="w-3.5 h-3.5 text-nature-600" />
+                <div className="flex items-center space-x-1.5 text-xs text-[#194A2A] font-bold pt-1">
+                  <CalendarIcon className="w-3.5 h-3.5 text-[#8B6E33]" />
                   <span>Scheduled: {rem.due_date}</span>
                 </div>
               </div>
 
               <button
                 onClick={() => handleToggleComplete(rem.id, rem.is_completed)}
-                className={`p-2.5 rounded-2xl transition flex-shrink-0 touch-target ${
+                className={`p-2.5 rounded-full transition flex-shrink-0 touch-target ${
                   isDone
-                    ? 'text-nature-700 bg-nature-100'
-                    : 'text-charcoal-300 hover:text-nature-700 hover:bg-nature-50'
+                    ? 'text-[#27AE60] bg-[#E8F8F5]'
+                    : 'text-[#DFC89E] hover:text-[#27AE60] hover:bg-[#FAF5E7]'
                 }`}
                 title="Toggle Completion"
               >
@@ -287,45 +296,45 @@ export function ReminderCalendar() {
       {/* Add Reminder Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-earth-200 text-xs">
-            <div className="flex items-center justify-between border-b border-earth-100 pb-2.5">
-              <h3 className="font-extrabold text-base text-charcoal-900">{t.calendar.addReminder}</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-charcoal-400 hover:text-charcoal-700">
+          <div className="bg-[#FAF4E5] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E7D6B5] text-xs">
+            <div className="flex items-center justify-between border-b border-[#E7D6B5] pb-2.5">
+              <h3 className="font-serif font-bold text-base text-[#194A2A]">{t.calendar.addReminder}</h3>
+              <button onClick={() => setShowAddModal(false)} className="text-[#8B6E33] hover:text-[#1C2820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAddReminder} className="space-y-3">
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Cattle</label>
+                <label className="font-bold text-[#194A2A] block mb-1">Cattle</label>
                 <input
                   type="text"
                   required
                   value={newCowName}
                   onChange={(e) => setNewCowName(e.target.value)}
                   placeholder="e.g. Gauri / గౌరి"
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FAF5E7] border-[#DFC89E] focus:ring-2 focus:ring-[#194A2A]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Reminder Title *</label>
+                <label className="font-bold text-[#194A2A] block mb-1">Reminder Title *</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. FMD vaccination booster dose"
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FAF5E7] border-[#DFC89E] focus:ring-2 focus:ring-[#194A2A]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Care Category</label>
+                <label className="font-bold text-[#194A2A] block mb-1">Care Category</label>
                 <select
                   value={newType}
                   onChange={(e) => setNewType(e.target.value as any)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FAF5E7] border-[#DFC89E] focus:ring-2 focus:ring-[#194A2A]"
                 >
                   <option value="vaccination">Vaccination (టీకా)</option>
                   <option value="deworming">Deworming (నట్టల నివారణ)</option>
@@ -337,13 +346,13 @@ export function ReminderCalendar() {
               </div>
 
               <div>
-                <label className="font-bold text-charcoal-700 block mb-1">Scheduled Date *</label>
+                <label className="font-bold text-[#194A2A] block mb-1">Scheduled Date *</label>
                 <input
                   type="date"
                   required
                   value={newDate}
                   onChange={(e) => setNewDate(e.target.value)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-ivory-50 border-earth-300 focus:ring-2 focus:ring-nature-600 font-mono"
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FAF5E7] border-[#DFC89E] focus:ring-2 focus:ring-[#194A2A] font-mono"
                 />
               </div>
 
@@ -351,13 +360,13 @@ export function ReminderCalendar() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="flex-1 py-3 bg-earth-100 text-charcoal-700 font-bold rounded-2xl"
+                  className="flex-1 py-3 bg-[#EEDCB9] text-[#194A2A] font-bold rounded-full"
                 >
                   {t.actions.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-nature-700 text-white font-bold rounded-2xl hover:bg-nature-800 shadow-tactile transition active:scale-95"
+                  className="flex-1 py-3 bg-[#194A2A] text-white font-bold rounded-full hover:bg-[#215E35] shadow-md transition active:scale-95"
                 >
                   {t.actions.save}
                 </button>

@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApp } from '@/lib/context/AppContext';
-import { Sparkles, BookOpen, Calendar, Users, Home, Apple } from 'lucide-react';
+import { Sparkles, BookOpen, Calendar, Users, Home, HeartPulse, Wheat } from 'lucide-react';
 
 export function BottomNav() {
   const pathname = usePathname();
@@ -19,8 +19,7 @@ export function BottomNav() {
     {
       href: '/cows',
       label: t.nav.cows,
-      emoji: '🐄',
-      isEmoji: true,
+      icon: HeartPulse,
     },
     {
       href: '/surabhi',
@@ -36,8 +35,7 @@ export function BottomNav() {
     {
       href: '/nutrition',
       label: t.nav.nutrition,
-      emoji: '🌾',
-      isEmoji: true,
+      icon: Wheat,
     },
     {
       href: '/calendar',
@@ -52,8 +50,8 @@ export function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-ivory-50/95 backdrop-blur-md border-t border-earth-200 shadow-elevated pb-safe">
-      <div className="max-w-2xl mx-auto flex items-center justify-around px-1 py-1.5">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#143823]/95 backdrop-blur-md border-t border-[#D4A346]/40 shadow-elevated pb-safe">
+      <div className="max-w-4xl mx-auto flex items-center justify-around px-1 py-1.5">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           const IconComp = item.icon;
@@ -62,35 +60,29 @@ export function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center min-w-[48px] py-1 px-1 rounded-xl transition-all ${
+              className={`flex flex-col items-center justify-center min-w-[46px] py-1 px-1 rounded-2xl transition-all ${
                 item.highlight
                   ? isActive
-                    ? 'text-nature-800 font-extrabold'
-                    : 'text-nature-700 font-bold'
+                    ? 'text-[#FEE5A5] font-extrabold'
+                    : 'text-[#E5B85C] font-bold'
                   : isActive
-                  ? 'text-nature-800 font-bold'
-                  : 'text-charcoal-500 hover:text-charcoal-800 font-medium'
+                  ? 'text-[#FEE5A5] font-bold'
+                  : 'text-[#9EBAA5] hover:text-[#FFFFFF] font-medium'
               }`}
             >
               <div
-                className={`p-1.5 rounded-xl transition ${
+                className={`p-1.5 rounded-2xl transition ${
                   item.highlight
-                    ? 'bg-nature-700 text-white shadow-tactile ring-2 ring-nature-400/40'
+                    ? 'bg-gradient-to-br from-[#E5B85C] to-[#D4A346] text-[#11341C] shadow-gold ring-2 ring-[#FEE5A5]/40'
                     : isActive
-                    ? 'bg-nature-100 text-nature-800'
+                    ? 'bg-[#1E4D2B] text-[#FEE5A5] border border-[#D4A346]/40'
                     : ''
                 }`}
               >
-                {item.isEmoji ? (
-                  <span className="text-base leading-none inline-block w-5 h-5 text-center">
-                    {item.emoji}
-                  </span>
-                ) : IconComp ? (
-                  <IconComp className="w-5 h-5" />
-                ) : null}
+                {IconComp && <IconComp className="w-5 h-5" />}
               </div>
               <span className={`text-[10px] mt-0.5 tracking-tight truncate max-w-[58px] text-center ${
-                isActive ? 'font-bold' : ''
+                isActive ? 'font-bold text-[#FEE5A5]' : 'text-[#9EBAA5]'
               }`}>
                 {item.label}
               </span>
