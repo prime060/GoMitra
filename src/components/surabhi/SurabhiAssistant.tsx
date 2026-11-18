@@ -168,17 +168,17 @@ export function SurabhiAssistant() {
   return (
     <div className="flex flex-col h-[calc(100vh-125px)] max-w-2xl mx-auto bg-[#FFFAED] relative">
       {/* Top Header Bar with Surabhi Branding, History & Guided Buttons */}
-      <div className="bg-[#B85A2B] text-white px-4 py-3 shadow-md flex items-center justify-between border-b border-[#79513A]">
+      <div className="bg-[#614337] text-white px-4 py-3 shadow-md flex items-center justify-between border-b border-[#4E352B]">
         <div className="flex items-center space-x-2.5">
-          <div className="w-10 h-10 rounded-full overflow-hidden bg-[#FFF8B4] border border-[#FFBC4C] flex items-center justify-center p-1 shadow-inner flex-shrink-0">
+          <div className="w-11 h-11 flex items-center justify-center p-0 flex-shrink-0">
             <img src="/images/logo.png" alt="Surabhi" className="w-full h-full object-contain" />
           </div>
           <div>
             <div className="flex items-center space-x-1.5">
-              <h2 className="font-serif font-black text-lg tracking-tight leading-none text-[#FFF8B4]">
+              <h2 className="font-serif font-black text-lg tracking-tight leading-none text-white">
                 Surabhi
               </h2>
-              <span className="bg-[#FFBC4C]/30 text-[#FFF8B4] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#FFBC4C]/40">
+              <span className="bg-[#81ae46]/30 text-[#EAF3DF] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#81ae46]/40">
                 Go Sanjeevani
               </span>
             </div>
@@ -188,23 +188,23 @@ export function SurabhiAssistant() {
           </div>
         </div>
 
-        {/* Action Controls: History & Guided */}
+        {/* Action Controls: History & Guided Buttons - Light Cream Background & Dark Brown Text */}
         <div className="flex items-center space-x-1.5">
           <button
             onClick={() => setShowGuidedModal(true)}
-            className="flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-[#79513A] hover:bg-[#5C3A27] text-[#FFF8B4] text-xs font-bold border border-[#E9D4AE]/30 transition shadow-sm"
+            className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#FFFAED] hover:bg-[#F5E1BA] text-[#614337] text-xs font-bold border border-[#E9D4AE] transition shadow-sm"
             title="Step-by-step triage guide"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-[#FFBC4C]" />
+            <HelpCircle className="w-3.5 h-3.5 text-[#614337]" />
             <span className="hidden sm:inline">{t.actions.guidedQuestions}</span>
           </button>
 
           <button
             onClick={() => setShowHistoryDrawer(true)}
-            className="p-2 rounded-xl bg-[#79513A] hover:bg-[#5C3A27] text-[#FFF8B4] border border-[#E9D4AE]/30 transition shadow-sm"
+            className="p-2 rounded-xl bg-[#FFFAED] hover:bg-[#F5E1BA] text-[#614337] border border-[#E9D4AE] transition shadow-sm"
             title={t.actions.previousChats}
           >
-            <History className="w-4 h-4" />
+            <History className="w-4 h-4 text-[#614337]" />
           </button>
         </div>
       </div>
@@ -302,7 +302,7 @@ export function SurabhiAssistant() {
                   {msg.citations.map((c, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FFF8B4] text-[#79513A] text-[11px] font-bold border border-[#E9D4AE]"
+                      className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#81ae46]/20 text-[#3B5E1A] text-[11px] font-bold border border-[#81ae46]/30"
                     >
                       {c.bookName} • Pg {c.page}
                     </span>
@@ -392,11 +392,11 @@ export function SurabhiAssistant() {
             className={`p-3 rounded-2xl transition touch-target ${
               isListening
                 ? 'bg-[#C0392B] text-white animate-pulse shadow-tactile ring-4 ring-red-200'
-                : 'bg-[#FFF8B4] text-[#B85A2B] hover:bg-[#FFBC4C] border border-[#E9D4AE]'
+                : 'bg-[#81ae46]/20 text-[#3B5E1A] hover:bg-[#81ae46]/30 border border-[#81ae46]/40'
             }`}
             title={isListening ? t.actions.listening : t.actions.voiceInput}
           >
-            {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5 text-[#B85A2B]" />}
+            {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5 text-[#3B5E1A]" />}
           </button>
 
           {/* Text Input Field */}
@@ -428,7 +428,7 @@ export function SurabhiAssistant() {
           <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE]">
             <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2">
               <div className="flex items-center space-x-2">
-                <div className="w-7 h-7 rounded-full overflow-hidden bg-[#FFF8B4] border border-[#E9D4AE]">
+                <div className="w-8 h-8 flex items-center justify-center p-0 flex-shrink-0">
                   <img src="/images/logo.png" alt="Logo" className="w-full h-full object-contain" />
                 </div>
                 <h3 className="font-extrabold text-sm text-[#382820]">
@@ -455,7 +455,7 @@ export function SurabhiAssistant() {
                   className={`w-full p-3 rounded-2xl text-left border transition flex items-center justify-between text-xs font-bold ${
                     opt.is_emergency_trigger
                       ? 'bg-[#FDEDEC] text-[#78281F] border-[#F5B7B1] hover:bg-[#FADBD8]'
-                      : 'bg-[#FFFDF7] text-[#382820] border-[#E9D4AE] hover:border-[#D76A2E] hover:bg-[#FFF8B4]'
+                      : 'bg-[#FFFDF7] text-[#382820] border-[#E9D4AE] hover:border-[#81ae46] hover:bg-[#81ae46]/10'
                   }`}
                 >
                   <span>{opt.label_te}</span>
@@ -491,7 +491,7 @@ export function SurabhiAssistant() {
                   className={`p-3 rounded-2xl border transition cursor-pointer text-xs space-y-1 ${
                     session.was_emergency
                       ? 'bg-[#FDEDEC] border-[#F5B7B1] hover:border-[#C0392B]'
-                      : 'bg-[#FFFDF7] border-[#E9D4AE] hover:border-[#D76A2E] hover:bg-[#FFF8B4]'
+                      : 'bg-[#FFFDF7] border-[#E9D4AE] hover:border-[#81ae46] hover:bg-[#81ae46]/10'
                   }`}
                 >
                   <div className="flex items-center justify-between">

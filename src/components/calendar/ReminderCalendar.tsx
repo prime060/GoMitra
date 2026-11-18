@@ -133,8 +133,8 @@ export function ReminderCalendar() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="inline-flex items-center space-x-1.5 text-[#79513A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
-            <CalendarIcon className="w-3.5 h-3.5 text-[#B85A2B]" />
+          <div className="inline-flex items-center space-x-1.5 text-[#3B5E1A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
+            <CalendarIcon className="w-3.5 h-3.5 text-[#3B5E1A]" />
             <span>{t.sampleDataBadge}</span>
           </div>
           <h2 className="text-xl font-black text-[#382820] leading-tight mt-1">
@@ -159,7 +159,7 @@ export function ReminderCalendar() {
           <span className="font-extrabold text-sm text-[#382820]">
             November - December 2026
           </span>
-          <span className="text-[10px] font-bold text-[#79513A] bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
+          <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
             Active Care Schedule
           </span>
         </div>
@@ -175,7 +175,7 @@ export function ReminderCalendar() {
                 className={`flex-shrink-0 w-13 py-2 px-2.5 rounded-2xl border text-center transition ${
                   isSelected
                     ? 'bg-[#FFBC4C] text-[#382820] border-[#D89B42] shadow-sm font-black'
-                    : 'bg-[#FFFDF7] text-[#79513A] border-[#E9D4AE] hover:bg-[#FFF8B4]'
+                    : 'bg-[#FFFDF7] text-[#79513A] border-[#E9D4AE] hover:bg-[#81ae46]/15 hover:border-[#81ae46]'
                 }`}
               >
                 <div className="text-[9px] uppercase font-bold opacity-80">{item.label}</div>
@@ -239,7 +239,7 @@ export function ReminderCalendar() {
                       rem.reminder_type === 'vaccination'
                         ? 'bg-[#E3F2FD] text-[#0D47A1] border border-[#BBDEFB]'
                         : rem.reminder_type === 'deworming'
-                        ? 'bg-[#FFF8B4] text-[#B85A2B] border border-[#FFBC4C]/40'
+                        ? 'bg-[#81ae46]/20 text-[#3B5E1A] border border-[#81ae46]/30'
                         : rem.reminder_type === 'heat_check'
                         ? 'bg-[#F3E5F5] text-[#4A148C] border border-[#E1BEE7]'
                         : 'bg-[#F5E1BA] text-[#79513A] border border-[#E9D4AE]'
@@ -273,7 +273,7 @@ export function ReminderCalendar() {
                 className={`p-2.5 rounded-2xl transition flex-shrink-0 touch-target ${
                   isDone
                     ? 'text-[#2E7D32] bg-[#E2F0E6]'
-                    : 'text-[#9E8268] hover:text-[#B85A2B] hover:bg-[#FFF8B4]'
+                    : 'text-[#9E8268] hover:text-[#3B5E1A] hover:bg-[#81ae46]/20'
                 }`}
                 title="Toggle Completion"
               >

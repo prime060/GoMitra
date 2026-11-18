@@ -21,15 +21,15 @@ export function NutritionCalculator() {
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-4 pb-24">
       {/* Header */}
-      <div className="bg-gradient-to-r from-[#D76A2E] via-[#B85A2B] to-[#79513A] text-white rounded-2xl p-4 shadow-sm border border-[#E8B49B]">
-        <div className="flex items-center space-x-2 text-[#FFF8B4] text-xs font-bold uppercase tracking-wider mb-1">
-          <Calculator className="w-4 h-4" />
+      <div className="bg-[#614337] text-white rounded-2xl p-4 shadow-sm border border-[#4E352B]">
+        <div className="flex items-center space-x-2 text-[#EAF3DF] text-xs font-bold uppercase tracking-wider mb-1">
+          <Calculator className="w-4 h-4 text-[#81ae46]" />
           <span>{t.nutrition.title}</span>
         </div>
         <h2 className="text-xl font-extrabold leading-tight">
           {language === 'te' ? 'సహజ మేత & పోషకాహార కాలిక్యులేటర్' : 'Natural Ration & Feeding Guide'}
         </h2>
-        <p className="text-xs text-[#FFF8B4] mt-1 font-medium">
+        <p className="text-xs text-[#F5E1BA] mt-1 font-medium">
           {t.nutrition.subtitle}
         </p>
       </div>
@@ -40,7 +40,7 @@ export function NutritionCalculator() {
         <div className="space-y-1.5">
           <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
             <span>{t.nutrition.bodyWeight}</span>
-            <span className="text-[#382820] font-extrabold text-sm bg-[#FFF8B4] px-2.5 py-0.5 rounded-lg border border-[#E9D4AE]">
+            <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
               {weight} kg
             </span>
           </div>
@@ -64,7 +64,7 @@ export function NutritionCalculator() {
         <div className="space-y-1.5 pt-2 border-t border-[#E9D4AE]">
           <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
             <span>{t.nutrition.milkYield}</span>
-            <span className="text-[#382820] font-extrabold text-sm bg-[#FFF8B4] px-2.5 py-0.5 rounded-lg border border-[#E9D4AE]">
+            <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
               {milkYield} L / day
             </span>
           </div>
@@ -160,9 +160,9 @@ export function NutritionCalculator() {
       </div>
 
       {/* Traditional Galactagogue Highlight Card from Go Sanjeevani */}
-      <div className="bg-[#FFF8B4]/70 border border-[#E9D4AE] rounded-2xl p-4 shadow-sm space-y-2">
-        <div className="flex items-center space-x-2 text-[#79513A] font-extrabold text-xs uppercase">
-          <Wheat className="w-4 h-4 text-[#B85A2B]" />
+      <div className="bg-[#81ae46]/20 border border-[#81ae46]/30 rounded-2xl p-4 shadow-sm space-y-2">
+        <div className="flex items-center space-x-2 text-[#24420A] font-extrabold text-xs uppercase">
+          <Wheat className="w-4 h-4 text-[#3B5E1A]" />
           <span>
             {language === 'te' ? 'గో సంజీవని ప్రత్యేక సహజ పాల వృద్ధి సూత్రం' : 'Go Sanjeevani Traditional Milk Booster'}
           </span>

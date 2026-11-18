@@ -181,8 +181,8 @@ export function CowManager() {
       {/* Header Bar */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="inline-flex items-center space-x-1.5 text-[#79513A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
-            <HeartPulse className="w-3.5 h-3.5 text-[#B85A2B]" />
+          <div className="inline-flex items-center space-x-1.5 text-[#3B5E1A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
+            <HeartPulse className="w-3.5 h-3.5 text-[#3B5E1A]" />
             <span>{t.sampleDataBadge}</span>
           </div>
           <h2 className="text-xl font-extrabold text-[#382820] leading-tight mt-1">
@@ -215,7 +215,7 @@ export function CowManager() {
                   : 'border-[#E9D4AE] bg-[#FFFAED] hover:border-[#D76A2E]'
               }`}
             >
-              <div className="w-full h-28 rounded-2xl overflow-hidden bg-[#FFF8B4] mb-2.5 relative border border-[#E9D4AE] flex items-center justify-center p-2">
+              <div className="w-full h-28 rounded-2xl overflow-hidden bg-[#F5E1BA]/40 mb-2.5 relative border border-[#E9D4AE] flex items-center justify-center p-2">
                 {cow.photo_url ? (
                   <img src={cow.photo_url} alt={cow.name} className="w-full h-full object-contain" />
                 ) : (
@@ -228,7 +228,7 @@ export function CowManager() {
               <h3 className="font-extrabold text-sm text-[#382820] truncate">{cow.name}</h3>
               <p className="text-[11px] text-[#79513A] truncate font-medium">{cow.breed}</p>
               <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-[#E9D4AE] text-[10px]">
-                <span className="font-bold text-[#79513A] bg-[#FFF8B4] px-2 py-0.5 rounded-md border border-[#E9D4AE]">
+                <span className="font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2 py-0.5 rounded-md border border-[#81ae46]/30">
                   {cow.lactation_stage}
                 </span>
                 <span className="text-[#382820] font-bold">
@@ -246,7 +246,7 @@ export function CowManager() {
           <div className="flex items-start justify-between border-b border-[#E9D4AE] pb-4">
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono font-bold text-[#382820] bg-[#FFF8B4] border border-[#E9D4AE] px-2 py-0.5 rounded-lg">
+                <span className="text-xs font-mono font-bold text-[#3B5E1A] bg-[#81ae46]/20 border border-[#81ae46]/30 px-2 py-0.5 rounded-lg">
                   {selectedCow.tag_number}
                 </span>
                 <span className="text-xs text-[#79513A]">•</span>
@@ -264,9 +264,9 @@ export function CowManager() {
 
             <Link
               href="/surabhi"
-              className="flex items-center space-x-1.5 bg-[#FFF8B4] hover:bg-[#FFBC4C] text-[#382820] border border-[#E9D4AE] px-3.5 py-2 rounded-2xl text-xs font-bold transition shadow-sm"
+              className="flex items-center space-x-1.5 bg-[#81ae46]/20 hover:bg-[#81ae46] hover:text-white text-[#382820] border border-[#81ae46]/30 px-3.5 py-2 rounded-2xl text-xs font-bold transition shadow-sm"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#D76A2E]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#3B5E1A]" />
               <span>{t.actions.askSurabhi}</span>
             </Link>
           </div>
@@ -352,7 +352,7 @@ export function CowManager() {
                     </p>
                     <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md ${
                       rec.is_traditional_treatment 
-                        ? 'bg-[#FFF8B4] text-[#79513A] border border-[#E9D4AE]' 
+                        ? 'bg-[#81ae46]/20 text-[#24420A] border border-[#81ae46]/30' 
                         : 'bg-[#F9ECE4] text-[#B85A2B] border border-[#E8B49B]'
                     }`}>
                       {rec.is_traditional_treatment ? '🌿 Go Sanjeevani Traditional Care' : '🏥 Clinical Veterinary Care'}
@@ -381,7 +381,7 @@ export function CowManager() {
               <div>
                 <label className="font-bold text-[#382820] block mb-1">Cattle Photograph</label>
                 <div className="flex items-center space-x-3">
-                  <div className="w-14 h-14 rounded-2xl overflow-hidden bg-[#FFF8B4] border border-[#E9D4AE] flex items-center justify-center flex-shrink-0 p-1">
+                  <div className="w-14 h-14 rounded-2xl overflow-hidden bg-[#81ae46]/20 border border-[#81ae46]/30 flex items-center justify-center flex-shrink-0 p-1">
                     {newPhotoUrl ? (
                       <img src={newPhotoUrl} alt="Preview" className="w-full h-full object-contain" />
                     ) : (

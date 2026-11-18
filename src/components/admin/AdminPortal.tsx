@@ -21,8 +21,8 @@ export function AdminPortal() {
     <div className="max-w-2xl mx-auto p-4 space-y-4 pb-28">
       {/* Header */}
       <div className="bg-[#382820] text-white rounded-3xl p-5 shadow-card border border-[#79513A]">
-        <div className="flex items-center space-x-2 text-[#FFF8B4] text-xs font-bold uppercase tracking-wider mb-1">
-          <ShieldCheck className="w-4 h-4 text-[#FFBC4C]" />
+        <div className="flex items-center space-x-2 text-[#EAF3DF] text-xs font-bold uppercase tracking-wider mb-1">
+          <ShieldCheck className="w-4 h-4 text-[#81ae46]" />
           <span>Veterinary Review & Audit Portal</span>
         </div>
         <h2 className="text-xl font-black leading-tight text-white">
@@ -66,7 +66,7 @@ export function AdminPortal() {
               className={`p-5 rounded-3xl border transition shadow-card space-y-3 ${
                 chunk.is_verified
                   ? 'bg-[#FFFAED] border-[#E9D4AE]'
-                  : 'bg-[#FFF8B4]/50 border-[#FFBC4C]'
+                  : 'bg-[#81ae46]/20 border-[#81ae46]/30'
               }`}
             >
               <div className="flex items-start justify-between">
@@ -83,7 +83,7 @@ export function AdminPortal() {
                   className={`text-[10px] font-bold px-2.5 py-1 rounded-xl flex items-center space-x-1 ${
                     chunk.is_verified
                       ? 'bg-[#E2F0E6] text-[#2E7D32] border border-[#2E7D32]/20'
-                      : 'bg-[#FFF8B4] text-[#B85A2B] border border-[#FFBC4C]/40'
+                      : 'bg-[#81ae46]/20 text-[#3B5E1A] border border-[#81ae46]/30'
                   }`}
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />

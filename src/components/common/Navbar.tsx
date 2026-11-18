@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useApp } from '@/lib/context/AppContext';
-import { PhoneCall, WifiOff, Search, X } from 'lucide-react';
+import { PhoneCall, WifiOff, Search, X, Globe, User } from 'lucide-react';
 import Link from 'next/link';
 
 export function Navbar() {
@@ -12,9 +12,9 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-[#FFFAED]/95 backdrop-blur-md border-b border-[#E9D4AE] shadow-sm">
       <div className="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-        {/* Logo Branding */}
+        {/* Logo Branding - Full size, uncropped, no yellow border */}
         <Link href="/" className="flex items-center space-x-2.5 flex-shrink-0 group">
-          <div className="w-11 h-11 rounded-full overflow-hidden bg-[#FFF8B4] border border-[#E9D4AE] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform flex-shrink-0">
+          <div className="w-12 h-12 flex items-center justify-center p-0 flex-shrink-0 group-hover:scale-105 transition-transform">
             <img
               src="/images/logo.png"
               alt="GoMitra Logo"
@@ -26,18 +26,27 @@ export function Navbar() {
               <h1 className="font-serif font-black text-xl text-[#382820] tracking-tight leading-none group-hover:text-[#B85A2B] transition-colors">
                 GoMitra
               </h1>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#FFF8B4] text-[#79513A] border border-[#E9D4AE]">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#81ae46]/20 text-[#3B5E1A] border border-[#81ae46]/30">
                 {t.bookTitle}
               </span>
             </div>
             <p className="text-[11px] text-[#79513A] font-medium tracking-tight mt-0.5">
-              {language === 'te' ? 'పశు ఆరోగ్య సంరక్షణ' : language === 'hi' ? 'पशु स्वास्थ्य संदर्भ' : 'Livestock Health'}
+              {language === 'te' ? 'ప్రతి గోవుకు ప్రతి రోజూ అంకితమైన సంరక్షణ' : language === 'hi' ? 'हर गोमाता की समर्पित सेवा' : 'Dedicated Care for Every Gau, Every Day.'}
             </p>
           </div>
         </Link>
 
         {/* Action Controls */}
         <div className="flex items-center space-x-2">
+          {/* User Profile Icon */}
+          <Link
+            href="/cows"
+            className="p-2 rounded-xl border border-[#E9D4AE] bg-[#FFFAED] text-[#614337] hover:bg-[#F5E1BA] transition flex items-center justify-center shadow-sm"
+            title="Gausevak Profile"
+          >
+            <User className="w-4 h-4 text-[#614337]" />
+          </Link>
+
           {/* Search Toggle Button */}
           <button
             onClick={() => setShowSearchBar(!showSearchBar)}
@@ -61,8 +70,9 @@ export function Navbar() {
             <span className="font-mono">1962</span>
           </a>
 
-          {/* Tri-Lingual Language Selector */}
-          <div className="flex items-center bg-[#F5E1BA] p-0.5 rounded-xl border border-[#E9D4AE]">
+          {/* Tri-Lingual Language Selector with Globe Icon */}
+          <div className="flex items-center bg-[#F5E1BA] p-0.5 rounded-xl border border-[#E9D4AE] pl-2" title="Change Language / భాషను మార్చండి">
+            <Globe className="w-3.5 h-3.5 text-[#614337] mr-1 flex-shrink-0" />
             <button
               onClick={() => setLanguage('te')}
               className={`px-2 py-1 text-xs font-bold rounded-lg transition ${

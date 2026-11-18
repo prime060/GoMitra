@@ -51,7 +51,7 @@ export function NutritionSection() {
           <div className="space-y-1.5">
             <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
               <span>{t.nutrition.bodyWeight}</span>
-              <span className="text-[#382820] font-extrabold text-sm bg-[#FFF8B4] px-2.5 py-0.5 rounded-lg border border-[#E9D4AE]">
+              <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
                 {weight} kg
               </span>
             </div>
@@ -75,7 +75,7 @@ export function NutritionSection() {
           <div className="space-y-1.5 pt-2 border-t border-[#E9D4AE]">
             <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
               <span>{t.nutrition.milkYield}</span>
-              <span className="text-[#382820] font-extrabold text-sm bg-[#FFF8B4] px-2.5 py-0.5 rounded-lg border border-[#E9D4AE]">
+              <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
                 {milkYield} L / day
               </span>
             </div>
@@ -178,7 +178,7 @@ export function NutritionSection() {
             <Wheat className="w-4 h-4 text-[#B85A2B]" />
             <span>{t.nutrition.ingredientsTitle}</span>
           </h3>
-          <span className="text-[10px] font-bold text-[#79513A] bg-[#FFF8B4] px-2 py-0.5 rounded-full border border-[#E9D4AE]">
+          <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2 py-0.5 rounded-full border border-[#81ae46]/30">
             {SAMPLE_NUTRITION_INGREDIENTS.length} Ingredients
           </span>
         </div>
@@ -196,7 +196,7 @@ export function NutritionSection() {
               >
                 <div
                   onClick={() => setSelectedIngredient(isExpanded ? null : item)}
-                  className="p-4 flex items-center space-x-3.5 cursor-pointer hover:bg-[#FFF8B4]/40 transition"
+                  className="p-4 flex items-center space-x-3.5 cursor-pointer hover:bg-[#81ae46]/10 transition"
                 >
                   {/* Ingredient Photograph */}
                   <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#F5E1BA] flex-shrink-0 border border-[#E9D4AE]">
@@ -213,7 +213,7 @@ export function NutritionSection() {
                       <span className="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#F5E1BA] text-[#79513A] border border-[#E9D4AE]">
                         {item.category.replace('_', ' ')}
                       </span>
-                      <span className="text-[9px] font-bold text-[#79513A] bg-[#FFF8B4] border border-[#E9D4AE] px-1.5 py-0.5 rounded">
+                      <span className="text-[9px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 border border-[#81ae46]/30 px-1.5 py-0.5 rounded">
                         Pg {item.book_reference.page_number}
                       </span>
                     </div>
@@ -261,14 +261,14 @@ export function NutritionSection() {
                     </div>
 
                     {/* Go Sanjeevani Citation Box */}
-                    <div className="p-3 bg-[#FFF8B4]/70 rounded-2xl border border-[#E9D4AE] flex items-center justify-between text-xs">
+                    <div className="p-3 bg-[#81ae46]/20 rounded-2xl border border-[#81ae46]/30 flex items-center justify-between text-xs">
                       <div className="flex items-center space-x-2">
-                        <BookOpen className="w-4 h-4 text-[#B85A2B] flex-shrink-0" />
+                        <BookOpen className="w-4 h-4 text-[#3B5E1A] flex-shrink-0" />
                         <div>
                           <span className="font-extrabold text-[#382820] block">
                             {item.book_reference.book_title} (Page {item.book_reference.page_number})
                           </span>
-                          <span className="text-[10px] text-[#79513A]">
+                          <span className="text-[10px] text-[#3B5E1A]">
                             {item.book_reference.section}
                           </span>
                         </div>

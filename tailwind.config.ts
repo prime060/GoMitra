@@ -12,12 +12,15 @@ const config: Config = {
         // GoMitra Logo-Derived Design System
         brand: {
           gold: "#FFBC4C",          // Primary golden yellow
-          "soft-yellow": "#FFF8B4",  // Soft yellow
-          terracotta: "#B85A2B",     // Terracotta brown
-          orange: "#D76A2E",         // Burnt orange
-          cream: "#F5E1BA",          // Warm cream
-          ivory: "#FFFAED",          // Light ivory
-          cocoa: "#382820",          // Dark cocoa
+          "light-green": "#81ae46", // Natural light green
+          "soft-green": "#EAF3DF",  // Soft natural green
+          "soft-yellow": "#EAF3DF", // Replaced with soft green tone
+          terracotta: "#B85A2B",    // Terracotta brown
+          orange: "#D76A2E",        // Burnt orange
+          "dark-brown": "#614337",  // Dark brown
+          cream: "#F5E1BA",         // Warm cream
+          ivory: "#FFFAED",         // Light ivory
+          cocoa: "#382820",         // Dark cocoa
           "secondary-brown": "#79513A", // Secondary brown
           "muted-gold": "#D89B42",   // Muted gold
           border: "#E9D4AE",         // Soft border

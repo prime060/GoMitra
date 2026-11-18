@@ -74,8 +74,8 @@ export function CommunitySection() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <div className="inline-flex items-center space-x-1 text-[#79513A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#FFF8B4] px-2.5 py-0.5 rounded-full border border-[#E9D4AE]">
-            <Users className="w-3.5 h-3.5 text-[#B85A2B]" />
+          <div className="inline-flex items-center space-x-1 text-[#3B5E1A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
+            <Users className="w-3.5 h-3.5 text-[#3B5E1A]" />
             <span>{t.sampleDataBadge}</span>
           </div>
           <h2 className="text-xl font-black text-[#382820] leading-tight mt-1">
@@ -95,8 +95,8 @@ export function CommunitySection() {
       </div>
 
       {/* Mandatory Safety Notice */}
-      <div className="bg-[#FFF8B4] border border-[#FFBC4C] rounded-2xl p-3 flex items-start space-x-2 text-xs text-[#79513A]">
-        <AlertTriangle className="w-4 h-4 text-[#D76A2E] flex-shrink-0 mt-0.5" />
+      <div className="bg-[#81ae46]/15 border border-[#81ae46]/30 rounded-2xl p-3 flex items-start space-x-2 text-xs text-[#24420A]">
+        <AlertTriangle className="w-4 h-4 text-[#B85A2B] flex-shrink-0 mt-0.5" />
         <p className="leading-snug font-medium">
           {t.community.warningNotice}
         </p>
@@ -119,7 +119,7 @@ export function CommunitySection() {
                 {/* Farmer & Watermark Info */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFF8B4] border border-[#E9D4AE] flex items-center justify-center font-bold text-xs text-[#79513A]">
+                    <div className="w-8 h-8 rounded-xl bg-[#81ae46]/20 border border-[#81ae46]/30 flex items-center justify-center font-bold text-xs text-[#3B5E1A]">
                       👨‍🌾
                     </div>
                     <div>
@@ -132,7 +132,7 @@ export function CommunitySection() {
                     </div>
                   </div>
 
-                  <span className="text-[9px] font-bold text-[#D76A2E] bg-[#FFF8B4] border border-[#FFBC4C]/40 px-2 py-0.5 rounded-full">
+                  <span className="text-[9px] font-bold text-[#D76A2E] bg-[#D76A2E]/15 border border-[#D76A2E]/30 px-2 py-0.5 rounded-full">
                     ⚠️ {t.actions.unverifiedCommunityBadge}
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export function CommunitySection() {
                 </h3>
 
                 {/* Photograph Preview */}
-                <div className="w-full h-44 rounded-2xl overflow-hidden bg-[#FFF8B4] relative border border-[#E9D4AE] flex items-center justify-center p-2">
+                <div className="w-full h-44 rounded-2xl overflow-hidden bg-[#F5E1BA]/40 relative border border-[#E9D4AE] flex items-center justify-center p-2">
                   <img
                     src={caseItem.photo_url}
                     alt={title}
@@ -237,9 +237,9 @@ export function CommunitySection() {
               <div className="px-4 py-2.5 border-t border-[#E9D4AE] flex items-center justify-between bg-[#FFFAED] text-xs">
                 <button
                   onClick={() => handleUpvote(caseItem.id)}
-                  className="flex items-center space-x-1.5 text-[#382820] hover:text-[#B85A2B] font-bold px-3 py-1 rounded-xl bg-[#FFF8B4] border border-[#E9D4AE] hover:bg-[#FFBC4C] transition"
+                  className="flex items-center space-x-1.5 text-[#382820] hover:text-[#24420A] font-bold px-3 py-1 rounded-xl bg-[#81ae46]/20 border border-[#81ae46]/30 hover:bg-[#81ae46] hover:text-white transition"
                 >
-                  <ThumbsUp className="w-3.5 h-3.5 text-[#B85A2B]" />
+                  <ThumbsUp className="w-3.5 h-3.5 text-[#3B5E1A]" />
                   <span>{caseItem.helpful_votes} {t.community.upvote}</span>
                 </button>
 
@@ -315,7 +315,7 @@ export function CommunitySection() {
                 />
               </div>
 
-              <div className="p-2.5 bg-[#FFF8B4] border border-[#FFBC4C] rounded-xl text-[10px] text-[#79513A] leading-tight font-medium">
+              <div className="p-2.5 bg-[#81ae46]/20 border border-[#81ae46]/30 rounded-xl text-[10px] text-[#3B5E1A] leading-tight font-medium">
                 ⚠️ Farmer observations must not prescribe prescription drugs or invasive procedures.
               </div>
 

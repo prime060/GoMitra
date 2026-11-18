@@ -75,7 +75,7 @@ export function BottomNav() {
                   item.highlight
                     ? 'bg-gradient-to-tr from-[#FFBC4C] to-[#D76A2E] text-[#382820] shadow-[0_3px_10px_rgba(215,106,46,0.3)] ring-2 ring-[#FFBC4C]/40'
                     : isActive
-                    ? 'bg-[#FFF8B4] text-[#B85A2B] border border-[#E9D4AE]'
+                    ? 'bg-[#81ae46]/20 text-[#24420A] border border-[#81ae46]/40'
                     : ''
                 }`}
               >
