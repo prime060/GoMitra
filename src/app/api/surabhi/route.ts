@@ -2,21 +2,29 @@ import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { evaluateTriage } from '@/lib/ai/triage-rules';
 import { buildSurabhiPrompt } from '@/lib/ai/prompts';
-import { findMatchingChunks, SEED_CHUNKS } from '@/lib/data/seed-book';
+import { findMatchingChunks, getLocalizedBookChunk } from '@/lib/data/seed-book';
 import { SupportedLanguage, BookChunk } from '@/lib/types';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
+import { getTranslation } from '@/lib/i18n';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { query, language = 'en', imageUrl } = body as {
+    const { query, language = 'en' } = body as {
       query: string;
       language: SupportedLanguage;
       imageUrl?: string;
     };
 
+    const t = getTranslation(language);
+
     if (!query || query.trim().length === 0) {
-      return NextResponse.json({ error: "Query is required" }, { status: 400 });
+      const emptyErrors: Record<SupportedLanguage, string> = {
+        en: "Query is required",
+        te: "దయచేసి మీ ప్రశ్నను నమోదు చేయండి",
+        hi: "कृपया अपना प्रश्न दर्ज करें"
+      };
+      return NextResponse.json({ error: emptyErrors[language] || emptyErrors.en }, { status: 400 });
     }
 
     // STEP 1: Emergency Triage Interceptor (Safety First)
@@ -34,10 +42,8 @@ export async function POST(req: NextRequest) {
     // STEP 2: Grounded Chunk Retrieval
     let matchedChunks: BookChunk[] = [];
 
-    // Attempt Supabase pgvector search if configured
     if (isSupabaseConfigured && supabase) {
       try {
-        // In full vector mode, we would call match_book_chunks RPC
         const { data, error } = await supabase
           .from('book_chunks')
           .select('*')
@@ -45,7 +51,6 @@ export async function POST(req: NextRequest) {
           .limit(3);
 
         if (!error && data && data.length > 0) {
-          // If vector RPC available, use it; otherwise fallback to local verified matching
           matchedChunks = findMatchingChunks(query);
         } else {
           matchedChunks = findMatchingChunks(query);
@@ -60,28 +65,25 @@ export async function POST(req: NextRequest) {
 
     // STEP 3: Strict Grounding Check & Refusal Protocol
     if (matchedChunks.length === 0) {
-      const refusalMessages = {
-        en: "Go Sanjeevani does not contain verified treatment for this specific condition. To protect the health of your animal, please consult your nearest local veterinarian or veterinary dispensary immediately.",
-        te: "ఈ సమస్యకు సంబంధించి 'గో సంజీవని' గ్రంథంలో ఎలాంటి చికిత్స నమోదు కాలేదు. పశువు ఆరోగ్య రక్షణ దృష్ట్యా దయచేసి వెంటనే మీ సమీప పశువైద్యుడిని సంప్రదించండి.",
-        hi: "इस समस्या के संबंध में 'गो संजीवनी' ग्रंथ में कोई उपचार दर्ज नहीं है। पशु के स्वास्थ्य हित में कृपया तुरंत अपने निकटतम पशु चिकित्सक से संपर्क करें।"
-      };
-
       return NextResponse.json({
-        content: refusalMessages[language] || refusalMessages.en,
+        content: t.surabhi.refusalText,
         citations: [],
         refusal: true,
         emergency: false
       });
     }
 
-    // STEP 4: AI Generation Grounded in Go Sanjeevani
+    // STEP 4: AI Generation Grounded in Traditional Care Base
     const apiKey = process.env.GEMINI_API_KEY;
-    const citations = matchedChunks.map(c => ({
-      bookName: "Go Sanjeevani",
-      chapter: c.chapter_id,
-      page: c.page_number,
-      sectionTitle: c.section_title
-    }));
+    const citations = matchedChunks.map(c => {
+      const localizedChunk = getLocalizedBookChunk(c, language);
+      return {
+        bookName: t.bookTitle,
+        chapter: c.chapter_id,
+        page: c.page_number,
+        sectionTitle: localizedChunk.sectionTitle
+      };
+    });
 
     if (apiKey && apiKey !== 'your-gemini-api-key-here') {
       try {
@@ -105,29 +107,38 @@ export async function POST(req: NextRequest) {
 
     // Direct Structured Grounded Fallback (when API key is pending or network is offline)
     const primaryChunk = matchedChunks[0];
-    const textContent = language === 'te' 
-      ? primaryChunk.content_te 
-      : language === 'hi' 
-      ? primaryChunk.content_hi 
-      : primaryChunk.content_en;
+    const localizedPrimary = getLocalizedBookChunk(primaryChunk, language);
+
+    const labels = {
+      ingredients: t.library.ingredients,
+      steps: t.library.steps,
+      dosage: t.library.dosage,
+      precautions: t.library.contraindications,
+      sourceLine:
+        language === 'te'
+          ? `మూలం: ${t.bookTitle}, ${t.library.page} ${primaryChunk.page_number}`
+          : language === 'hi'
+          ? `स्रोत: ${t.bookTitle}, ${t.library.page} ${primaryChunk.page_number}`
+          : `Source: ${t.bookTitle}, ${t.library.page} ${primaryChunk.page_number}`
+    };
 
     const formattedResponse = `
-${textContent}
+${localizedPrimary.content}
 
-📋 **${language === 'te' ? 'కావలసిన ఔషధ దినుసులు' : language === 'hi' ? 'आवश्यक सामग्री' : 'Ingredients'}:**
-${primaryChunk.ingredients.map(i => `• ${i}`).join('\n')}
+📋 **${labels.ingredients}:**
+${localizedPrimary.ingredients.map(i => `• ${i}`).join('\n')}
 
-🥣 **${language === 'te' ? 'తయారీ విధానం' : language === 'hi' ? 'बनाने की विधि' : 'Preparation Steps'}:**
-${primaryChunk.preparation_steps.map((s, idx) => `${idx + 1}. ${s}`).join('\n')}
+🥣 **${labels.steps}:**
+${localizedPrimary.preparationSteps.map((s, idx) => `${idx + 1}. ${s}`).join('\n')}
 
-⚖️ **${language === 'te' ? 'మోతాదు' : language === 'hi' ? 'मात्रा' : 'Dosage'}:**
-${primaryChunk.dosage_and_administration}
+⚖️ **${labels.dosage}:**
+${localizedPrimary.dosage}
 
-⚠️ **${language === 'te' ? 'జాగ్రత్తలు' : language === 'hi' ? 'सावधानियां' : 'Precautions'}:**
-${primaryChunk.contraindications}
+⚠️ **${labels.precautions}:**
+${localizedPrimary.contraindications}
 
-📖 *Source: Go Sanjeevani, Page ${primaryChunk.page_number}*
-`;
+📖 *${labels.sourceLine}*
+`.trim();
 
     return NextResponse.json({
       content: formattedResponse,

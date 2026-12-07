@@ -2,13 +2,50 @@
 
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context/AppContext';
-import { Cow, HealthRecord } from '@/lib/types';
+import { Cow, HealthRecord, SupportedLanguage } from '@/lib/types';
 import { offlineDB } from '@/lib/offline/db';
 import { 
-  Plus, Sparkles, Calendar, ChevronRight, Activity, 
-  X, Camera, ShieldCheck, HeartPulse, Check, Tag, Clock
+  Plus, Sparkles, X, Camera, HeartPulse, Clock
 } from 'lucide-react';
 import Link from 'next/link';
+
+type BreedKey = 'ongole' | 'gir' | 'sahiwal' | 'murrah' | 'hallikar' | 'desi';
+
+const SEED_COWS_LOCALIZED: Record<string, {
+  name: Record<SupportedLanguage, string>;
+  breedKey: BreedKey;
+  vaccination_status: Record<SupportedLanguage, string>;
+  medical_notes: Record<SupportedLanguage, string>;
+}> = {
+  'cow-1': {
+    name: { en: 'Gauri', te: 'గౌరి', hi: 'गौरी' },
+    breedKey: 'ongole',
+    vaccination_status: {
+      en: 'FMD & HS Done (Due Dec 2026)',
+      te: 'FMD & HS పూర్తయింది (తదుపరి డిసెంబర్ 2026)',
+      hi: 'FMD और HS पूर्ण (अगला दिसंबर 2026)'
+    },
+    medical_notes: {
+      en: 'Healthy active rumination. Mild tick wash applied in October.',
+      te: 'ఆరోగ్యంగా నెమరు వేస్తోంది. అక్టోబర్‌లో వేప కషాయం స్పాంజ్ చేయబడింది.',
+      hi: 'स्वस्थ और सक्रिय जुगाली। अक्टूबर में नीम काढ़े से हल्का स्पंज किया गया।'
+    }
+  },
+  'cow-2': {
+    name: { en: 'Kamadhenu', te: 'కామధేను', hi: 'कामधेनु' },
+    breedKey: 'gir',
+    vaccination_status: {
+      en: 'Routine FMD booster pending',
+      te: 'సాధారణ FMD బూస్టర్ టీకా పెండింగ్‌లో ఉంది',
+      hi: 'नियमित FMD बूस्टर टीका शेष है'
+    },
+    medical_notes: {
+      en: 'Good body condition score. Sprouted fenugreek fed during early lactation.',
+      te: 'శరీర ఆరోగ్య స్థితి బాగుంది. తొలి పాడి దశలో మొలకెత్తిన మెంతులు అందించబడినవి.',
+      hi: 'शारीरिक स्वास्थ्य उत्तम है। प्रारंभिक दुग्ध काल में अंकुरित मेथी दी गई।'
+    }
+  }
+};
 
 export function CowManager() {
   const { language, t } = useApp();
@@ -21,12 +58,11 @@ export function CowManager() {
   // New Cow form state
   const [newCowName, setNewCowName] = useState('');
   const [newCowTag, setNewCowTag] = useState('');
-  const [newCowBreed, setNewCowBreed] = useState('Ongole (ఒంగోలు)');
-  const [newCowSpecies, setNewCowSpecies] = useState<'indigenous_cow' | 'crossbred_cow' | 'buffalo'>('indigenous_cow');
+  const [newCowBreedKey, setNewCowBreedKey] = useState<BreedKey>('ongole');
+  const [newCowSpecies] = useState<'indigenous_cow' | 'crossbred_cow' | 'buffalo'>('indigenous_cow');
   const [newCowAge, setNewCowAge] = useState<number>(4);
   const [newLactation, setNewLactation] = useState<'early' | 'mid' | 'late' | 'dry' | 'pregnant_lactating'>('early');
   const [newMilkYield, setNewMilkYield] = useState<number>(8);
-  const [newVaccinationStatus, setNewVaccinationStatus] = useState('FMD & HS vaccinated');
   const [newMedicalNotes, setNewMedicalNotes] = useState('');
   const [newPhotoUrl, setNewPhotoUrl] = useState<string>('/images/logo.png');
 
@@ -34,6 +70,53 @@ export function CowManager() {
   const [incidentSymptoms, setIncidentSymptoms] = useState('');
   const [incidentTreatment, setIncidentTreatment] = useState('');
   const [isTraditional, setIsTraditional] = useState(true);
+
+  const getCowDisplay = (cow: Cow) => {
+    const seeded = SEED_COWS_LOCALIZED[cow.id];
+    if (seeded) {
+      return {
+        name: seeded.name[language],
+        breed: t.cows.breeds[seeded.breedKey],
+        vaccinationStatus: seeded.vaccination_status[language],
+        medicalNotes: seeded.medical_notes[language]
+      };
+    }
+
+    const localizedName =
+      language === 'te'
+        ? cow.name_te || cow.name
+        : language === 'hi'
+        ? cow.name_hi || cow.name
+        : cow.name_en || cow.name;
+
+    const localizedBreed =
+      language === 'te'
+        ? cow.breed_te || (t.cows.breeds[cow.breed as BreedKey] || cow.breed)
+        : language === 'hi'
+        ? cow.breed_hi || (t.cows.breeds[cow.breed as BreedKey] || cow.breed)
+        : cow.breed_en || (t.cows.breeds[cow.breed as BreedKey] || cow.breed);
+
+    const localizedVacc =
+      language === 'te'
+        ? cow.vaccination_status_te || cow.vaccination_status || t.cows.upToDateFallback
+        : language === 'hi'
+        ? cow.vaccination_status_hi || cow.vaccination_status || t.cows.upToDateFallback
+        : cow.vaccination_status_en || cow.vaccination_status || t.cows.upToDateFallback;
+
+    const localizedNotes =
+      language === 'te'
+        ? cow.medical_notes_te || cow.medical_notes || ''
+        : language === 'hi'
+        ? cow.medical_notes_hi || cow.medical_notes || ''
+        : cow.medical_notes_en || cow.medical_notes || '';
+
+    return {
+      name: localizedName,
+      breed: localizedBreed,
+      vaccinationStatus: localizedVacc,
+      medicalNotes: localizedNotes
+    };
+  };
 
   // Load from Dexie IndexedDB
   useEffect(() => {
@@ -44,22 +127,25 @@ export function CowManager() {
           setCows(storedCows);
           setSelectedCow(storedCows[0]);
         } else {
-          // Seed initial realistic cattle herd
+          // Seed initial realistic indigenous cattle herd
           const initialCows: Cow[] = [
             {
               id: 'cow-1',
               owner_id: 'user-demo',
               tag_number: 'IN-AP-0982',
-              name: 'Gauri (గౌరి)',
+              name: 'Gauri',
+              name_en: 'Gauri',
+              name_te: 'గౌరి',
+              name_hi: 'गौरी',
               species: 'indigenous_cow',
-              breed: 'Ongole (ఒంగోలు)',
+              breed: 'ongole',
               gender: 'cow',
               age_years: 4,
               lactation_stage: 'early',
               calving_count: 2,
               daily_milk_yield_liters: 9,
-              vaccination_status: 'FMD & HS Done (Due Dec 2026)',
-              medical_notes: 'Healthy active rumination. Mild tick wash applied in October.',
+              vaccination_status: SEED_COWS_LOCALIZED['cow-1'].vaccination_status.en,
+              medical_notes: SEED_COWS_LOCALIZED['cow-1'].medical_notes.en,
               photo_url: '/images/logo.png',
               is_active: true
             },
@@ -67,16 +153,19 @@ export function CowManager() {
               id: 'cow-2',
               owner_id: 'user-demo',
               tag_number: 'IN-AP-1420',
-              name: 'Kamadhenu (కామధేను)',
+              name: 'Kamadhenu',
+              name_en: 'Kamadhenu',
+              name_te: 'కామధేను',
+              name_hi: 'कामधेनु',
               species: 'indigenous_cow',
-              breed: 'Gir (గీర్)',
+              breed: 'gir',
               gender: 'cow',
               age_years: 5,
               lactation_stage: 'mid',
               calving_count: 3,
               daily_milk_yield_liters: 12,
-              vaccination_status: 'Routine FMD booster pending',
-              medical_notes: 'Good body condition score. Sprouted fenugreek fed during early lactation.',
+              vaccination_status: SEED_COWS_LOCALIZED['cow-2'].vaccination_status.en,
+              medical_notes: SEED_COWS_LOCALIZED['cow-2'].medical_notes.en,
               photo_url: '/images/logo.png',
               is_active: true
             }
@@ -132,14 +221,15 @@ export function CowManager() {
       tag_number: newCowTag.trim() || `IN-AP-${Math.floor(1000 + Math.random() * 9000)}`,
       name: newCowName.trim(),
       species: newCowSpecies,
-      breed: newCowBreed,
+      breed: newCowBreedKey,
       gender: 'cow',
       age_years: Number(newCowAge) || 3,
       lactation_stage: newLactation,
       calving_count: 1,
       daily_milk_yield_liters: Number(newMilkYield) || 0,
-      vaccination_status: newVaccinationStatus.trim(),
+      vaccination_status: t.cows.upToDateFallback,
       medical_notes: newMedicalNotes.trim(),
+      source_language: language,
       photo_url: newPhotoUrl,
       is_active: true
     };
@@ -166,7 +256,8 @@ export function CowManager() {
       symptoms: incidentSymptoms.split(',').map(s => s.trim()),
       is_traditional_treatment: isTraditional,
       treatment_applied: incidentTreatment.trim(),
-      veterinarian_consulted: !isTraditional
+      veterinarian_consulted: !isTraditional,
+      source_language: language
     };
 
     await offlineDB.healthRecords.add(newRecord);
@@ -175,6 +266,8 @@ export function CowManager() {
     setIncidentSymptoms('');
     setIncidentTreatment('');
   };
+
+  const selectedCowDisplay = selectedCow ? getCowDisplay(selectedCow) : null;
 
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-4 pb-28">
@@ -189,7 +282,7 @@ export function CowManager() {
             {t.cows.title}
           </h2>
           <p className="text-xs text-[#79513A] font-medium">
-            {cows.length} {language === 'te' ? 'పశువుల రికార్డులు భద్రపరచబడ్డాయి' : 'individual cattle profiles active'}
+            {cows.length} {t.cows.activeProfilesSuffix}
           </p>
         </div>
         <button
@@ -205,6 +298,9 @@ export function CowManager() {
       <div className="flex space-x-3 overflow-x-auto pb-2 no-scrollbar">
         {cows.map(cow => {
           const isSelected = selectedCow?.id === cow.id;
+          const display = getCowDisplay(cow);
+          const lactationLabel = t.cows.lactationLabels[cow.lactation_stage] || cow.lactation_stage;
+
           return (
             <div
               key={cow.id}
@@ -217,7 +313,7 @@ export function CowManager() {
             >
               <div className="w-full h-28 rounded-2xl overflow-hidden bg-[#F5E1BA]/40 mb-2.5 relative border border-[#E9D4AE] flex items-center justify-center p-2">
                 {cow.photo_url ? (
-                  <img src={cow.photo_url} alt={cow.name} className="w-full h-full object-contain" />
+                  <img src={cow.photo_url} alt={display.name} className="w-full h-full object-contain" />
                 ) : (
                   <HeartPulse className="w-8 h-8 text-[#B85A2B]" />
                 )}
@@ -225,14 +321,14 @@ export function CowManager() {
                   {cow.tag_number}
                 </span>
               </div>
-              <h3 className="font-extrabold text-sm text-[#382820] truncate">{cow.name}</h3>
-              <p className="text-[11px] text-[#79513A] truncate font-medium">{cow.breed}</p>
-              <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-[#E9D4AE] text-[10px]">
-                <span className="font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2 py-0.5 rounded-md border border-[#81ae46]/30">
-                  {cow.lactation_stage}
+              <h3 className="font-extrabold text-sm text-[#382820] truncate">{display.name}</h3>
+              <p className="text-[11px] text-[#79513A] truncate font-medium">{display.breed}</p>
+              <div className="flex items-center justify-between mt-2 pt-1.5 border-t border-[#E9D4AE] text-[10px] gap-1">
+                <span className="font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2 py-0.5 rounded-md border border-[#81ae46]/30 truncate">
+                  {lactationLabel}
                 </span>
-                <span className="text-[#382820] font-bold">
-                  {cow.age_years || 4} yrs
+                <span className="text-[#382820] font-bold flex-shrink-0">
+                  {cow.age_years || 4} {t.cows.yearsShort}
                 </span>
               </div>
             </div>
@@ -241,9 +337,9 @@ export function CowManager() {
       </div>
 
       {/* Selected Cow Full Dossier & Health Timeline */}
-      {selectedCow && (
+      {selectedCow && selectedCowDisplay && (
         <div className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-5 shadow-card space-y-4">
-          <div className="flex items-start justify-between border-b border-[#E9D4AE] pb-4">
+          <div className="flex items-start justify-between border-b border-[#E9D4AE] pb-4 gap-2">
             <div className="space-y-1">
               <div className="flex items-center space-x-2">
                 <span className="text-xs font-mono font-bold text-[#3B5E1A] bg-[#81ae46]/20 border border-[#81ae46]/30 px-2 py-0.5 rounded-lg">
@@ -251,20 +347,20 @@ export function CowManager() {
                 </span>
                 <span className="text-xs text-[#79513A]">•</span>
                 <span className="text-xs text-[#79513A] font-bold">
-                  {selectedCow.species === 'indigenous_cow' ? 'Indian Desi Cow' : selectedCow.species}
+                  {t.cows.speciesLabels[selectedCow.species] || selectedCow.species}
                 </span>
               </div>
               <h3 className="text-xl font-black text-[#382820]">
-                {selectedCow.name}
+                {selectedCowDisplay.name}
               </h3>
               <p className="text-xs text-[#79513A] font-medium">
-                {selectedCow.breed} • {selectedCow.age_years || 4} {language === 'te' ? 'సంవత్సరాలు' : 'Years Old'} • {selectedCow.calving_count} {language === 'te' ? 'ఈతలు' : 'Calvings'}
+                {selectedCowDisplay.breed} • {selectedCow.age_years || 4} {t.cows.yearsOld} • {selectedCow.calving_count} {t.cows.calvingsLabel}
               </p>
             </div>
 
             <Link
               href="/surabhi"
-              className="flex items-center space-x-1.5 bg-[#81ae46]/20 hover:bg-[#81ae46] hover:text-white text-[#382820] border border-[#81ae46]/30 px-3.5 py-2 rounded-2xl text-xs font-bold transition shadow-sm"
+              className="flex items-center space-x-1.5 bg-[#81ae46]/20 hover:bg-[#81ae46] hover:text-white text-[#382820] border border-[#81ae46]/30 px-3.5 py-2 rounded-2xl text-xs font-bold transition shadow-sm flex-shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#3B5E1A]" />
               <span>{t.actions.askSurabhi}</span>
@@ -277,8 +373,8 @@ export function CowManager() {
               <span className="text-[10px] uppercase font-bold text-[#79513A] block">
                 {t.cows.lactation}
               </span>
-              <span className="font-extrabold text-[#382820] text-sm capitalize">
-                {selectedCow.lactation_stage}
+              <span className="font-extrabold text-[#382820] text-sm">
+                {t.cows.lactationLabels[selectedCow.lactation_stage] || selectedCow.lactation_stage}
               </span>
             </div>
 
@@ -287,7 +383,7 @@ export function CowManager() {
                 {t.cows.milkYield}
               </span>
               <span className="font-extrabold text-[#382820] text-sm">
-                {selectedCow.daily_milk_yield_liters || 8} L / day
+                {selectedCow.daily_milk_yield_liters || 8} {t.cows.perDayUnit}
               </span>
             </div>
 
@@ -296,19 +392,26 @@ export function CowManager() {
                 {t.cows.vaccinationStatus}
               </span>
               <span className="font-bold text-[#382820] text-xs truncate block">
-                {selectedCow.vaccination_status || 'Up to date'}
+                {selectedCowDisplay.vaccinationStatus}
               </span>
             </div>
           </div>
 
           {/* Medical Notes */}
-          {selectedCow.medical_notes && (
+          {selectedCowDisplay.medicalNotes && (
             <div className="p-3 bg-[#F5E1BA]/50 rounded-2xl border border-[#E9D4AE] text-xs space-y-1">
-              <span className="font-bold text-[#382820] block">
-                {t.cows.medicalNotes}:
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-[#382820] block">
+                  {t.cows.medicalNotes}:
+                </span>
+                {selectedCow.source_language && selectedCow.source_language !== language && (
+                  <span className="text-[10px] font-bold text-[#79513A] bg-[#FFFAED] border border-[#E9D4AE] px-2 py-0.5 rounded-md">
+                    {t.originalLanguageTag}: {t.languageNames[selectedCow.source_language]}
+                  </span>
+                )}
+              </div>
               <p className="text-[#79513A] leading-relaxed font-medium">
-                {selectedCow.medical_notes}
+                {selectedCowDisplay.medicalNotes}
               </p>
             </div>
           )}
@@ -332,9 +435,7 @@ export function CowManager() {
             {healthRecords.length === 0 ? (
               <div className="bg-[#FFFDF7] border border-dashed border-[#E9D4AE] rounded-2xl p-4 text-center">
                 <p className="text-xs text-[#79513A] font-medium">
-                  {language === 'te' 
-                    ? 'ఈ పశువుకు ఎలాంటి అనారోగ్య సమస్యలు నమోదు కాలేదు. అంతా ఆరోగ్యంగా ఉంది!'
-                    : 'No health incidents logged for this animal. All is healthy and stable!'}
+                  {t.cows.emptyIncidents}
                 </p>
               </div>
             ) : (
@@ -348,15 +449,22 @@ export function CowManager() {
                       <span className="text-[10px] text-[#79513A] font-mono">{rec.incident_date}</span>
                     </div>
                     <p className="text-[#5C3A27]">
-                      <strong>Treatment Applied:</strong> {rec.treatment_applied}
+                      <strong>{t.cows.treatmentAppliedLabel}</strong> {rec.treatment_applied}
                     </p>
-                    <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md ${
-                      rec.is_traditional_treatment 
-                        ? 'bg-[#81ae46]/20 text-[#24420A] border border-[#81ae46]/30' 
-                        : 'bg-[#F9ECE4] text-[#B85A2B] border border-[#E8B49B]'
-                    }`}>
-                      {rec.is_traditional_treatment ? '🌿 Go Sanjeevani Traditional Care' : '🏥 Clinical Veterinary Care'}
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-md ${
+                        rec.is_traditional_treatment 
+                          ? 'bg-[#81ae46]/20 text-[#24420A] border border-[#81ae46]/30' 
+                          : 'bg-[#F9ECE4] text-[#B85A2B] border border-[#E8B49B]'
+                      }`}>
+                        {rec.is_traditional_treatment ? `🌿 ${t.cows.traditionalCareBadge}` : `🏥 ${t.cows.clinicalCareBadge}`}
+                      </span>
+                      {rec.source_language && rec.source_language !== language && (
+                        <span className="text-[10px] font-bold text-[#79513A] bg-[#F5E1BA] border border-[#E9D4AE] px-2 py-0.5 rounded-md">
+                          {t.originalLanguageTag}: {t.languageNames[rec.source_language]}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -379,17 +487,17 @@ export function CowManager() {
             <form onSubmit={handleSaveCow} className="space-y-3 text-xs">
               {/* Photo Input */}
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Cattle Photograph</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.cows.modal.cattlePhoto}</label>
                 <div className="flex items-center space-x-3">
                   <div className="w-14 h-14 rounded-2xl overflow-hidden bg-[#81ae46]/20 border border-[#81ae46]/30 flex items-center justify-center flex-shrink-0 p-1">
                     {newPhotoUrl ? (
-                      <img src={newPhotoUrl} alt="Preview" className="w-full h-full object-contain" />
+                      <img src={newPhotoUrl} alt={t.cows.modal.cattlePhoto} className="w-full h-full object-contain" />
                     ) : (
                       <Camera className="w-6 h-6 text-[#79513A]" />
                     )}
                   </div>
                   <label className="cursor-pointer bg-[#F5E1BA] hover:bg-[#E9D4AE] text-[#382820] font-bold px-3 py-2 rounded-xl text-xs border border-[#E9D4AE] transition">
-                    Upload Photo
+                    {t.cows.modal.uploadPhoto}
                     <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
                   </label>
                 </div>
@@ -402,7 +510,7 @@ export function CowManager() {
                   required
                   value={newCowName}
                   onChange={(e) => setNewCowName(e.target.value)}
-                  placeholder="e.g. Ganga / గంగ"
+                  placeholder={t.cows.modal.namePlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
@@ -413,7 +521,7 @@ export function CowManager() {
                   type="text"
                   value={newCowTag}
                   onChange={(e) => setNewCowTag(e.target.value)}
-                  placeholder="e.g. IN-AP-1024"
+                  placeholder={t.cows.modal.tagPlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820] font-mono"
                 />
               </div>
@@ -422,16 +530,16 @@ export function CowManager() {
                 <div>
                   <label className="font-bold text-[#382820] block mb-1">{t.cows.breed}</label>
                   <select
-                    value={newCowBreed}
-                    onChange={(e) => setNewCowBreed(e.target.value)}
+                    value={newCowBreedKey}
+                    onChange={(e) => setNewCowBreedKey(e.target.value as BreedKey)}
                     className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                   >
-                    <option value="Ongole (ఒంగోలు)">Ongole (ఒంగోలు)</option>
-                    <option value="Gir (గీర్)">Gir (గీర్)</option>
-                    <option value="Sahiwal (సాహివాల్)">Sahiwal (సాహివాల్)</option>
-                    <option value="Murrah Buffalo (ముర్రా గేదె)">Murrah Buffalo (ముర్రా గేదె)</option>
-                    <option value="Hallikar (హళ్లికార్)">Hallikar (హళ్లికార్)</option>
-                    <option value="Desi / Local (నాటు)">Desi / Local (నాటు)</option>
+                    <option value="ongole">{t.cows.breeds.ongole}</option>
+                    <option value="gir">{t.cows.breeds.gir}</option>
+                    <option value="sahiwal">{t.cows.breeds.sahiwal}</option>
+                    <option value="murrah">{t.cows.breeds.murrah}</option>
+                    <option value="hallikar">{t.cows.breeds.hallikar}</option>
+                    <option value="desi">{t.cows.breeds.desi}</option>
                   </select>
                 </div>
 
@@ -456,11 +564,11 @@ export function CowManager() {
                     onChange={(e) => setNewLactation(e.target.value as any)}
                     className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                   >
-                    <option value="early">Early Lactation</option>
-                    <option value="mid">Mid Lactation</option>
-                    <option value="late">Late Lactation</option>
-                    <option value="dry">Dry Period</option>
-                    <option value="pregnant_lactating">Pregnant & Lactating</option>
+                    <option value="early">{t.cows.lactationLabels.early}</option>
+                    <option value="mid">{t.cows.lactationLabels.mid}</option>
+                    <option value="late">{t.cows.lactationLabels.late}</option>
+                    <option value="dry">{t.cows.lactationLabels.dry}</option>
+                    <option value="pregnant_lactating">{t.cows.lactationLabels.pregnant_lactating}</option>
                   </select>
                 </div>
 
@@ -483,7 +591,7 @@ export function CowManager() {
                   rows={2}
                   value={newMedicalNotes}
                   onChange={(e) => setNewMedicalNotes(e.target.value)}
-                  placeholder="e.g. Vaccinated for FMD in October, good appetite"
+                  placeholder={t.cows.modal.notesPlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
@@ -520,25 +628,25 @@ export function CowManager() {
             </div>
             <form onSubmit={handleSaveRecord} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Observed Symptoms *</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.cows.modal.observedSymptoms}</label>
                 <input
                   type="text"
                   required
                   value={incidentSymptoms}
                   onChange={(e) => setIncidentSymptoms(e.target.value)}
-                  placeholder="e.g. Mild indigestion, slight left flank gas"
+                  placeholder={t.cows.modal.symptomsPlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Care & Treatment Given *</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.cows.modal.careGiven}</label>
                 <textarea
                   rows={2}
                   required
                   value={incidentTreatment}
                   onChange={(e) => setIncidentTreatment(e.target.value)}
-                  placeholder="e.g. Asafoetida (10g) + Ginger paste as per Go Sanjeevani Page 18"
+                  placeholder={t.cows.modal.treatmentPlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl text-xs focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] outline-none bg-[#FFFDF7] border-[#E9D4AE] text-[#382820]"
                 />
               </div>
@@ -552,7 +660,7 @@ export function CowManager() {
                   className="w-4 h-4 text-[#B85A2B] rounded accent-[#B85A2B]"
                 />
                 <label htmlFor="tradCheckbox" className="font-medium text-[#382820]">
-                  Go Sanjeevani Verified Traditional Home Care
+                  {t.cows.modal.traditionalCheckbox}
                 </label>
               </div>
 

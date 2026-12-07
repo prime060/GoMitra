@@ -20,7 +20,7 @@ if (!emergency2.isEmergency) throw new Error("Test 2 Failed: Dystocia emergency 
 
 // TEST 3: Grounded Book Match (Mild Bloat)
 const matches = findMatchingChunks("కడుపు ఉబ్బరం");
-console.log("\n[TEST 3] Verified Go Sanjeevani Chunk Match:");
+console.log("\n[TEST 3] Verified Traditional Care Chunk Match:");
 console.log("Matches Found:", matches.length);
 if (matches.length > 0) {
   console.log("Matched Section:", matches[0].section_title);

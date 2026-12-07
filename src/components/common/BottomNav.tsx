@@ -23,7 +23,7 @@ export function BottomNav() {
     },
     {
       href: '/surabhi',
-      label: 'Surabhi',
+      label: t.nav.surabhi,
       icon: Sparkles,
       highlight: true
     },

@@ -20,6 +20,10 @@ export function NutritionSection() {
   const salt = 30; // grams
   const waterLiters = Math.round(35 + milkYield * 3.5);
 
+  const unitKg = language === 'te' ? 'కిలోలు' : language === 'hi' ? 'किग्रा' : 'kg';
+  const unitLiterShort = language === 'te' ? 'లీ' : language === 'hi' ? 'ली' : 'L';
+  const unitGram = language === 'te' ? 'గ్రా' : language === 'hi' ? 'ग्राम' : 'g';
+
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-5 pb-28">
       {/* Header */}
@@ -29,7 +33,7 @@ export function NutritionSection() {
           <span>{t.nutrition.title}</span>
         </div>
         <h2 className="text-xl font-black text-[#382820] leading-tight">
-          {language === 'te' ? 'సహజ మేత పోషణ & దాణా చార్ట్' : 'Agricultural Nutrition & Feed Management'}
+          {t.nutrition.headerHeading}
         </h2>
         <p className="text-xs text-[#79513A] mt-1 leading-relaxed font-medium">
           {t.nutrition.subtitle}
@@ -52,7 +56,7 @@ export function NutritionSection() {
             <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
               <span>{t.nutrition.bodyWeight}</span>
               <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
-                {weight} kg
+                {weight} {unitKg}
               </span>
             </div>
             <input
@@ -65,9 +69,9 @@ export function NutritionSection() {
               className="w-full h-2 bg-[#E9D4AE] rounded-lg appearance-none cursor-pointer accent-[#B85A2B]"
             />
             <div className="flex justify-between text-[10px] text-[#79513A] font-medium">
-              <span>200 kg (Small)</span>
-              <span>380 kg (Desi Indigenous)</span>
-              <span>650 kg (Crossbred)</span>
+              <span>{t.nutrition.weightRange.small}</span>
+              <span>{t.nutrition.weightRange.desi}</span>
+              <span>{t.nutrition.weightRange.crossbred}</span>
             </div>
           </div>
 
@@ -76,7 +80,7 @@ export function NutritionSection() {
             <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
               <span>{t.nutrition.milkYield}</span>
               <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
-                {milkYield} L / day
+                {milkYield} {unitLiterShort} / {t.nutrition.dayUnit}
               </span>
             </div>
             <input
@@ -89,9 +93,9 @@ export function NutritionSection() {
               className="w-full h-2 bg-[#E9D4AE] rounded-lg appearance-none cursor-pointer accent-[#B85A2B]"
             />
             <div className="flex justify-between text-[10px] text-[#79513A] font-medium">
-              <span>0 L (Dry Period)</span>
-              <span>8 L (Average Yield)</span>
-              <span>25 L (High Yield)</span>
+              <span>{t.nutrition.yieldRange.dry}</span>
+              <span>{t.nutrition.yieldRange.avg}</span>
+              <span>{t.nutrition.yieldRange.high}</span>
             </div>
           </div>
         </div>
@@ -105,10 +109,10 @@ export function NutritionSection() {
               <span>{t.nutrition.greenFodder}</span>
             </div>
             <div className="text-2xl font-black text-[#382820]">
-              {greenFodder} <span className="text-xs font-semibold text-[#79513A]">kg/day</span>
+              {greenFodder} <span className="text-xs font-semibold text-[#79513A]">{t.nutrition.kgPerDay}</span>
             </div>
             <p className="text-[10px] text-[#79513A]">
-              {language === 'te' ? 'నేపియర్ లేదా జొన్న గడ్డి' : 'Napier, Sorghum, or Lucerne'}
+              {t.nutrition.greenFodderHint}
             </p>
           </div>
 
@@ -119,10 +123,10 @@ export function NutritionSection() {
               <span>{t.nutrition.dryFodder}</span>
             </div>
             <div className="text-2xl font-black text-[#382820]">
-              {dryFodder} <span className="text-xs font-semibold text-[#79513A]">kg/day</span>
+              {dryFodder} <span className="text-xs font-semibold text-[#79513A]">{t.nutrition.kgPerDay}</span>
             </div>
             <p className="text-[10px] text-[#79513A]">
-              {language === 'te' ? 'వరి గడ్డి లేదా జొన్న చొప్ప' : 'Paddy or wheat dry straw'}
+              {t.nutrition.dryFodderHint}
             </p>
           </div>
 
@@ -133,10 +137,10 @@ export function NutritionSection() {
               <span>{t.nutrition.concentrate}</span>
             </div>
             <div className="text-2xl font-black text-[#382820]">
-              {concentrate} <span className="text-xs font-semibold text-[#79513A]">kg/day</span>
+              {concentrate} <span className="text-xs font-semibold text-[#79513A]">{t.nutrition.kgPerDay}</span>
             </div>
             <p className="text-[10px] text-[#79513A]">
-              {language === 'te' ? 'తవుడు, గింజల పిండి & చెక్క' : 'De-oiled cake + grain mash'}
+              {t.nutrition.concentrateHint}
             </p>
           </div>
 
@@ -144,13 +148,13 @@ export function NutritionSection() {
           <div className="bg-[#FFFDF7] border border-[#E9D4AE] rounded-2xl p-3 space-y-1">
             <div className="flex items-center space-x-1.5 text-[#1976D2] text-xs font-bold">
               <Droplets className="w-3.5 h-3.5 text-[#1976D2]" />
-              <span>Clean Water</span>
+              <span>{t.nutrition.cleanWater}</span>
             </div>
             <div className="text-2xl font-black text-[#382820]">
-              {waterLiters} <span className="text-xs font-semibold text-[#79513A]">Liters</span>
+              {waterLiters} <span className="text-xs font-semibold text-[#79513A]">{t.nutrition.litersUnit}</span>
             </div>
             <p className="text-[10px] text-[#79513A]">
-              {language === 'te' ? 'స్వచ్ఛమైన తాగునీరు' : 'Fresh ad-libitum water'}
+              {t.nutrition.waterHint}
             </p>
           </div>
         </div>
@@ -162,11 +166,11 @@ export function NutritionSection() {
               {t.nutrition.mineralMix}
             </span>
             <span className="text-[10px] text-[#79513A]">
-              Daily dietary mineral supplement
+              {t.nutrition.mineralDailyHint}
             </span>
           </div>
           <div className="text-right font-extrabold text-[#B85A2B]">
-            {mineralMixture}g Mineral + {salt}g Salt
+            {mineralMixture}{unitGram} {t.nutrition.mineralUnitLabel} + {salt}{unitGram} {t.nutrition.saltUnitLabel}
           </div>
         </div>
       </div>
@@ -179,7 +183,7 @@ export function NutritionSection() {
             <span>{t.nutrition.ingredientsTitle}</span>
           </h3>
           <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2 py-0.5 rounded-full border border-[#81ae46]/30">
-            {SAMPLE_NUTRITION_INGREDIENTS.length} Ingredients
+            {SAMPLE_NUTRITION_INGREDIENTS.length} {t.nutrition.ingredientsCountSuffix}
           </span>
         </div>
 
@@ -188,6 +192,31 @@ export function NutritionSection() {
             const isExpanded = selectedIngredient?.id === item.id;
             const name = language === 'te' ? item.name_te : language === 'hi' ? item.name_hi : item.name_en;
             const benefits = language === 'te' ? item.benefits_te : language === 'hi' ? item.benefits_hi : item.benefits_en;
+            const minerals =
+              language === 'te'
+                ? item.nutrients.minerals_te || item.nutrients.minerals
+                : language === 'hi'
+                ? item.nutrients.minerals_hi || item.nutrients.minerals
+                : item.nutrients.minerals;
+            const bookTitle =
+              language === 'te'
+                ? item.book_reference.book_title_te || t.bookTitle
+                : language === 'hi'
+                ? item.book_reference.book_title_hi || t.bookTitle
+                : item.book_reference.book_title;
+            const section =
+              language === 'te'
+                ? item.book_reference.section_te || item.book_reference.section
+                : language === 'hi'
+                ? item.book_reference.section_hi || item.book_reference.section
+                : item.book_reference.section;
+            const dailyQty =
+              language === 'te'
+                ? item.recommended_daily_quantity_te || item.recommended_daily_quantity
+                : language === 'hi'
+                ? item.recommended_daily_quantity_hi || item.recommended_daily_quantity
+                : item.recommended_daily_quantity;
+            const categoryLabel = t.nutrition.categories[item.category] || item.category;
 
             return (
               <div
@@ -202,7 +231,7 @@ export function NutritionSection() {
                   <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#F5E1BA] flex-shrink-0 border border-[#E9D4AE]">
                     <img
                       src={item.photo_url}
-                      alt={item.name_en}
+                      alt={name}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -211,10 +240,10 @@ export function NutritionSection() {
                   <div className="flex-1 overflow-hidden">
                     <div className="flex items-center space-x-1.5 mb-0.5">
                       <span className="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#F5E1BA] text-[#79513A] border border-[#E9D4AE]">
-                        {item.category.replace('_', ' ')}
+                        {categoryLabel}
                       </span>
                       <span className="text-[9px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 border border-[#81ae46]/30 px-1.5 py-0.5 rounded">
-                        Pg {item.book_reference.page_number}
+                        {t.surabhi.pgPrefix} {item.book_reference.page_number}
                       </span>
                     </div>
 
@@ -246,35 +275,35 @@ export function NutritionSection() {
                       </span>
                       <div className="grid grid-cols-2 gap-2 text-[11px]">
                         <div>
-                          <strong className="text-[#382820]">Crude Protein:</strong> {item.nutrients.crude_protein}
+                          <strong className="text-[#382820]">{t.nutrition.crudeProtein}</strong> {item.nutrients.crude_protein}
                         </div>
                         <div>
-                          <strong className="text-[#382820]">Energy (TDN):</strong> {item.nutrients.energy_tdn}
+                          <strong className="text-[#382820]">{t.nutrition.energyTdn}</strong> {item.nutrients.energy_tdn}
                         </div>
                         <div>
-                          <strong className="text-[#382820]">Crude Fiber:</strong> {item.nutrients.fiber}
+                          <strong className="text-[#382820]">{t.nutrition.crudeFiber}</strong> {item.nutrients.fiber}
                         </div>
                         <div>
-                          <strong className="text-[#382820]">Minerals:</strong> {item.nutrients.minerals}
+                          <strong className="text-[#382820]">{t.nutrition.mineralsLabel}</strong> {minerals}
                         </div>
                       </div>
                     </div>
 
-                    {/* Go Sanjeevani Citation Box */}
-                    <div className="p-3 bg-[#81ae46]/20 rounded-2xl border border-[#81ae46]/30 flex items-center justify-between text-xs">
+                    {/* Traditional Care Citation Box */}
+                    <div className="p-3 bg-[#81ae46]/20 rounded-2xl border border-[#81ae46]/30 flex items-center justify-between gap-2 text-xs">
                       <div className="flex items-center space-x-2">
                         <BookOpen className="w-4 h-4 text-[#3B5E1A] flex-shrink-0" />
                         <div>
                           <span className="font-extrabold text-[#382820] block">
-                            {item.book_reference.book_title} (Page {item.book_reference.page_number})
+                            {bookTitle} ({t.library.page} {item.book_reference.page_number})
                           </span>
                           <span className="text-[10px] text-[#3B5E1A]">
-                            {item.book_reference.section}
+                            {section}
                           </span>
                         </div>
                       </div>
-                      <span className="text-[10px] font-bold text-[#382820] bg-[#FFBC4C] px-2 py-1 rounded-lg shadow-sm">
-                        Daily: {item.recommended_daily_quantity}
+                      <span className="text-[10px] font-bold text-[#382820] bg-[#FFBC4C] px-2 py-1 rounded-lg shadow-sm text-right">
+                        {t.nutrition.dailyPrefix} {dailyQty}
                       </span>
                     </div>
                   </div>

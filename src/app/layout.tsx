@@ -5,8 +5,8 @@ import { Navbar } from '@/components/common/Navbar';
 import { BottomNav } from '@/components/common/BottomNav';
 
 export const metadata: Metadata = {
-  title: 'GoMitra - Cattle Healthcare Grounded in Go Sanjeevani',
-  description: 'Production-ready rural cattle healthcare reference grounded strictly in verified traditional knowledge from Go Sanjeevani.',
+  title: 'GoMitra - Traditional Cattle Healthcare & Care Guide',
+  description: 'Production-ready rural cattle healthcare reference grounded strictly in verified traditional ethnoveterinary knowledge.',
   manifest: '/manifest.json',
   icons: {
     apple: '/images/logo.png',

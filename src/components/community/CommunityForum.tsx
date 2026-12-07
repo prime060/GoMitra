@@ -11,7 +11,7 @@ export function CommunityForum() {
     {
       id: 'post-1',
       author_id: 'user-1',
-      author_name: 'వెంకటేశ్వర్లు (Venkateswarlu - Guntur)',
+      author_name: 'Venkateswarlu',
       title: 'వేసవి కాలంలో పశువుల దాహార్తికి తాటి ముంజల నీరు & బెల్లం అనుభవం',
       content: 'గత వేసవిలో తీవ్ర ఎండలకు నా ఒంగోలు ఆవులు బడలికకు గురయ్యాయి. మధ్యాహ్నం వేళ పల్చటి మజ్జిగలో కొద్దిగా రాతి ఉప్పు, బెల్లం కలిపి ఇచ్చినప్పుడు పశువులు ఉల్లాసంగా మేత మేసాయి. ఇది నా స్వంత తోట అనుభవం.',
       language: 'te',
@@ -23,7 +23,7 @@ export function CommunityForum() {
     {
       id: 'post-2',
       author_id: 'user-2',
-      author_name: 'సురేష్ యాదవ్ (Suresh Yadav - Warangal)',
+      author_name: 'Suresh Yadav',
       title: 'వర్షాకాలంలో కొట్టంలో వేప పొగ మరియు ఈగల బెడద',
       content: 'వర్షాకాలం ప్రారంభంలో కొట్టం వద్ద ఎండిన వేప ఆకులు, సాంబ్రాణి పొగ వేయడం వలన దోమలు, ఈగలు పశువుల దగ్గరకు రాకుండా ఆపగలిగాము. పశువులు హాయిగా నిద్రపోతున్నాయి.',
       language: 'te',
@@ -46,14 +46,14 @@ export function CommunityForum() {
     const newPost: CommunityPost = {
       id: `post-${Date.now()}`,
       author_id: 'user-demo',
-      author_name: newAuthor.trim() || (language === 'te' ? 'రైతు మిత్రుడు' : 'Farmer Friend'),
+      author_name: newAuthor.trim() || t.community.farmerCaretakerDefault,
       title: newTitle.trim(),
       content: newContent.trim(),
       language: language,
       symptom_tags: ['Farmer Practice'],
       status: 'approved',
       upvotes_count: 1,
-      created_at: 'Just now'
+      created_at: t.community.justNow
     };
 
     setPosts([newPost, ...posts]);

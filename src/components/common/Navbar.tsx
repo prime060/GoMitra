@@ -25,14 +25,14 @@ export function Navbar() {
           <div>
             <div className="flex items-center space-x-1.5">
               <h1 className="font-serif font-black text-xl text-[#382820] tracking-tight leading-none group-hover:text-[#B85A2B] transition-colors">
-                GoMitra
+                {t.appTitle}
               </h1>
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#81ae46]/20 text-[#3B5E1A] border border-[#81ae46]/30">
                 {t.bookTitle}
               </span>
             </div>
             <p className="text-[11px] text-[#79513A] font-medium tracking-tight mt-0.5">
-              {language === 'te' ? 'ప్రతి గోవుకు ప్రతి రోజూ అంకితమైన సంరక్షణ' : language === 'hi' ? 'हर गोमाता की समर्पित सेवा' : 'Dedicated Care for Every Gau, Every Day.'}
+              {t.header.tagline}
             </p>
           </div>
         </Link>
@@ -46,7 +46,7 @@ export function Navbar() {
           <Link
             href="/cows"
             className="p-2 rounded-xl border border-[#E9D4AE] bg-[#FFFAED] text-[#614337] hover:bg-[#F5E1BA] transition flex items-center justify-center shadow-sm"
-            title="Gausevak Profile"
+            title={t.header.profileTooltip}
           >
             <User className="w-4 h-4 text-[#614337]" />
           </Link>
@@ -59,7 +59,7 @@ export function Navbar() {
                 ? 'bg-[#B85A2B] text-white border-[#79513A] shadow-sm'
                 : 'bg-[#FFFAED] text-[#79513A] border-[#E9D4AE] hover:bg-[#F5E1BA]'
             }`}
-            title="Search"
+            title={t.header.searchTooltip}
           >
             <Search className="w-4 h-4" />
           </button>
@@ -75,7 +75,7 @@ export function Navbar() {
           </a>
 
           {/* Tri-Lingual Language Selector with Globe Icon */}
-          <div className="flex items-center bg-[#F5E1BA] p-0.5 rounded-xl border border-[#E9D4AE] pl-2" title="Change Language / భాషను మార్చండి">
+          <div className="flex items-center bg-[#F5E1BA] p-0.5 rounded-xl border border-[#E9D4AE] pl-2" title={t.header.changeLanguageTooltip}>
             <Globe className="w-3.5 h-3.5 text-[#614337] mr-1 flex-shrink-0" />
             <button
               onClick={() => setLanguage('te')}

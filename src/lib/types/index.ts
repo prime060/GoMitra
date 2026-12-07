@@ -26,8 +26,14 @@ export interface Cow {
   owner_id: string;
   tag_number?: string;
   name: string;
+  name_en?: string;
+  name_te?: string;
+  name_hi?: string;
   species: CattleSpecies;
   breed: string;
+  breed_en?: string;
+  breed_te?: string;
+  breed_hi?: string;
   gender: CattleGender;
   age_years?: number;
   date_of_birth?: string;
@@ -36,7 +42,14 @@ export interface Cow {
   photo_url?: string;
   daily_milk_yield_liters?: number;
   vaccination_status?: string;
+  vaccination_status_en?: string;
+  vaccination_status_te?: string;
+  vaccination_status_hi?: string;
   medical_notes?: string;
+  medical_notes_en?: string;
+  medical_notes_te?: string;
+  medical_notes_hi?: string;
+  source_language?: SupportedLanguage;
   is_active: boolean;
   created_at?: string;
 }
@@ -55,6 +68,7 @@ export interface HealthRecord {
   veterinarian_name?: string;
   follow_up_date?: string;
   photo_evidence_urls?: string[];
+  source_language?: SupportedLanguage;
   created_at?: string;
 }
 
@@ -75,6 +89,8 @@ export interface BookChapter {
   title_en: string;
   title_hi: string;
   description?: string;
+  description_te?: string;
+  description_hi?: string;
   page_start: number;
   page_end: number;
 }
@@ -83,6 +99,9 @@ export interface BookChunk {
   id: string;
   chapter_id: string;
   section_title: string;
+  section_title_en?: string;
+  section_title_te?: string;
+  section_title_hi?: string;
   page_number: number;
   content_te: string;
   content_en: string;
@@ -90,9 +109,17 @@ export interface BookChunk {
   symptoms_addressed: string[];
   target_conditions: string[];
   ingredients: string[];
+  ingredients_te?: string[];
+  ingredients_hi?: string[];
   preparation_steps: string[];
+  preparation_steps_te?: string[];
+  preparation_steps_hi?: string[];
   dosage_and_administration: string;
+  dosage_te?: string;
+  dosage_hi?: string;
   contraindications?: string;
+  contraindications_te?: string;
+  contraindications_hi?: string;
   red_flag_triggers?: string[];
   is_verified: boolean;
   similarity?: number;
@@ -103,12 +130,22 @@ export interface Reminder {
   user_id: string;
   cow_id?: string;
   cow_name?: string;
+  cow_name_en?: string;
+  cow_name_te?: string;
+  cow_name_hi?: string;
   title: string;
+  title_en?: string;
+  title_te?: string;
+  title_hi?: string;
   description?: string;
+  description_en?: string;
+  description_te?: string;
+  description_hi?: string;
   reminder_type: 'vaccination' | 'deworming' | 'heat_check' | 'calving_due' | 'medication' | 'custom';
   due_date: string;
   is_completed: boolean;
   completed_at?: string;
+  source_language?: SupportedLanguage;
 }
 
 export interface CommunityPost {
@@ -141,14 +178,22 @@ export interface NutritionIngredient {
     energy_tdn: string;
     fiber: string;
     minerals: string;
+    minerals_te?: string;
+    minerals_hi?: string;
   };
   book_reference: {
     book_title: string;
+    book_title_te?: string;
+    book_title_hi?: string;
     chapter_number: number;
     page_number: number;
     section: string;
+    section_te?: string;
+    section_hi?: string;
   };
   recommended_daily_quantity: string;
+  recommended_daily_quantity_te?: string;
+  recommended_daily_quantity_hi?: string;
   is_sample_data: true;
 }
 
@@ -157,8 +202,10 @@ export interface RecoveryMilestone {
   day_number: number;
   title_en: string;
   title_te: string;
+  title_hi?: string;
   description_en: string;
   description_te: string;
+  description_hi?: string;
   status: 'observed' | 'treated' | 'recovered' | 'vet_inspected';
 }
 
@@ -166,6 +213,8 @@ export interface CommunityCase {
   id: string;
   farmer_name: string;
   village_state: string;
+  village_state_te?: string;
+  village_state_hi?: string;
   title_en: string;
   title_te: string;
   title_hi: string;
@@ -174,17 +223,29 @@ export interface CommunityCase {
   description_hi: string;
   photo_url: string;
   cattle_breed: string;
+  cattle_breed_te?: string;
+  cattle_breed_hi?: string;
   condition_category: string;
+  condition_category_te?: string;
+  condition_category_hi?: string;
   recovery_updates: RecoveryMilestone[];
   community_responses: {
     author: string;
     role: 'farmer' | 'pashu_sakhi' | 'gopalamitra';
     comment: string;
+    comment_te?: string;
+    comment_hi?: string;
     time_ago: string;
+    time_ago_te?: string;
+    time_ago_hi?: string;
+    source_language?: SupportedLanguage;
   }[];
   helpful_votes: number;
   created_at: string;
-  is_sample_data: true;
+  created_at_te?: string;
+  created_at_hi?: string;
+  source_language?: SupportedLanguage;
+  is_sample_data?: boolean;
 }
 
 // Surabhi Conversation Session History
@@ -192,7 +253,10 @@ export interface ConversationHistorySession {
   id: string;
   title_en: string;
   title_te: string;
+  title_hi?: string;
   date_label: string;
+  date_label_te?: string;
+  date_label_hi?: string;
   symptoms: string[];
   resolved_book_page?: number;
   was_emergency: boolean;
@@ -212,6 +276,9 @@ export interface GuidedQuestionStep {
     label_te: string;
     label_hi: string;
     query_text: string;
+    query_text_en?: string;
+    query_text_te?: string;
+    query_text_hi?: string;
     is_emergency_trigger?: boolean;
   }[];
 }

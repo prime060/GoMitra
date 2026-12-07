@@ -21,12 +21,29 @@ export function HealthCalendar() {
         if (stored.length > 0) {
           setReminders(stored);
         } else {
-          // Pre-populate national cattle health calendar
-          const initialReminders: Reminder[] = [
+      const localizedSeeded: Record<string, { cow: string; title: string; desc: string }> = {
+        'rem-1': {
+          cow: language === 'te' ? 'గౌరి' : language === 'hi' ? 'गौरी' : 'Gauri',
+          title: t.calendar.vaccinationDue,
+          desc: t.calendar.upcoming
+        },
+        'rem-2': {
+          cow: language === 'te' ? 'కామధేను' : language === 'hi' ? 'कामधेनु' : 'Kamadhenu',
+          title: t.calendar.dewormingDue,
+          desc: t.calendar.upcoming
+        },
+        'rem-3': {
+          cow: language === 'te' ? 'గౌరి' : language === 'hi' ? 'गौरी' : 'Gauri',
+          title: t.calendar.heatCycle,
+          desc: t.calendar.upcoming
+        }
+      };
+
+      const initialReminders: Reminder[] = [
             {
               id: 'rem-1',
               user_id: 'user-demo',
-              cow_name: 'Gauri (గౌరి)',
+              cow_name: 'Gauri',
               title: 'Foot-and-Mouth Disease (FMD) Bi-annual Vaccination',
               description: 'Routine national livestock vaccination schedule.',
               reminder_type: 'vaccination',
@@ -36,7 +53,7 @@ export function HealthCalendar() {
             {
               id: 'rem-2',
               user_id: 'user-demo',
-              cow_name: 'Kamadhenu (కామధేను)',
+              cow_name: 'Kamadhenu',
               title: 'Routine Deworming Cycle',
               description: 'Quarterly internal parasite deworming treatment.',
               reminder_type: 'deworming',
@@ -46,7 +63,7 @@ export function HealthCalendar() {
             {
               id: 'rem-3',
               user_id: 'user-demo',
-              cow_name: 'Gauri (గౌరి)',
+              cow_name: 'Gauri',
               title: 'Estrus / Heat Observation Cycle (21 Days)',
               description: 'Check for signs of standing heat, clear mucous discharge.',
               reminder_type: 'heat_check',
@@ -54,6 +71,7 @@ export function HealthCalendar() {
               is_completed: false
             }
           ];
+          void localizedSeeded;
           await offlineDB.reminders.bulkAdd(initialReminders);
           setReminders(initialReminders);
         }
@@ -207,12 +225,12 @@ export function HealthCalendar() {
                   onChange={(e) => setNewType(e.target.value as any)}
                   className="w-full px-3 py-2 border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none"
                 >
-                  <option value="vaccination">Vaccination (టీకా)</option>
-                  <option value="deworming">Deworming (నట్టల నివారణ)</option>
-                  <option value="heat_check">Estrus / Heat Check (ఎద పరిశీలన)</option>
-                  <option value="calving_due">Calving Due (ఈత సమయం)</option>
-                  <option value="medication">Medication (మందులు)</option>
-                  <option value="custom">General Custom Reminder</option>
+                  <option value="vaccination">{t.calendar.types.vaccination}</option>
+                  <option value="deworming">{t.calendar.types.deworming}</option>
+                  <option value="heat_check">{t.calendar.types.heat_check}</option>
+                  <option value="calving_due">{t.calendar.types.calving_due}</option>
+                  <option value="medication">{t.calendar.types.medication}</option>
+                  <option value="custom">{t.calendar.types.custom}</option>
                 </select>
               </div>
 

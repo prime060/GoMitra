@@ -120,7 +120,7 @@ export function SurabhiChat() {
     const userMessage: ChatMessage = {
       id: String(Date.now()),
       role: 'user',
-      content: query || (language === 'te' ? 'లక్షణాల ఫోటో పరిశీలన' : 'Photo observation enquiry'),
+      content: query || t.surabhi.photoObservationEnquiry,
       photoUrl: selectedImage || undefined,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
@@ -184,13 +184,13 @@ export function SurabhiChat() {
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="font-bold text-base leading-tight">Surabhi (సురభి)</h2>
+              <h2 className="font-bold text-base leading-tight">{t.surabhi.brandName}</h2>
               <span className="bg-emerald-400 text-emerald-950 text-[10px] font-black px-1.5 py-0.5 rounded uppercase">
-                Grounded AI
+                {t.surabhi.groundedAiTag}
               </span>
             </div>
             <p className="text-xs text-emerald-100">
-              {language === 'te' ? 'గో సంజీవని గ్రంథం నుండి మాత్రమే' : 'Only from verified Go Sanjeevani'}
+              {t.surabhi.verifiedSubtitle}
             </p>
           </div>
         </div>
@@ -207,19 +207,19 @@ export function SurabhiChat() {
           {t.surabhi.quickSymptomsTitle}
         </span>
         <button
-          onClick={() => handleSendQuery(language === 'te' ? 'కడుపు ఉబ్బరం అజీర్తి' : 'mild bloat and indigestion')}
+          onClick={() => handleSendQuery(t.surabhi.quickQueries.bloat)}
           className="whitespace-nowrap px-2.5 py-1 bg-white border border-emerald-300 rounded-full text-xs font-semibold text-emerald-800 hover:bg-emerald-100 shadow-sm transition"
         >
           {t.surabhi.symptoms.bloat}
         </button>
         <button
-          onClick={() => handleSendQuery(language === 'te' ? 'గోమార్లు మరియు పేలు నివారణ' : 'tick and lice natural wash')}
+          onClick={() => handleSendQuery(t.surabhi.quickQueries.ticks)}
           className="whitespace-nowrap px-2.5 py-1 bg-white border border-emerald-300 rounded-full text-xs font-semibold text-emerald-800 hover:bg-emerald-100 shadow-sm transition"
         >
           {t.surabhi.symptoms.ticks}
         </button>
         <button
-          onClick={() => handleSendQuery(language === 'te' ? 'పాల ఉత్పత్తి పెంపుదల సహజ మిశ్రమం' : 'natural lactation milk booster')}
+          onClick={() => handleSendQuery(t.surabhi.quickQueries.milk)}
           className="whitespace-nowrap px-2.5 py-1 bg-white border border-emerald-300 rounded-full text-xs font-semibold text-emerald-800 hover:bg-emerald-100 shadow-sm transition"
         >
           {t.surabhi.symptoms.milk}
@@ -332,7 +332,7 @@ export function SurabhiChat() {
           <div className="flex items-center space-x-2 text-emerald-800 p-3 bg-white rounded-xl shadow-sm border border-emerald-100 w-fit">
             <Sparkles className="w-4 h-4 animate-spin text-emerald-600" />
             <span className="text-xs font-semibold">
-              {language === 'te' ? 'గో సంజీవని గ్రంథంలో పరిశీలిస్తున్నాము...' : 'Searching verified Go Sanjeevani pages...'}
+              {t.surabhi.searchingPages}
             </span>
           </div>
         )}

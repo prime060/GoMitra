@@ -18,7 +18,7 @@ interface EmergencyPattern {
 const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     name: "Acute Bloat / Asphyxiation Risk",
-    regex: /(కడుపు\s*ఉబ్బరం|రొప్పు|నాలుక\s*బయటకు|శ్వాస\s*తీసుకోలే|पेट\s*फूल|सांस\s*लेने\s*में\s*दिक्कत|bloat.*gasp|severe\s*bloat|tympany|unable\s*to\s*breathe|distended\s*flank)/i,
+    regex: /(తీవ్రమైన\s*కడుపు\s*ఉబ్బరం|కడుపు\s*ఉబ్బరంతో\s*బాధ|కడుపు\s*ఉబ్బరం.*(రొప్పు|శ్వాస|ఆయాసం)|రొప్పు|నాలుక\s*బయటకు|శ్వాస\s*తీసుకోలే|(अत्यधिक|तेज|बहुत|गंभीर)\s*पेट\s*फूल|पेट.*फूल.*(सांस|तड़प|दिक्कत|तकलीफ)|सांस\s*लेने\s*में\s*(दिक्कत|तकलीफ)|bloat.*gasp|severe\s*bloat|tympany|unable\s*to\s*breathe|distended\s*flank)/i,
     title: {
       en: "CRITICAL: Severe Bloat & Breathing Distress Detected",
       te: "తీవ్రమైన కడుపు ఉబ్బరం & శ్వాస ఆడకపోవడం (ప్రాణాపాయం)",

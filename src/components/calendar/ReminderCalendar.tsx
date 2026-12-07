@@ -2,12 +2,57 @@
 
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context/AppContext';
-import { Reminder } from '@/lib/types';
+import { Reminder, SupportedLanguage } from '@/lib/types';
 import { offlineDB } from '@/lib/offline/db';
 import { 
-  Calendar as CalendarIcon, CheckCircle2, Clock, Plus, 
-  Bell, X, ChevronLeft, ChevronRight, Check
+  Calendar as CalendarIcon, CheckCircle2, Plus, X
 } from 'lucide-react';
+
+const SEED_REMINDERS_LOCALIZED: Record<string, {
+  cow_name: Record<SupportedLanguage, string>;
+  title: Record<SupportedLanguage, string>;
+  description: Record<SupportedLanguage, string>;
+}> = {
+  'rem-1': {
+    cow_name: { en: 'Gauri', te: 'గౌరి', hi: 'गौरी' },
+    title: {
+      en: 'Estrus / Heat Observation Cycle (21 Days)',
+      te: 'ఎద కాలం పరిశీలన (21 రోజుల చక్రం)',
+      hi: 'मद चक्र अवलोकन (21 दिन का चक्र)'
+    },
+    description: {
+      en: 'Examine for clear discharge, standing heat, and restlessness.',
+      te: 'స్పష్టమైన స్రావం, నిలబడి ఉండటం మరియు అసౌకర్య లక్షణాలను గమనించండి.',
+      hi: 'साफ स्राव, खड़े रहने और बेचैनी के लक्षणों की जांच करें।'
+    }
+  },
+  'rem-2': {
+    cow_name: { en: 'Kamadhenu', te: 'కామధేను', hi: 'कामधेनु' },
+    title: {
+      en: 'Quarterly Deworming Rotation',
+      te: 'త్రైమాసిక నట్టల నివారణ చక్రం',
+      hi: 'त्रैमासिक कृमिनाशक चक्र'
+    },
+    description: {
+      en: 'Routine internal parasite deworming treatment schedule.',
+      te: 'సాధారణ అంతర్గత పరాన్నజీవుల నివారణ చికిత్స సమయం.',
+      hi: 'आंतरिक परजीवियों के लिए नियमित कृमिनाशक उपचार।'
+    }
+  },
+  'rem-3': {
+    cow_name: { en: 'Gauri', te: 'గౌరి', hi: 'गौरी' },
+    title: {
+      en: 'Foot-and-Mouth Disease (FMD) Bi-annual Booster',
+      te: 'గాలికుంటు వ్యాధి (FMD) అర్ధవార్షిక బూస్టర్ టీకా',
+      hi: 'खुरपका-मुंहपका (FMD) अर्धवार्षिक बूस्टर टीका'
+    },
+    description: {
+      en: 'National bi-annual vaccination camp with local dispensary.',
+      te: 'స్థానిక పశు వైద్యశాలలో జాతీయ టీకా కార్యక్రమం.',
+      hi: 'स्थानीय पशु चिकित्सालय में राष्ट्रीय अर्धवार्षिक टीकाकरण शिविर।'
+    }
+  }
+};
 
 export function ReminderCalendar() {
   const { language, t } = useApp();
@@ -18,29 +63,29 @@ export function ReminderCalendar() {
 
   // New Reminder form state
   const [newTitle, setNewTitle] = useState('');
-  const [newCowName, setNewCowName] = useState('Gauri (గౌరి)');
+  const [newCowName, setNewCowName] = useState('');
   const [newDate, setNewDate] = useState('2026-11-25');
   const [newType, setNewType] = useState<Reminder['reminder_type']>('vaccination');
   const [newDesc, setNewDesc] = useState('');
 
   // Sample calendar days (November 2026)
-  const calendarDays = [
-    { day: 16, date: '2026-11-16', label: 'Mon' },
-    { day: 17, date: '2026-11-17', label: 'Tue' },
-    { day: 18, date: '2026-11-18', label: 'Wed' },
-    { day: 19, date: '2026-11-19', label: 'Thu' },
-    { day: 20, date: '2026-11-20', label: 'Fri', hasEvent: true },
-    { day: 21, date: '2026-11-21', label: 'Sat' },
-    { day: 22, date: '2026-11-22', label: 'Sun' },
-    { day: 23, date: '2026-11-23', label: 'Mon' },
-    { day: 24, date: '2026-11-24', label: 'Tue' },
-    { day: 25, date: '2026-11-25', label: 'Wed', hasEvent: true },
-    { day: 26, date: '2026-11-26', label: 'Thu' },
-    { day: 27, date: '2026-11-27', label: 'Fri' },
-    { day: 28, date: '2026-11-28', label: 'Sat', hasEvent: true },
-    { day: 29, date: '2026-11-29', label: 'Sun' },
-    { day: 30, date: '2026-11-30', label: 'Mon' },
-    { day: 1, date: '2026-12-01', label: 'Tue', hasEvent: true },
+  const calendarDays: { day: number; date: string; labelKey: keyof typeof t.calendar.weekDays; hasEvent?: boolean }[] = [
+    { day: 16, date: '2026-11-16', labelKey: 'Mon' },
+    { day: 17, date: '2026-11-17', labelKey: 'Tue' },
+    { day: 18, date: '2026-11-18', labelKey: 'Wed' },
+    { day: 19, date: '2026-11-19', labelKey: 'Thu' },
+    { day: 20, date: '2026-11-20', labelKey: 'Fri', hasEvent: true },
+    { day: 21, date: '2026-11-21', labelKey: 'Sat' },
+    { day: 22, date: '2026-11-22', labelKey: 'Sun' },
+    { day: 23, date: '2026-11-23', labelKey: 'Mon' },
+    { day: 24, date: '2026-11-24', labelKey: 'Tue' },
+    { day: 25, date: '2026-11-25', labelKey: 'Wed', hasEvent: true },
+    { day: 26, date: '2026-11-26', labelKey: 'Thu' },
+    { day: 27, date: '2026-11-27', labelKey: 'Fri' },
+    { day: 28, date: '2026-11-28', labelKey: 'Sat', hasEvent: true },
+    { day: 29, date: '2026-11-29', labelKey: 'Sun' },
+    { day: 30, date: '2026-11-30', labelKey: 'Mon' },
+    { day: 1, date: '2026-12-01', labelKey: 'Tue', hasEvent: true },
   ];
 
   useEffect(() => {
@@ -55,9 +100,9 @@ export function ReminderCalendar() {
             {
               id: 'rem-1',
               user_id: 'user-demo',
-              cow_name: 'Gauri (గౌరి)',
-              title: 'Estrus / Heat Observation Cycle (21 Days)',
-              description: 'Examine for clear discharge, standing heat, and restlessness.',
+              cow_name: 'Gauri',
+              title: SEED_REMINDERS_LOCALIZED['rem-1'].title.en,
+              description: SEED_REMINDERS_LOCALIZED['rem-1'].description.en,
               reminder_type: 'heat_check',
               due_date: '2026-11-20',
               is_completed: false
@@ -65,9 +110,9 @@ export function ReminderCalendar() {
             {
               id: 'rem-2',
               user_id: 'user-demo',
-              cow_name: 'Kamadhenu (కామధేను)',
-              title: 'Quarterly Deworming Rotation',
-              description: 'Routine internal parasite deworming treatment schedule.',
+              cow_name: 'Kamadhenu',
+              title: SEED_REMINDERS_LOCALIZED['rem-2'].title.en,
+              description: SEED_REMINDERS_LOCALIZED['rem-2'].description.en,
               reminder_type: 'deworming',
               due_date: '2026-11-28',
               is_completed: false
@@ -75,9 +120,9 @@ export function ReminderCalendar() {
             {
               id: 'rem-3',
               user_id: 'user-demo',
-              cow_name: 'Gauri (గౌరి)',
-              title: 'Foot-and-Mouth Disease (FMD) Bi-annual Booster',
-              description: 'National bi-annual vaccination camp with local dispensary.',
+              cow_name: 'Gauri',
+              title: SEED_REMINDERS_LOCALIZED['rem-3'].title.en,
+              description: SEED_REMINDERS_LOCALIZED['rem-3'].description.en,
               reminder_type: 'vaccination',
               due_date: '2026-12-01',
               is_completed: false
@@ -93,6 +138,38 @@ export function ReminderCalendar() {
     loadReminders();
   }, []);
 
+  const getReminderDisplay = (rem: Reminder) => {
+    const seeded = SEED_REMINDERS_LOCALIZED[rem.id];
+    if (seeded) {
+      return {
+        cowName: seeded.cow_name[language],
+        title: seeded.title[language],
+        description: seeded.description[language]
+      };
+    }
+
+    return {
+      cowName:
+        language === 'te'
+          ? rem.cow_name_te || rem.cow_name
+          : language === 'hi'
+          ? rem.cow_name_hi || rem.cow_name
+          : rem.cow_name_en || rem.cow_name,
+      title:
+        language === 'te'
+          ? rem.title_te || rem.title
+          : language === 'hi'
+          ? rem.title_hi || rem.title
+          : rem.title_en || rem.title,
+      description:
+        language === 'te'
+          ? rem.description_te || rem.description
+          : language === 'hi'
+          ? rem.description_hi || rem.description
+          : rem.description_en || rem.description
+    };
+  };
+
   const handleToggleComplete = async (id: string, current: boolean) => {
     await offlineDB.reminders.update(id, { is_completed: !current });
     setReminders(prev =>
@@ -107,18 +184,20 @@ export function ReminderCalendar() {
     const newRem: Reminder = {
       id: `rem-${Date.now()}`,
       user_id: 'user-demo',
-      cow_name: newCowName,
+      cow_name: newCowName.trim() || (language === 'te' ? 'గౌరి' : language === 'hi' ? 'गौरी' : 'Gauri'),
       title: newTitle.trim(),
       description: newDesc.trim(),
       reminder_type: newType,
       due_date: newDate,
-      is_completed: false
+      is_completed: false,
+      source_language: language
     };
 
     await offlineDB.reminders.add(newRem);
     setReminders([newRem, ...reminders]);
     setShowAddModal(false);
     setNewTitle('');
+    setNewCowName('');
     setNewDesc('');
   };
 
@@ -157,10 +236,10 @@ export function ReminderCalendar() {
       <div className="bg-[#FFFAED] rounded-3xl p-4 border border-[#E9D4AE] shadow-card space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-extrabold text-sm text-[#382820]">
-            November - December 2026
+            {t.calendar.monthHeader}
           </span>
           <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
-            Active Care Schedule
+            {t.calendar.activeCareBadge}
           </span>
         </div>
 
@@ -178,7 +257,7 @@ export function ReminderCalendar() {
                     : 'bg-[#FFFDF7] text-[#79513A] border-[#E9D4AE] hover:bg-[#81ae46]/15 hover:border-[#81ae46]'
                 }`}
               >
-                <div className="text-[9px] uppercase font-bold opacity-80">{item.label}</div>
+                <div className="text-[9px] uppercase font-bold opacity-80">{t.calendar.weekDays[item.labelKey]}</div>
                 <div className="text-sm font-black my-0.5">{item.day}</div>
                 <div className="flex justify-center">
                   {item.hasEvent && (
@@ -223,6 +302,9 @@ export function ReminderCalendar() {
       <div className="space-y-3">
         {filteredReminders.map(rem => {
           const isDone = rem.is_completed;
+          const display = getReminderDisplay(rem);
+          const typeLabel = t.calendar.types[rem.reminder_type] || rem.reminder_type;
+
           return (
             <div
               key={rem.id}
@@ -233,7 +315,7 @@ export function ReminderCalendar() {
               }`}
             >
               <div className="space-y-1.5 pr-3">
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                   <span
                     className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-md ${
                       rem.reminder_type === 'vaccination'
@@ -245,26 +327,31 @@ export function ReminderCalendar() {
                         : 'bg-[#F5E1BA] text-[#79513A] border border-[#E9D4AE]'
                     }`}
                   >
-                    {rem.reminder_type.replace('_', ' ')}
+                    {typeLabel}
                   </span>
-                  {rem.cow_name && (
+                  {display.cowName && (
                     <span className="text-xs font-bold text-[#382820]">
-                      {rem.cow_name}
+                      {display.cowName}
+                    </span>
+                  )}
+                  {rem.source_language && rem.source_language !== language && (
+                    <span className="text-[9px] font-bold text-[#79513A] bg-[#F5E1BA] border border-[#E9D4AE] px-1.5 py-0.5 rounded-md">
+                      {t.originalLanguageTag}: {t.languageNames[rem.source_language]}
                     </span>
                   )}
                 </div>
 
                 <h3 className={`font-black text-sm leading-snug ${isDone ? 'line-through text-[#9E8268]' : 'text-[#382820]'}`}>
-                  {rem.title}
+                  {display.title}
                 </h3>
 
-                {rem.description && (
-                  <p className="text-xs text-[#79513A] leading-relaxed font-medium">{rem.description}</p>
+                {display.description && (
+                  <p className="text-xs text-[#79513A] leading-relaxed font-medium">{display.description}</p>
                 )}
 
                 <div className="flex items-center space-x-1.5 text-xs text-[#B85A2B] font-bold pt-1">
                   <CalendarIcon className="w-3.5 h-3.5 text-[#B85A2B]" />
-                  <span>Scheduled: {rem.due_date}</span>
+                  <span>{t.calendar.scheduledPrefix} {rem.due_date}</span>
                 </div>
               </div>
 
@@ -275,7 +362,7 @@ export function ReminderCalendar() {
                     ? 'text-[#2E7D32] bg-[#E2F0E6]'
                     : 'text-[#9E8268] hover:text-[#3B5E1A] hover:bg-[#81ae46]/20'
                 }`}
-                title="Toggle Completion"
+                title={t.calendar.toggleCompletionTooltip}
               >
                 <CheckCircle2 className="w-6 h-6" />
               </button>
@@ -297,47 +384,47 @@ export function ReminderCalendar() {
 
             <form onSubmit={handleAddReminder} className="space-y-3">
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Cattle</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.cattleLabel}</label>
                 <input
                   type="text"
                   required
                   value={newCowName}
                   onChange={(e) => setNewCowName(e.target.value)}
-                  placeholder="e.g. Gauri / గౌరి"
+                  placeholder={t.calendar.modal.cattlePlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Reminder Title *</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.titleLabel}</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="e.g. FMD vaccination booster dose"
+                  placeholder={t.calendar.modal.titlePlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Care Category</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.categoryLabel}</label>
                 <select
                   value={newType}
                   onChange={(e) => setNewType(e.target.value as any)}
                   className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 >
-                  <option value="vaccination">Vaccination (టీకా)</option>
-                  <option value="deworming">Deworming (నట్టల నివారణ)</option>
-                  <option value="heat_check">Estrus / Heat Check (ఎద పరిశీలన)</option>
-                  <option value="calving_due">Calving Due Date (ఈత సమయం)</option>
-                  <option value="medication">Medication / Tonic</option>
-                  <option value="custom">General Reminder</option>
+                  <option value="vaccination">{t.calendar.types.vaccination}</option>
+                  <option value="deworming">{t.calendar.types.deworming}</option>
+                  <option value="heat_check">{t.calendar.types.heat_check}</option>
+                  <option value="calving_due">{t.calendar.types.calving_due}</option>
+                  <option value="medication">{t.calendar.types.medication}</option>
+                  <option value="custom">{t.calendar.types.custom}</option>
                 </select>
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Scheduled Date *</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.dateLabel}</label>
                 <input
                   type="date"
                   required

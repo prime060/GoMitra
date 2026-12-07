@@ -11,6 +11,9 @@ import {
 export default function HomePage() {
   const { language, t, searchQuery, setSearchQuery } = useApp();
 
+  const cow1Name = language === 'te' ? 'గౌరి' : language === 'hi' ? 'गौरी' : 'Gauri';
+  const cow2Name = language === 'te' ? 'కామధేను' : language === 'hi' ? 'कामधेनु' : 'Kamadhenu';
+
   return (
     <div className="p-4 space-y-4 pb-28 max-w-2xl mx-auto">
       {/* 1. Welcome Header & Platform Identity */}
@@ -18,21 +21,15 @@ export default function HomePage() {
         <div className="space-y-2 relative z-10">
           <div className="inline-flex items-center space-x-2 bg-[#81ae46]/20 px-3 py-1 rounded-full text-xs font-bold text-[#3B5E1A] border border-[#81ae46]/30">
             <span className="w-2 h-2 rounded-full bg-[#81ae46] animate-pulse" />
-            <span>{language === 'te' ? 'గో సంజీవని గ్రంథ ఆధారిత సంరక్షణ' : 'Go Sanjeevani Knowledge System'}</span>
+            <span>{t.home.knowledgeBadge}</span>
           </div>
 
           <h2 className="text-2xl font-black text-[#382820] tracking-tight leading-snug">
-            {language === 'te' 
-              ? 'నమస్తే, గోసేవక్' 
-              : language === 'hi' 
-              ? 'नमस्ते, गोसेवक' 
-              : 'Namaste, Gausevak'}
+            {t.home.greeting}
           </h2>
 
           <p className="text-xs text-[#79513A] leading-relaxed max-w-lg font-medium">
-            {language === 'te'
-              ? "'గో సంజీవని' గ్రంథం ఆధారంగా ధృవీకరించబడిన మూలికా సంరక్షణ, వ్యక్తిగత పశువుల రికార్డులు మరియు సురభి AI సలహాలు."
-              : "Verified traditional ethnoveterinary wisdom from Go Sanjeevani, digital cattle records, and Surabhi health assistance."}
+            {t.home.heroDescription}
           </p>
         </div>
 
@@ -48,20 +45,18 @@ export default function HomePage() {
           <div className="space-y-1">
             <div className="inline-flex items-center space-x-1.5 bg-[#81ae46]/30 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-[#EAF3DF] border border-[#81ae46]/40">
               <Sparkles className="w-3.5 h-3.5 text-[#81ae46]" />
-              <span>Grounded AI Assistant</span>
+              <span>{t.home.groundedAiBadge}</span>
             </div>
             <h3 className="text-xl font-extrabold tracking-tight text-white">
-              {language === 'te' ? 'ఆవుల ఆరోగ్య సహాయకుడు' : 'Cattle Health Assistant'}
+              {t.home.assistantTitle}
             </h3>
             <p className="text-xs text-[#F5E1BA]/90 leading-relaxed max-w-md font-medium">
-              {language === 'te'
-                ? "లక్షణాలను మాట్లాడండి లేదా రాయండి. 'గో సంజీవని' గ్రంథం నుండి మాత్రమే సమాధానం లభిస్తుంది."
-                : "Ask health questions using voice or text. Grounded strictly in Go Sanjeevani with emergency safety checks."}
+              {t.home.assistantDesc}
             </p>
           </div>
           {/* Logo - Full size, perfectly fit, uncropped, no yellow border */}
           <div className="w-12 h-12 flex items-center justify-center p-0 flex-shrink-0">
-            <img src="/images/logo.png" alt="Surabhi Logo" className="w-full h-full object-contain" />
+            <img src="/images/logo.png" alt={t.surabhi.brandName} className="w-full h-full object-contain" />
           </div>
         </div>
 
@@ -72,7 +67,7 @@ export default function HomePage() {
             className="flex-1 inline-flex items-center justify-center space-x-2.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-5 py-3 rounded-2xl font-black text-sm shadow-tactile transition active:scale-98"
           >
             <Mic className="w-4 h-4 text-[#382820]" />
-            <span className="text-base tracking-wide">Surabhi</span>
+            <span className="text-base tracking-wide">{t.home.surabhiButtonName}</span>
             <Sparkles className="w-4 h-4 text-[#614337]" />
           </Link>
 
@@ -91,7 +86,7 @@ export default function HomePage() {
         <Link
           href="/cows"
           className="p-1.5 rounded-xl bg-[#81ae46]/20 text-[#3B5E1A] hover:bg-[#81ae46] hover:text-white transition flex items-center justify-center flex-shrink-0 shadow-xs"
-          title="Gausevak Profile"
+          title={t.header.profileTooltip}
         >
           <User className="w-4 h-4" />
         </Link>
@@ -108,11 +103,11 @@ export default function HomePage() {
             href="/library"
             className="px-3 py-1.5 bg-[#B85A2B] text-white rounded-xl text-xs font-bold hover:bg-[#9E4920] transition"
           >
-            Search
+            {t.home.searchButton}
           </Link>
         ) : (
           <span className="text-[10px] text-[#3B5E1A] px-2 py-0.5 rounded-full bg-[#81ae46]/20 font-bold border border-[#81ae46]/30">
-            Tri-Lingual
+            {t.home.triLingualBadge}
           </span>
         )}
       </div>
@@ -127,7 +122,7 @@ export default function HomePage() {
                 {t.cows.title}
               </h3>
               <p className="text-[11px] text-[#79513A] font-medium">
-                {language === 'te' ? 'వ్యక్తిగత ఆరోగ్య పత్రాలు & టీకాలు' : 'Individual health files & vaccination status'}
+                {t.home.herdSummarySubtitle}
               </p>
             </div>
           </div>
@@ -150,10 +145,12 @@ export default function HomePage() {
               <HeartPulse className="w-5 h-5 text-[#3B5E1A]" />
             </div>
             <div className="overflow-hidden">
-              <h4 className="font-bold text-xs text-[#382820] truncate">Gauri (గౌరి)</h4>
-              <p className="text-[10px] text-[#79513A] truncate font-medium">Ongole • Early Lactation</p>
+              <h4 className="font-bold text-xs text-[#382820] truncate">{cow1Name}</h4>
+              <p className="text-[10px] text-[#79513A] truncate font-medium">
+                {t.cows.breeds.ongole} • {t.cows.lactationLabels.early}
+              </p>
               <span className="text-[9px] text-[#2E7D32] bg-[#E2F0E6] border border-[#2E7D32]/20 px-1.5 py-0.2 rounded font-bold inline-block mt-0.5">
-                Up to date
+                {t.home.cowStatusUpToDate}
               </span>
             </div>
           </Link>
@@ -166,10 +163,12 @@ export default function HomePage() {
               <HeartPulse className="w-5 h-5 text-[#D76A2E]" />
             </div>
             <div className="overflow-hidden">
-              <h4 className="font-bold text-xs text-[#382820] truncate">Kamadhenu (కామధేను)</h4>
-              <p className="text-[10px] text-[#79513A] truncate font-medium">Gir • Mid Lactation</p>
+              <h4 className="font-bold text-xs text-[#382820] truncate">{cow2Name}</h4>
+              <p className="text-[10px] text-[#79513A] truncate font-medium">
+                {t.cows.breeds.gir} • {t.cows.lactationLabels.mid}
+              </p>
               <span className="text-[9px] text-[#D76A2E] bg-[#D76A2E]/15 border border-[#D76A2E]/30 px-1.5 py-0.2 rounded font-bold inline-block mt-0.5">
-                Deworming Due
+                {t.home.cowStatusDewormingDue}
               </span>
             </div>
           </Link>
@@ -178,7 +177,7 @@ export default function HomePage() {
 
       {/* 5. Core Feature Modules Grid */}
       <div className="grid grid-cols-2 gap-3">
-        {/* Book Knowledge (Go Sanjeevani) */}
+        {/* Book Knowledge Base */}
         <Link
           href="/library"
           className="p-4 rounded-3xl bg-[#FFFAED] border border-[#E9D4AE] hover:border-[#D76A2E] shadow-card transition hover:shadow-elevated space-y-2 group"
@@ -192,11 +191,11 @@ export default function HomePage() {
                 {t.nav.library}
               </h3>
               <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-[#81ae46]/20 text-[#3B5E1A] border border-[#81ae46]/30">
-                Verified
+                {t.home.verifiedShort}
               </span>
             </div>
             <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
-              {language === 'te' ? 'గ్రంథ పేజీలు & మూలికా నిధి' : 'Verified Go Sanjeevani chapters'}
+              {t.home.libraryCardDesc}
             </p>
           </div>
         </Link>
@@ -214,7 +213,7 @@ export default function HomePage() {
               {t.nav.nutrition}
             </h3>
             <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
-              {language === 'te' ? 'మేత చార్ట్ & పాల పెంపుదల' : 'Fodder cards & nutrient profiles'}
+              {t.home.nutritionCardDesc}
             </p>
           </div>
         </Link>
@@ -232,7 +231,7 @@ export default function HomePage() {
               {t.nav.community}
             </h3>
             <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
-              {language === 'te' ? 'రైతుల కేస్ స్టడీలు & కోలుకున్న వివరాలు' : 'Case studies & recovery timelines'}
+              {t.home.communityCardDesc}
             </p>
           </div>
         </Link>
@@ -250,7 +249,7 @@ export default function HomePage() {
               {t.nav.calendar}
             </h3>
             <p className="text-[11px] text-[#79513A] line-clamp-2 mt-0.5 font-medium">
-              {language === 'te' ? 'టీకాలు, నట్టల నివారణ & ఎద తేదీలు' : 'Schedules & vaccination alerts'}
+              {t.home.calendarCardDesc}
             </p>
           </div>
         </Link>
@@ -267,7 +266,7 @@ export default function HomePage() {
               {t.emergencyHotline}
             </h4>
             <p className="text-[11px] text-[#922B21] font-medium">
-              {language === 'te' ? 'తీవ్రమైన అత్యవసర సంక్షోభంలో వెంటనే సంప్రదించండి' : 'Free 24/7 National Veterinary Ambulance'}
+              {t.home.emergencySubtext}
             </p>
           </div>
         </div>
@@ -275,13 +274,13 @@ export default function HomePage() {
           href="tel:1962"
           className="bg-[#C0392B] hover:bg-[#A93226] text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm transition active:scale-95"
         >
-          DIAL 1962
+          {t.home.dial1962}
         </a>
       </div>
 
       {/* 7. Platform Safety & Educational Integrity Disclaimer */}
       <div className="bg-[#F5E1BA]/60 rounded-2xl p-3 border border-[#E9D4AE] text-center text-[11px] text-[#79513A] leading-relaxed font-medium">
-        🛡️ <strong className="text-[#382820]">GoMitra Care Standard:</strong> {t.disclaimer}
+        🛡️ <strong className="text-[#382820]">{t.home.careStandardPrefix}</strong> {t.disclaimer}
       </div>
     </div>
   );

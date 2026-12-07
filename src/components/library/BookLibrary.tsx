@@ -2,87 +2,46 @@
 
 import React, { useState } from 'react';
 import { useApp } from '@/lib/context/AppContext';
-import { SEED_CHAPTERS, SEED_CHUNKS } from '@/lib/data/seed-book';
+import {
+  SEED_CHAPTERS,
+  SEED_CHUNKS,
+  getLocalizedBookChapter,
+  getLocalizedBookChunk
+} from '@/lib/data/seed-book';
 import { 
   BookOpen, Volume2, VolumeX, ShieldCheck, AlertCircle, 
-  HeartPulse, Leaf, Sparkles, Droplets, Cross, Filter, ChevronDown 
+  HeartPulse, Leaf, Sparkles, Droplets, Filter, ChevronDown 
 } from 'lucide-react';
 import { BookChunk } from '@/lib/types';
 
 type TreatmentCategory = 'all' | 'gow-health' | 'natural-remedies' | 'ayurveda' | 'homeopathy' | 'allopathy';
-
-interface CategoryOption {
-  id: TreatmentCategory;
-  label_te: string;
-  label_hi: string;
-  label_en: string;
-  icon: React.ComponentType<{ className?: string }>;
-  tag: string;
-}
-
-const CATEGORY_OPTIONS: CategoryOption[] = [
-  {
-    id: 'all',
-    label_te: 'అన్ని విభాగాలు',
-    label_hi: 'सभी श्रेणियां',
-    label_en: 'All Disciplines',
-    icon: BookOpen,
-    tag: 'Overview'
-  },
-  {
-    id: 'gow-health',
-    label_te: 'గో ఆరోగ్యం',
-    label_hi: 'गौ स्वास्थ्य',
-    label_en: 'Gow Health',
-    icon: HeartPulse,
-    tag: 'Wellness'
-  },
-  {
-    id: 'natural-remedies',
-    label_te: 'సహజ నివారణలు',
-    label_hi: 'प्राकृतिक उपचार',
-    label_en: 'Natural Remedies',
-    icon: Leaf,
-    tag: 'Desi Herbals'
-  },
-  {
-    id: 'ayurveda',
-    label_te: 'ఆయుర్వేదం',
-    label_hi: 'आयुर्वेद',
-    label_en: 'Ayurveda',
-    icon: Sparkles,
-    tag: 'Shastra'
-  },
-  {
-    id: 'homeopathy',
-    label_te: 'హోమియోపతి',
-    label_hi: 'होम्योपैथी',
-    label_en: 'Homeopathy',
-    icon: Droplets,
-    tag: 'Gentle Care'
-  },
-  {
-    id: 'allopathy',
-    label_te: 'అల్లోపతి & ప్రథమ చికిత్స',
-    label_hi: 'एलोपैथी / प्राथमिक उपचार',
-    label_en: 'Allopathy & First Aid',
-    icon: ShieldCheck,
-    tag: 'Clinical Guide'
-  }
-];
 
 export function BookLibrary() {
   const { language, t, activeAudioId, playSpeech } = useApp();
   const [selectedChapterId, setSelectedChapterId] = useState<string>(SEED_CHAPTERS[0].id);
   const [selectedCategory, setSelectedCategory] = useState<TreatmentCategory>('all');
 
+  const categoryOptions: {
+    id: TreatmentCategory;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: 'all', label: t.library.disciplines.all, icon: BookOpen },
+    { id: 'gow-health', label: t.library.disciplines.gowHealth, icon: HeartPulse },
+    { id: 'natural-remedies', label: t.library.disciplines.naturalRemedies, icon: Leaf },
+    { id: 'ayurveda', label: t.library.disciplines.ayurveda, icon: Sparkles },
+    { id: 'homeopathy', label: t.library.disciplines.homeopathy, icon: Droplets },
+    { id: 'allopathy', label: t.library.disciplines.allopathy, icon: ShieldCheck }
+  ];
+
   const selectedChapter = SEED_CHAPTERS.find(c => c.id === selectedChapterId) || SEED_CHAPTERS[0];
+  const localizedChapter = getLocalizedBookChapter(selectedChapter, language);
 
   // Filter chunks by selected chapter and optional category discipline
   const chapterChunks = SEED_CHUNKS.filter(chunk => {
     const matchesChapter = chunk.chapter_id === selectedChapterId;
     if (selectedCategory === 'all') return matchesChapter;
-    if (selectedCategory === 'gow-health') return true; // Gow health encompasses overall codified well-being
+    if (selectedCategory === 'gow-health') return true;
     if (selectedCategory === 'natural-remedies') {
       return chunk.ingredients.length > 0;
     }
@@ -100,14 +59,12 @@ export function BookLibrary() {
 
   // Audio Readout for rural farmers
   const speakRemedy = (chunk: BookChunk) => {
-    const contentToRead = language === 'te' 
-      ? `${chunk.section_title}. ${chunk.content_te}. కావలసిన పదార్థాలు: ${chunk.ingredients.join(', ')}`
-      : language === 'hi'
-      ? `${chunk.section_title}. ${chunk.content_hi}. सामग्री: ${chunk.ingredients.join(', ')}`
-      : `${chunk.section_title}. ${chunk.content_en}. Ingredients: ${chunk.ingredients.join(', ')}`;
-
+    const localized = getLocalizedBookChunk(chunk, language);
+    const contentToRead = `${localized.sectionTitle}. ${localized.content}. ${t.library.ingredients}: ${localized.ingredients.join(', ')}`;
     playSpeech(chunk.id, contentToRead);
   };
+
+  const activeCategoryLabel = categoryOptions.find(c => c.id === selectedCategory)?.label || t.library.disciplines.all;
 
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-4 pb-28">
@@ -118,7 +75,7 @@ export function BookLibrary() {
           <span>{t.library.title}</span>
         </div>
         <h2 className="text-xl font-black text-[#382820] leading-tight">
-          {language === 'te' ? 'గో సంజీవని గ్రంథ సంగ్రహం' : 'Go Sanjeevani Traditional Codex'}
+          {t.library.codexTitle}
         </h2>
         <p className="text-xs text-[#79513A] mt-1 leading-relaxed font-medium">
           {t.library.subtitle}
@@ -131,11 +88,11 @@ export function BookLibrary() {
           <div className="flex items-center space-x-2">
             <Filter className="w-4 h-4 text-[#B85A2B]" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#382820]">
-              {language === 'te' ? 'చికిత్సా విభాగాలు' : language === 'hi' ? 'चिकित्सा प्रणाली' : 'Treatment Disciplines'}
+              {t.library.treatmentDisciplines}
             </h3>
           </div>
           <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 border border-[#81ae46]/30 px-2 py-0.5 rounded-full">
-            {CATEGORY_OPTIONS.find(c => c.id === selectedCategory)?.label_en}
+            {activeCategoryLabel}
           </span>
         </div>
 
@@ -144,12 +101,12 @@ export function BookLibrary() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value as TreatmentCategory)}
-            aria-label="Select Treatment Discipline"
+            aria-label={t.library.selectDisciplineAria}
             className="w-full appearance-none bg-[#FFFDF7] text-[#382820] text-xs font-bold py-2.5 pl-3.5 pr-9 rounded-2xl border border-[#E9D4AE] focus:outline-none focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] shadow-sm cursor-pointer"
           >
-            {CATEGORY_OPTIONS.map((cat) => (
+            {categoryOptions.map((cat) => (
               <option key={cat.id} value={cat.id}>
-                {language === 'te' ? `${cat.label_te} (${cat.label_en})` : language === 'hi' ? `${cat.label_hi} (${cat.label_en})` : cat.label_en}
+                {cat.label}
               </option>
             ))}
           </select>
@@ -158,10 +115,9 @@ export function BookLibrary() {
 
         {/* Visual Discipline Cards - Gow Health, Natural Remedies, Ayurveda, Homeopathy, Allopathy */}
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1">
-          {CATEGORY_OPTIONS.map((cat) => {
+          {categoryOptions.map((cat) => {
             const isSelected = selectedCategory === cat.id;
             const IconComp = cat.icon;
-            const label = language === 'te' ? cat.label_te : language === 'hi' ? cat.label_hi : cat.label_en;
 
             return (
               <button
@@ -180,7 +136,7 @@ export function BookLibrary() {
                 }`}>
                   <IconComp className="w-4 h-4" />
                 </div>
-                <span className="text-[10px] font-bold leading-tight line-clamp-1">{label}</span>
+                <span className="text-[10px] font-bold leading-tight line-clamp-1">{cat.label}</span>
               </button>
             );
           })}
@@ -191,7 +147,7 @@ export function BookLibrary() {
       <div className="flex space-x-2 overflow-x-auto pb-1 no-scrollbar">
         {SEED_CHAPTERS.map(ch => {
           const isSelected = ch.id === selectedChapterId;
-          const title = language === 'te' ? ch.title_te : language === 'hi' ? ch.title_hi : ch.title_en;
+          const localizedCh = getLocalizedBookChapter(ch, language);
           return (
             <button
               key={ch.id}
@@ -205,7 +161,7 @@ export function BookLibrary() {
               <div className="text-[9px] opacity-80 uppercase tracking-wider text-[#79513A]">
                 {t.library.chapter} {ch.chapter_number}
               </div>
-              <div className="max-w-[160px] truncate mt-0.5">{title}</div>
+              <div className="max-w-[160px] truncate mt-0.5">{localizedCh.title}</div>
             </button>
           );
         })}
@@ -215,7 +171,7 @@ export function BookLibrary() {
       <div className="bg-[#81ae46]/20 border border-[#81ae46]/30 rounded-2xl p-3.5 flex items-center justify-between text-xs">
         <div>
           <span className="font-extrabold text-[#382820] block">
-            {language === 'te' ? selectedChapter.title_te : selectedChapter.title_en}
+            {localizedChapter.title}
           </span>
           <p className="text-[11px] text-[#3B5E1A] font-medium">
             {t.library.page} {selectedChapter.page_start} - {selectedChapter.page_end}
@@ -232,23 +188,19 @@ export function BookLibrary() {
         {chapterChunks.length === 0 ? (
           <div className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-6 text-center space-y-2">
             <p className="text-xs text-[#79513A] font-medium">
-              {language === 'te' ? 'ఈ విభాగంలో చికిత్సలు చూడటానికి అన్ని అధ్యాయాలను లేదా వేరొక విభాగాన్ని ఎంచుకోండి.' : 'No entries found for this specific discipline in the active chapter. Select another discipline or chapter above.'}
+              {t.library.noEntriesInDiscipline}
             </p>
             <button
               onClick={() => setSelectedCategory('all')}
               className="text-xs font-bold text-[#B85A2B] underline"
             >
-              View All Entries
+              {t.library.viewAllEntries}
             </button>
           </div>
         ) : (
           chapterChunks.map(chunk => {
             const isPlaying = activeAudioId === chunk.id;
-            const textContent = language === 'te' 
-              ? chunk.content_te 
-              : language === 'hi' 
-              ? chunk.content_hi 
-              : chunk.content_en;
+            const localized = getLocalizedBookChunk(chunk, language);
 
             return (
               <div
@@ -262,7 +214,7 @@ export function BookLibrary() {
                       📖 {t.library.page} {chunk.page_number}
                     </span>
                     <h3 className="font-black text-sm text-[#382820] leading-snug">
-                      {chunk.section_title}
+                      {localized.sectionTitle}
                     </h3>
                   </div>
 
@@ -282,7 +234,7 @@ export function BookLibrary() {
 
                 {/* Primary Passage Text */}
                 <p className="text-xs text-[#382820] leading-relaxed bg-[#FFFDF7] p-3.5 rounded-2xl border border-[#E9D4AE]">
-                  {textContent}
+                  {localized.content}
                 </p>
 
                 {/* Ingredients List */}
@@ -292,7 +244,7 @@ export function BookLibrary() {
                     {t.library.ingredients}
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
-                    {chunk.ingredients.map((ing, idx) => (
+                    {localized.ingredients.map((ing, idx) => (
                       <span
                         key={idx}
                         className="text-xs bg-[#F5E1BA] text-[#382820] border border-[#E9D4AE] px-2.5 py-1 rounded-xl font-medium"
@@ -310,7 +262,7 @@ export function BookLibrary() {
                     {t.library.steps}
                   </h4>
                   <ol className="list-decimal list-inside text-xs text-[#5C3A27] space-y-1 bg-[#FFFDF7] p-3 rounded-2xl border border-[#E9D4AE]">
-                    {chunk.preparation_steps.map((st, idx) => (
+                    {localized.preparationSteps.map((st, idx) => (
                       <li key={idx} className="leading-relaxed">
                         {st}
                       </li>
@@ -321,16 +273,16 @@ export function BookLibrary() {
                 {/* Dosage */}
                 <div className="text-xs text-[#382820] bg-[#81ae46]/15 p-3 rounded-2xl border border-[#81ae46]/30">
                   <strong className="text-[#3B5E1A] block mb-0.5">{t.library.dosage}:</strong>
-                  {chunk.dosage_and_administration}
+                  {localized.dosage}
                 </div>
 
                 {/* Contraindications & Red-Flags */}
-                {chunk.contraindications && (
+                {localized.contraindications && (
                   <div className="text-xs bg-[#FDEDEC] text-[#78281F] p-3 rounded-2xl border border-[#F5B7B1] flex items-start space-x-2">
                     <AlertCircle className="w-4 h-4 text-[#C0392B] flex-shrink-0 mt-0.5" />
                     <div>
                       <strong className="block font-bold">{t.library.contraindications}:</strong>
-                      <span>{chunk.contraindications}</span>
+                      <span>{localized.contraindications}</span>
                     </div>
                   </div>
                 )}

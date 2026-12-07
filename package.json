@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "test:safety": "npx tsx scripts/test-safety.ts",
+    "test:i18n": "npx tsx scripts/test-i18n.ts",
     "test": "npm run test:safety"
   },
   "dependencies": {

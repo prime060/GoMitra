@@ -3,11 +3,13 @@
 import React, { useState } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { SAMPLE_COMMUNITY_CASES } from '@/lib/data/sample-cases';
-import { CommunityCase, RecoveryMilestone } from '@/lib/types';
+import { CommunityCase } from '@/lib/types';
 import { 
-  Users, ThumbsUp, MessageSquare, AlertTriangle, Plus, X, 
-  CheckCircle2, Clock, ShieldCheck, ChevronDown, ChevronUp, Camera
+  Users, ThumbsUp, AlertTriangle, Plus, X, 
+  Clock, ChevronDown, ChevronUp
 } from 'lucide-react';
+
+type BreedKey = 'ongole' | 'gir' | 'sahiwal' | 'murrah' | 'desi';
 
 export function CommunitySection() {
   const { language, t } = useApp();
@@ -20,8 +22,8 @@ export function CommunitySection() {
   const [newVillage, setNewVillage] = useState('');
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
-  const [newBreed, setNewBreed] = useState('Ongole (ఒంగోలు)');
-  const [newPhotoUrl, setNewPhotoUrl] = useState('/images/logo.png');
+  const [newBreedKey, setNewBreedKey] = useState<BreedKey>('ongole');
+  const [newPhotoUrl] = useState('/images/logo.png');
 
   const handleUpvote = (caseId: string) => {
     setCases(prev =>
@@ -33,10 +35,12 @@ export function CommunitySection() {
     e.preventDefault();
     if (!newTitle.trim() || !newDescription.trim()) return;
 
+    const breedDisplay = t.cows.breeds[newBreedKey];
+
     const newCase: CommunityCase = {
       id: `case-${Date.now()}`,
-      farmer_name: newFarmerName.trim() || 'Farmer Caretaker',
-      village_state: newVillage.trim() || 'Andhra Pradesh',
+      farmer_name: newFarmerName.trim() || t.community.farmerCaretakerDefault,
+      village_state: newVillage.trim() || '',
       title_en: newTitle.trim(),
       title_te: newTitle.trim(),
       title_hi: newTitle.trim(),
@@ -44,18 +48,21 @@ export function CommunitySection() {
       description_te: newDescription.trim(),
       description_hi: newDescription.trim(),
       photo_url: newPhotoUrl,
-      cattle_breed: newBreed,
-      condition_category: 'Observed Care',
+      cattle_breed: breedDisplay,
+      condition_category: t.community.observedCareCategory,
       helpful_votes: 1,
-      created_at: 'Just now',
-      is_sample_data: true,
+      created_at: t.community.justNow,
+      source_language: language,
+      is_sample_data: false,
       recovery_updates: [
         {
           day_number: 1,
-          title_en: 'Day 1: Observation',
-          title_te: 'మొదటి రోజు: పరిశీలన',
+          title_en: t.community.day1ObservationTitle,
+          title_te: t.community.day1ObservationTitle,
+          title_hi: t.community.day1ObservationTitle,
           description_en: newDescription.trim(),
           description_te: newDescription.trim(),
+          description_hi: newDescription.trim(),
           status: 'observed'
         }
       ],
@@ -65,6 +72,8 @@ export function CommunitySection() {
     setCases([newCase, ...cases]);
     setSelectedCaseId(newCase.id);
     setShowNewCaseModal(false);
+    setNewFarmerName('');
+    setNewVillage('');
     setNewTitle('');
     setNewDescription('');
   };
@@ -108,6 +117,32 @@ export function CommunitySection() {
           const isExpanded = selectedCaseId === caseItem.id;
           const title = language === 'te' ? caseItem.title_te : language === 'hi' ? caseItem.title_hi : caseItem.title_en;
           const description = language === 'te' ? caseItem.description_te : language === 'hi' ? caseItem.description_hi : caseItem.description_en;
+          const village =
+            language === 'te'
+              ? caseItem.village_state_te || caseItem.village_state
+              : language === 'hi'
+              ? caseItem.village_state_hi || caseItem.village_state
+              : caseItem.village_state;
+          const breed =
+            language === 'te'
+              ? caseItem.cattle_breed_te || caseItem.cattle_breed
+              : language === 'hi'
+              ? caseItem.cattle_breed_hi || caseItem.cattle_breed
+              : caseItem.cattle_breed;
+          const conditionCat =
+            language === 'te'
+              ? caseItem.condition_category_te || caseItem.condition_category
+              : language === 'hi'
+              ? caseItem.condition_category_hi || caseItem.condition_category
+              : caseItem.condition_category;
+          const createdAt =
+            language === 'te'
+              ? caseItem.created_at_te || caseItem.created_at
+              : language === 'hi'
+              ? caseItem.created_at_hi || caseItem.created_at
+              : caseItem.created_at;
+          const hasOriginalLangNotice =
+            caseItem.source_language && caseItem.source_language !== language;
 
           return (
             <div
@@ -117,7 +152,7 @@ export function CommunitySection() {
               {/* Card Header & Photo */}
               <div className="p-4 space-y-3">
                 {/* Farmer & Watermark Info */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
                     <div className="w-8 h-8 rounded-xl bg-[#81ae46]/20 border border-[#81ae46]/30 flex items-center justify-center font-bold text-xs text-[#3B5E1A]">
                       👨‍🌾
@@ -127,7 +162,7 @@ export function CommunitySection() {
                         {caseItem.farmer_name}
                       </h4>
                       <p className="text-[10px] text-[#79513A] mt-0.5">
-                        {caseItem.village_state} • {caseItem.created_at}
+                        {village ? `${village} • ` : ''}{createdAt}
                       </p>
                     </div>
                   </div>
@@ -138,9 +173,16 @@ export function CommunitySection() {
                 </div>
 
                 {/* Case Title */}
-                <h3 className="font-black text-sm text-[#382820] leading-snug">
-                  {title}
-                </h3>
+                <div className="space-y-1">
+                  <h3 className="font-black text-sm text-[#382820] leading-snug">
+                    {title}
+                  </h3>
+                  {hasOriginalLangNotice && caseItem.source_language && (
+                    <span className="inline-block text-[10px] font-bold text-[#79513A] bg-[#F5E1BA] border border-[#E9D4AE] px-2 py-0.5 rounded-md">
+                      {t.originalLanguageTag}: {t.languageNames[caseItem.source_language]}
+                    </span>
+                  )}
+                </div>
 
                 {/* Photograph Preview */}
                 <div className="w-full h-44 rounded-2xl overflow-hidden bg-[#F5E1BA]/40 relative border border-[#E9D4AE] flex items-center justify-center p-2">
@@ -150,10 +192,10 @@ export function CommunitySection() {
                     className="w-full h-full object-contain"
                   />
                   <div className="absolute top-2 left-2 bg-[#382820]/80 backdrop-blur text-white text-[9px] px-2 py-0.5 rounded-lg font-bold">
-                    🐄 {caseItem.cattle_breed}
+                    🐄 {breed}
                   </div>
                   <div className="absolute bottom-2 right-2 bg-[#FFFAED]/95 backdrop-blur text-[#B85A2B] text-[10px] px-2.5 py-1 rounded-xl font-bold shadow-sm border border-[#E9D4AE]">
-                    {caseItem.condition_category}
+                    {conditionCat}
                   </div>
                 </div>
 
@@ -169,7 +211,7 @@ export function CommunitySection() {
                 >
                   <span className="flex items-center space-x-1.5">
                     <Clock className="w-3.5 h-3.5 text-[#B85A2B]" />
-                    <span>{t.community.recoveryTimeline} ({caseItem.recovery_updates.length} updates)</span>
+                    <span>{t.community.recoveryTimeline} ({caseItem.recovery_updates.length} {t.community.updatesWord})</span>
                   </span>
                   {isExpanded ? <ChevronUp className="w-4 h-4 text-[#79513A]" /> : <ChevronDown className="w-4 h-4 text-[#79513A]" />}
                 </button>
@@ -181,31 +223,47 @@ export function CommunitySection() {
                   {/* Recovery Milestones */}
                   <div className="space-y-2.5">
                     <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
-                      Chronological Recovery Timeline:
+                      {t.community.chronologicalTimeline}
                     </span>
                     <div className="space-y-2 border-l-2 border-[#D76A2E] ml-2 pl-3">
-                      {caseItem.recovery_updates.map((update, idx) => (
-                        <div key={idx} className="relative space-y-0.5">
-                          <div className="w-2.5 h-2.5 rounded-full bg-[#B85A2B] absolute -left-[17px] top-1" />
-                          <div className="flex items-center justify-between">
-                            <span className="font-extrabold text-xs text-[#382820]">
-                              {language === 'te' ? update.title_te : update.title_en}
-                            </span>
-                            <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded capitalize ${
-                              update.status === 'recovered'
-                                ? 'bg-[#E2F0E6] text-[#2E7D32]'
-                                : update.status === 'vet_inspected'
-                                ? 'bg-[#E3F2FD] text-[#1976D2]'
-                                : 'bg-[#F5E1BA] text-[#79513A]'
-                            }`}>
-                              {update.status.replace('_', ' ')}
-                            </span>
+                      {caseItem.recovery_updates.map((update, idx) => {
+                        const milestoneTitle =
+                          language === 'te'
+                            ? update.title_te
+                            : language === 'hi'
+                            ? update.title_hi || update.title_en
+                            : update.title_en;
+                        const milestoneDesc =
+                          language === 'te'
+                            ? update.description_te
+                            : language === 'hi'
+                            ? update.description_hi || update.description_en
+                            : update.description_en;
+                        const statusLabel = t.community.statusLabels[update.status] || update.status;
+
+                        return (
+                          <div key={idx} className="relative space-y-0.5">
+                            <div className="w-2.5 h-2.5 rounded-full bg-[#B85A2B] absolute -left-[17px] top-1" />
+                            <div className="flex items-center justify-between">
+                              <span className="font-extrabold text-xs text-[#382820]">
+                                {milestoneTitle}
+                              </span>
+                              <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
+                                update.status === 'recovered'
+                                  ? 'bg-[#E2F0E6] text-[#2E7D32]'
+                                  : update.status === 'vet_inspected'
+                                  ? 'bg-[#E3F2FD] text-[#1976D2]'
+                                  : 'bg-[#F5E1BA] text-[#79513A]'
+                              }`}>
+                                {statusLabel}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-[#5C3A27] leading-relaxed">
+                              {milestoneDesc}
+                            </p>
                           </div>
-                          <p className="text-[11px] text-[#5C3A27] leading-relaxed">
-                            {language === 'te' ? update.description_te : update.description_en}
-                          </p>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -215,19 +273,35 @@ export function CommunitySection() {
                       <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
                         {t.community.responsesTitle}:
                       </span>
-                      {caseItem.community_responses.map((resp, idx) => (
-                        <div key={idx} className="p-2.5 bg-[#FFFAED] rounded-2xl border border-[#E9D4AE] space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="font-bold text-[#382820]">
-                              {resp.author} ({resp.role})
-                            </span>
-                            <span className="text-[9px] text-[#79513A]">{resp.time_ago}</span>
+                      {caseItem.community_responses.map((resp, idx) => {
+                        const roleLabel = t.community.roles[resp.role] || resp.role;
+                        const respComment =
+                          language === 'te'
+                            ? resp.comment_te || resp.comment
+                            : language === 'hi'
+                            ? resp.comment_hi || resp.comment
+                            : resp.comment;
+                        const respTime =
+                          language === 'te'
+                            ? resp.time_ago_te || resp.time_ago
+                            : language === 'hi'
+                            ? resp.time_ago_hi || resp.time_ago
+                            : resp.time_ago;
+
+                        return (
+                          <div key={idx} className="p-2.5 bg-[#FFFAED] rounded-2xl border border-[#E9D4AE] space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="font-bold text-[#382820]">
+                                {resp.author} ({roleLabel})
+                              </span>
+                              <span className="text-[9px] text-[#79513A]">{respTime}</span>
+                            </div>
+                            <p className="text-[11px] text-[#5C3A27]">
+                              {respComment}
+                            </p>
                           </div>
-                          <p className="text-[11px] text-[#5C3A27]">
-                            {resp.comment}
-                          </p>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -265,58 +339,69 @@ export function CommunitySection() {
 
             <form onSubmit={handleCreateCase} className="space-y-3">
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Your Name & Village</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.nameLabel}</label>
                 <input
                   type="text"
                   required
                   value={newFarmerName}
                   onChange={(e) => setNewFarmerName(e.target.value)}
-                  placeholder="e.g. Ramesh - Ongole, AP"
+                  placeholder={t.community.modal.namePlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Case Title</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.villageLabel}</label>
+                <input
+                  type="text"
+                  value={newVillage}
+                  onChange={(e) => setNewVillage(e.target.value)}
+                  placeholder={t.community.modal.villagePlaceholder}
+                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.caseTitleLabel}</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="e.g. Traditional neem wash for summer ticks"
+                  placeholder={t.community.modal.titlePlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Cattle Breed</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.breedLabel}</label>
                 <select
-                  value={newBreed}
-                  onChange={(e) => setNewBreed(e.target.value)}
+                  value={newBreedKey}
+                  onChange={(e) => setNewBreedKey(e.target.value as BreedKey)}
                   className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 >
-                  <option value="Ongole (ఒంగోలు)">Ongole (ఒంగోలు)</option>
-                  <option value="Gir (గీర్)">Gir (గీర్)</option>
-                  <option value="Sahiwal (సాహివాల్)">Sahiwal (సాహివాల్)</option>
-                  <option value="Murrah Buffalo (ముర్రా గేదె)">Murrah Buffalo (ముర్రా గేదె)</option>
-                  <option value="Local / Desi">Local / Desi</option>
+                  <option value="ongole">{t.cows.breeds.ongole}</option>
+                  <option value="gir">{t.cows.breeds.gir}</option>
+                  <option value="sahiwal">{t.cows.breeds.sahiwal}</option>
+                  <option value="murrah">{t.cows.breeds.murrah}</option>
+                  <option value="desi">{t.cows.breeds.desi}</option>
                 </select>
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">Detailed Observation & Care Given</label>
+                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.detailedObsLabel}</label>
                 <textarea
                   rows={3}
                   required
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  placeholder="Describe observed signs, preparation used, and recovery notes."
+                  placeholder={t.community.modal.obsPlaceholder}
                   className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
                 />
               </div>
 
               <div className="p-2.5 bg-[#81ae46]/20 border border-[#81ae46]/30 rounded-xl text-[10px] text-[#3B5E1A] leading-tight font-medium">
-                ⚠️ Farmer observations must not prescribe prescription drugs or invasive procedures.
+                ⚠️ {t.community.modal.safetyWarning}
               </div>
 
               <div className="pt-2 flex space-x-2">

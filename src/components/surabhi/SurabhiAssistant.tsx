@@ -12,7 +12,7 @@ import {
 import { useSearchParams } from 'next/navigation';
 
 export function SurabhiAssistant() {
-  const { language, t, activeAudioId, playSpeech, stopSpeech } = useApp();
+  const { language, t, activeAudioId, playSpeech } = useApp();
   const searchParams = useSearchParams();
   const guidedParam = searchParams.get('mode') === 'guided';
 
@@ -27,18 +27,24 @@ export function SurabhiAssistant() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Initialize welcome message
+  // Initialize or update initial welcome message when language changes
   useEffect(() => {
-    if (messages.length === 0) {
-      setMessages([
-        {
-          id: 'welcome',
-          role: 'assistant',
-          content: t.surabhi.welcomeSubtitle,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    }
+    setMessages(prev => {
+      if (prev.length === 0) {
+        return [
+          {
+            id: 'welcome',
+            role: 'assistant',
+            content: t.surabhi.welcomeSubtitle,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          }
+        ];
+      }
+      if (prev.length === 1 && prev[0].id === 'welcome') {
+        return [{ ...prev[0], content: t.surabhi.welcomeSubtitle }];
+      }
+      return prev;
+    });
   }, [t]);
 
   useEffect(() => {
@@ -53,7 +59,7 @@ export function SurabhiAssistant() {
     }
 
     if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-      alert("Voice speech recognition is not supported in this browser. Please type your query.");
+      alert(t.surabhi.voiceUnsupported);
       return;
     }
 
@@ -106,7 +112,7 @@ export function SurabhiAssistant() {
     const userMessage: ChatMessage = {
       id: String(Date.now()),
       role: 'user',
-      content: query || (language === 'te' ? 'లక్షణాల ఫోటో పరిశీలన' : 'Photo observation enquiry'),
+      content: query || t.surabhi.photoObservationEnquiry,
       photoUrl: selectedImage || undefined,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
@@ -133,7 +139,7 @@ export function SurabhiAssistant() {
       const assistantMessage: ChatMessage = {
         id: String(Date.now() + 1),
         role: 'assistant',
-        content: data.reply || t.surabhi.refusalText,
+        content: data.content || data.reply || t.surabhi.refusalText,
         citations: data.citations || [],
         triageAlert: data.triageAlert,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -162,8 +168,22 @@ export function SurabhiAssistant() {
 
   const handleSelectHistorySession = (session: ConversationHistorySession) => {
     setShowHistoryDrawer(false);
-    handleSendQuery(language === 'te' ? session.title_te : session.title_en);
+    const title =
+      language === 'te'
+        ? session.title_te
+        : language === 'hi'
+        ? session.title_hi || session.title_en
+        : session.title_en;
+    handleSendQuery(title);
   };
+
+  const guidedStep = GUIDED_QUESTION_STEPS[0];
+  const guidedQuestion =
+    language === 'te'
+      ? guidedStep.question_te
+      : language === 'hi'
+      ? guidedStep.question_hi
+      : guidedStep.question_en;
 
   return (
     <div className="flex flex-col h-[calc(100vh-125px)] max-w-2xl mx-auto bg-transparent relative">
@@ -171,19 +191,19 @@ export function SurabhiAssistant() {
       <div className="bg-[#614337] text-white px-4 py-3 shadow-md flex items-center justify-between border-b border-[#4E352B]">
         <div className="flex items-center space-x-2.5">
           <div className="w-11 h-11 flex items-center justify-center p-0 flex-shrink-0">
-            <img src="/images/logo.png" alt="Surabhi" className="w-full h-full object-contain" />
+            <img src="/images/logo.png" alt={t.surabhi.brandName} className="w-full h-full object-contain" />
           </div>
           <div>
             <div className="flex items-center space-x-1.5">
               <h2 className="font-serif font-black text-lg tracking-tight leading-none text-white">
-                Surabhi
+                {t.surabhi.brandName}
               </h2>
               <span className="bg-[#81ae46]/30 text-[#EAF3DF] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#81ae46]/40">
-                Go Sanjeevani
+                {t.surabhi.badgeText}
               </span>
             </div>
             <p className="text-[11px] text-[#F5E1BA] font-medium mt-0.5">
-              {language === 'te' ? 'ధృవీకరించబడిన ఆరోగ్య సహాయకుడు' : 'Verified Cattle Health Guidance'}
+              {t.surabhi.verifiedSubtitle}
             </p>
           </div>
         </div>
@@ -193,7 +213,7 @@ export function SurabhiAssistant() {
           <button
             onClick={() => setShowGuidedModal(true)}
             className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-[#FFFAED] hover:bg-[#F5E1BA] text-[#614337] text-xs font-bold border border-[#E9D4AE] transition shadow-sm"
-            title="Step-by-step triage guide"
+            title={t.surabhi.guidedTooltip}
           >
             <HelpCircle className="w-3.5 h-3.5 text-[#614337]" />
             <span className="hidden sm:inline">{t.actions.guidedQuestions}</span>
@@ -216,19 +236,19 @@ export function SurabhiAssistant() {
           {t.surabhi.quickSymptomsTitle}
         </span>
         <button
-          onClick={() => handleSendQuery(language === 'te' ? 'కడుపు ఉబ్బరం అజీర్తి' : 'mild bloat and indigestion')}
+          onClick={() => handleSendQuery(t.surabhi.quickQueries.bloat)}
           className="whitespace-nowrap px-3 py-1 bg-[#FFFAED] border border-[#E9D4AE] rounded-full text-xs font-semibold text-[#382820] hover:bg-[#FFBC4C] hover:border-[#FFBC4C] shadow-sm transition"
         >
           {t.surabhi.symptoms.bloat}
         </button>
         <button
-          onClick={() => handleSendQuery(language === 'te' ? 'గోమార్లు మరియు పేలు నివారణ వేప కషాయం' : 'tick and lice natural neem wash')}
+          onClick={() => handleSendQuery(t.surabhi.quickQueries.ticks)}
           className="whitespace-nowrap px-3 py-1 bg-[#FFFAED] border border-[#E9D4AE] rounded-full text-xs font-semibold text-[#382820] hover:bg-[#FFBC4C] hover:border-[#FFBC4C] shadow-sm transition"
         >
           {t.surabhi.symptoms.ticks}
         </button>
         <button
-          onClick={() => handleSendQuery(language === 'te' ? 'పాల ఉత్పత్తి పెంపుదల సహజ మిశ్రమం' : 'natural lactation milk booster')}
+          onClick={() => handleSendQuery(t.surabhi.quickQueries.milk)}
           className="whitespace-nowrap px-3 py-1 bg-[#FFFAED] border border-[#E9D4AE] rounded-full text-xs font-semibold text-[#382820] hover:bg-[#FFBC4C] hover:border-[#FFBC4C] shadow-sm transition"
         >
           {t.surabhi.symptoms.milk}
@@ -258,7 +278,7 @@ export function SurabhiAssistant() {
                 <div className="mb-2.5 rounded-2xl overflow-hidden border border-[#E9D4AE]">
                   <img
                     src={msg.photoUrl}
-                    alt="Observed symptom"
+                    alt={t.surabhi.photoObservationEnquiry}
                     className="max-h-52 w-full object-cover"
                   />
                   <div className="bg-[#F5E1BA] text-[#382820] text-[10px] p-2 font-medium flex items-center space-x-1.5 border-t border-[#E9D4AE]">
@@ -282,7 +302,7 @@ export function SurabhiAssistant() {
                     className="flex-shrink-0 flex items-center space-x-1 bg-white text-[#C0392B] px-3 py-1.5 rounded-full font-black text-xs shadow hover:bg-[#FDEDEC] active:scale-95"
                   >
                     <PhoneCall className="w-3.5 h-3.5" />
-                    <span>DIAL 1962</span>
+                    <span>{t.surabhi.dial1962}</span>
                   </a>
                 </div>
               )}
@@ -304,7 +324,7 @@ export function SurabhiAssistant() {
                       key={idx}
                       className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#81ae46]/20 text-[#3B5E1A] text-[11px] font-bold border border-[#81ae46]/30"
                     >
-                      {c.bookName} • Pg {c.page}
+                      {c.bookName} • {t.surabhi.pgPrefix} {c.page}
                     </span>
                   ))}
                 </div>
@@ -341,7 +361,7 @@ export function SurabhiAssistant() {
           <div className="flex items-center space-x-2 text-[#382820] p-3 bg-[#FFFAED] rounded-2xl shadow-sm border border-[#E9D4AE] w-fit">
             <Sparkles className="w-4 h-4 animate-spin text-[#FFBC4C]" />
             <span className="text-xs font-semibold">
-              {language === 'te' ? 'గో సంజీవని గ్రంథం నుండి పరిశీలిస్తున్నాము...' : 'Searching verified Go Sanjeevani pages...'}
+              {t.surabhi.searchingPages}
             </span>
           </div>
         )}
@@ -353,14 +373,14 @@ export function SurabhiAssistant() {
       {selectedImage && (
         <div className="px-4 py-2 bg-[#F5E1BA] border-t border-[#E9D4AE] flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <img src={selectedImage} alt="Symptom preview" className="w-10 h-10 object-cover rounded-xl border border-[#E9D4AE]" />
-            <span className="text-xs text-[#382820] font-semibold">Symptom photo attached</span>
+            <img src={selectedImage} alt={t.surabhi.photoAttached} className="w-10 h-10 object-cover rounded-xl border border-[#E9D4AE]" />
+            <span className="text-xs text-[#382820] font-semibold">{t.surabhi.photoAttached}</span>
           </div>
           <button
             onClick={() => setSelectedImage(null)}
             className="text-xs text-[#C0392B] font-bold hover:underline"
           >
-            Remove
+            {t.surabhi.removePhoto}
           </button>
         </div>
       )}
@@ -415,7 +435,7 @@ export function SurabhiAssistant() {
             onClick={() => handleSendQuery()}
             disabled={loading || (!inputQuery.trim() && !selectedImage)}
             className="p-3 rounded-2xl bg-[#B85A2B] text-white hover:bg-[#9E4920] disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_3px_0_0_#79513A] touch-target flex items-center justify-center transition active:scale-95"
-            title="Send inquiry"
+            title={t.surabhi.sendTooltip}
           >
             <Send className="w-5 h-5" />
           </button>
@@ -429,7 +449,7 @@ export function SurabhiAssistant() {
             <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2">
               <div className="flex items-center space-x-2">
                 <div className="w-8 h-8 flex items-center justify-center p-0 flex-shrink-0">
-                  <img src="/images/logo.png" alt="Logo" className="w-full h-full object-contain" />
+                  <img src="/images/logo.png" alt={t.surabhi.brandName} className="w-full h-full object-contain" />
                 </div>
                 <h3 className="font-extrabold text-sm text-[#382820]">
                   {t.surabhi.guidedTitle}
@@ -441,27 +461,42 @@ export function SurabhiAssistant() {
             </div>
 
             <p className="text-xs text-[#79513A] font-medium leading-relaxed">
-              {GUIDED_QUESTION_STEPS[0].question_te}
+              {guidedQuestion}
             </p>
 
             <div className="space-y-2">
-              {GUIDED_QUESTION_STEPS[0].options.map(opt => (
-                <button
-                  key={opt.id}
-                  onClick={() => {
-                    setShowGuidedModal(false);
-                    handleSendQuery(opt.query_text);
-                  }}
-                  className={`w-full p-3 rounded-2xl text-left border transition flex items-center justify-between text-xs font-bold ${
-                    opt.is_emergency_trigger
-                      ? 'bg-[#FDEDEC] text-[#78281F] border-[#F5B7B1] hover:bg-[#FADBD8]'
-                      : 'bg-[#FFFDF7] text-[#382820] border-[#E9D4AE] hover:border-[#81ae46] hover:bg-[#81ae46]/10'
-                  }`}
-                >
-                  <span>{opt.label_te}</span>
-                  <ChevronRight className="w-4 h-4 text-[#79513A] flex-shrink-0" />
-                </button>
-              ))}
+              {guidedStep.options.map(opt => {
+                const optLabel =
+                  language === 'te'
+                    ? opt.label_te
+                    : language === 'hi'
+                    ? opt.label_hi
+                    : opt.label_en;
+                const optQuery =
+                  language === 'te'
+                    ? opt.query_text_te || opt.query_text
+                    : language === 'hi'
+                    ? opt.query_text_hi || opt.query_text
+                    : opt.query_text_en || opt.query_text;
+
+                return (
+                  <button
+                    key={opt.id}
+                    onClick={() => {
+                      setShowGuidedModal(false);
+                      handleSendQuery(optQuery);
+                    }}
+                    className={`w-full p-3 rounded-2xl text-left border transition flex items-center justify-between text-xs font-bold ${
+                      opt.is_emergency_trigger
+                        ? 'bg-[#FDEDEC] text-[#78281F] border-[#F5B7B1] hover:bg-[#FADBD8]'
+                        : 'bg-[#FFFDF7] text-[#382820] border-[#E9D4AE] hover:border-[#81ae46] hover:bg-[#81ae46]/10'
+                    }`}
+                  >
+                    <span>{optLabel}</span>
+                    <ChevronRight className="w-4 h-4 text-[#79513A] flex-shrink-0" />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -484,31 +519,46 @@ export function SurabhiAssistant() {
             </div>
 
             <div className="flex-1 overflow-y-auto space-y-2.5">
-              {SAMPLE_CONVERSATION_HISTORY.map(session => (
-                <div
-                  key={session.id}
-                  onClick={() => handleSelectHistorySession(session)}
-                  className={`p-3 rounded-2xl border transition cursor-pointer text-xs space-y-1 ${
-                    session.was_emergency
-                      ? 'bg-[#FDEDEC] border-[#F5B7B1] hover:border-[#C0392B]'
-                      : 'bg-[#FFFDF7] border-[#E9D4AE] hover:border-[#81ae46] hover:bg-[#81ae46]/10'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#382820] truncate">
-                      {language === 'te' ? session.title_te : session.title_en}
-                    </span>
-                  </div>
-                  <div className="text-[10px] text-[#79513A] flex items-center justify-between pt-1">
-                    <span>{session.date_label}</span>
-                    {session.resolved_book_page && (
-                      <span className="text-[#B85A2B] font-semibold">
-                        Pg {session.resolved_book_page}
+              {SAMPLE_CONVERSATION_HISTORY.map(session => {
+                const sessionTitle =
+                  language === 'te'
+                    ? session.title_te
+                    : language === 'hi'
+                    ? session.title_hi || session.title_en
+                    : session.title_en;
+                const sessionDate =
+                  language === 'te'
+                    ? session.date_label_te || session.date_label
+                    : language === 'hi'
+                    ? session.date_label_hi || session.date_label
+                    : session.date_label;
+
+                return (
+                  <div
+                    key={session.id}
+                    onClick={() => handleSelectHistorySession(session)}
+                    className={`p-3 rounded-2xl border transition cursor-pointer text-xs space-y-1 ${
+                      session.was_emergency
+                        ? 'bg-[#FDEDEC] border-[#F5B7B1] hover:border-[#C0392B]'
+                        : 'bg-[#FFFDF7] border-[#E9D4AE] hover:border-[#81ae46] hover:bg-[#81ae46]/10'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-[#382820] truncate">
+                        {sessionTitle}
                       </span>
-                    )}
+                    </div>
+                    <div className="text-[10px] text-[#79513A] flex items-center justify-between pt-1">
+                      <span>{sessionDate}</span>
+                      {session.resolved_book_page && (
+                        <span className="text-[#B85A2B] font-semibold">
+                          {t.surabhi.pgPrefix} {session.resolved_book_page}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="pt-2 border-t border-[#E9D4AE] text-center">

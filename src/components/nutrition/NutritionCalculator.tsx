@@ -27,7 +27,7 @@ export function NutritionCalculator() {
           <span>{t.nutrition.title}</span>
         </div>
         <h2 className="text-xl font-extrabold leading-tight">
-          {language === 'te' ? 'సహజ మేత & పోషకాహార కాలిక్యులేటర్' : 'Natural Ration & Feeding Guide'}
+          {t.nutrition.headerHeading}
         </h2>
         <p className="text-xs text-[#F5E1BA] mt-1 font-medium">
           {t.nutrition.subtitle}
@@ -41,7 +41,7 @@ export function NutritionCalculator() {
           <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
             <span>{t.nutrition.bodyWeight}</span>
             <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
-              {weight} kg
+              {weight} {language === 'te' ? 'కిలోలు' : language === 'hi' ? 'किग्रा' : 'kg'}
             </span>
           </div>
           <input
@@ -54,9 +54,9 @@ export function NutritionCalculator() {
             className="w-full h-2 bg-[#E9D4AE] rounded-lg appearance-none cursor-pointer accent-[#B85A2B]"
           />
           <div className="flex justify-between text-[10px] text-[#79513A] font-medium">
-            <span>200 kg (Small / Punganur)</span>
-            <span>380 kg (Ongole / Gir)</span>
-            <span>550 kg (Heavy Desi / Buffalo)</span>
+            <span>{t.nutrition.weightRange.small}</span>
+            <span>{t.nutrition.weightRange.desi}</span>
+            <span>{t.nutrition.weightRange.crossbred}</span>
           </div>
         </div>
 
@@ -65,7 +65,7 @@ export function NutritionCalculator() {
           <div className="flex justify-between items-center text-xs font-bold text-[#382820]">
             <span>{t.nutrition.milkYield}</span>
             <span className="text-[#24420A] font-extrabold text-sm bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg border border-[#81ae46]/30">
-              {milkYield} L / day
+              {milkYield} {language === 'te' ? 'లీ' : language === 'hi' ? 'ली' : 'L'} / {t.nutrition.dayUnit}
             </span>
           </div>
           <input
@@ -78,9 +78,9 @@ export function NutritionCalculator() {
             className="w-full h-2 bg-[#E9D4AE] rounded-lg appearance-none cursor-pointer accent-[#B85A2B]"
           />
           <div className="flex justify-between text-[10px] text-[#79513A] font-medium">
-            <span>0 L (Dry Period)</span>
-            <span>8 L (Average)</span>
-            <span>25 L (High Yield)</span>
+            <span>{t.nutrition.yieldRange.dry}</span>
+            <span>{t.nutrition.yieldRange.avg}</span>
+            <span>{t.nutrition.yieldRange.high}</span>
           </div>
         </div>
       </div>
@@ -94,10 +94,10 @@ export function NutritionCalculator() {
             <span>{t.nutrition.greenFodder}</span>
           </div>
           <div className="text-2xl font-extrabold text-[#382820]">
-            {greenFodder} <span className="text-sm font-semibold text-[#79513A]">kg/day</span>
+            {greenFodder} <span className="text-sm font-semibold text-[#79513A]">{t.nutrition.kgPerDay}</span>
           </div>
           <p className="text-[11px] text-[#79513A]">
-            {language === 'te' ? 'నేపియర్, జొన్న, లూసర్న్ గడ్డి' : 'Napier, Sorghum, or Cowpea'}
+            {t.nutrition.greenFodderHint}
           </p>
         </div>
 
@@ -108,10 +108,10 @@ export function NutritionCalculator() {
             <span>{t.nutrition.dryFodder}</span>
           </div>
           <div className="text-2xl font-extrabold text-[#382820]">
-            {dryFodder} <span className="text-sm font-semibold text-[#79513A]">kg/day</span>
+            {dryFodder} <span className="text-sm font-semibold text-[#79513A]">{t.nutrition.kgPerDay}</span>
           </div>
           <p className="text-[11px] text-[#79513A]">
-            {language === 'te' ? 'వరి గడ్డి లేదా జొన్న చొప్ప' : 'Paddy or Wheat straw'}
+            {t.nutrition.dryFodderHint}
           </p>
         </div>
 
@@ -122,10 +122,10 @@ export function NutritionCalculator() {
             <span>{t.nutrition.concentrate}</span>
           </div>
           <div className="text-2xl font-extrabold text-[#382820]">
-            {concentrate} <span className="text-sm font-semibold text-[#79513A]">kg/day</span>
+            {concentrate} <span className="text-sm font-semibold text-[#79513A]">{t.nutrition.kgPerDay}</span>
           </div>
           <p className="text-[11px] text-[#79513A]">
-            {language === 'te' ? 'గింజల పిండి, తవుడు, చెక్క' : 'Grain mix + oilcake + bran'}
+            {t.nutrition.concentrateHint}
           </p>
         </div>
 
@@ -133,13 +133,13 @@ export function NutritionCalculator() {
         <div className="bg-[#FFFDF7] border border-[#E9D4AE] rounded-2xl p-3.5 space-y-1">
           <div className="flex items-center space-x-1.5 text-[#1976D2] text-xs font-bold">
             <Droplets className="w-4 h-4 text-[#1976D2]" />
-            <span>Clean Fresh Water</span>
+            <span>{t.nutrition.cleanWater}</span>
           </div>
           <div className="text-2xl font-extrabold text-[#382820]">
-            {waterLiters} <span className="text-sm font-semibold text-[#79513A]">Liters</span>
+            {waterLiters} <span className="text-sm font-semibold text-[#79513A]">{t.nutrition.litersUnit}</span>
           </div>
           <p className="text-[11px] text-[#79513A]">
-            {language === 'te' ? 'రోజులో 3-4 సార్లు స్వచ్ఛమైన నీరు' : 'Clean ad-libitum water'}
+            {t.nutrition.waterHint}
           </p>
         </div>
       </div>
@@ -148,29 +148,35 @@ export function NutritionCalculator() {
       <div className="bg-[#FFFAED] rounded-2xl border border-[#E9D4AE] p-4 shadow-sm flex items-center justify-between text-xs">
         <div>
           <h4 className="font-bold text-[#382820]">
-            {language === 'te' ? 'ఖనిజ లవణాలు & ఉప్పు' : 'Mineral Mixture & Common Salt'}
+            {t.nutrition.mineralMix}
           </h4>
           <p className="text-[#79513A] text-[11px]">
-            {language === 'te' ? 'ప్రతిరోజూ దాణాలో కలపవలసిన మోతాదు' : 'Daily supplement in concentrate'}
+            {t.nutrition.mineralDailyHint}
           </p>
         </div>
         <div className="text-right">
-          <span className="font-black text-[#B85A2B] text-base">{mineralMixture}g</span> Mineral + <span className="font-black text-[#B85A2B] text-base">{salt}g</span> Salt
+          <span className="font-black text-[#B85A2B] text-base">{mineralMixture}{language === 'te' ? 'గ్రా' : language === 'hi' ? 'ग्राम' : 'g'}</span> {t.nutrition.mineralUnitLabel} + <span className="font-black text-[#B85A2B] text-base">{salt}{language === 'te' ? 'గ్రా' : language === 'hi' ? 'ग्राम' : 'g'}</span> {t.nutrition.saltUnitLabel}
         </div>
       </div>
 
-      {/* Traditional Galactagogue Highlight Card from Go Sanjeevani */}
+      {/* Traditional Galactagogue Highlight Card */}
       <div className="bg-[#81ae46]/20 border border-[#81ae46]/30 rounded-2xl p-4 shadow-sm space-y-2">
         <div className="flex items-center space-x-2 text-[#24420A] font-extrabold text-xs uppercase">
           <Wheat className="w-4 h-4 text-[#3B5E1A]" />
           <span>
-            {language === 'te' ? 'గో సంజీవని ప్రత్యేక సహజ పాల వృద్ధి సూత్రం' : 'Go Sanjeevani Traditional Milk Booster'}
+            {language === 'te'
+              ? 'ప్రత్యేక సహజ పాల వృద్ధి సూత్రం'
+              : language === 'hi'
+              ? 'विशेष प्राकृतिक दूध वृद्धि सूत्र'
+              : 'Traditional Milk Booster Formula'}
           </span>
         </div>
         <p className="text-xs text-[#382820] leading-relaxed font-medium">
           {language === 'te'
-            ? 'ఈనిన 15 రోజుల తర్వాత: మొలకెత్తిన మెంతులు (150 గ్రాములు) ఉడికించి, బెల్లం (100 గ్రాములు), శతావరి చూర్ణం (25 గ్రాములు) కలిపి బియ్యపు గంజిలో సాయంత్రం వేళ ఇవ్వడం వలన పాల నాణ్యత మరియు పరిమాణం సహజంగా మెరుగుపడుతుంది. (గో సంజీవని, పేజీ 95).'
-            : 'Post-calving vitality: Sprouted Fenugreek seeds (150g) boiled soft with organic jaggery (100g) and Shatavari powder (25g) in rice gruel fed in the evening supports natural milk letdown and cow health. (Go Sanjeevani, Page 95).'}
+            ? 'ఈనిన 15 రోజుల తర్వాత: మొలకెత్తిన మెంతులు (150 గ్రాములు) ఉడికించి, బెల్లం (100 గ్రాములు), శతావరి చూర్ణం (25 గ్రాములు) కలిపి బియ్యపు గంజిలో సాయంత్రం వేళ ఇవ్వడం వలన పాల నాణ్యత మరియు పరిమాణం సహజంగా మెరుగుపడుతుంది. (పేజీ 95).'
+            : language === 'hi'
+            ? 'ब्यात के 15 दिनों बाद: अंकुरित मेथी (150 ग्राम) उबालकर उसमें गुड़ (100 ग्राम) और शतावरी चूर्ण (25 ग्राम) मिलाकर शाम को चावल की कांजी में देने से दूध की गुणवत्ता और मात्रा प्राकृतिक रूप से बढ़ती है। (पृष्ठ 95)।'
+            : 'Post-calving vitality: Sprouted Fenugreek seeds (150g) boiled soft with organic jaggery (100g) and Shatavari powder (25g) in rice gruel fed in the evening supports natural milk letdown and cow health. (Page 95).'}
         </p>
       </div>
     </div>
