@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { Reminder, SupportedLanguage } from '@/lib/types';
 import { offlineDB } from '@/lib/offline/db';
-import { 
-  Calendar as CalendarIcon, CheckCircle2, Plus, X
+import {
+  Calendar as CalendarIcon, CheckCircle2, Plus, X, Trash2
 } from 'lucide-react';
 
 const SEED_REMINDERS_LOCALIZED: Record<string, {
@@ -59,34 +59,31 @@ export function ReminderCalendar() {
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [filter, setFilter] = useState<'all' | 'pending' | 'completed'>('all');
   const [showAddModal, setShowAddModal] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<string>('2026-11-20');
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
   // New Reminder form state
   const [newTitle, setNewTitle] = useState('');
   const [newCowName, setNewCowName] = useState('');
-  const [newDate, setNewDate] = useState('2026-11-25');
+  const [newDate, setNewDate] = useState('2026-12-13');
   const [newType, setNewType] = useState<Reminder['reminder_type']>('vaccination');
   const [newDesc, setNewDesc] = useState('');
 
-  // Sample calendar days (November 2026)
-  const calendarDays: { day: number; date: string; labelKey: keyof typeof t.calendar.weekDays; hasEvent?: boolean }[] = [
-    { day: 16, date: '2026-11-16', labelKey: 'Mon' },
-    { day: 17, date: '2026-11-17', labelKey: 'Tue' },
-    { day: 18, date: '2026-11-18', labelKey: 'Wed' },
-    { day: 19, date: '2026-11-19', labelKey: 'Thu' },
-    { day: 20, date: '2026-11-20', labelKey: 'Fri', hasEvent: true },
-    { day: 21, date: '2026-11-21', labelKey: 'Sat' },
-    { day: 22, date: '2026-11-22', labelKey: 'Sun' },
-    { day: 23, date: '2026-11-23', labelKey: 'Mon' },
-    { day: 24, date: '2026-11-24', labelKey: 'Tue' },
-    { day: 25, date: '2026-11-25', labelKey: 'Wed', hasEvent: true },
-    { day: 26, date: '2026-11-26', labelKey: 'Thu' },
-    { day: 27, date: '2026-11-27', labelKey: 'Fri' },
-    { day: 28, date: '2026-11-28', labelKey: 'Sat', hasEvent: true },
-    { day: 29, date: '2026-11-29', labelKey: 'Sun' },
-    { day: 30, date: '2026-11-30', labelKey: 'Mon' },
-    { day: 1, date: '2026-12-01', labelKey: 'Tue', hasEvent: true },
+  // Calendar strip covering Nov 20 – Dec 19, 2026 with real event dots
+  const baseDates = [
+    '2026-11-20', '2026-11-28', '2026-12-01',
+    '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13',
+    '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19',
   ];
+  const weekKeys: (keyof typeof t.calendar.weekDays)[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const calendarDays = baseDates.map(dateStr => {
+    const d = new Date(`${dateStr}T00:00:00`);
+    return {
+      day: d.getDate(),
+      date: dateStr,
+      labelKey: weekKeys[d.getDay()],
+      hasEvent: reminders.some(r => r.due_date === dateStr && !r.is_completed),
+    };
+  });
 
   useEffect(() => {
     async function loadReminders() {
@@ -177,6 +174,11 @@ export function ReminderCalendar() {
     );
   };
 
+  const handleDeleteReminder = async (id: string) => {
+    await offlineDB.reminders.delete(id);
+    setReminders(prev => prev.filter(r => r.id !== id));
+  };
+
   const handleAddReminder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !newDate) return;
@@ -202,21 +204,22 @@ export function ReminderCalendar() {
   };
 
   const filteredReminders = reminders.filter(r => {
+    if (selectedDate && r.due_date !== selectedDate) return false;
     if (filter === 'pending') return !r.is_completed;
     if (filter === 'completed') return r.is_completed;
     return true;
   });
 
   return (
-    <div className="max-w-2xl mx-auto p-4 space-y-4 pb-28">
+    <div className="w-full p-3 sm:p-5 lg:p-6 space-y-5 pb-24 md:pb-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
         <div>
           <div className="inline-flex items-center space-x-1.5 text-[#3B5E1A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
             <CalendarIcon className="w-3.5 h-3.5 text-[#3B5E1A]" />
             <span>{t.sampleDataBadge}</span>
           </div>
-          <h2 className="text-xl font-black text-[#382820] leading-tight mt-1">
+          <h2 className="text-xl sm:text-2xl font-black text-[#382820] leading-tight mt-1">
             {t.calendar.title}
           </h2>
           <p className="text-xs text-[#79513A] font-medium">
@@ -224,34 +227,48 @@ export function ReminderCalendar() {
           </p>
         </div>
         <button
-          onClick={() => setShowAddModal(true)}
-          className="flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-3.5 py-2.5 rounded-2xl text-xs font-black shadow-tactile transition touch-target active:scale-95"
+          onClick={() => {
+            if (selectedDate) setNewDate(selectedDate);
+            setShowAddModal(true);
+          }}
+          className="flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-4 py-2.5 rounded-2xl text-xs font-black shadow-tactile transition touch-target active:scale-95"
         >
           <Plus className="w-4 h-4 text-[#382820]" />
           <span>{t.calendar.addReminder}</span>
         </button>
       </div>
 
+      {/* Desktop 2-Column Split: Calendar Strip Left + Reminders List Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       {/* Calendar Strip Header */}
-      <div className="bg-[#FFFAED] rounded-3xl p-4 border border-[#E9D4AE] shadow-card space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="lg:col-span-5 bg-[#FFFAED] rounded-3xl p-4 sm:p-5 border border-[#E9D4AE] shadow-card space-y-3 lg:sticky lg:top-[80px]">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           <span className="font-extrabold text-sm text-[#382820]">
             {t.calendar.monthHeader}
           </span>
-          <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
-            {t.calendar.activeCareBadge}
-          </span>
+          {selectedDate ? (
+            <button
+              onClick={() => setSelectedDate(null)}
+              className="text-[10px] font-bold text-[#B85A2B] bg-[#F5E1BA] px-2.5 py-0.5 rounded-full border border-[#E9D4AE] hover:bg-[#FFBC4C]"
+            >
+              {t.calendar.showDateFilterLabel}: {selectedDate} ✕
+            </button>
+          ) : (
+            <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
+              {t.calendar.showAllDatesLabel}
+            </span>
+          )}
         </div>
 
-        {/* Horizontal Calendar Date Carousel */}
-        <div className="flex space-x-2 overflow-x-auto pb-1 no-scrollbar">
+        {/* Date Picker Grid/Carousel */}
+        <div className="flex lg:grid lg:grid-cols-5 gap-2 overflow-x-auto lg:overflow-visible pb-1 no-scrollbar">
           {calendarDays.map(item => {
             const isSelected = selectedDate === item.date;
             return (
               <button
                 key={item.date}
-                onClick={() => setSelectedDate(item.date)}
-                className={`flex-shrink-0 w-13 py-2 px-2.5 rounded-2xl border text-center transition ${
+                onClick={() => setSelectedDate(isSelected ? null : item.date)}
+                className={`flex-shrink-0 w-14 lg:w-full py-2 px-2 rounded-2xl border text-center transition ${
                   isSelected
                     ? 'bg-[#FFBC4C] text-[#382820] border-[#D89B42] shadow-sm font-black'
                     : 'bg-[#FFFDF7] text-[#79513A] border-[#E9D4AE] hover:bg-[#81ae46]/15 hover:border-[#81ae46]'
@@ -259,7 +276,7 @@ export function ReminderCalendar() {
               >
                 <div className="text-[9px] uppercase font-bold opacity-80">{t.calendar.weekDays[item.labelKey]}</div>
                 <div className="text-sm font-black my-0.5">{item.day}</div>
-                <div className="flex justify-center">
+                <div className="flex justify-center h-2">
                   {item.hasEvent && (
                     <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#382820]' : 'bg-[#D76A2E]'}`} />
                   )}
@@ -270,6 +287,8 @@ export function ReminderCalendar() {
         </div>
       </div>
 
+      {/* Right Column: Filters + Reminders */}
+      <div className="lg:col-span-7 space-y-4">
       {/* Filter Tabs */}
       <div className="flex items-center bg-[#F5E1BA] p-1 rounded-2xl border border-[#E9D4AE] text-xs font-bold">
         <button
@@ -300,7 +319,20 @@ export function ReminderCalendar() {
 
       {/* Reminders List */}
       <div className="space-y-3">
-        {filteredReminders.map(rem => {
+        {filteredReminders.length === 0 ? (
+          <div className="bg-[#FFFAED] border border-dashed border-[#E9D4AE] rounded-3xl p-6 text-center text-xs text-[#79513A] space-y-2">
+            <p>{t.calendar.noRemindersOnDate}</p>
+            {selectedDate && (
+              <button
+                onClick={() => setSelectedDate(null)}
+                className="text-xs font-bold text-[#B85A2B] underline"
+              >
+                {t.calendar.showAllDatesLabel}
+              </button>
+            )}
+          </div>
+        ) : (
+        filteredReminders.map(rem => {
           const isDone = rem.is_completed;
           const display = getReminderDisplay(rem);
           const typeLabel = t.calendar.types[rem.reminder_type] || rem.reminder_type;
@@ -355,20 +387,33 @@ export function ReminderCalendar() {
                 </div>
               </div>
 
-              <button
-                onClick={() => handleToggleComplete(rem.id, rem.is_completed)}
-                className={`p-2.5 rounded-2xl transition flex-shrink-0 touch-target ${
-                  isDone
-                    ? 'text-[#2E7D32] bg-[#E2F0E6]'
-                    : 'text-[#9E8268] hover:text-[#3B5E1A] hover:bg-[#81ae46]/20'
-                }`}
-                title={t.calendar.toggleCompletionTooltip}
-              >
-                <CheckCircle2 className="w-6 h-6" />
-              </button>
+              <div className="flex items-center space-x-1 flex-shrink-0">
+                <button
+                  onClick={() => handleToggleComplete(rem.id, rem.is_completed)}
+                  className={`p-2.5 rounded-2xl transition touch-target ${
+                    isDone
+                      ? 'text-[#2E7D32] bg-[#E2F0E6]'
+                      : 'text-[#9E8268] hover:text-[#3B5E1A] hover:bg-[#81ae46]/20'
+                  }`}
+                  title={t.calendar.toggleCompletionTooltip}
+                >
+                  <CheckCircle2 className="w-6 h-6" />
+                </button>
+                <button
+                  onClick={() => handleDeleteReminder(rem.id)}
+                  className="p-2 rounded-2xl text-[#9E8268] hover:text-[#C0392B] hover:bg-[#FDEDEC] transition"
+                  title={t.calendar.deleteReminderTooltip}
+                  aria-label={t.calendar.deleteReminderTooltip}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           );
-        })}
+        })
+        )}
+      </div>
+      </div>
       </div>
 
       {/* Add Reminder Modal */}

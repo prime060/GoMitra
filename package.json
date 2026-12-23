@@ -8,9 +8,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:safety": "npx tsx scripts/test-safety.ts",
-    "test:i18n": "npx tsx scripts/test-i18n.ts",
-    "test": "npm run test:safety"
+    "ingest:book": "sucrase-node scripts/ingest-go-sanjeevani.ts",
+    "test:safety": "sucrase-node scripts/test-safety.ts",
+    "test:i18n": "sucrase-node scripts/test-i18n.ts",
+    "test:quality-lab": "sucrase-node scripts/run-quality-lab.ts",
+    "test:multi-book-p1": "sucrase-node scripts/test-multi-book-phase1.ts",
+    "test:multi-book-p2": "sucrase-node scripts/test-multi-book-phase2.ts",
+    "ingest:phase2-samples": "sucrase-node scripts/run-phase2-samples.ts",
+    "test": "npm run test:safety && npm run test:i18n"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",

@@ -1,0 +1,17 @@
+{
+  "job_id": "job-book-vety-lecture-2019",
+  "book_id": "book-vety-lecture-2019",
+  "file_sha256": "b33c35c96f10edaae3c189efecbf2b704e8d2bee4b736c8d1261eb69a8b6037e",
+  "status": "completed",
+  "batch_size": 5,
+  "last_completed_pdf_page": 11,
+  "total_pdf_pages": 11,
+  "failed_pages": [],
+  "duplicate_pages": [],
+  "external_api_calls": 0,
+  "estimated_external_cost_usd": 0.0,
+  "created_at": "2026-12-18T06:27:47.076284+00:00",
+  "updated_at": "2026-12-18T06:27:50.413651+00:00",
+  "peak_rss_mb": 188.54,
+  "elapsed_seconds": 3.36
+}

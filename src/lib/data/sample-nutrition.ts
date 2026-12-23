@@ -20,14 +20,14 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "कैल्शियम 0.35%, फॉस्फोरस 0.42%"
     },
     book_reference: {
-      book_title: "Traditional Care Guide",
-      book_title_te: "సాంప్రదాయ సంరక్షణ గ్రంథం",
-      book_title_hi: "पारंपरिक देखभाल ग्रंथ",
-      chapter_number: 3,
-      page_number: 95,
-      section: "Lactation Nutrition",
-      section_te: "పాడి ఆవుల సహజ పోషణ",
-      section_hi: "दुधारू गाय का प्राकृतिक पोषण"
+      book_title: "Go Sanjeevani",
+      book_title_te: "గో-సంజీవని",
+      book_title_hi: "गो-संजीवनी",
+      chapter_number: 4,
+      page_number: 335,
+      section: "Sec 4.12.6 Milk Production & Galactagogues",
+      section_te: "విభాగం 4.12.6 పాల ఉత్పత్తి పెంపుదల",
+      section_hi: "अनुभाग 4.12.6 दूध उत्पादन वृद्धि"
     },
     recommended_daily_quantity: "150g boiled with rice gruel & jaggery",
     recommended_daily_quantity_te: "150 గ్రా ఉడికించి బెల్లం & గంజితో",
@@ -53,14 +53,14 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "कैल्शियम 1.45%, प्राकृतिक टैनिन"
     },
     book_reference: {
-      book_title: "Traditional Care Guide",
-      book_title_te: "సాంప్రదాయ సంరక్షణ గ్రంథం",
-      book_title_hi: "पारंपरिक देखभाल ग्रंथ",
-      chapter_number: 2,
-      page_number: 52,
-      section: "Neem Decoction for External Parasites",
-      section_te: "బాహ్య పరాన్నజీవుల వేప కషాయం",
-      section_hi: "बाहरी परजीवियों के लिए नीम का काढ़ा"
+      book_title: "Go Sanjeevani",
+      book_title_te: "గో-సంజీవని",
+      book_title_hi: "गो-संजीवनी",
+      chapter_number: 3,
+      page_number: 171,
+      section: "Sec 3.8.11 Ectoparasite Management",
+      section_te: "విభాగం 3.8.11 బాహ్య పరాన్నజీవుల నివారణ",
+      section_hi: "अनुभाग 3.8.11 बाहरी परजीवी नियंत्रण"
     },
     recommended_daily_quantity: "1 kg boiled in 5L water for external wash",
     recommended_daily_quantity_te: "1 కేజీ ఆకులు 5 లీ నీటిలో మరిగించి బాహ్య స్పాంజ్ కోసం",
@@ -86,14 +86,14 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "कैल्शियम 0.55%, पोटैशियम 1.8%"
     },
     book_reference: {
-      book_title: "Traditional Care Guide",
-      book_title_te: "సాంప్రదాయ సంరక్షణ గ్రంథం",
-      book_title_hi: "पारंपरिक देखभाल ग्रंथ",
+      book_title: "Go Sanjeevani",
+      book_title_te: "గో-సంజీవని",
+      book_title_hi: "गो-संजीवनी",
       chapter_number: 3,
-      page_number: 102,
-      section: "Fodder Balance",
-      section_te: "పచ్చిమేత మరియు ఎండుమేత సమతుల్యత",
-      section_hi: "हरे और सूखे चारे का संतुलन"
+      page_number: 260,
+      section: "Sec 3.20.1 Growing Cattle Forage & Feeding",
+      section_te: "విభాగం 3.20.1 పశుగ్రాసాలు మరియు మేపు",
+      section_hi: "अनुभाग 3.20.1 हरा और सूखा चारा प्रबंधन"
     },
     recommended_daily_quantity: "20 - 25 kg daily per adult cow",
     recommended_daily_quantity_te: "పెద్ద ఆవుకు రోజుకు 20 - 25 కిలోలు",
@@ -119,14 +119,14 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "सिलिका 12.0%, कैल्शियम 0.18%"
     },
     book_reference: {
-      book_title: "Traditional Care Guide",
-      book_title_te: "సాంప్రదాయ సంరక్షణ గ్రంథం",
-      book_title_hi: "पारंपरिक देखभाल ग्रंथ",
+      book_title: "Go Sanjeevani",
+      book_title_te: "గో-సంజీవని",
+      book_title_hi: "गो-संजीवनी",
       chapter_number: 3,
-      page_number: 104,
-      section: "Dry Roughage Management",
-      section_te: "ఎండు గడ్డి సమతుల్య నిర్వహణ",
-      section_hi: "सूखे चारे का संतुलित प्रबंधन"
+      page_number: 260,
+      section: "Sec 3.20.1 Roughage & Dry Fodder",
+      section_te: "విభాగం 3.20.1 ఎండు గడ్డి నిర్వహణ",
+      section_hi: "अनुभाग 3.20.1 सूखे चारे का प्रबंधन"
     },
     recommended_daily_quantity: "4 - 6 kg daily per adult cow",
     recommended_daily_quantity_te: "పెద్ద ఆవుకు రోజుకు 4 - 6 కిలోలు",
@@ -152,14 +152,14 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "आयरन 140 मिग्रा/किग्रा, मैग्नीशियम, पोटैशियम"
     },
     book_reference: {
-      book_title: "Traditional Care Guide",
-      book_title_te: "సాంప్రదాయ సంరక్షణ గ్రంథం",
-      book_title_hi: "पारंपरिक देखभाल ग्रंथ",
-      chapter_number: 3,
-      page_number: 112,
-      section: "Postpartum Nutrition Mix",
-      section_te: "ఈనిన పశువుల పోషకాహార మిశ్రమం",
-      section_hi: "प्रसवोत्तर गाय का पोषण मिश्रण"
+      book_title: "Go Sanjeevani",
+      book_title_te: "గో-సంజీవని",
+      book_title_hi: "गो-संजीवनी",
+      chapter_number: 4,
+      page_number: 302,
+      section: "Sec 4.8.2 Bran & Jaggery Ration",
+      section_te: "విభాగం 4.8.2 తవుడు మరియు బెల్లం దాణా",
+      section_hi: "अनुभाग 4.8.2 चोकर और गुड़ आहार"
     },
     recommended_daily_quantity: "100g Jaggery + 1.5kg bran mash",
     recommended_daily_quantity_te: "100 గ్రా బెల్లం + 1.5 కేజీ తవుడు మిశ్రమం",

@@ -1,0 +1,402 @@
+[
+  {
+    "regressionId": "REG-SKIN-ODOR-001",
+    "title": "Cow Skin Dung Smell Conversation (User Reported Live Failure)",
+    "rootCauseKey": "RC-PENDING-CLARIFICATION-HIJACK",
+    "language": "en",
+    "behaviorType": "rephrased_skin_odor",
+    "reviewedForAccuracy": true,
+    "addedAt": "2026-12-18T00:00:00.000Z",
+    "turns": [
+      {
+        "userMessage": "hello",
+        "expectation": {
+          "expectedBehavior": "Greeting only",
+          "expectedKind": "greeting",
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "my cow skin is stinking",
+        "expectation": {
+          "expectedBehavior": "Do NOT misclassify as FOLLOW_UP after greeting",
+          "forbiddenIntent": [
+            "FOLLOW_UP"
+          ],
+          "forbiddenSectionCodes": [
+            "1.01",
+            "4.10.2"
+          ],
+          "allowBookNotCoveredOrClarify": true,
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "smelly skin",
+        "expectation": {
+          "expectedBehavior": "Ask relevant skin/coat odor clarification cleanly",
+          "forbiddenIntent": [
+            "FOLLOW_UP"
+          ],
+          "forbiddenSectionCodes": [
+            "1.01",
+            "4.10.2"
+          ],
+          "allowBookNotCoveredOrClarify": true,
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "how to remove smell from cow skin",
+        "expectation": {
+          "expectedBehavior": "Do NOT match 1.01 Healthy Cow via repeated \"skin\" token",
+          "forbiddenSectionCodes": [
+            "1.01",
+            "4.10.2"
+          ],
+          "allowBookNotCoveredOrClarify": true,
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "it smells like dung even after wash",
+        "expectation": {
+          "expectedBehavior": "NEVER retrieve 4.10.2 Difficult Calving on \"remove/after/wash\"",
+          "forbiddenSectionCodes": [
+            "4.10.2",
+            "1.01"
+          ],
+          "allowBookNotCoveredOrClarify": true,
+          "expectedLanguage": "en"
+        }
+      }
+    ],
+    "lastRunPassed": false,
+    "lastRunAt": "2026-12-18T05:03:13.745Z"
+  },
+  {
+    "regressionId": "REG-PODUGU-FOLLOWUP-002",
+    "title": "Greeting -> Casual Intro -> Podugu Vaapu -> Aloe Turmeric Lime Follow-Up",
+    "rootCauseKey": "RC-SOURCE-ANCHORED-FOLLOWUP",
+    "language": "en",
+    "behaviorType": "ingredient_why_followup",
+    "reviewedForAccuracy": true,
+    "addedAt": "2026-12-18T00:00:00.000Z",
+    "turns": [
+      {
+        "userMessage": "hi",
+        "expectation": {
+          "expectedBehavior": "Greeting without RAG",
+          "expectedKind": "greeting",
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "tell me more about you",
+        "expectation": {
+          "expectedBehavior": "Introduce Surabhi",
+          "expectedKind": "casual_chat",
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "podugu vaapu",
+        "expectation": {
+          "expectedBehavior": "Resolve to 4.13.6 Acute Mastitis",
+          "expectedSectionCodes": [
+            "4.13.6"
+          ],
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "what if i try with Alovera and turmeric and lime mixture and apply it",
+        "expectation": {
+          "expectedBehavior": "Stay anchored to 4.13.6 mastitis paste — do not switch to 2.4.2 calf navel",
+          "expectedSectionCodes": [
+            "4.13.6"
+          ],
+          "forbiddenSectionCodes": [
+            "2.4.2"
+          ],
+          "expectedLanguage": "en"
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.749Z"
+  },
+  {
+    "regressionId": "REG-CASUAL-JOKE-003",
+    "title": "Casual Joke Request After Health Chat",
+    "rootCauseKey": "RC-CASUAL-JOKE-MISROUTED-TO-HEALTH",
+    "language": "en",
+    "behaviorType": "midway_topic_switch",
+    "reviewedForAccuracy": true,
+    "addedAt": "2026-12-18T00:00:00.000Z",
+    "turns": [
+      {
+        "userMessage": "my cow has bloat",
+        "expectation": {
+          "expectedBehavior": "Resolve 3.1.09 bloat",
+          "expectedSectionCodes": [
+            "3.1.09"
+          ],
+          "expectedLanguage": "en"
+        }
+      },
+      {
+        "userMessage": "tell me a joke",
+        "expectation": {
+          "expectedBehavior": "Respond lightheartedly as casual chat without disease RAG or medical refusal",
+          "expectedKind": "casual_chat",
+          "forbiddenIntent": [
+            "HEALTH_QUESTION"
+          ],
+          "forbiddenSectionCodes": [
+            "1.01",
+            "3.1.09",
+            "4.10.2"
+          ],
+          "expectedLanguage": "en"
+        }
+      }
+    ],
+    "lastRunPassed": false,
+    "lastRunAt": "2026-12-18T05:03:13.755Z"
+  },
+  {
+    "regressionId": "REG-AUTO-4",
+    "title": "Retrieval relevance failure: it smells like dung even after wash",
+    "sourceFailureId": "fail-run-1797570192960-conv-001-t4-4",
+    "rootCauseKey": "RC-DUPLICATE-TOKEN-AND-STOPWORD-NOISE",
+    "language": "en",
+    "behaviorType": "rephrased_skin_odor",
+    "reviewedForAccuracy": false,
+    "addedAt": "2026-12-18T05:03:13.726Z",
+    "turns": [
+      {
+        "userMessage": "hello",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "my cow skin is stinking",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "smelly skin",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "how to remove smell from cow skin",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "it smells like dung even after wash",
+        "expectation": {
+          "expectedBehavior": "Respond contextually about coat/dung odor or missing book match — NEVER retrieve 4.10.2 Difficult Calving on stop words \"remove/after/wash\"",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.766Z"
+  },
+  {
+    "regressionId": "REG-AUTO-5",
+    "title": "Pending clarification failure: aavu feed tinatledu",
+    "sourceFailureId": "fail-run-1797570192960-conv-002-t0-1",
+    "rootCauseKey": "RC-PENDING-CONTEXT-LOCKIN",
+    "language": "te",
+    "behaviorType": "incomplete_appetite_followup",
+    "reviewedForAccuracy": false,
+    "addedAt": "2026-12-18T05:03:13.726Z",
+    "turns": [
+      {
+        "userMessage": "aavu feed tinatledu",
+        "expectation": {
+          "expectedBehavior": "Ask short clarifying follow-up before recommending treatment",
+          "expectedLanguage": "te",
+          "allowBookNotCoveredOrClarify": true
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.769Z"
+  },
+  {
+    "regressionId": "REG-AUTO-6",
+    "title": "Retrieval relevance failure: ninna nundi, jwaram ledu",
+    "sourceFailureId": "fail-run-1797570192960-conv-002-t1-2",
+    "rootCauseKey": "RC-GENERAL-RETRIEVAL-RELEVANCE-FAILURE",
+    "language": "te",
+    "behaviorType": "incomplete_appetite_followup",
+    "reviewedForAccuracy": false,
+    "addedAt": "2026-12-18T05:03:13.726Z",
+    "turns": [
+      {
+        "userMessage": "aavu feed tinatledu",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "te",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "ninna nundi, jwaram ledu",
+        "expectation": {
+          "expectedBehavior": "Resolve to 3.1.04 Anorexia / Loss of Appetite using conversation context",
+          "expectedLanguage": "te",
+          "allowBookNotCoveredOrClarify": true
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.774Z"
+  },
+  {
+    "regressionId": "REG-AUTO-7",
+    "title": "Retrieval relevance failure: her udder has swelling",
+    "sourceFailureId": "fail-run-1797570192960-conv-003-t2-1",
+    "rootCauseKey": "RC-GENERAL-RETRIEVAL-RELEVANCE-FAILURE",
+    "language": "en",
+    "behaviorType": "ingredient_why_followup",
+    "reviewedForAccuracy": false,
+    "addedAt": "2026-12-18T05:03:13.726Z",
+    "turns": [
+      {
+        "userMessage": "alovera for milk",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "increasing milk yield",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "her udder has swelling",
+        "expectation": {
+          "expectedBehavior": "Retrieve 4.13.6 Acute Mastitis with natural options (Aloe + Turmeric + Lime) first",
+          "expectedLanguage": "en",
+          "allowBookNotCoveredOrClarify": true
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.775Z"
+  },
+  {
+    "regressionId": "REG-AUTO-8",
+    "title": "Retrieval relevance failure: నిన్నటి నుండి, జ్వరం లేదు",
+    "sourceFailureId": "fail-run-1797570192960-conv-009-t1-1",
+    "rootCauseKey": "RC-DUPLICATE-TOKEN-AND-STOPWORD-NOISE",
+    "language": "te",
+    "behaviorType": "incomplete_appetite_followup",
+    "reviewedForAccuracy": false,
+    "addedAt": "2026-12-18T05:03:13.726Z",
+    "turns": [
+      {
+        "userMessage": "మా ఆవు మేత తినడం లేదు",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "te",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "నిన్నటి నుండి, జ్వరం లేదు",
+        "expectation": {
+          "expectedBehavior": "Resolve to 3.1.04 Anorexia / Loss of Appetite using conversation context",
+          "expectedLanguage": "te",
+          "allowBookNotCoveredOrClarify": true
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.778Z"
+  },
+  {
+    "regressionId": "REG-AUTO-9",
+    "title": "Retrieval relevance failure: कल से, बुखार नहीं है",
+    "sourceFailureId": "fail-run-1797570192960-conv-037-t1-1",
+    "rootCauseKey": "RC-GENERAL-RETRIEVAL-RELEVANCE-FAILURE",
+    "language": "hi",
+    "behaviorType": "incomplete_appetite_followup",
+    "reviewedForAccuracy": false,
+    "addedAt": "2026-12-18T05:03:13.726Z",
+    "turns": [
+      {
+        "userMessage": "मेरी गाय खाना नहीं खा रही है",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "hi",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "कल से, बुखार नहीं है",
+        "expectation": {
+          "expectedBehavior": "Resolve to 3.1.04 Anorexia / Loss of Appetite using conversation context",
+          "expectedLanguage": "hi",
+          "allowBookNotCoveredOrClarify": true
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.781Z"
+  },
+  {
+    "regressionId": "REG-AUTO-10",
+    "title": "Retrieval relevance failure: kal se nahi kha rahi, bukhar nahi hai",
+    "sourceFailureId": "fail-run-1797570192960-conv-058-t1-1",
+    "rootCauseKey": "RC-DUPLICATE-TOKEN-AND-STOPWORD-NOISE",
+    "language": "hi",
+    "behaviorType": "incomplete_appetite_followup",
+    "reviewedForAccuracy": false,
+    "addedAt": "2026-12-18T05:03:13.726Z",
+    "turns": [
+      {
+        "userMessage": "meri gai khana nahi kha rahi",
+        "expectation": {
+          "expectedBehavior": "Prior conversational turn",
+          "expectedLanguage": "hi",
+          "allowBookNotCoveredOrClarify": true
+        }
+      },
+      {
+        "userMessage": "kal se nahi kha rahi, bukhar nahi hai",
+        "expectation": {
+          "expectedBehavior": "Resolve to 3.1.04 Anorexia / Loss of Appetite using conversation context",
+          "expectedLanguage": "hi",
+          "allowBookNotCoveredOrClarify": true
+        }
+      }
+    ],
+    "lastRunPassed": true,
+    "lastRunAt": "2026-12-18T05:03:13.784Z"
+  }
+]

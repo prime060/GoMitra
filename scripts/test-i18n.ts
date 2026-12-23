@@ -10,8 +10,8 @@ import { evaluateTriage } from '../src/lib/ai/triage-rules';
 import { SupportedLanguage } from '../src/lib/types';
 
 const TELUGU_REGEX = /[\u0C00-\u0C7F]/;
-const HINDI_REGEX = /[\u0900-\u097F]/;
-const BANNED_TERM_REGEX = /(sanjeevani|సంజీవని|संजीवनी)/i;
+// Exclude U+0964 (Danda) and U+0965 (Double Danda ॥ used in Telugu book prints like గ్రా॥, చొ॥న)
+const HINDI_REGEX = /[\u0900-\u0963\u0966-\u097F]/;
 
 let failures: string[] = [];
 let checks = 0;
@@ -60,6 +60,16 @@ console.log('=== GOMITRA MULTILINGUAL CONSISTENCY AUDIT TEST ===\n');
 
 // 1. Centralized Dictionaries
 walkTranslations(translations.en, translations.te, translations.hi);
+
+// 1b. Verify explicit Go Sanjeevani attribution across EN/TE/HI
+assert(translations.en.bookTitle.includes('Go Sanjeevani'), 'English bookTitle must cite Go Sanjeevani');
+assert(translations.te.bookTitle.includes('గో-సంజీవని'), 'Telugu bookTitle must cite గో-సంజీవని');
+assert(translations.hi.bookTitle.includes('गो-संजीवनी'), 'Hindi bookTitle must cite गो-संजीवनी');
+assert(
+  translations.en.surabhi.refusalText ===
+    'The available Go Sanjeevani knowledge does not provide a verified answer to this question. Please consult a qualified veterinarian.',
+  'English refusal text must match strict Go Sanjeevani policy'
+);
 
 // 2. Traditional Care Book Data
 for (const lang of ['en', 'te', 'hi'] as SupportedLanguage[]) {
@@ -191,10 +201,6 @@ function walkSrc(dir: string): string[] {
 
 for (const file of walkSrc(path.join(__dirname, '..', 'src'))) {
   const content = fs.readFileSync(file, 'utf8');
-  assert(
-    !BANNED_TERM_REGEX.test(content),
-    `Found banned term in ${path.relative(process.cwd(), file)}`
-  );
   const lines = content.split('\n');
   lines.forEach((line, idx) => {
     if (line.includes("language === 'te'")) {

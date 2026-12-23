@@ -1,0 +1,1902 @@
+[
+  {
+    "id": "farmer-001",
+    "name": "Ramaiah",
+    "age": 23,
+    "state": "Guntur",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-002",
+    "name": "Subbarao",
+    "age": 30,
+    "state": "Prakasam",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 19,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-003",
+    "name": "Venkanna",
+    "age": 37,
+    "state": "Karimnagar",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-004",
+    "name": "Lakshmi",
+    "age": 44,
+    "state": "Nalgonda",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-005",
+    "name": "Padmavathi",
+    "age": 51,
+    "state": "Khammam",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-006",
+    "name": "Srinivas",
+    "age": 58,
+    "state": "Chittoor",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 23,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-007",
+    "name": "Narasimha",
+    "age": 65,
+    "state": "Anantapur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-008",
+    "name": "Anitha",
+    "age": 23,
+    "state": "Warangal",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-009",
+    "name": "Satyavati",
+    "age": 30,
+    "state": "Nellore",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-010",
+    "name": "Prabhakar",
+    "age": 37,
+    "state": "Kurnool",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 27,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-011",
+    "name": "Mallesh",
+    "age": 44,
+    "state": "Guntur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-012",
+    "name": "Kavitha",
+    "age": 51,
+    "state": "Prakasam",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-013",
+    "name": "Raghava",
+    "age": 58,
+    "state": "Karimnagar",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-014",
+    "name": "Sujatha",
+    "age": 65,
+    "state": "Nalgonda",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 31,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-015",
+    "name": "Nagesh",
+    "age": 23,
+    "state": "Khammam",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-016",
+    "name": "Bhagyamma",
+    "age": 30,
+    "state": "Chittoor",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-017",
+    "name": "Koteswara",
+    "age": 37,
+    "state": "Anantapur",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-018",
+    "name": "Savithri",
+    "age": 44,
+    "state": "Warangal",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 35,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-019",
+    "name": "Balaiah",
+    "age": 51,
+    "state": "Nellore",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-020",
+    "name": "Venkatesh",
+    "age": 58,
+    "state": "Kurnool",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-021",
+    "name": "Sarada",
+    "age": 65,
+    "state": "Guntur",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-022",
+    "name": "Haribabu",
+    "age": 23,
+    "state": "Prakasam",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 39,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-023",
+    "name": "Rajeshwari",
+    "age": 30,
+    "state": "Karimnagar",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-024",
+    "name": "Veeranna",
+    "age": 37,
+    "state": "Nalgonda",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-025",
+    "name": "Govindu",
+    "age": 44,
+    "state": "Khammam",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-026",
+    "name": "Durgamma",
+    "age": 51,
+    "state": "Chittoor",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 43,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-027",
+    "name": "Pullaiah",
+    "age": 58,
+    "state": "Anantapur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-028",
+    "name": "Swathi",
+    "age": 65,
+    "state": "Warangal",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-029",
+    "name": "Madhava",
+    "age": 23,
+    "state": "Nellore",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-030",
+    "name": "Yellamma",
+    "age": 30,
+    "state": "Kurnool",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 47,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-031",
+    "name": "Sivaiah",
+    "age": 37,
+    "state": "Guntur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "te",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-032",
+    "name": "Manjula",
+    "age": 44,
+    "state": "Prakasam",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "te",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-033",
+    "name": "Ramana",
+    "age": 51,
+    "state": "Karimnagar",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "te",
+    "communicationStyle": "everyday_telugu",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-034",
+    "name": "Krishnamurthy",
+    "age": 58,
+    "state": "Nalgonda",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 51,
+    "primaryLanguage": "te",
+    "communicationStyle": "telugu_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-035",
+    "name": "Ramesh",
+    "age": 65,
+    "state": "Bhopal",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-036",
+    "name": "Suresh",
+    "age": 23,
+    "state": "Indore",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-037",
+    "name": "Sunita",
+    "age": 30,
+    "state": "Patna",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-038",
+    "name": "Kamlesh",
+    "age": 37,
+    "state": "Nagpur",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 55,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-039",
+    "name": "Dinesh",
+    "age": 44,
+    "state": "Jodhpur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-040",
+    "name": "Meena",
+    "age": 51,
+    "state": "Hisar",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-041",
+    "name": "Brijesh",
+    "age": 58,
+    "state": "Mathura",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-042",
+    "name": "Geeta",
+    "age": 65,
+    "state": "Varanasi",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 59,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-043",
+    "name": "Mahendra",
+    "age": 23,
+    "state": "Jaipur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-044",
+    "name": "Kiran",
+    "age": 30,
+    "state": "Udaipur",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-045",
+    "name": "Harish",
+    "age": 37,
+    "state": "Bhopal",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-046",
+    "name": "Shanti",
+    "age": 44,
+    "state": "Indore",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 18,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-047",
+    "name": "Vikram",
+    "age": 51,
+    "state": "Patna",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-048",
+    "name": "Radha",
+    "age": 58,
+    "state": "Nagpur",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-049",
+    "name": "Santosh",
+    "age": 65,
+    "state": "Jodhpur",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-050",
+    "name": "Poonam",
+    "age": 23,
+    "state": "Hisar",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 22,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-051",
+    "name": "Naresh",
+    "age": 30,
+    "state": "Mathura",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-052",
+    "name": "Rekha",
+    "age": 37,
+    "state": "Varanasi",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-053",
+    "name": "Gopal",
+    "age": 44,
+    "state": "Jaipur",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-054",
+    "name": "Urmila",
+    "age": 51,
+    "state": "Udaipur",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 26,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-055",
+    "name": "Mukesh",
+    "age": 58,
+    "state": "Bhopal",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-056",
+    "name": "Saroj",
+    "age": 65,
+    "state": "Indore",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-057",
+    "name": "Devendra",
+    "age": 23,
+    "state": "Patna",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-058",
+    "name": "Babita",
+    "age": 30,
+    "state": "Nagpur",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 30,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-059",
+    "name": "Jagdish",
+    "age": 37,
+    "state": "Jodhpur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-060",
+    "name": "Savitri",
+    "age": 44,
+    "state": "Hisar",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-061",
+    "name": "Kailash",
+    "age": 51,
+    "state": "Mathura",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-062",
+    "name": "Anita",
+    "age": 58,
+    "state": "Varanasi",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 34,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "medium",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-063",
+    "name": "Rajendra",
+    "age": 65,
+    "state": "Jaipur",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-064",
+    "name": "Pushpa",
+    "age": 23,
+    "state": "Udaipur",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "hi",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-065",
+    "name": "Omprakash",
+    "age": 30,
+    "state": "Bhopal",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "hi",
+    "communicationStyle": "everyday_hindi",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-066",
+    "name": "Champa",
+    "age": 37,
+    "state": "Indore",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 38,
+    "primaryLanguage": "hi",
+    "communicationStyle": "hinglish",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-067",
+    "name": "Mohan",
+    "age": 44,
+    "state": "Patna",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "hi",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-068",
+    "name": "Prakash",
+    "age": 51,
+    "state": "Vizag Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-069",
+    "name": "Anand",
+    "age": 58,
+    "state": "Mysuru Rural",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-070",
+    "name": "Deepak",
+    "age": 65,
+    "state": "Coimbatore Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 42,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-071",
+    "name": "Nandini",
+    "age": 23,
+    "state": "Pune Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-072",
+    "name": "Karthik",
+    "age": 30,
+    "state": "Nashik Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-073",
+    "name": "Shoba",
+    "age": 37,
+    "state": "Vijayawada Outskirts",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-074",
+    "name": "Ravi",
+    "age": 44,
+    "state": "Tirupati Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 46,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-075",
+    "name": "Meera",
+    "age": 51,
+    "state": "Hyderabad Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-076",
+    "name": "Arjun",
+    "age": 58,
+    "state": "Vizag Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-077",
+    "name": "Latha",
+    "age": 65,
+    "state": "Mysuru Rural",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-078",
+    "name": "Sandeep",
+    "age": 23,
+    "state": "Coimbatore Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 50,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-079",
+    "name": "Gayatri",
+    "age": 30,
+    "state": "Pune Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-080",
+    "name": "Ganesh",
+    "age": 37,
+    "state": "Nashik Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-081",
+    "name": "Vani",
+    "age": 44,
+    "state": "Vijayawada Outskirts",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-082",
+    "name": "Ashok",
+    "age": 51,
+    "state": "Tirupati Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 54,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-083",
+    "name": "Indira",
+    "age": 58,
+    "state": "Hyderabad Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-084",
+    "name": "Nikhil",
+    "age": 65,
+    "state": "Vizag Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-085",
+    "name": "Sudha",
+    "age": 23,
+    "state": "Mysuru Rural",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-086",
+    "name": "Murali",
+    "age": 30,
+    "state": "Coimbatore Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 58,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-087",
+    "name": "Suma",
+    "age": 37,
+    "state": "Pune Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-088",
+    "name": "Venu",
+    "age": 44,
+    "state": "Nashik Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-089",
+    "name": "Hema",
+    "age": 51,
+    "state": "Vijayawada Outskirts",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 5,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-090",
+    "name": "Kishore",
+    "age": 58,
+    "state": "Tirupati Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 62,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-091",
+    "name": "Usha 1",
+    "age": 65,
+    "state": "Hyderabad Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 1,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Uses short 2–5 word voice notes",
+      "Sometimes switches language mid-chat"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-092",
+    "name": "Surya 2",
+    "age": 23,
+    "state": "Vizag Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 2,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Often skips duration or age unless asked",
+      "Asks \"why\" before trusting a home paste"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-093",
+    "name": "Asha 3",
+    "age": 30,
+    "state": "Mysuru Rural",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 3,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Mixes English words into native speech",
+      "Repeats symptoms in simpler words if confused"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-094",
+    "name": "Rohith 4",
+    "age": 37,
+    "state": "Coimbatore Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 21,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sometimes switches language mid-chat",
+      "Adds a second cow symptom midway"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-095",
+    "name": "Vidya 5",
+    "age": 44,
+    "state": "Pune Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 5,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Asks \"why\" before trusting a home paste",
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-096",
+    "name": "Raghu 6",
+    "age": 51,
+    "state": "Nashik Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 6,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Repeats symptoms in simpler words if confused",
+      "Prefers natural/herbal options before medicines"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-097",
+    "name": "Nirmala 7",
+    "age": 58,
+    "state": "Vijayawada Outskirts",
+    "background": "rural",
+    "literacy": "basic",
+    "experience": "new_owner",
+    "herdSize": 1,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Adds a second cow symptom midway",
+      "Sends casual greetings or jokes between questions"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-098",
+    "name": "Teja 8",
+    "age": 65,
+    "state": "Tirupati Rural",
+    "background": "rural",
+    "literacy": "primary",
+    "experience": "goshala_caretaker",
+    "herdSize": 25,
+    "primaryLanguage": "en",
+    "communicationStyle": "voice_transcription",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Uses phonetic Roman spellings (e.g. aavu, gaay, macchar)",
+      "Uses short 2–5 word voice notes"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-099",
+    "name": "Bindu 9",
+    "age": 23,
+    "state": "Hyderabad Outskirts",
+    "background": "rural",
+    "literacy": "secondary",
+    "experience": "experienced_dairy",
+    "herdSize": 3,
+    "primaryLanguage": "en",
+    "communicationStyle": "romanized_mixed",
+    "typoRate": "high",
+    "sampleTraits": [
+      "Prefers natural/herbal options before medicines",
+      "Often skips duration or age unless asked"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "id": "farmer-100",
+    "name": "Pavan 10",
+    "age": 30,
+    "state": "Vizag Rural",
+    "background": "semi_urban",
+    "literacy": "primary",
+    "experience": "smallholder",
+    "herdSize": 4,
+    "primaryLanguage": "en",
+    "communicationStyle": "simple_english",
+    "typoRate": "low",
+    "sampleTraits": [
+      "Sends casual greetings or jokes between questions",
+      "Mixes English words into native speech"
+    ],
+    "createdBy": "seed",
+    "createdAt": "2026-12-18T00:00:00.000Z"
+  }
+]

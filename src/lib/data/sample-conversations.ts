@@ -10,7 +10,7 @@ export const SAMPLE_CONVERSATION_HISTORY: ConversationHistorySession[] = [
     date_label_te: "నిన్న, సాయంత్రం 4:30",
     date_label_hi: "कल, शाम 4:30 बजे",
     symptoms: ["కడుపు ఉబ్బరం", "నెమరు మందగించడం"],
-    resolved_book_page: 18,
+    resolved_book_page: 60,
     was_emergency: false,
     messages_count: 4
   },
@@ -23,7 +23,7 @@ export const SAMPLE_CONVERSATION_HISTORY: ConversationHistorySession[] = [
     date_label_te: "నవంబర్ 10, 2026",
     date_label_hi: "10 नवंबर, 2026",
     symptoms: ["గోమార్లు", "చర్మ దురద"],
-    resolved_book_page: 52,
+    resolved_book_page: 171,
     was_emergency: false,
     messages_count: 6
   },
@@ -36,7 +36,7 @@ export const SAMPLE_CONVERSATION_HISTORY: ConversationHistorySession[] = [
     date_label_te: "నవంబర్ 08, 2026",
     date_label_hi: "08 नवंबर, 2026",
     symptoms: ["పాల తగ్గుదల", "బలహీనత"],
-    resolved_book_page: 95,
+    resolved_book_page: 335,
     was_emergency: false,
     messages_count: 3
   },

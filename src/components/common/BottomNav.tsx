@@ -50,8 +50,8 @@ export function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#FFFAED]/95 backdrop-blur-md border-t border-[#E9D4AE] shadow-elevated pb-safe">
-      <div className="max-w-2xl mx-auto flex items-center justify-around px-1 py-1.5">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FFFAED]/95 backdrop-blur-md border-t border-[#E9D4AE] shadow-elevated pb-safe">
+      <div className="w-full flex items-center justify-between px-0.5 py-1.5">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           const IconComp = item.icon;
@@ -60,7 +60,7 @@ export function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center min-w-[46px] py-1 px-1 rounded-xl transition-all ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 py-1 px-0.5 rounded-xl transition-all ${
                 item.highlight
                   ? isActive
                     ? 'text-[#B85A2B] font-extrabold'
@@ -79,9 +79,9 @@ export function BottomNav() {
                     : ''
                 }`}
               >
-                {IconComp && <IconComp className="w-5 h-5" />}
+                {IconComp && <IconComp className="w-4 h-4 sm:w-5 sm:h-5" />}
               </div>
-              <span className={`text-[10px] mt-0.5 tracking-tight truncate max-w-[58px] text-center ${
+              <span className={`text-[9px] sm:text-[10px] mt-0.5 tracking-tight truncate w-full text-center px-0.5 ${
                 isActive ? 'font-bold text-[#B85A2B]' : 'text-[#79513A]'
               }`}>
                 {item.label}

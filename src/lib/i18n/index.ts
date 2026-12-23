@@ -3,7 +3,7 @@ import { SupportedLanguage } from '../types';
 const en = {
   appTitle: "GoMitra",
   appSubtitle: "Agricultural Cattle Healthcare Reference",
-  bookTitle: "Care Guide",
+  bookTitle: "Go Sanjeevani",
   disclaimer: "Agricultural educational reference only. Not a substitute for a registered veterinary doctor.",
   emergencyHotline: "National Livestock Emergency: 1962",
   callVet: "Emergency Vet (1962)",
@@ -108,7 +108,7 @@ const en = {
     },
     warningTitle: "VETERINARY EMERGENCY DETECTED",
     warningBody: "This symptom is acute and life-threatening. Do not attempt home remedies. Summon an emergency veterinarian immediately.",
-    refusalText: "Our verified knowledge base does not contain treatment for this specific condition. To protect your animal, consult a registered veterinarian immediately.",
+    refusalText: "The available Go Sanjeevani knowledge does not provide a verified answer to this question. Please consult a qualified veterinarian.",
     photoDisclaimer: "AI observation only. Photographs cannot diagnose internal medical illnesses. Consult your local veterinary officer.",
     emptyHistory: "No saved past consultations yet.",
     guidedTitle: "Step-by-Step Symptom Assistant",
@@ -123,7 +123,19 @@ const en = {
     dial1962: "DIAL 1962",
     loadingText: "Loading Surabhi...",
     groundedAiTag: "Grounded AI",
-    activeStatus: "Active"
+    activeStatus: "Active",
+    newChat: "New Chat",
+    retry: "Retry",
+    networkError: "Unable to reach Surabhi right now. Please check your connection and try again.",
+    yourRecentChats: "Saved Conversations",
+    exampleChats: "Example Care Consultations",
+    deleteChat: "Delete",
+    moreDetailsPrompt: "more details",
+    moreDetailsBtn: "Show Full Details",
+    cowFocusPrefix: "Consulting for:",
+    greetingChipLabel: "Say Namaste 👋",
+    greetingChipQuery: "Namaste",
+    welcomeHint: "Say hello, describe symptoms in simple words, use voice, or upload a photo. I respond based strictly on verified Go Sanjeevani guidance."
   },
 
   cows: {
@@ -181,7 +193,7 @@ const en = {
       observedSymptoms: "Observed Symptoms *",
       symptomsPlaceholder: "e.g. Mild indigestion, slight left flank gas",
       careGiven: "Care & Treatment Given *",
-      treatmentPlaceholder: "e.g. Asafoetida (10g) + Ginger paste (Page 18)",
+      treatmentPlaceholder: "e.g. Dry ginger & hing paste (Go Sanjeevani Sec 3.1.09, p. 60)",
       traditionalCheckbox: "Verified Traditional Home Care"
     }
   },
@@ -199,8 +211,10 @@ const en = {
     redFlags: "Critical Danger Signs",
     treatmentDisciplines: "Treatment Disciplines",
     selectDisciplineAria: "Select Treatment Discipline",
-    noEntriesInDiscipline: "No entries found for this specific discipline in the active chapter. Select another discipline or chapter above.",
+    noEntriesInDiscipline: "No entries found for this specific discipline or search query. Clear filters or pick another chapter above.",
     viewAllEntries: "View All Entries",
+    clearSearch: "Clear Search",
+    searchActivePrefix: "Search results for:",
     disciplines: {
       all: "All Disciplines",
       gowHealth: "Gow Health",
@@ -271,6 +285,8 @@ const en = {
     updatesWord: "updates",
     chronologicalTimeline: "Chronological Recovery Timeline:",
     responsesTitle: "Community & Paravet Responses",
+    addReplyPlaceholder: "Share a supportive observation or reply...",
+    postReplyBtn: "Post Reply",
     justNow: "Just now",
     farmerCaretakerDefault: "Farmer Caretaker",
     observedCareCategory: "Observed Care",
@@ -314,6 +330,10 @@ const en = {
     activeCareBadge: "Active Care Schedule",
     scheduledPrefix: "Scheduled:",
     toggleCompletionTooltip: "Toggle Completion",
+    deleteReminderTooltip: "Delete Reminder",
+    showAllDatesLabel: "Showing all dates",
+    showDateFilterLabel: "Selected date",
+    noRemindersOnDate: "No reminders scheduled for this date. Tap 'Create Reminder' to add one.",
     weekDays: {
       Mon: "Mon",
       Tue: "Tue",
@@ -369,7 +389,7 @@ export type TranslationDictionary = typeof en;
 const te: TranslationDictionary = {
   appTitle: "గోమిత్ర",
   appSubtitle: "సాంప్రదాయ పశు సంరక్షణ గ్రంథ ఆధారిత వేదిక",
-  bookTitle: "పశు సంరక్షణ",
+  bookTitle: "గో-సంజీవని",
   disclaimer: "ఇది అవగాహన మరియు సాంప్రదాయ సంరక్షణ కొరకు మాత్రమే. నమోదిత పశువైద్యునికి ప్రత్యామ్నాయం కాదు.",
   emergencyHotline: "జాతీయ పశు ఆరోగ్య సేవ హెల్ప్‌లైన్: 1962",
   callVet: "అత్యవసర పశువైద్యునికి కాల్ చేయండి (1962)",
@@ -474,7 +494,7 @@ const te: TranslationDictionary = {
     },
     warningTitle: "అత్యవసర ప్రమాద హెచ్చరిక!",
     warningBody: "ఈ లక్షణం ప్రాణాంతకమైన అత్యవసర పరిస్థితిని సూచిస్తుంది. ఎట్టి పరిస్థితుల్లోనూ ఇంటి చిట్కాలు ప్రయత్నించవద్దు. వెంటనే పశువైద్యుడిని సంప్రదించండి.",
-    refusalText: "ఈ సమస్యకు సంబంధించి ధృవీకరించబడిన జ్ఞాన నిధిలో ఎలాంటి చికిత్స నమోదు కాలేదు. పశువు ప్రాణ రక్షణ దృష్ట్యా దయచేసి వెంటనే మీ సమీప పశువైద్యుడిని సంప్రదించండి.",
+    refusalText: "లభ్యమైన గో-సంజీవని గ్రంథ సమాచారం ప్రకారం ఈ ప్రశ్నకు ధృవీకరించబడిన సమాధానం అందుబాటులో లేదు. దయచేసి అర్హత కలిగిన పశువైద్యుడిని సంప్రదించండి.",
     photoDisclaimer: "AI పరిశీలన మాత్రమే. ఫోటోల ద్వారా లోపలి వ్యాధులను నిర్ధారించలేము. మీ పశువైద్యునికి చూపించండి.",
     emptyHistory: "గత సంభాషణలు ఇంకా లేవు.",
     guidedTitle: "దశలవారీ లక్షణాల సహాయకుడు",
@@ -489,7 +509,19 @@ const te: TranslationDictionary = {
     dial1962: "1962 డయల్ చేయండి",
     loadingText: "సురభి లోడ్ అవుతోంది...",
     groundedAiTag: "ప్రామాణిక AI",
-    activeStatus: "సక్రియం"
+    activeStatus: "సక్రియం",
+    newChat: "కొత్త చాట్",
+    retry: "మళ్ళీ ప్రయత్నించండి",
+    networkError: "ప్రస్తుతం సురభి సేవకు కనెక్ట్ కాలేకపోయాము. దయచేసి నెట్‌వర్క్ పరిశీలించి మళ్ళీ ప్రయత్నించండి.",
+    yourRecentChats: "భద్రపరచిన సంభాషణలు",
+    exampleChats: "ఉదాహరణ పశు సంరక్షణ చర్చలు",
+    deleteChat: "తొలగించు",
+    moreDetailsPrompt: "వివరంగా చెప్పండి",
+    moreDetailsBtn: "పూర్తి వివరాలు చూడండి",
+    cowFocusPrefix: "ఎంచుకున్న గోవు:",
+    greetingChipLabel: "నమస్తే చెప్పండి 👋",
+    greetingChipQuery: "నమస్తే",
+    welcomeHint: "సాధారణ తెలుగు, ఇంగ్లీష్ లేదా వాయిస్‌లో మీ గోమాత సమస్యను అడగండి. గో-సంజీవని గ్రంథం ప్రకారం సరైన సమాధానం అందిస్తాను."
   },
 
   cows: {
@@ -547,7 +579,7 @@ const te: TranslationDictionary = {
       observedSymptoms: "కనిపించిన లక్షణాలు *",
       symptomsPlaceholder: "ఉదా. తేలికపాటి అజీర్తి, కడుపులో కొద్దిగా గ్యాస్",
       careGiven: "అందించిన సంరక్షణ & చికిత్స *",
-      treatmentPlaceholder: "ఉదా. పేజీ 18 ప్రకారం ఇంగువ (10 గ్రా) + శొంఠి ముద్ద",
+      treatmentPlaceholder: "ఉదా. పేజీ 60 ప్రకారం ఇంగువ + శొంఠి మిశ్రమం",
       traditionalCheckbox: "ధృవీకరించిన సాంప్రదాయ ఇంటి సంరక్షణ"
     }
   },
@@ -565,8 +597,10 @@ const te: TranslationDictionary = {
     redFlags: "ప్రమాద హెచ్చరిక లక్షణాలు",
     treatmentDisciplines: "చికిత్సా విభాగాలు",
     selectDisciplineAria: "చికిత్సా విభాగాన్ని ఎంచుకోండి",
-    noEntriesInDiscipline: "ఈ విభాగంలో చికిత్సలు చూడటానికి అన్ని అధ్యాయాలను లేదా వేరొక విభాగాన్ని ఎంచుకోండి.",
+    noEntriesInDiscipline: "ఈ విభాగం లేదా శోధనలో ఫలితాలు లేవు. శోధనను తొలగించండి లేదా మరో అధ్యాయాన్ని ఎంచుకోండి.",
     viewAllEntries: "అన్ని విభాగాలను చూడండి",
+    clearSearch: "శోధనను క్లియర్ చేయండి",
+    searchActivePrefix: "శోధన ఫలితాలు:",
     disciplines: {
       all: "అన్ని విభాగాలు",
       gowHealth: "గో ఆరోగ్యం",
@@ -637,6 +671,8 @@ const te: TranslationDictionary = {
     updatesWord: "నవీకరణలు",
     chronologicalTimeline: "వరుస క్రమంలో కోలుకున్న వివరాలు:",
     responsesTitle: "తోటి రైతులు & పశుమిత్రల స్పందనలు",
+    addReplyPlaceholder: "మీ పరిశీలన లేదా సలహాను ఇక్కడ వ్రాయండి...",
+    postReplyBtn: "స్పందన పంపండి",
     justNow: "ఇప్పుడే",
     farmerCaretakerDefault: "రైతు సంరక్షకుడు",
     observedCareCategory: "ప్రత్యక్ష సంరక్షణ",
@@ -680,6 +716,10 @@ const te: TranslationDictionary = {
     activeCareBadge: "సక్రియ సంరక్షణ పట్టిక",
     scheduledPrefix: "నిర్ణీత తేదీ:",
     toggleCompletionTooltip: "పూర్తి స్థితిని మార్చండి",
+    deleteReminderTooltip: "రిమైండర్ తొలగించు",
+    showAllDatesLabel: "అన్ని తేదీలు చూపుతోంది",
+    showDateFilterLabel: "ఎంచుకున్న తేదీ",
+    noRemindersOnDate: "ఈ తేదీకి రిమైండర్లు లేవు. కొత్తది జోడించడానికి 'రిమైండర్ పెట్టండి' నొక్కండి.",
     weekDays: {
       Mon: "సోమ",
       Tue: "మంగళ",
@@ -733,7 +773,7 @@ const te: TranslationDictionary = {
 const hi: TranslationDictionary = {
   appTitle: "गोमित्र",
   appSubtitle: "पारंपरिक पशु स्वास्थ्य संदर्भ मंच",
-  bookTitle: "गो सेवा ज्ञान",
+  bookTitle: "गो-संजीवनी",
   disclaimer: "यह केवल कृषि व पारंपरिक स्वास्थ्य संदर्भ है। पंजीकृत पशु चिकित्सक का विकल्प नहीं है।",
   emergencyHotline: "राष्ट्रीय पशु आपातकालीन सेवा: 1962",
   callVet: "आपातकालीन पशु चिकित्सक (1962)",
@@ -838,7 +878,7 @@ const hi: TranslationDictionary = {
     },
     warningTitle: "आपातकालीन चेतावनी!",
     warningBody: "यह लक्षण गंभीर और जानलेवा स्थिति दर्शाता है। घरेलू उपाय न करें। तुरंत पशु चिकित्सक से संपर्क करें।",
-    refusalText: "इस स्थिति के लिए हमारे सत्यापित ज्ञान भंडार में कोई उपचार दर्ज नहीं है। पशु की सुरक्षा के लिए कृपया तुरंत पंजीकृत पशु चिकित्सक से परामर्श लें।",
+    refusalText: "उपलब्ध गो-संजीवनी ज्ञान इस प्रश्न का कोई सत्यापित उत्तर प्रदान नहीं करता है। कृपया किसी योग्य पशु चिकित्सक से परामर्श लें।",
     photoDisclaimer: "केवल AI अवलोकन। तस्वीरों से आंतरिक बीमारियों का निदान नहीं किया जा सकता। स्थानीय पशु चिकित्सक को दिखाएं।",
     emptyHistory: "कोई पिछला परामर्श उपलब्ध नहीं है।",
     guidedTitle: "चरणबद्ध लक्षण सहायक",
@@ -853,7 +893,19 @@ const hi: TranslationDictionary = {
     dial1962: "1962 डायल करें",
     loadingText: "सुरभि लोड हो रही है...",
     groundedAiTag: "प्रमाणित AI",
-    activeStatus: "सक्रिय"
+    activeStatus: "सक्रिय",
+    newChat: "नई चैट",
+    retry: "पुनः प्रयास करें",
+    networkError: "अभी सुरभि से संपर्क नहीं हो पा रहा है। कृपया इंटरनेट जांचकर फिर प्रयास करें।",
+    yourRecentChats: "सहेजी गई बातचीत",
+    exampleChats: "उदाहरण देखभाल परामर्श",
+    deleteChat: "हटाएं",
+    moreDetailsPrompt: "विस्तार से बताएं",
+    moreDetailsBtn: "पूरी जानकारी देखें",
+    cowFocusPrefix: "चयनित गाय:",
+    greetingChipLabel: "नमस्ते कहें 👋",
+    greetingChipQuery: "नमस्ते",
+    welcomeHint: "सरल हिंदी, हिंग्लिश या आवाज़ में अपनी गौमाता की समस्या पूछें या फोटो भेजें। मैं केवल सत्यापित गो-संजीवनी ज्ञान से उत्तर दूंगी।"
   },
 
   cows: {
@@ -911,7 +963,7 @@ const hi: TranslationDictionary = {
       observedSymptoms: "देखे गए लक्षण *",
       symptomsPlaceholder: "उदा. हल्की अपच, पेट में मामूली गैस",
       careGiven: "दी गई देखभाल व उपचार *",
-      treatmentPlaceholder: "उदा. पृष्ठ 18 के अनुसार हींग (10 ग्राम) + सोंठ का लेप",
+      treatmentPlaceholder: "उदा. पृष्ठ 60 के अनुसार हींग-अजवाइन मिश्रण",
       traditionalCheckbox: "सत्यापित पारंपरिक घरेलू देखभाल"
     }
   },
@@ -929,8 +981,10 @@ const hi: TranslationDictionary = {
     redFlags: "गंभीर खतरे के संकेत",
     treatmentDisciplines: "चिकित्सा प्रणालियां",
     selectDisciplineAria: "चिकित्सा प्रणाली चुनें",
-    noEntriesInDiscipline: "सक्रिय अध्याय में इस चिकित्सा प्रणाली के लिए कोई प्रविष्टि नहीं मिली। ऊपर से दूसरा अध्याय या श्रेणी चुनें।",
+    noEntriesInDiscipline: "इस श्रेणी या खोज के लिए कोई प्रविष्टि नहीं मिली। खोज हटाएं या ऊपर से दूसरा अध्याय चुनें।",
     viewAllEntries: "सभी प्रविष्टियां देखें",
+    clearSearch: "खोज हटाएं",
+    searchActivePrefix: "खोज परिणाम:",
     disciplines: {
       all: "सभी श्रेणियां",
       gowHealth: "गौ स्वास्थ्य",
@@ -1001,6 +1055,8 @@ const hi: TranslationDictionary = {
     updatesWord: "अद्यतन",
     chronologicalTimeline: "क्रमानुसार स्वास्थ्य सुधार विवरण:",
     responsesTitle: "साथी किसानों और पशु मित्रों की प्रतिक्रियाएं",
+    addReplyPlaceholder: "अपना सुझाव या अनुभव यहां लिखें...",
+    postReplyBtn: "प्रतिक्रिया भेजें",
     justNow: "अभी",
     farmerCaretakerDefault: "किसान पशुपालक",
     observedCareCategory: "प्रत्यक्ष देखभाल",
@@ -1044,6 +1100,10 @@ const hi: TranslationDictionary = {
     activeCareBadge: "सक्रिय देखभाल तालिका",
     scheduledPrefix: "निर्धारित तिथि:",
     toggleCompletionTooltip: "पूर्ण स्थिति बदलें",
+    deleteReminderTooltip: "अनुस्मारक हटाएं",
+    showAllDatesLabel: "सभी तिथियां दिख रही हैं",
+    showDateFilterLabel: "चयनित तिथि",
+    noRemindersOnDate: "इस तिथि के लिए कोई अनुस्मारक नहीं है। नया जोड़ने के लिए 'अनुस्मारक जोड़ें' पर टैप करें।",
     weekDays: {
       Mon: "सोम",
       Tue: "मंगल",

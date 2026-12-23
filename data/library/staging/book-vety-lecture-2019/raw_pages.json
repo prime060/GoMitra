@@ -1,0 +1,594 @@
+[
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-1",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 1,
+    "split_half": "full",
+    "printed_page_number": 1,
+    "detected_orientation_deg": 0,
+    "extraction_method": "hybrid",
+    "original_language": "en",
+    "original_language_text": "ASCI\nLecture\nCompendium\nSkill Development Programme\n\"Dairy Farmer / Entrepreneur\"\nMinistry of Skill Development and Entrepreneurship\nAgriculture Skill Council of India\n14ül January - 12th February 2019\n(Course Duration : 200 hrs)\nGuru Angad Dev Veterinary a\nAnimal Sciences University\nLudhiana [INDIA)\nICA R",
+    "extracted_text": "ASCI\nLecture\nCompendium\nSkill Development Programme\n\"Dairy Farmer / Entrepreneur\"\nMinistry of Skill Development and Entrepreneurship\nAgriculture Skill Council of India\n14ül January - 12th February 2019\n(Course Duration : 200 hrs)\nGuru Angad Dev Veterinary a\nAnimal Sciences University\nLudhiana [INDIA)\nICA R",
+    "ocr_confidence": 0.8,
+    "ocr_flags": [
+      "uncertain_quantity_or_unit"
+    ],
+    "content_sha256": "7a76165e510544a4d03cbf4d4125d6c70c3a00af7e8f0cc42cdcb2fa627eb724",
+    "is_duplicate_of_page": null,
+    "preview_image_path": "data/library/previews/book-vety-lecture-2019/pdf-1.png",
+    "detected_tables": [],
+    "detected_quantities": [
+      {
+        "value": "200",
+        "unit": "hrs",
+        "raw_text": "200 hrs",
+        "uncertain": false
+      },
+      {
+        "value": "14ül",
+        "unit": "uncertain",
+        "raw_text": "14ül",
+        "uncertain": true
+      }
+    ],
+    "review_status": "Needs Review",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-2",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 2,
+    "split_half": "full",
+    "printed_page_number": 2,
+    "detected_orientation_deg": 0,
+    "extraction_method": "hybrid",
+    "original_language": "en",
+    "original_language_text": "Skill Development programme - Dairy Farmer 1 Entrepreneur (Under ASCI)\nupf\n(CRCVA, CCRAS)\nfHÜ3\n6000\nfetl & Hö*u+, (1.15-hfrq*)\nHTfH8 fefHW fitft13 I\nI fü m•-rq\nü61 3, et\n$ I fex fE8T<T, gstr, q, fi.1HT8 f*-gn\nfefi73T$ ugæ at3t fq+\nüdTTHfUötqt\nfe-g•rzr, HT?fi3dT, (2350 Ü. at.) (1000\nüer few\nufi & I upf\nupf\nI g#Uü,\nfa•€Tf83t€\nI fey Ut, fEF\n(€T3-ut3-az), (dN-aa-g-HT7-ké-t3t-hFÜ\n= Janua\n• 1 r Februa 2019, GADVASU, LUDHIANA\n2",
+    "extracted_text": "Skill Development programme - Dairy Farmer 1 Entrepreneur (Under ASCI)\nupf\n(CRCVA, CCRAS)\nfHÜ3\n6000\nfetl & Hö*u+, (1.15-hfrq*)\nHTfH8 fefHW fitft13 I\nI fü m•-rq\nü61 3, et\n$ I fex fE8T<T, gstr, q, fi.1HT8 f*-gn\nfefi73T$ ugæ at3t fq+\nüdTTHfUötqt\nfe-g•rzr, HT?fi3dT, (2350 Ü. at.) (1000\nüer few\nufi & I upf\nupf\nI g#Uü,\nfa•€Tf83t€\nI fey Ut, fEF\n(€T3-ut3-az), (dN-aa-g-HT7-ké-t3t-hFÜ\n= Janua\n• 1 r Februa 2019, GADVASU, LUDHIANA\n2",
+    "ocr_confidence": 0.583,
+    "ocr_flags": [
+      "low_ocr_confidence"
+    ],
+    "content_sha256": "ef95568a04c7dd0fa1ca7241b64757bd5cb6f60673b2395f3bacbeaeb3245df1",
+    "is_duplicate_of_page": null,
+    "preview_image_path": "data/library/previews/book-vety-lecture-2019/pdf-2.png",
+    "detected_tables": [],
+    "detected_quantities": [],
+    "review_status": "Needs Review",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-3",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 3,
+    "split_half": "full",
+    "printed_page_number": 3,
+    "detected_orientation_deg": 0,
+    "extraction_method": "hybrid",
+    "original_language": "en",
+    "original_language_text": "Skill Development Programme Dairy Fanner I Entroproncur (Under ASCI)\nO 01 a;il\nIQ€J d, a Gå,u\nO (Odil •tp,\n16 ur.'l 0 aa 11'.\"1 z;il'\nfVÜ 110 0 O O 00 J';\nVdå'G'dOd\" 01 ipil O\nQ,y' O 01 ,\n10 (Terminalia chebula) 500\n10 I\nUt 200 fH.8t. Ofg»rr\n3-5\n(Trachyspermum ammi) füar (Ferula asa-foetida)\nf?ü2-3 I\nfeygtetfHV (Tamarindus indica) wet (Terminalia chebula)\n3-4 1\nlid,\n300-500 3\n• 12th February 2019, LUDHIANA\n14' Janua\n3",
+    "extracted_text": "Skill Development Programme Dairy Fanner I Entroproncur (Under ASCI)\nO 01 a;il\nIQ€J d, a Gå,u\nO (Odil •tp,\n16 ur.'l 0 aa 11'.\"1 z;il'\nfVÜ 110 0 O O 00 J';\nVdå'G'dOd\" 01 ipil O\nQ,y' O 01 ,\n10 (Terminalia chebula) 500\n10 I\nUt 200 fH.8t. Ofg»rr\n3-5\n(Trachyspermum ammi) füar (Ferula asa-foetida)\nf?ü2-3 I\nfeygtetfHV (Tamarindus indica) wet (Terminalia chebula)\n3-4 1\nlid,\n300-500 3\n• 12th February 2019, LUDHIANA\n14' Janua\n3",
+    "ocr_confidence": 0.766,
+    "ocr_flags": [],
+    "content_sha256": "ff681ec8a4fc7457090b3de97dbac5e5c5e3f51094517c27d6cfd4718a0afc78",
+    "is_duplicate_of_page": null,
+    "preview_image_path": "data/library/previews/book-vety-lecture-2019/pdf-3.png",
+    "detected_tables": [],
+    "detected_quantities": [],
+    "review_status": "Needs Review",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-4",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 4,
+    "split_half": "full",
+    "printed_page_number": 4,
+    "detected_orientation_deg": 0,
+    "extraction_method": "hybrid",
+    "original_language": "en",
+    "original_language_text": "Skill Development Programme - Dairy Farmer I Entrepreneur (Under ASCI)\n300-500\n50- vera (Grutakumari)€t 3 1\n50? 100 inermis) 1\n25-50 uhßt (Curcuma domestica) 300 f?HVt\n2-3 (Cocos nucifera) 2-3 I\n1 1 1-3\n3 É6Uü2-3 1\n17JTHF'atF-ö (ginger rhizome) 2 I\n2 (Bilva Panchang -353rzg, ,\n% (Psidium guajava) é uä\n(Cumin- Nigella sativa) é 21\näfe91\n10 (Abelmoschus esculentus) 1 trauræt?18fF\n(Leptadenia reticulata) (Asparagus)\n140 Janua\n-12' Februa 2019 GADVASU, LUDHIANA\n4",
+    "extracted_text": "Skill Development Programme - Dairy Farmer I Entrepreneur (Under ASCI)\n300-500\n50- vera (Grutakumari)€t 3 1\n50? 100 inermis) 1\n25-50 uhßt (Curcuma domestica) 300 f?HVt\n2-3 (Cocos nucifera) 2-3 I\n1 1 1-3\n3 É6Uü2-3 1\n17JTHF'atF-ö (ginger rhizome) 2 I\n2 (Bilva Panchang -353rzg, ,\n% (Psidium guajava) é uä\n(Cumin- Nigella sativa) é 21\näfe91\n10 (Abelmoschus esculentus) 1 trauræt?18fF\n(Leptadenia reticulata) (Asparagus)\n140 Janua\n-12' Februa 2019 GADVASU, LUDHIANA\n4",
+    "ocr_confidence": 0.749,
+    "ocr_flags": [],
+    "content_sha256": "aca08444bcc110edb2757f69f75d94258397df1ea655c678f3d4a9c7e8be9d18",
+    "is_duplicate_of_page": null,
+    "preview_image_path": "data/library/previews/book-vety-lecture-2019/pdf-4.png",
+    "detected_tables": [],
+    "detected_quantities": [],
+    "review_status": "Needs Review",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-5",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 5,
+    "split_half": "full",
+    "printed_page_number": 5,
+    "detected_orientation_deg": 0,
+    "extraction_method": "hybrid",
+    "original_language": "en",
+    "original_language_text": "Skill Development Programme - Dairy\nnegundo)\nüäT(Trichosanthes dioica) I\n(Pongamia pinnata) (Cassia tora) fet\nfiH(MeIia azediracta) At 3F8t(Ocimurn sanctum) 1\n(Hibiscus rosa-sinensis) uZf3hfi üR? 37\nvygREtW(Tridax procumbens) I\nfar-eat\nüfew\n103?\nJanua -12th Februa 2019, GADVASU, LUDHIANA\n5",
+    "extracted_text": "Skill Development Programme - Dairy\nnegundo)\nüäT(Trichosanthes dioica) I\n(Pongamia pinnata) (Cassia tora) fet\nfiH(MeIia azediracta) At 3F8t(Ocimurn sanctum) 1\n(Hibiscus rosa-sinensis) uZf3hfi üR? 37\nvygREtW(Tridax procumbens) I\nfar-eat\nüfew\n103?\nJanua -12th Februa 2019, GADVASU, LUDHIANA\n5",
+    "ocr_confidence": 0.787,
+    "ocr_flags": [],
+    "content_sha256": "af285fb97e1c99bf18eab2fe2fea0bb1e94505041082e367096b2f47eab2391d",
+    "is_duplicate_of_page": null,
+    "preview_image_path": "data/library/previews/book-vety-lecture-2019/pdf-5.png",
+    "detected_tables": [],
+    "detected_quantities": [],
+    "review_status": "Needs Review",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-6",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 6,
+    "split_half": "full",
+    "printed_page_number": 6,
+    "detected_orientation_deg": 0,
+    "extraction_method": "pymupdf_text",
+    "original_language": "en",
+    "original_language_text": "6 \n \n(English Translation) \nAYURVEDA PRACTICES IN DAIRY ANIMALS \nDr.Santosh S. Mane1         Dr.Gajarmal Amit A.2 \n1, 2. Research Officer (Ayu.), Collaborative Research Centre For Veterinary Ayurveda (C.R.C.V.A.), under \nCentral Council for Research in Ayurvedic Sciences (C.C.R.A.S.), Ministry of AYUSH, Govt. of India, New \nDelhi), Dept. of Veterinary Pharmacology & Toxicology, College of Veterinary Sciences (C.O.V.S.), \nG.A.D.V.A.S.U., Ludhiana, Punjab 141004. vdsantoshmane@yahoo.com / dgalaxy78@gmail.com \n \nAyurveda is a science of life and a comprehensive health care system which is \nbasically based upon experimental knowledge. It has been evolved from the compendia of \nIndian wisdom called Vedas, which are believed to be documented around 6000 years back. It \nis considered to be an Upaveda (sub-set) of Atharvaveda and deals with a variety of subjects \nencompassing the life of human, animals (Pashu-Ayurveda) and plants (Vriksha Ayurveda). \nThe basic aims and objectives of Ayurveda are prevention of health and cure of diseases. \nThere are evidences to believe that veterinary healthcare system to be a part and parcel of \nhuman society as they are a source of livelihood. In this connection, early references are also \navailable that, cows being considered as a treasure or gift from god and hence, cows are to be \nworshiped and all measures to be taken for well-being of them. \nSince the ancient time, we are consuming cow milk, curd, butter, buttermilk and ghee \nfor restoration of health. Moreover, medicinal properties of milk, milk products and other \nanimal products like blood, urine and excreta have been identified by ancient scholars of \nAyurveda and these are used in many therapeutic preparations. Rajamartanda written by \nBhoja is an authentic encyclopedic work on diseases of cows, horses and elephants whereas \nthe Yogasudhanidhi by Vandimishra contains a chapter of conception, obstetrics and special \ndiseases of female animals. Moreover, text written by Shalihotra, Charaka (2350 BC) and \nPalakapya (1000 BC) has documented treatment of animal diseases using medicinal plants. \nIn Mahabharata among Pandava, “Nakul” and “Sahadeva” practiced veterinary medicine in \ncontext to Ashva (Horse) and Go/Gava (Cattle). \nIn modern India, livestock sector is playing a significant role in providing rich \nnutritious food to millions and it also works in the direction of alleviating poverty, generation \nof employment and improvement of socio-economical condition. Today India stands first in \ntotal livestock population, milk production, cattle population, buffalo population, goat milk \nproduction and total bovine population (www.vetextension.com). However, there are few",
+    "extracted_text": "6 \n \n(English Translation) \nAYURVEDA PRACTICES IN DAIRY ANIMALS \nDr.Santosh S. Mane1         Dr.Gajarmal Amit A.2 \n1, 2. Research Officer (Ayu.), Collaborative Research Centre For Veterinary Ayurveda (C.R.C.V.A.), under \nCentral Council for Research in Ayurvedic Sciences (C.C.R.A.S.), Ministry of AYUSH, Govt. of India, New \nDelhi), Dept. of Veterinary Pharmacology & Toxicology, College of Veterinary Sciences (C.O.V.S.), \nG.A.D.V.A.S.U., Ludhiana, Punjab 141004. vdsantoshmane@yahoo.com / dgalaxy78@gmail.com \n \nAyurveda is a science of life and a comprehensive health care system which is \nbasically based upon experimental knowledge. It has been evolved from the compendia of \nIndian wisdom called Vedas, which are believed to be documented around 6000 years back. It \nis considered to be an Upaveda (sub-set) of Atharvaveda and deals with a variety of subjects \nencompassing the life of human, animals (Pashu-Ayurveda) and plants (Vriksha Ayurveda). \nThe basic aims and objectives of Ayurveda are prevention of health and cure of diseases. \nThere are evidences to believe that veterinary healthcare system to be a part and parcel of \nhuman society as they are a source of livelihood. In this connection, early references are also \navailable that, cows being considered as a treasure or gift from god and hence, cows are to be \nworshiped and all measures to be taken for well-being of them. \nSince the ancient time, we are consuming cow milk, curd, butter, buttermilk and ghee \nfor restoration of health. Moreover, medicinal properties of milk, milk products and other \nanimal products like blood, urine and excreta have been identified by ancient scholars of \nAyurveda and these are used in many therapeutic preparations. Rajamartanda written by \nBhoja is an authentic encyclopedic work on diseases of cows, horses and elephants whereas \nthe Yogasudhanidhi by Vandimishra contains a chapter of conception, obstetrics and special \ndiseases of female animals. Moreover, text written by Shalihotra, Charaka (2350 BC) and \nPalakapya (1000 BC) has documented treatment of animal diseases using medicinal plants. \nIn Mahabharata among Pandava, “Nakul” and “Sahadeva” practiced veterinary medicine in \ncontext to Ashva (Horse) and Go/Gava (Cattle). \nIn modern India, livestock sector is playing a significant role in providing rich \nnutritious food to millions and it also works in the direction of alleviating poverty, generation \nof employment and improvement of socio-economical condition. Today India stands first in \ntotal livestock population, milk production, cattle population, buffalo population, goat milk \nproduction and total bovine population (www.vetextension.com). However, there are few",
+    "ocr_confidence": 0.96,
+    "ocr_flags": [],
+    "content_sha256": "ce5737c1162087b7ffd54d5e40178682d7aae79a4d281145b194da8de321832d",
+    "is_duplicate_of_page": null,
+    "preview_image_path": null,
+    "detected_tables": [],
+    "detected_quantities": [],
+    "review_status": "Extracted",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-7",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 7,
+    "split_half": "full",
+    "printed_page_number": 7,
+    "detected_orientation_deg": 0,
+    "extraction_method": "pymupdf_text",
+    "original_language": "en",
+    "original_language_text": "7 \n \nconcerns like malnutrition of animals and other diseases which leads to economic loss to the \nlivestock industry. High cost of allopathic medicines is one of the major contributing factors \nto the loss of productive livestock and animal productivity. On other hand indiscriminate use \nof antibiotics, hormones in animals and excessive use of insecticides and pesticides in \nagricultural practices resulting into higher drug and pesticide resistance cases with their \nresidues in human food chain. Hence, with scientific computation and administration of \nethno-veterinary medicines we can find out the solution for this problem.  \nNo doubt, based on folk experiences, traditional knowledge and its door to door \napplication for cure of animal diseases collectively known as ethno-veterinary practice/ \npeople’s tradition of animal healthcare system will provide affordable and safe alternative \ntool for reducing the disease burden of livestock animals. But, it is also necessary to have a \nbasic knowledge about principles of Ayurveda and its applied aspect to cattle owners so that \nit can provide an aid in their traditional practice. Thus, this lecture will sensitize the farmers \nabout basic principles of Ayurveda and its role in dairy animals along with simple, cost \neffective formulations for their most common ailments. \nBasic principles of Ayurveda  includes Tridosha [Vata-Pitta-Kapha], Saptadhatu \n[Rasa-Rakta-Mansa-Meda-Asthi-Majja and Shukra] and Trimala [Mala-Mutra-Sweda] as \ncomponent of animal body and their normalcy or equilibrium is necessary for health whereas \nvitiation leads to diseases. Another principle of Ayurveda is early diagnosis of disease based \non predominant symptoms and find out the exact cause for the disease and elimination of \ncause for easy and faster recovery from the disease. In treatment part there are also some \ngeneral principles for local and internal application of plant based medicines with their \ntherapeutic preparations like Swarasa (juice of fresh plant material obtained by various \nmethods), Kalka ( fine paste of the fresh herbal drug), Kwatha (decoction obtained by boiling \ncoarse powder of drug(s) in specified proportions of water and reduced to certain amount), \nHima (the infusion obtained by keeping overnight the desired herb powder in cold water and \nused after filtering) and Phanta (the infusion obtained by pouring boiling water on the \npowdered drug(s) and used after filtering) Churna (fine sieved powder of well-dried drug(s) \netc. And other medicated oils, 4 part Tila (Sesamum indicum L.) Taila (oil) is taken in a \nvessel then added with 16 part of water and the 1 part Kalka of desired drugs and boiled till \nwater content is lost). These are the basic therapeutic preparation used in treatment. The \nmedicinal properties of plant differ with its parts for e.g. we use stem bark of Arjuna \n(Terminalia arjuna W & A.); rhizomes of Vacha (Acorus calamus L.), Ardraka (Zingiber",
+    "extracted_text": "7 \n \nconcerns like malnutrition of animals and other diseases which leads to economic loss to the \nlivestock industry. High cost of allopathic medicines is one of the major contributing factors \nto the loss of productive livestock and animal productivity. On other hand indiscriminate use \nof antibiotics, hormones in animals and excessive use of insecticides and pesticides in \nagricultural practices resulting into higher drug and pesticide resistance cases with their \nresidues in human food chain. Hence, with scientific computation and administration of \nethno-veterinary medicines we can find out the solution for this problem.  \nNo doubt, based on folk experiences, traditional knowledge and its door to door \napplication for cure of animal diseases collectively known as ethno-veterinary practice/ \npeople’s tradition of animal healthcare system will provide affordable and safe alternative \ntool for reducing the disease burden of livestock animals. But, it is also necessary to have a \nbasic knowledge about principles of Ayurveda and its applied aspect to cattle owners so that \nit can provide an aid in their traditional practice. Thus, this lecture will sensitize the farmers \nabout basic principles of Ayurveda and its role in dairy animals along with simple, cost \neffective formulations for their most common ailments. \nBasic principles of Ayurveda  includes Tridosha [Vata-Pitta-Kapha], Saptadhatu \n[Rasa-Rakta-Mansa-Meda-Asthi-Majja and Shukra] and Trimala [Mala-Mutra-Sweda] as \ncomponent of animal body and their normalcy or equilibrium is necessary for health whereas \nvitiation leads to diseases. Another principle of Ayurveda is early diagnosis of disease based \non predominant symptoms and find out the exact cause for the disease and elimination of \ncause for easy and faster recovery from the disease. In treatment part there are also some \ngeneral principles for local and internal application of plant based medicines with their \ntherapeutic preparations like Swarasa (juice of fresh plant material obtained by various \nmethods), Kalka ( fine paste of the fresh herbal drug), Kwatha (decoction obtained by boiling \ncoarse powder of drug(s) in specified proportions of water and reduced to certain amount), \nHima (the infusion obtained by keeping overnight the desired herb powder in cold water and \nused after filtering) and Phanta (the infusion obtained by pouring boiling water on the \npowdered drug(s) and used after filtering) Churna (fine sieved powder of well-dried drug(s) \netc. And other medicated oils, 4 part Tila (Sesamum indicum L.) Taila (oil) is taken in a \nvessel then added with 16 part of water and the 1 part Kalka of desired drugs and boiled till \nwater content is lost). These are the basic therapeutic preparation used in treatment. The \nmedicinal properties of plant differ with its parts for e.g. we use stem bark of Arjuna \n(Terminalia arjuna W & A.); rhizomes of Vacha (Acorus calamus L.), Ardraka (Zingiber",
+    "ocr_confidence": 0.96,
+    "ocr_flags": [],
+    "content_sha256": "01aee5de1196e0817c550576ac2e07b428e982f58977609961ac0ceaa178c27a",
+    "is_duplicate_of_page": null,
+    "preview_image_path": null,
+    "detected_tables": [],
+    "detected_quantities": [
+      {
+        "value": "4",
+        "unit": "part",
+        "raw_text": "4 part",
+        "uncertain": false
+      },
+      {
+        "value": "16",
+        "unit": "part",
+        "raw_text": "16 part",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "part",
+        "raw_text": "1 part",
+        "uncertain": false
+      }
+    ],
+    "review_status": "Extracted",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-8",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 8,
+    "split_half": "full",
+    "printed_page_number": 8,
+    "detected_orientation_deg": 0,
+    "extraction_method": "pymupdf_text",
+    "original_language": "en",
+    "original_language_text": "8 \n \nofficinale Roscoe) and Haridra (Curcuma longa L.); seeds of Methika (Trogonella foenum-\ngraecum L.), Yavani (Trachyspermum ammi Spragu L.), Mishreya (Foeniculum vulgare \nMill.); roots of Ashvagandha (Withania somnifera Dunal), Shatavari (Asparagus racemosus \nWilld.); leaves of Nimba (Azadirachta indica A. Juss.), Karanja (Pongamia pinnata (L.) \nPierre.) etc. Hence, we have to choose the specific part of a particular plant for desirable \ntreatment.  \nIt is generally considered as plant based medicines are safe and they have no side \neffect but, actually it is wrong perception. When we use poisonous plants like Gunja (Abrus \nprecatorius L.), Arka (Calotropis procera Ait. R. Br.), Karvira (Nerium odorum Soland), \nDhatura (Datura metal L.) etc. extra precaution about their dose, duration and route of \nadministration must be taken to avoid their poisonous effect on animals. The following are \nthe general remedies for selected diseases of animals.  \n1. Treatment for diminished appetite: \n 10 gm dried Haritaki (Terminalia chebula Retz.) fruit powder is to be given with 500 gm \nAmlika (Tamarindus indica L.) fruit pulp twice a day.  \n A mixture of Shatapushpa (Anethum sowa Kurz.), Yavani and Hingu (Ferula foetida \nRegel) in equal quantity of 50 gms is to be given twice a day.  \n A mixture of 10 gm of Putiha (Mentha spicata) Arka (essence) with 10 gm of Yavani \nArka is to be given twice a day.  \n Change the existing feed.  \n2. Treatment for Blot: \n Drench 200 ml of Eranda (Ricinus communis L.) Tailam at once only and if still the \nbloat persists go for other the other remedies.   \n Feed 3-5 freshly chopped Kadali (Musa paradisiaca L.) Patra (Leaf); 2-3 times a day for \n2 days for mild symptoms of bloat \n Take 3 tablespoons each of dried seeds of Yavani and Hungu separately and then mix \nthese powders together and then add 50 g of Guda (Jaggary) to make a bolus. It is to be \ngiven twice a day for 2-3 days.   \n Take 2 handfuls of pulp of ripened Amlika fruit in 1 cup of water and add 20 gm powder \nof Bibhitaki (Terminalia chebula Roxb.) fruit. Then add 4 more cups of water to it. \nDrench the mixture to a sick animal twice a day for 2-3 days.",
+    "extracted_text": "8 \n \nofficinale Roscoe) and Haridra (Curcuma longa L.); seeds of Methika (Trogonella foenum-\ngraecum L.), Yavani (Trachyspermum ammi Spragu L.), Mishreya (Foeniculum vulgare \nMill.); roots of Ashvagandha (Withania somnifera Dunal), Shatavari (Asparagus racemosus \nWilld.); leaves of Nimba (Azadirachta indica A. Juss.), Karanja (Pongamia pinnata (L.) \nPierre.) etc. Hence, we have to choose the specific part of a particular plant for desirable \ntreatment.  \nIt is generally considered as plant based medicines are safe and they have no side \neffect but, actually it is wrong perception. When we use poisonous plants like Gunja (Abrus \nprecatorius L.), Arka (Calotropis procera Ait. R. Br.), Karvira (Nerium odorum Soland), \nDhatura (Datura metal L.) etc. extra precaution about their dose, duration and route of \nadministration must be taken to avoid their poisonous effect on animals. The following are \nthe general remedies for selected diseases of animals.  \n1. Treatment for diminished appetite: \n 10 gm dried Haritaki (Terminalia chebula Retz.) fruit powder is to be given with 500 gm \nAmlika (Tamarindus indica L.) fruit pulp twice a day.  \n A mixture of Shatapushpa (Anethum sowa Kurz.), Yavani and Hingu (Ferula foetida \nRegel) in equal quantity of 50 gms is to be given twice a day.  \n A mixture of 10 gm of Putiha (Mentha spicata) Arka (essence) with 10 gm of Yavani \nArka is to be given twice a day.  \n Change the existing feed.  \n2. Treatment for Blot: \n Drench 200 ml of Eranda (Ricinus communis L.) Tailam at once only and if still the \nbloat persists go for other the other remedies.   \n Feed 3-5 freshly chopped Kadali (Musa paradisiaca L.) Patra (Leaf); 2-3 times a day for \n2 days for mild symptoms of bloat \n Take 3 tablespoons each of dried seeds of Yavani and Hungu separately and then mix \nthese powders together and then add 50 g of Guda (Jaggary) to make a bolus. It is to be \ngiven twice a day for 2-3 days.   \n Take 2 handfuls of pulp of ripened Amlika fruit in 1 cup of water and add 20 gm powder \nof Bibhitaki (Terminalia chebula Roxb.) fruit. Then add 4 more cups of water to it. \nDrench the mixture to a sick animal twice a day for 2-3 days.",
+    "ocr_confidence": 0.96,
+    "ocr_flags": [],
+    "content_sha256": "1c195ad5cef99d984ba429cf5eba698058db0e03ec7866c5abd0d3d1eed4992e",
+    "is_duplicate_of_page": null,
+    "preview_image_path": null,
+    "detected_tables": [],
+    "detected_quantities": [
+      {
+        "value": "10",
+        "unit": "gm",
+        "raw_text": "10 gm",
+        "uncertain": false
+      },
+      {
+        "value": "500",
+        "unit": "gm",
+        "raw_text": "500 gm",
+        "uncertain": false
+      },
+      {
+        "value": "10",
+        "unit": "gm",
+        "raw_text": "10 gm",
+        "uncertain": false
+      },
+      {
+        "value": "10",
+        "unit": "gm",
+        "raw_text": "10 gm",
+        "uncertain": false
+      },
+      {
+        "value": "200",
+        "unit": "ml",
+        "raw_text": "200 ml",
+        "uncertain": false
+      },
+      {
+        "value": "2",
+        "unit": "days",
+        "raw_text": "2 days",
+        "uncertain": false
+      },
+      {
+        "value": "3",
+        "unit": "tablespoons",
+        "raw_text": "3 tablespoons",
+        "uncertain": false
+      },
+      {
+        "value": "50",
+        "unit": "g",
+        "raw_text": "50 g",
+        "uncertain": false
+      },
+      {
+        "value": "2-3",
+        "unit": "days",
+        "raw_text": "2-3 days",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "cup",
+        "raw_text": "1 cup",
+        "uncertain": false
+      },
+      {
+        "value": "20",
+        "unit": "gm",
+        "raw_text": "20 gm",
+        "uncertain": false
+      },
+      {
+        "value": "2-3",
+        "unit": "days",
+        "raw_text": "2-3 days",
+        "uncertain": false
+      }
+    ],
+    "review_status": "Extracted",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-9",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 9,
+    "split_half": "full",
+    "printed_page_number": 9,
+    "detected_orientation_deg": 0,
+    "extraction_method": "pymupdf_text",
+    "original_language": "en",
+    "original_language_text": "9 \n \n If constipation is the cause of bloat, then first treat constipation. Do take precaution \nwhile drenching because, the animal's rumen is already full of gas and will refuse to \nswallow any liquid. And if forcefully given the liquid, it will goes to lungs rather than \nthe stomach.  \n3. Treatment for Constipation: Constipation or impaction mostly occurs in the dry season \nand it can be treated easily with herbal remedies. But, if it persists for 4-5 days, it could lead \nto infection of the bowels.  \n Drench 300-500 ml of Eranda Taila twice a day for 3 days  \n Drench 300-500 ml of edible oil like Narikela (Cocos nucifera L.), Tila, Peanut etc. \ntwice a day for 3 days.  \n You can feed as many as fresh Kadali Patra to animal. \n Ghritakumari (Aloe vera L.) Patra Majja (Pulp) in quantity of 50-100 gm twice a day \nfor 3 days.  \n 50 to 100 gm of powdered Madayantika (Lawsonia inermis L.) leaves with Saindhava \n(Rock salt). \n Prepare a Kwatha (decoction) of 25-50 gm Haridra rhizome or 300 gm of ripen Amlika \nfruit in 1 liter of water. Give it once a day for 1-3 days. \n4. Treatment for Diarrhea and dysentery:   \n Provide a soft, pulpy diet to animals suffering from diarrhea. \n Adequate extra liquid must be given to replace the liquid lost in the diarrhea as diarrhea \nthat lasts for 2 to 3 days may cause dehydration and which can lead to shock and then \ndeath.  \n It is, therefore, necessary to make the animal drink more liquid.  \n Drench the adult animal with 2-3 liters of Narikela preferably coconut with yellow nuts \nwater 2-3 times a day.  \n Take 1 liter of the water left after washing rice or the water left after cooking rice and \nmix 1 teaspoon of salt to it. Drench 1-3 liters of such a mixture 2-3 times a day.  \n Make a 1 liter decoction of 1 handful of Tea leaves (Camellina sinensis Linn.) with \nadded Sharkara (sugar)/ Guda and drench this mixture 2-3 times a day for 3 days.   \n Give the water from cooked rice added with 1 gm of dried Shunthi (Dry Ginger rhizome) \npowder, 2 times a day.  \n Make a Kwatha of Bilva (Aegle marmelos Corr.) Panchanga- young fruit, leaves, \nflowers, root, stem and bark in 2 liters of water and drench 1 liter twice a day for 2 days.",
+    "extracted_text": "9 \n \n If constipation is the cause of bloat, then first treat constipation. Do take precaution \nwhile drenching because, the animal's rumen is already full of gas and will refuse to \nswallow any liquid. And if forcefully given the liquid, it will goes to lungs rather than \nthe stomach.  \n3. Treatment for Constipation: Constipation or impaction mostly occurs in the dry season \nand it can be treated easily with herbal remedies. But, if it persists for 4-5 days, it could lead \nto infection of the bowels.  \n Drench 300-500 ml of Eranda Taila twice a day for 3 days  \n Drench 300-500 ml of edible oil like Narikela (Cocos nucifera L.), Tila, Peanut etc. \ntwice a day for 3 days.  \n You can feed as many as fresh Kadali Patra to animal. \n Ghritakumari (Aloe vera L.) Patra Majja (Pulp) in quantity of 50-100 gm twice a day \nfor 3 days.  \n 50 to 100 gm of powdered Madayantika (Lawsonia inermis L.) leaves with Saindhava \n(Rock salt). \n Prepare a Kwatha (decoction) of 25-50 gm Haridra rhizome or 300 gm of ripen Amlika \nfruit in 1 liter of water. Give it once a day for 1-3 days. \n4. Treatment for Diarrhea and dysentery:   \n Provide a soft, pulpy diet to animals suffering from diarrhea. \n Adequate extra liquid must be given to replace the liquid lost in the diarrhea as diarrhea \nthat lasts for 2 to 3 days may cause dehydration and which can lead to shock and then \ndeath.  \n It is, therefore, necessary to make the animal drink more liquid.  \n Drench the adult animal with 2-3 liters of Narikela preferably coconut with yellow nuts \nwater 2-3 times a day.  \n Take 1 liter of the water left after washing rice or the water left after cooking rice and \nmix 1 teaspoon of salt to it. Drench 1-3 liters of such a mixture 2-3 times a day.  \n Make a 1 liter decoction of 1 handful of Tea leaves (Camellina sinensis Linn.) with \nadded Sharkara (sugar)/ Guda and drench this mixture 2-3 times a day for 3 days.   \n Give the water from cooked rice added with 1 gm of dried Shunthi (Dry Ginger rhizome) \npowder, 2 times a day.  \n Make a Kwatha of Bilva (Aegle marmelos Corr.) Panchanga- young fruit, leaves, \nflowers, root, stem and bark in 2 liters of water and drench 1 liter twice a day for 2 days.",
+    "ocr_confidence": 0.96,
+    "ocr_flags": [],
+    "content_sha256": "8c1114f9b926cc425d99b8ca24ee77a2bc478a951bca97f151453d3aad0e9a84",
+    "is_duplicate_of_page": null,
+    "preview_image_path": null,
+    "detected_tables": [],
+    "detected_quantities": [
+      {
+        "value": "4-5",
+        "unit": "days",
+        "raw_text": "4-5 days",
+        "uncertain": false
+      },
+      {
+        "value": "300-500",
+        "unit": "ml",
+        "raw_text": "300-500 ml",
+        "uncertain": false
+      },
+      {
+        "value": "3",
+        "unit": "days",
+        "raw_text": "3 days",
+        "uncertain": false
+      },
+      {
+        "value": "300-500",
+        "unit": "ml",
+        "raw_text": "300-500 ml",
+        "uncertain": false
+      },
+      {
+        "value": "3",
+        "unit": "days",
+        "raw_text": "3 days",
+        "uncertain": false
+      },
+      {
+        "value": "50-100",
+        "unit": "gm",
+        "raw_text": "50-100 gm",
+        "uncertain": false
+      },
+      {
+        "value": "3",
+        "unit": "days",
+        "raw_text": "3 days",
+        "uncertain": false
+      },
+      {
+        "value": "100",
+        "unit": "gm",
+        "raw_text": "100 gm",
+        "uncertain": false
+      },
+      {
+        "value": "25-50",
+        "unit": "gm",
+        "raw_text": "25-50 gm",
+        "uncertain": false
+      },
+      {
+        "value": "300",
+        "unit": "gm",
+        "raw_text": "300 gm",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "1-3",
+        "unit": "days",
+        "raw_text": "1-3 days",
+        "uncertain": false
+      },
+      {
+        "value": "3",
+        "unit": "days",
+        "raw_text": "3 days",
+        "uncertain": false
+      },
+      {
+        "value": "2-3",
+        "unit": "liters",
+        "raw_text": "2-3 liters",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "1-3",
+        "unit": "liters",
+        "raw_text": "1-3 liters",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "3",
+        "unit": "days",
+        "raw_text": "3 days",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "gm",
+        "raw_text": "1 gm",
+        "uncertain": false
+      },
+      {
+        "value": "2",
+        "unit": "liters",
+        "raw_text": "2 liters",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "2",
+        "unit": "days",
+        "raw_text": "2 days",
+        "uncertain": false
+      }
+    ],
+    "review_status": "Extracted",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-10",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 10,
+    "split_half": "full",
+    "printed_page_number": 10,
+    "detected_orientation_deg": 0,
+    "extraction_method": "pymupdf_text",
+    "original_language": "en",
+    "original_language_text": "10 \n \n Take ½ kg of fresh Perukam (Psidium guajava) leaves and prepare a decoction and \napply it twice a day.   \n5. In decreased milk flow: \n Powdered seed of Kalajaji (Nigella sativa L.) mixed with 1 liter of water is to be given \ntwice a day for 21 days. \n Dried powder of 10 g Lata Kasturi (Abelmoschus esculentus (L.) moench) seeds, roots or \nleaves are to be mixed with 1 liter of water and boil to reduce ½ and then cooled \ndecoction is to be administered twice a day.   \n Animal is to be feed with 200-300 ml of Ikshu (Saccharum officinarum) Swarasa (liquid \nextract/ Juice) or 1-2 kg of chopped Ikshu Patra.  \n 1 liter of water from cooking rice, flavored with a little salt is to be given to animal for \ntwice a day.  \n 1 lit of root decoction of Shatavari is to be administered twice a day. \n Apart from this following medicines are to be given along with top dressing feed (such \nas rice bran, wheat husks, lentil husks, cotton seeds, groundnut oilcake) so that animal \nwill eat it with the first mouthful and it will improve milk. These remedies can be used \nduring the first month of pregnancy to prevent abortion or after the removal of retained \nplacenta and even to maintain the pregnancy in case of threatened abortion. Sometimes' \nthey can be used to treat female infertility.  \n Take dried powder of whole plant of Jivanti (Leptadenia reticulata W & A.) and roots of \nShatavari with seeds of Kalajaji.  \n Sprinkle lime water (lime dissolved in water) on the ration.  \n6. Treatment for fever: \n Paste of Kiratatikta (Swertia chirata Roxb. ex Flem. Karst) whole plant, is to be applied \non the tongue and the roof of the mouth twice a day.  \n 1 liter of leaves decoction of Nirgundi (Vitex negundo) 2-3 times a day.  \n Stem decoction of Guduchi (Tinospora cordifolia Willd. Miers ex Hook. f. & Jhoms) 2-3 \ntimes a day. \n Root decoction of Patola (Trichosanthes dioica Roxb.) 2-3 times a day. \n7. Treatment of Lice: \n Take finely pounded 1 kg of Tobacco leaves and add it to ½ liter of water and stir well \nand then keep aside 1 hour. It is to be smeared on the affected areas of the animal's \nbody.",
+    "extracted_text": "10 \n \n Take ½ kg of fresh Perukam (Psidium guajava) leaves and prepare a decoction and \napply it twice a day.   \n5. In decreased milk flow: \n Powdered seed of Kalajaji (Nigella sativa L.) mixed with 1 liter of water is to be given \ntwice a day for 21 days. \n Dried powder of 10 g Lata Kasturi (Abelmoschus esculentus (L.) moench) seeds, roots or \nleaves are to be mixed with 1 liter of water and boil to reduce ½ and then cooled \ndecoction is to be administered twice a day.   \n Animal is to be feed with 200-300 ml of Ikshu (Saccharum officinarum) Swarasa (liquid \nextract/ Juice) or 1-2 kg of chopped Ikshu Patra.  \n 1 liter of water from cooking rice, flavored with a little salt is to be given to animal for \ntwice a day.  \n 1 lit of root decoction of Shatavari is to be administered twice a day. \n Apart from this following medicines are to be given along with top dressing feed (such \nas rice bran, wheat husks, lentil husks, cotton seeds, groundnut oilcake) so that animal \nwill eat it with the first mouthful and it will improve milk. These remedies can be used \nduring the first month of pregnancy to prevent abortion or after the removal of retained \nplacenta and even to maintain the pregnancy in case of threatened abortion. Sometimes' \nthey can be used to treat female infertility.  \n Take dried powder of whole plant of Jivanti (Leptadenia reticulata W & A.) and roots of \nShatavari with seeds of Kalajaji.  \n Sprinkle lime water (lime dissolved in water) on the ration.  \n6. Treatment for fever: \n Paste of Kiratatikta (Swertia chirata Roxb. ex Flem. Karst) whole plant, is to be applied \non the tongue and the roof of the mouth twice a day.  \n 1 liter of leaves decoction of Nirgundi (Vitex negundo) 2-3 times a day.  \n Stem decoction of Guduchi (Tinospora cordifolia Willd. Miers ex Hook. f. & Jhoms) 2-3 \ntimes a day. \n Root decoction of Patola (Trichosanthes dioica Roxb.) 2-3 times a day. \n7. Treatment of Lice: \n Take finely pounded 1 kg of Tobacco leaves and add it to ½ liter of water and stir well \nand then keep aside 1 hour. It is to be smeared on the affected areas of the animal's \nbody.",
+    "ocr_confidence": 0.96,
+    "ocr_flags": [],
+    "content_sha256": "d44de100436b4d572927cab3fc0d9e6e5921f7a97b2fd6dae5554b90e492fde4",
+    "is_duplicate_of_page": null,
+    "preview_image_path": null,
+    "detected_tables": [],
+    "detected_quantities": [
+      {
+        "value": "½",
+        "unit": "kg",
+        "raw_text": "½ kg",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "21",
+        "unit": "days",
+        "raw_text": "21 days",
+        "uncertain": false
+      },
+      {
+        "value": "10",
+        "unit": "g",
+        "raw_text": "10 g",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "200-300",
+        "unit": "ml",
+        "raw_text": "200-300 ml",
+        "uncertain": false
+      },
+      {
+        "value": "1-2",
+        "unit": "kg",
+        "raw_text": "1-2 kg",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "liter",
+        "raw_text": "1 liter",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "kg",
+        "raw_text": "1 kg",
+        "uncertain": false
+      },
+      {
+        "value": "½",
+        "unit": "liter",
+        "raw_text": "½ liter",
+        "uncertain": false
+      },
+      {
+        "value": "1",
+        "unit": "hour",
+        "raw_text": "1 hour",
+        "uncertain": false
+      }
+    ],
+    "review_status": "Extracted",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  },
+  {
+    "page_uid": "book-vety-lecture-2019::pdf-11",
+    "book_id": "book-vety-lecture-2019",
+    "book_title": "ASCI Dairy Farmer Compendium — Ayurveda Practices in Dairy Animals",
+    "source_filename": "VetyLecturewriteup.pdf",
+    "pdf_page_number": 11,
+    "split_half": "full",
+    "printed_page_number": 11,
+    "detected_orientation_deg": 0,
+    "extraction_method": "pymupdf_text",
+    "original_language": "en",
+    "original_language_text": "11 \n \n In the same way you can use 500g of Sitaphala (Annona squamosa L.) seeds or  \n 500 g of Nimba leaves.  \n8. Skin diseases:    \n \n \n \n \n \n \n \n \n \n Take handful of young or mature air-dried leaves of Mahanimba (Melia azedarach L.) \nor Urabhra (Cassia alata L.) and make a paste and it is to be applied on the affected \nareas of the animal's body. \n Burn a coconut shell and make a fine powder and then add sufficient quantity of \ncoconut oil to make a sticky paste.  \n Take handful of young or mature air-dried leaves of Karanja or Chakramarda (Cassia \ntora L.) and apply paste of it on the affected areas. \n9. Cuts and wounds: \n Smear a paste prepared from fresh Shigru (Moringa oleifera Lam.) Patra over wound. \n Leaf paste of Mahanimba or Tusli (Ocimum sanctum L.) along with rhizome of \nHaridra.  \n Leaves and flowers paste of Japa (Hibiscus rosa-sinensis L.) is to be applied on the \nwound daily until the wound heals.  \n Whole plant paste of Jayanti Veda (Tridex procumbens L.) is to be applied on the \nwound daily until the wound heals.  \n \nThus, there are numerous diseases that affect this livestock population and traditional \nways of treatment with plants can be considered has an alternative approach. There are many \nmedicinal plants scattered all over the country and a sizable number of them have been used \nfor animal diseases. On the basis of reviewed l  \n Literature on plants used in various parts of India in the general healthcare of \nlivestock. This is an attempt to provide primary information on role of Ayurveda and \nutilization of commonly available herbs to treat some general conditions/ ailments of the \nlivestock.",
+    "extracted_text": "11 \n \n In the same way you can use 500g of Sitaphala (Annona squamosa L.) seeds or  \n 500 g of Nimba leaves.  \n8. Skin diseases:    \n \n \n \n \n \n \n \n \n \n Take handful of young or mature air-dried leaves of Mahanimba (Melia azedarach L.) \nor Urabhra (Cassia alata L.) and make a paste and it is to be applied on the affected \nareas of the animal's body. \n Burn a coconut shell and make a fine powder and then add sufficient quantity of \ncoconut oil to make a sticky paste.  \n Take handful of young or mature air-dried leaves of Karanja or Chakramarda (Cassia \ntora L.) and apply paste of it on the affected areas. \n9. Cuts and wounds: \n Smear a paste prepared from fresh Shigru (Moringa oleifera Lam.) Patra over wound. \n Leaf paste of Mahanimba or Tusli (Ocimum sanctum L.) along with rhizome of \nHaridra.  \n Leaves and flowers paste of Japa (Hibiscus rosa-sinensis L.) is to be applied on the \nwound daily until the wound heals.  \n Whole plant paste of Jayanti Veda (Tridex procumbens L.) is to be applied on the \nwound daily until the wound heals.  \n \nThus, there are numerous diseases that affect this livestock population and traditional \nways of treatment with plants can be considered has an alternative approach. There are many \nmedicinal plants scattered all over the country and a sizable number of them have been used \nfor animal diseases. On the basis of reviewed l  \n Literature on plants used in various parts of India in the general healthcare of \nlivestock. This is an attempt to provide primary information on role of Ayurveda and \nutilization of commonly available herbs to treat some general conditions/ ailments of the \nlivestock.",
+    "ocr_confidence": 0.96,
+    "ocr_flags": [],
+    "content_sha256": "87f7d58454eca68a069b9b64b80f4b5c20deb2581dfc58c670517f8296482981",
+    "is_duplicate_of_page": null,
+    "preview_image_path": null,
+    "detected_tables": [],
+    "detected_quantities": [
+      {
+        "value": "500",
+        "unit": "g",
+        "raw_text": "500g",
+        "uncertain": false
+      },
+      {
+        "value": "500",
+        "unit": "g",
+        "raw_text": "500 g",
+        "uncertain": false
+      }
+    ],
+    "review_status": "Extracted",
+    "workflow_status": "NEEDS_REVIEW",
+    "is_active_for_rag": false
+  }
+]

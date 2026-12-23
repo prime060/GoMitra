@@ -95,17 +95,35 @@ export interface BookChapter {
   page_end: number;
 }
 
+export type OcrVerificationStatus =
+  | 'Extracted'
+  | 'Needs Review'
+  | 'Reviewed'
+  | 'Verified'
+  | 'Published';
+
 export interface BookChunk {
   id: string;
+  knowledge_id?: string;
+  section_code?: string;
   chapter_id: string;
+  chapter_number?: number;
+  category?: string;
+  subcategory?: string;
   section_title: string;
   section_title_en?: string;
   section_title_te?: string;
   section_title_hi?: string;
   page_number: number;
+  page_end?: number;
+  pdf_pages?: number[];
+  source_filename?: string;
+  source_batch?: string;
+  verbatim_te?: string;
   content_te: string;
   content_en: string;
   content_hi: string;
+  treatment_systems?: string[];
   symptoms_addressed: string[];
   target_conditions: string[];
   ingredients: string[];
@@ -121,8 +139,24 @@ export interface BookChunk {
   contraindications_te?: string;
   contraindications_hi?: string;
   red_flag_triggers?: string[];
+  related_sections?: string[];
+  follow_up_questions?: {
+    en: string[];
+    te: string[];
+    hi: string[];
+  };
+  verification_status?: OcrVerificationStatus;
+  translation_reviewed?: boolean;
+  ocr_flags?: string[];
   is_verified: boolean;
   similarity?: number;
+  // Additive multi-book metadata (optional so all existing Go Sanjeevani records remain backward-compatible)
+  book_id?: string;
+  book_title?: string;
+  source_collection?: BookSourceCollection;
+  original_language?: SupportedLanguage | 'mixed';
+  applicable_species?: AnimalSpecies[];
+  applicable_breeds?: string[];
 }
 
 export interface Reminder {
@@ -305,12 +339,214 @@ export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
   citations?: {
+    bookId?: string;
     bookName: string;
     chapter: string;
     page: number;
+    pdfPage?: number;
     sectionTitle: string;
+    sectionCode?: string;
+    knowledgeId?: string;
   }[];
   triageAlert?: TriageEvaluation;
   photoUrl?: string;
   timestamp: string;
+  isError?: boolean;
+  failedQuery?: string;
+  failedImage?: string;
+}
+
+// ============================================================================
+// MULTI-BOOK KNOWLEDGE LIBRARY & SOURCE SEPARATION TYPES (PHASE 1)
+// ============================================================================
+
+export type AnimalSpecies =
+  | 'indigenous_cow'
+  | 'crossbred_cow'
+  | 'cattle_general'
+  | 'buffalo'
+  | 'goat'
+  | 'sheep'
+  | 'other_livestock';
+
+export type BookSourceCollection =
+  | 'go_sanjeevani'
+  | 'approved_book'
+  | 'community_case'
+  | 'vet_reviewed_case'
+  | 'general_chat';
+
+export type BookWorkflowStatus =
+  | 'UPLOADED'
+  | 'EXTRACTING'
+  | 'EXTRACTION_COMPLETE'
+  | 'NEEDS_REVIEW'
+  | 'VERIFIED'
+  | 'APPROVED_FOR_USE'
+  | 'REJECTED';
+
+export type BookSourceType = 'scanned' | 'selectable_text' | 'mixed' | 'physical_ocr_verified';
+
+export type BookRightsStatus = 'owner_supplied' | 'public_domain' | 'licensed' | 'restricted';
+
+export interface SourceBookRecord {
+  book_id: string;
+  title: string;
+  title_en?: string;
+  title_te?: string;
+  title_hi?: string;
+  author: string;
+  author_en?: string;
+  author_te?: string;
+  author_hi?: string;
+  publisher?: string;
+  edition?: string;
+  publication_year?: number | null;
+  original_language: SupportedLanguage | 'mixed';
+  total_pdf_pages: number;
+  printed_page_count?: number;
+  missing_page_ranges?: string[];
+  species_covered: AnimalSpecies[];
+  breeds_covered?: string[];
+  topics: string[];
+  source_type: BookSourceType;
+  source_collection: Extract<BookSourceCollection, 'go_sanjeevani' | 'approved_book'>;
+  source_filename: string;
+  file_sha256?: string;
+  upload_date: string;
+  ocr_status: 'PENDING' | 'IN_PROGRESS' | 'COMPLETE' | 'FAILED';
+  verification_status: BookWorkflowStatus;
+  approval_status: BookWorkflowStatus;
+  is_active_for_rag: boolean;
+  rights_status: BookRightsStatus;
+  permitted_use: 'owner_authorized_rag' | 'reference_only' | 'restricted';
+  version: number;
+  verified_passage_count: number;
+  needs_review_passage_count: number;
+  notes?: string;
+}
+
+export interface MultiBookChapterRecord {
+  chapter_uid: string; // `${book_id}::ch-${chapter_number}`
+  book_id: string;
+  chapter_number: number;
+  title: string;
+  title_en?: string;
+  title_te?: string;
+  title_hi?: string;
+  description?: string;
+  printed_page_start?: number | null;
+  printed_page_end?: number | null;
+  pdf_page_start?: number | null;
+  pdf_page_end?: number | null;
+}
+
+export interface BookRawPageRecord {
+  page_uid: string; // `${book_id}::pdf-${pdf_page_number}${split_suffix}`
+  book_id: string;
+  book_title: string;
+  source_filename: string;
+  pdf_page_number: number;
+  split_half?: 'full' | 'left' | 'right';
+  printed_page_number?: number | null;
+  detected_orientation_deg: 0 | 90 | 180 | 270;
+  extraction_method: 'pymupdf_text' | 'surya_ocr' | 'hybrid' | 'verified_manual_ocr';
+  original_language: SupportedLanguage | 'mixed';
+  original_language_text: string;
+  extracted_text: string;
+  ocr_confidence?: number | null;
+  ocr_flags: string[];
+  content_sha256: string;
+  is_duplicate_of_page?: number | null;
+  review_status: OcrVerificationStatus;
+  workflow_status: BookWorkflowStatus;
+}
+
+export interface ExtractedQuantityItem {
+  value: string;
+  unit: string;
+  raw_text: string;
+  uncertain: boolean;
+}
+
+export interface KnowledgePassageRecord {
+  passage_uid: string; // `${book_id}::${section_code || pdf_page_number}`
+  book_id: string;
+  book_title: string;
+  source_collection: Extract<BookSourceCollection, 'go_sanjeevani' | 'approved_book'>;
+  chapter_uid?: string;
+  chapter_number?: number | null;
+  section_code?: string;
+  section_title: string;
+  section_title_en?: string;
+  section_title_te?: string;
+  section_title_hi?: string;
+  printed_page_number?: number | null;
+  printed_page_end?: number | null;
+  pdf_page_number?: number | null;
+  pdf_pages: number[];
+  source_filename: string;
+  original_language: SupportedLanguage | 'mixed';
+  original_language_text: string;
+  extracted_text: string;
+  translated_en?: string;
+  translated_hi?: string;
+  translated_te?: string;
+  applicable_species: AnimalSpecies[];
+  applicable_breeds: string[];
+  age_group?: 'calf' | 'adult' | 'pregnant' | 'all';
+  treatment_systems: string[];
+  symptoms_addressed: string[];
+  target_conditions: string[];
+  ingredients: string[];
+  preparation_steps: string[];
+  dosage_and_administration?: string;
+  contraindications?: string;
+  extracted_quantities?: ExtractedQuantityItem[];
+  ocr_confidence?: number | null;
+  ocr_flags: string[];
+  ocr_review_status: OcrVerificationStatus;
+  workflow_status: BookWorkflowStatus;
+  is_active_for_rag: boolean;
+  preserves_legacy_id?: string;
+}
+
+export interface BookIngestionJobRecord {
+  job_id: string;
+  book_id: string;
+  status: 'queued' | 'running' | 'paused' | 'failed' | 'completed';
+  batch_size: number;
+  last_completed_pdf_page: number;
+  total_pdf_pages: number;
+  failed_pages: number[];
+  duplicate_pages: number[];
+  estimated_cost_usd: number;
+  actual_api_calls: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface KnowledgeConflictRecord {
+  conflict_id: string;
+  condition_key: string;
+  species: AnimalSpecies;
+  passage_a_uid: string;
+  passage_b_uid: string;
+  conflict_summary: string;
+  resolution_status: 'open_vet_review' | 'resolved_note' | 'superseded';
+  vet_guidance_note?: string;
+  created_at: string;
+}
+
+export interface VeterinarianReviewedCaseRecord {
+  case_id: string;
+  source_collection: 'vet_reviewed_case';
+  species: AnimalSpecies;
+  breed?: string;
+  condition_category: string;
+  original_language: SupportedLanguage;
+  clinical_summary: string;
+  veterinarian_name?: string;
+  is_expert_approved: boolean;
+  reviewed_at?: string;
 }

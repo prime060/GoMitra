@@ -1,21 +1,23 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { SAMPLE_COMMUNITY_CASES } from '@/lib/data/sample-cases';
 import { CommunityCase } from '@/lib/types';
-import { 
-  Users, ThumbsUp, AlertTriangle, Plus, X, 
-  Clock, ChevronDown, ChevronUp
+import {
+  Users, ThumbsUp, AlertTriangle, Plus, X,
+  Clock, ChevronDown, ChevronUp, Camera, Send
 } from 'lucide-react';
 
 type BreedKey = 'ongole' | 'gir' | 'sahiwal' | 'murrah' | 'desi';
+const COMMUNITY_STORAGE_KEY = 'gomitra_community_cases_v1';
 
 export function CommunitySection() {
   const { language, t } = useApp();
   const [cases, setCases] = useState<CommunityCase[]>(SAMPLE_COMMUNITY_CASES);
-  const [selectedCaseId, setSelectedCaseId] = useState<string | null>(cases[0]?.id || null);
+  const [selectedCaseId, setSelectedCaseId] = useState<string | null>(SAMPLE_COMMUNITY_CASES[0]?.id || null);
   const [showNewCaseModal, setShowNewCaseModal] = useState(false);
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
 
   // New Case form state
   const [newFarmerName, setNewFarmerName] = useState('');
@@ -23,12 +25,74 @@ export function CommunitySection() {
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newBreedKey, setNewBreedKey] = useState<BreedKey>('ongole');
-  const [newPhotoUrl] = useState('/images/logo.png');
+  const [newPhotoUrl, setNewPhotoUrl] = useState('/images/logo.png');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as CommunityCase[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setCases(parsed);
+        }
+      }
+    } catch {
+      // ignore invalid cache
+    }
+  }, []);
+
+  const persistCases = (nextCases: CommunityCase[]) => {
+    setCases(nextCases);
+    try {
+      localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(nextCases));
+    } catch {
+      // ignore quota error
+    }
+  };
 
   const handleUpvote = (caseId: string) => {
-    setCases(prev =>
-      prev.map(c => (c.id === caseId ? { ...c, helpful_votes: c.helpful_votes + 1 } : c))
-    );
+    const next = cases.map(c => (c.id === caseId ? { ...c, helpful_votes: c.helpful_votes + 1 } : c));
+    persistCases(next);
+  };
+
+  const handleAddReply = (caseId: string, e: React.FormEvent) => {
+    e.preventDefault();
+    const text = (replyDrafts[caseId] || '').trim();
+    if (!text) return;
+
+    const next = cases.map(c => {
+      if (c.id !== caseId) return c;
+      return {
+        ...c,
+        community_responses: [
+          ...c.community_responses,
+          {
+            author: t.community.farmerCaretakerDefault,
+            role: 'farmer' as const,
+            comment: text,
+            comment_en: text,
+            comment_te: text,
+            comment_hi: text,
+            time_ago: t.community.justNow,
+            time_ago_en: t.community.justNow,
+            time_ago_te: t.community.justNow,
+            time_ago_hi: t.community.justNow,
+            source_language: language,
+          },
+        ],
+      };
+    });
+    persistCases(next);
+    setReplyDrafts(prev => ({ ...prev, [caseId]: '' }));
+  };
+
+  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => setNewPhotoUrl(reader.result as string);
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleCreateCase = (e: React.FormEvent) => {
@@ -69,17 +133,18 @@ export function CommunitySection() {
       community_responses: []
     };
 
-    setCases([newCase, ...cases]);
+    persistCases([newCase, ...cases]);
     setSelectedCaseId(newCase.id);
     setShowNewCaseModal(false);
     setNewFarmerName('');
     setNewVillage('');
     setNewTitle('');
     setNewDescription('');
+    setNewPhotoUrl('/images/logo.png');
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-4 space-y-4 pb-28">
+    <div className="w-full p-3 sm:p-5 lg:p-6 space-y-5 pb-24 md:pb-8">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -111,8 +176,8 @@ export function CommunitySection() {
         </p>
       </div>
 
-      {/* Case Studies List */}
-      <div className="space-y-4">
+      {/* Case Studies Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         {cases.map(caseItem => {
           const isExpanded = selectedCaseId === caseItem.id;
           const title = language === 'te' ? caseItem.title_te : language === 'hi' ? caseItem.title_hi : caseItem.title_en;
@@ -267,43 +332,59 @@ export function CommunitySection() {
                     </div>
                   </div>
 
-                  {/* Community Responses */}
-                  {caseItem.community_responses.length > 0 && (
-                    <div className="space-y-2 pt-2 border-t border-[#E9D4AE]">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
-                        {t.community.responsesTitle}:
-                      </span>
-                      {caseItem.community_responses.map((resp, idx) => {
-                        const roleLabel = t.community.roles[resp.role] || resp.role;
-                        const respComment =
-                          language === 'te'
-                            ? resp.comment_te || resp.comment
-                            : language === 'hi'
-                            ? resp.comment_hi || resp.comment
-                            : resp.comment;
-                        const respTime =
-                          language === 'te'
-                            ? resp.time_ago_te || resp.time_ago
-                            : language === 'hi'
-                            ? resp.time_ago_hi || resp.time_ago
-                            : resp.time_ago;
+                  {/* Community Responses & Add Reply */}
+                  <div className="space-y-2 pt-2 border-t border-[#E9D4AE]">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
+                      {t.community.responsesTitle}:
+                    </span>
+                    {caseItem.community_responses.map((resp, idx) => {
+                      const roleLabel = t.community.roles[resp.role] || resp.role;
+                      const respComment =
+                        language === 'te'
+                          ? resp.comment_te || resp.comment
+                          : language === 'hi'
+                          ? resp.comment_hi || resp.comment
+                          : resp.comment;
+                      const respTime =
+                        language === 'te'
+                          ? resp.time_ago_te || resp.time_ago
+                          : language === 'hi'
+                          ? resp.time_ago_hi || resp.time_ago
+                          : resp.time_ago;
 
-                        return (
-                          <div key={idx} className="p-2.5 bg-[#FFFAED] rounded-2xl border border-[#E9D4AE] space-y-1">
-                            <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#382820]">
-                                {resp.author} ({roleLabel})
-                              </span>
-                              <span className="text-[9px] text-[#79513A]">{respTime}</span>
-                            </div>
-                            <p className="text-[11px] text-[#5C3A27]">
-                              {respComment}
-                            </p>
+                      return (
+                        <div key={idx} className="p-2.5 bg-[#FFFAED] rounded-2xl border border-[#E9D4AE] space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold text-[#382820]">
+                              {resp.author} ({roleLabel})
+                            </span>
+                            <span className="text-[9px] text-[#79513A]">{respTime}</span>
                           </div>
-                        );
-                      })}
-                    </div>
-                  )}
+                          <p className="text-[11px] text-[#5C3A27]">
+                            {respComment}
+                          </p>
+                        </div>
+                      );
+                    })}
+
+                    <form onSubmit={(e) => handleAddReply(caseItem.id, e)} className="flex items-center gap-2 pt-1">
+                      <input
+                        type="text"
+                        value={replyDrafts[caseItem.id] || ''}
+                        onChange={(e) => setReplyDrafts(prev => ({ ...prev, [caseItem.id]: e.target.value }))}
+                        placeholder={t.community.addReplyPlaceholder}
+                        className="flex-1 min-w-0 px-3 py-2 bg-[#FFFAED] border border-[#E9D4AE] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#FFBC4C]"
+                      />
+                      <button
+                        type="submit"
+                        className="px-3 py-2 bg-[#B85A2B] hover:bg-[#9E4920] text-white rounded-xl text-xs font-bold flex items-center space-x-1 flex-shrink-0"
+                        title={t.community.postReplyBtn}
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">{t.community.postReplyBtn}</span>
+                      </button>
+                    </form>
+                  </div>
                 </div>
               )}
 
@@ -386,6 +467,23 @@ export function CommunitySection() {
                   <option value="murrah">{t.cows.breeds.murrah}</option>
                   <option value="desi">{t.cows.breeds.desi}</option>
                 </select>
+              </div>
+
+              <div>
+                <label className="font-bold text-[#382820] block mb-1">{t.cows.modal.cattlePhoto}</label>
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 rounded-2xl overflow-hidden bg-[#F5E1BA] border border-[#E9D4AE] flex items-center justify-center flex-shrink-0 p-1">
+                    {newPhotoUrl ? (
+                      <img src={newPhotoUrl} alt={t.cows.modal.cattlePhoto} className="w-full h-full object-contain" />
+                    ) : (
+                      <Camera className="w-5 h-5 text-[#79513A]" />
+                    )}
+                  </div>
+                  <label className="cursor-pointer bg-[#F5E1BA] hover:bg-[#E9D4AE] text-[#382820] font-bold px-3 py-2 rounded-xl text-xs border border-[#E9D4AE] transition">
+                    {t.cows.modal.uploadPhoto}
+                    <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                  </label>
+                </div>
               </div>
 
               <div>

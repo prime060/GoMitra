@@ -1,0 +1,33 @@
+{
+  "book_title_te": "గో - సంజీవని",
+  "book_title_en": "Go - Sanjeevani",
+  "author_te": "డా॥ ములగలేటి శివరామ్",
+  "author_en": "Dr. Mulagaleti Sivaram",
+  "publisher_te": "రైతునేస్తం పబ్లికేషన్స్",
+  "publisher_en": "Rythunestham Publications",
+  "source_filename": "merged_1.pdf",
+  "total_pdf_pages": 467,
+  "book_pages_present_count": 405,
+  "missing_book_page_ranges": [
+    "316-317 (partial faint/illegible tokens in 4.10.7 - book damaged)",
+    "320-321 (double-exposed overlap in 4.10.9-4.11.3 - book damaged)",
+    "322-323 (missing 4.11.1-4.11.3 - book damaged)",
+    "388-392 (Tables 26-30 - book damaged)",
+    "395-398 (Tables 33-35 - book damaged)",
+    "400-419 (Tables 37-54 - book damaged)"
+  ],
+  "total_sections_indexed": 293,
+  "needs_review_count": 10,
+  "recovered_user_verified_pages": [
+    177,
+    178,
+    314,
+    384,
+    385,
+    386,
+    387,
+    393,
+    394,
+    399
+  ]
+}

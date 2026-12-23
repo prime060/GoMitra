@@ -132,12 +132,18 @@ export function SurabhiChat() {
     setLoading(true);
 
     try {
+      const historyPayload = messages
+        .filter(m => m.id !== 'welcome' && (m.role === 'user' || m.role === 'assistant'))
+        .slice(-6)
+        .map(m => ({ role: m.role as 'user' | 'assistant', content: m.content }));
+
       const res = await fetch('/api/surabhi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           query: query,
           language: language,
+          history: historyPayload,
           imageUrl: tempImage
         })
       });

@@ -1,16 +1,22 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '@/lib/context/AppContext';
 import { SAMPLE_NUTRITION_INGREDIENTS } from '@/lib/data/sample-nutrition';
+import { offlineDB } from '@/lib/offline/db';
 import { Calculator, Droplets, Leaf, Wheat, Sparkles, BookOpen, ChevronDown, ChevronUp } from 'lucide-react';
-import { NutritionIngredient } from '@/lib/types';
+import { NutritionIngredient, Cow } from '@/lib/types';
 
 export function NutritionSection() {
   const { language, t } = useApp();
   const [weight, setWeight] = useState<number>(380); // Desi cow weight in kg
   const [milkYield, setMilkYield] = useState<number>(8); // milk yield in litres
   const [selectedIngredient, setSelectedIngredient] = useState<NutritionIngredient | null>(null);
+  const [herdCows, setHerdCows] = useState<Cow[]>([]);
+
+  useEffect(() => {
+    offlineDB.cows.toArray().then(list => setHerdCows(list)).catch(() => {});
+  }, []);
 
   // Balanced Ration Calculations (NDRI standard formulas adapted for Indian cattle)
   const greenFodder = Math.round(weight * 0.04 + milkYield * 1.2);
@@ -25,28 +31,49 @@ export function NutritionSection() {
   const unitGram = language === 'te' ? 'గ్రా' : language === 'hi' ? 'ग्राम' : 'g';
 
   return (
-    <div className="max-w-2xl mx-auto p-4 space-y-5 pb-28">
+    <div className="w-full p-3 sm:p-5 lg:p-6 space-y-5 pb-24 md:pb-8">
       {/* Header */}
       <div className="bg-[#FFFAED] rounded-3xl p-5 border border-[#E9D4AE] shadow-card">
         <div className="inline-flex items-center space-x-1.5 text-[#B85A2B] text-xs font-bold uppercase tracking-wider mb-1">
           <Wheat className="w-3.5 h-3.5" />
           <span>{t.nutrition.title}</span>
         </div>
-        <h2 className="text-xl font-black text-[#382820] leading-tight">
+        <h2 className="text-xl sm:text-2xl font-black text-[#382820] leading-tight">
           {t.nutrition.headerHeading}
         </h2>
-        <p className="text-xs text-[#79513A] mt-1 leading-relaxed font-medium">
+        <p className="text-xs sm:text-sm text-[#79513A] mt-1 leading-relaxed font-medium">
           {t.nutrition.subtitle}
         </p>
       </div>
 
+      {/* Desktop 2-Column Split: Calculator Left + Ingredients Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       {/* Interactive Ration Calculator */}
-      <div className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-5 shadow-card space-y-4">
-        <div className="flex items-center space-x-2 border-b border-[#E9D4AE] pb-2.5">
-          <Calculator className="w-4 h-4 text-[#B85A2B]" />
-          <h3 className="font-extrabold text-sm text-[#382820]">
-            {t.nutrition.calculate}
-          </h3>
+      <div className="lg:col-span-5 bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-5 shadow-card space-y-4 lg:sticky lg:top-[80px]">
+        <div className="flex items-center justify-between gap-2 border-b border-[#E9D4AE] pb-2.5 flex-wrap">
+          <div className="flex items-center space-x-2">
+            <Calculator className="w-4 h-4 text-[#B85A2B]" />
+            <h3 className="font-extrabold text-sm text-[#382820]">
+              {t.nutrition.calculate}
+            </h3>
+          </div>
+          {herdCows.length > 0 && (
+            <div className="flex items-center gap-1 flex-wrap">
+              {herdCows.slice(0, 3).map(cow => {
+                const cName = language === 'te' ? cow.name_te || cow.name : language === 'hi' ? cow.name_hi || cow.name : cow.name_en || cow.name;
+                return (
+                  <button
+                    key={cow.id}
+                    type="button"
+                    onClick={() => setMilkYield(cow.daily_milk_yield_liters ?? 8)}
+                    className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#F5E1BA] hover:bg-[#FFBC4C] text-[#382820] border border-[#E9D4AE] transition"
+                  >
+                    {cName}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Sliders */}
@@ -176,7 +203,7 @@ export function NutritionSection() {
       </div>
 
       {/* Visual Ingredient Cards with Photographs, Nutrients & Book Citations */}
-      <div className="space-y-3">
+      <div className="lg:col-span-7 space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="font-extrabold text-sm text-[#382820] flex items-center space-x-1.5">
             <Wheat className="w-4 h-4 text-[#B85A2B]" />
@@ -187,7 +214,7 @@ export function NutritionSection() {
           </span>
         </div>
 
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
           {SAMPLE_NUTRITION_INGREDIENTS.map(item => {
             const isExpanded = selectedIngredient?.id === item.id;
             const name = language === 'te' ? item.name_te : language === 'hi' ? item.name_hi : item.name_en;
@@ -312,6 +339,7 @@ export function NutritionSection() {
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );
