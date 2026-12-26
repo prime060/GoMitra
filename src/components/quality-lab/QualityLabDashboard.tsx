@@ -29,6 +29,7 @@ import type {
   FailureSeverity,
   TokenBudgetConfig,
 } from '@/lib/quality-lab/types';
+import { DropdownMenu, DropdownItem } from '@/components/common/DropdownMenu';
 
 type TabKey = 'failures' | 'engineering' | 'personas' | 'regressions' | 'budget';
 
@@ -510,32 +511,63 @@ export function QualityLabDashboard() {
         </div>
       )}
 
-      {/* 5. Navigation Tabs */}
-      <div className="flex overflow-x-auto border-b border-[#E9D4AE] gap-1 no-scrollbar">
-        {[
-          { id: 'failures', label: `Failures & Root Causes (${totalFailuresUnresolved})`, icon: AlertTriangle },
-          { id: 'engineering', label: `Engineering Agent (${state.proposals.length})`, icon: Wrench },
-          { id: 'personas', label: `Farmer Personas (${personas.length})`, icon: Users },
-          { id: 'regressions', label: `Regressions (${regressions.length})`, icon: History },
-          { id: 'budget', label: 'Usage & Token Guard', icon: Coins },
-        ].map(tab => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
+      {/* 5. Consolidated Section Selector Dropdown (replaces 5-tab horizontal strip) */}
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        {(() => {
+          const tabs: DropdownItem[] = [
+            {
+              id: 'failures',
+              label: 'Failures & Root Causes',
+              badge: totalFailuresUnresolved,
+              icon: AlertTriangle,
+              active: activeTab === 'failures',
+              onSelect: () => setActiveTab('failures'),
+            },
+            {
+              id: 'engineering',
+              label: 'Engineering Agent',
+              badge: state.proposals.length,
+              icon: Wrench,
+              active: activeTab === 'engineering',
+              onSelect: () => setActiveTab('engineering'),
+            },
+            {
+              id: 'personas',
+              label: 'Farmer Personas',
+              badge: personas.length,
+              icon: Users,
+              active: activeTab === 'personas',
+              onSelect: () => setActiveTab('personas'),
+            },
+            {
+              id: 'regressions',
+              label: 'Regressions',
+              badge: regressions.length,
+              icon: History,
+              active: activeTab === 'regressions',
+              onSelect: () => setActiveTab('regressions'),
+            },
+            {
+              id: 'budget',
+              label: 'Usage & Token Guard',
+              icon: Coins,
+              active: activeTab === 'budget',
+              onSelect: () => setActiveTab('budget'),
+            },
+          ];
+          const current = tabs.find(tItem => tItem.id === activeTab) || tabs[0];
           return (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as TabKey)}
-              className={`flex items-center space-x-1.5 px-3.5 py-2.5 text-xs font-bold whitespace-nowrap border-b-2 transition ${
-                active
-                  ? 'border-[#B85A2B] text-[#B85A2B] font-extrabold'
-                  : 'border-transparent text-[#79513A] hover:text-[#382820]'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{tab.label}</span>
-            </button>
+            <DropdownMenu
+              prefix="View:"
+              label={current.label}
+              triggerBadge={current.badge}
+              icon={current.icon}
+              items={tabs}
+              align="left"
+              menuWidthClass="w-72"
+            />
           );
-        })}
+        })()}
       </div>
 
       {/* TAB 1: Failures & Root Causes */}

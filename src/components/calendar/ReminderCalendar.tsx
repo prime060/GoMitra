@@ -5,8 +5,9 @@ import { useApp } from '@/lib/context/AppContext';
 import { Reminder, SupportedLanguage } from '@/lib/types';
 import { offlineDB } from '@/lib/offline/db';
 import {
-  Calendar as CalendarIcon, CheckCircle2, Plus, X, Trash2
+  Calendar as CalendarIcon, CheckCircle2, Plus, X, Trash2, Filter
 } from 'lucide-react';
+import { DropdownMenu } from '@/components/common/DropdownMenu';
 
 const SEED_REMINDERS_LOCALIZED: Record<string, {
   cow_name: Record<SupportedLanguage, string>;
@@ -289,32 +290,54 @@ export function ReminderCalendar() {
 
       {/* Right Column: Filters + Reminders */}
       <div className="lg:col-span-7 space-y-4">
-      {/* Filter Tabs */}
-      <div className="flex items-center bg-[#F5E1BA] p-1 rounded-2xl border border-[#E9D4AE] text-xs font-bold">
-        <button
-          onClick={() => setFilter('all')}
-          className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'all' ? 'bg-[#FFFAED] text-[#382820] shadow-sm font-extrabold' : 'text-[#79513A] hover:text-[#382820]'
-          }`}
-        >
-          {t.calendar.filterAll} ({reminders.length})
-        </button>
-        <button
-          onClick={() => setFilter('pending')}
-          className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'pending' ? 'bg-[#FFFAED] text-[#382820] shadow-sm font-extrabold' : 'text-[#79513A] hover:text-[#382820]'
-          }`}
-        >
-          {t.calendar.filterPending} ({reminders.filter(r => !r.is_completed).length})
-        </button>
-        <button
-          onClick={() => setFilter('completed')}
-          className={`flex-1 py-1.5 rounded-xl transition ${
-            filter === 'completed' ? 'bg-[#FFFAED] text-[#382820] shadow-sm font-extrabold' : 'text-[#79513A] hover:text-[#382820]'
-          }`}
-        >
-          {t.calendar.filterCompleted} ({reminders.filter(r => r.is_completed).length})
-        </button>
+      {/* Clean Filter Dropdown */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <DropdownMenu
+          prefix="Filter:"
+          label={
+            filter === 'all'
+              ? t.calendar.filterAll
+              : filter === 'pending'
+              ? t.calendar.filterPending
+              : t.calendar.filterCompleted
+          }
+          triggerBadge={
+            filter === 'all'
+              ? reminders.length
+              : filter === 'pending'
+              ? reminders.filter(r => !r.is_completed).length
+              : reminders.filter(r => r.is_completed).length
+          }
+          icon={Filter}
+          align="left"
+          menuWidthClass="w-56"
+          items={[
+            {
+              id: 'all',
+              label: t.calendar.filterAll,
+              badge: reminders.length,
+              active: filter === 'all',
+              onSelect: () => setFilter('all'),
+            },
+            {
+              id: 'pending',
+              label: t.calendar.filterPending,
+              badge: reminders.filter(r => !r.is_completed).length,
+              active: filter === 'pending',
+              onSelect: () => setFilter('pending'),
+            },
+            {
+              id: 'completed',
+              label: t.calendar.filterCompleted,
+              badge: reminders.filter(r => r.is_completed).length,
+              active: filter === 'completed',
+              onSelect: () => setFilter('completed'),
+            },
+          ]}
+        />
+        <span className="text-[11px] font-bold text-[#79513A]">
+          {filteredReminders.length} {t.homeScene.cowsCountSuffix}
+        </span>
       </div>
 
       {/* Reminders List */}

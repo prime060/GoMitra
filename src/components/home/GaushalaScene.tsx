@@ -7,7 +7,8 @@ import { Cow, Reminder } from '@/lib/types';
 import { SCENE_HOTSPOTS, SceneHotspotId } from '@/lib/home/scene-hotspots';
 import { SceneHotspot } from './SceneHotspot';
 import { FloatingControls } from './FloatingControls';
-import { ActiveHomePopover, HomePopovers } from './HomePopovers';
+import { HomePopovers } from './HomePopovers';
+import { VisionShowcase } from '@/components/vision/VisionShowcase';
 
 export const LANDSCAPE_IMAGE_SRC = '/images/gaushala-landscape.jpg';
 
@@ -15,8 +16,9 @@ export function GaushalaScene() {
   const { t } = useApp();
   const [cows, setCows] = useState<Cow[]>([]);
   const [pendingReminders, setPendingReminders] = useState<Reminder[]>([]);
-  const [activePopover, setActivePopover] = useState<ActiveHomePopover>('none');
+  const [profileOpen, setProfileOpen] = useState(false);
   const [labelsVisible, setLabelsVisible] = useState(false);
+  const [isVisionOpen, setIsVisionOpen] = useState(false);
 
   // Read real IndexedDB records without creating fake seed entries
   useEffect(() => {
@@ -52,13 +54,9 @@ export function GaushalaScene() {
     }
   }, []);
 
-  const handleTogglePopover = useCallback((target: Exclude<ActiveHomePopover, 'none'>) => {
-    setActivePopover(prev => (prev === target ? 'none' : target));
-  }, []);
-
   const handleHotspotActivate = useCallback((id: SceneHotspotId) => {
     if (id === 'profile') {
-      setActivePopover(prev => (prev === 'profile' ? 'none' : 'profile'));
+      setProfileOpen(prev => !prev);
     }
   }, []);
 
@@ -66,11 +64,7 @@ export function GaushalaScene() {
 
   return (
     <div className="relative w-screen h-[100dvh] overflow-hidden bg-[#F5E1BA] select-none">
-      {/*
-        Aspect-locked 16:9 stage scaled strictly to cover the viewport:
-        - Guarantees BOTH the landscape image and every % hotspot share the exact same box
-        - Zero hotspot drift across 16:9, 16:10, 4:3, and 21:9 aspect ratios
-      */}
+      {/* Aspect-locked 16:9 stage scaled strictly to cover viewport */}
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{
@@ -112,7 +106,7 @@ export function GaushalaScene() {
                   subtitle={copy.subtitle}
                   badgeText={badgeText}
                   labelsVisible={labelsVisible}
-                  isActive={cfg.id === 'profile' && activePopover === 'profile'}
+                  isActive={cfg.id === 'profile' && profileOpen}
                   onActivate={handleHotspotActivate}
                 />
               </div>
@@ -121,23 +115,28 @@ export function GaushalaScene() {
         </div>
       </div>
 
-      {/* Minimal Floating Homepage Navigation & Controls */}
+      {/* Minimal Floating Homepage Navigation & Unified Controls */}
       <FloatingControls
-        activePopover={activePopover}
-        onTogglePopover={handleTogglePopover}
-        pendingReminderCount={pendingReminders.length}
+        onOpenVision={() => {
+          setProfileOpen(false);
+          setIsVisionOpen(true);
+        }}
+        pendingReminders={pendingReminders}
         cowCount={cows.length}
         labelsVisible={labelsVisible}
         onToggleLabels={() => setLabelsVisible(v => !v)}
       />
 
-      {/* Interactive Popovers (Settings, Reminders, Role-Neutral Profile) */}
+      {/* Editable Local Profile Popover (Man hotspot) */}
       <HomePopovers
-        active={activePopover}
-        onClose={() => setActivePopover('none')}
+        active={profileOpen ? 'profile' : 'none'}
+        onClose={() => setProfileOpen(false)}
         cows={cows}
         pendingReminders={pendingReminders}
       />
+
+      {/* Full-Screen Vision Infographic Showcase */}
+      {isVisionOpen && <VisionShowcase onClose={() => setIsVisionOpen(false)} />}
     </div>
   );
 }

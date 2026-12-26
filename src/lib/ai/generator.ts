@@ -1,5 +1,6 @@
 import { BookChunk, SupportedLanguage } from '../types';
 import { getLocalizedBookChunk } from '../data/seed-book';
+import { isExtendedOcrChunk } from '../data/extended-knowledge';
 import { NormalizedInput } from './normalizer';
 import { ConversationMemory, CitationItem } from './context';
 import { CasualSubType, ClarificationSubType, FollowUpSubType } from './intent';
@@ -16,12 +17,16 @@ function getBookTitle(lang: SupportedLanguage): string {
 }
 
 export function buildCitations(chunks: BookChunk[], lang: SupportedLanguage): CitationItem[] {
-  const bookTitle = getBookTitle(lang);
+  const defaultBookTitle = getBookTitle(lang);
   return chunks.map(c => {
     const loc = getLocalizedBookChunk(c, lang);
+    const bookName = c.book_title || defaultBookTitle;
     return {
-      bookName: bookTitle,
-      chapter: `${lang === 'te' ? 'అధ్యాయం' : lang === 'hi' ? 'अध्याय' : 'Chapter'} ${c.chapter_number || ''}`.trim(),
+      bookId: c.book_id,
+      bookName,
+      chapter: c.chapter_number
+        ? `${lang === 'te' ? 'అధ్యాయం' : lang === 'hi' ? 'अध्याय' : 'Chapter'} ${c.chapter_number}`
+        : `${lang === 'te' ? 'పేజీ' : lang === 'hi' ? 'पृष्ठ' : 'Page'} ${c.page_number}`,
       page: c.page_number,
       sectionTitle: loc.sectionTitle,
       sectionCode: c.section_code,
@@ -191,6 +196,43 @@ export function generateConciseGroundedReply(
       bulletItems.join('\n'),
       `⚠️ **Book Precaution:** Page 65 (Sec 3.1.10) explicitly warns against feeding turmeric during watery diarrhoea.`,
       `Which of these uses would you like me to explain in detail?`,
+    ].join('\n\n');
+  }
+
+  // Clean grounded rendering for newly-wired extended OCR sections across all 3 books
+  if (isExtendedOcrChunk(primary)) {
+    const loc = getLocalizedBookChunk(primary, lang);
+    const bookLabel = primary.book_title || getBookTitle(lang);
+    const pageSpan = pageSpanLabel(primary);
+    const secLabel = primary.section_code ? `${primary.section_code}, ` : '';
+    const isTeluguSource = primary.original_language === 'te';
+
+    if (lang === 'te') {
+      return [
+        `📋 **${loc.sectionTitle}**\n*మూలం: ${bookLabel} (${secLabel}పేజీ ${pageSpan})*`,
+        loc.content,
+        `🩺 **గమనిక:** ఇది స్కాన్ చేసిన గ్రంథం నుండి సేకరించిన మూల సమాచారం. మోతాదు లేదా అత్యవసర పరిస్థితుల్లో నమోదిత పశువైద్యుడిని సంప్రదించండి.`,
+      ].join('\n\n');
+    }
+
+    if (lang === 'hi') {
+      const noteLine = isTeluguSource
+        ? `*(मूल स्रोत तेलुगु भाषा में है — अनुवाद समीक्षाधीन)*`
+        : `*(मूल स्रोत अंग्रेज़ी भाषा में है)*`;
+      return [
+        `📋 **${loc.sectionTitle}**\n*स्रोत: ${bookLabel} (${secLabel}पृष्ठ ${pageSpan})* ${noteLine}`,
+        loc.content,
+        `🩺 **नोट:** यह स्कैन किए गए संदर्भ ग्रंथ से प्राप्त मूल अंश है। सटीक खुराक या आपात स्थिति में पंजीकृत पशु चिकित्सक से सलाह लें।`,
+      ].join('\n\n');
+    }
+
+    const langNote = isTeluguSource
+      ? `*(Original source excerpt in Telugu — editorial translation pending)*`
+      : `*(Extracted from reference manual)*`;
+    return [
+      `📋 **${loc.sectionTitle}**\n*Source: ${bookLabel} (${secLabel}p. ${pageSpan})* ${langNote}`,
+      loc.content,
+      `🩺 **Note:** Extracted directly from the scanned source document without altering original wording. Confirm dosages with a registered veterinarian.`,
     ].join('\n\n');
   }
 

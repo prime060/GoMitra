@@ -3,30 +3,29 @@
 import React from 'react';
 import Link from 'next/link';
 import {
-  Bell,
   BookOpen,
-  SlidersHorizontal,
   Tag,
   WifiOff,
   Home,
   Users,
+  Sun,
 } from 'lucide-react';
 import { useApp } from '@/lib/context/AppContext';
-import { ActiveHomePopover } from './HomePopovers';
+import { Reminder } from '@/lib/types';
+import { DisplaySettingsControl } from '@/components/common/DisplaySettingsControl';
+import { RemindersBellControl } from '@/components/common/RemindersBellControl';
 
 interface FloatingControlsProps {
-  activePopover: ActiveHomePopover;
-  onTogglePopover: (target: Exclude<ActiveHomePopover, 'none'>) => void;
-  pendingReminderCount: number;
+  onOpenVision: () => void;
+  pendingReminders: Reminder[];
   cowCount: number;
   labelsVisible: boolean;
   onToggleLabels: () => void;
 }
 
 export function FloatingControls({
-  activePopover,
-  onTogglePopover,
-  pendingReminderCount,
+  onOpenVision,
+  pendingReminders,
   cowCount,
   labelsVisible,
   onToggleLabels,
@@ -38,7 +37,7 @@ export function FloatingControls({
 
   return (
     <>
-      {/* TOP BAR: Transparent bold Brand left, Care Guide + Bell + Settings right */}
+      {/* TOP BAR: Transparent bold Brand left, Vision + Care Guide + Unified Bell & Settings right */}
       <div className="fixed top-0 left-0 right-0 z-40 pointer-events-none px-3 sm:px-6 pt-3 sm:pt-4 flex items-start justify-between gap-2">
         {/* Top-left transparent bold GoMitra brand emblem (no card, no border, no subtitle) */}
         <div className="pointer-events-auto flex flex-col items-start gap-1.5">
@@ -67,8 +66,20 @@ export function FloatingControls({
           )}
         </div>
 
-        {/* Top-right floating minimal utility cluster (unchanged) */}
+        {/* Top-right floating unified utility cluster */}
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 pt-1 sm:pt-2">
+          {/* Vision Showcase Trigger */}
+          <button
+            type="button"
+            onClick={onOpenVision}
+            aria-label={t.homeScene.visionLabel}
+            title={t.homeScene.visionLabel}
+            className={`${pillSurface} min-h-[44px] min-w-[44px] px-3 rounded-2xl inline-flex items-center justify-center gap-1.5 text-xs font-extrabold hover:border-[#D99B26]`}
+          >
+            <Sun className="w-4 h-4 text-[#D99B26]" />
+            <span className="hidden md:inline">{t.homeScene.visionLabel}</span>
+          </button>
+
           {/* Contextual Care Guide Link */}
           <Link
             href="/library"
@@ -79,41 +90,17 @@ export function FloatingControls({
             <span className="hidden md:inline">{t.homeScene.careGuideLink}</span>
           </Link>
 
-          {/* Notification Bell -> Reminders */}
-          <button
-            type="button"
-            onClick={() => onTogglePopover('bell')}
-            aria-label={
-              pendingReminderCount > 0
-                ? `${t.homeScene.remindersLabel} — ${pendingReminderCount} ${t.homeScene.pendingSuffix}`
-                : t.homeScene.remindersLabel
-            }
-            aria-expanded={activePopover === 'bell'}
-            className={`${pillSurface} relative min-h-[44px] min-w-[44px] px-3 rounded-2xl inline-flex items-center justify-center gap-1.5 ${
-              activePopover === 'bell' ? 'ring-2 ring-[#FFBC4C] border-[#D89B42]' : ''
-            }`}
-          >
-            <Bell className="w-4 h-4 text-[#B85A2B]" />
-            {pendingReminderCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C0392B] text-white text-[10px] font-black flex items-center justify-center shadow-sm">
-                {pendingReminderCount > 9 ? '9+' : pendingReminderCount}
-              </span>
-            )}
-          </button>
+          {/* Unified Reminders Bell Popover (shared across entire app) */}
+          <RemindersBellControl
+            remindersOverride={pendingReminders}
+            className="min-h-[44px] min-w-[44px]"
+          />
 
-          {/* Common Floating Settings Control (Language + Text Size) */}
-          <button
-            type="button"
-            onClick={() => onTogglePopover('settings')}
-            aria-label={t.homeScene.settingsLabel}
-            aria-expanded={activePopover === 'settings'}
-            className={`${pillSurface} min-h-[44px] min-w-[44px] px-3 rounded-2xl inline-flex items-center justify-center gap-1.5 text-xs font-extrabold ${
-              activePopover === 'settings' ? 'ring-2 ring-[#FFBC4C] border-[#D89B42]' : ''
-            }`}
-          >
-            <SlidersHorizontal className="w-4 h-4 text-[#614337]" />
-            <span className="hidden md:inline">{t.homeScene.settingsLabel}</span>
-          </button>
+          {/* Unified Language & Text-Size Settings Control (shared across entire app) */}
+          <DisplaySettingsControl
+            showLabel
+            className="min-h-[44px] min-w-[44px]"
+          />
         </div>
       </div>
 

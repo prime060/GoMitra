@@ -1,5 +1,6 @@
 import { BookChunk } from '../types';
 import { SEED_CHUNKS, GO_SANJEEVANI_CATALOG, CatalogSectionEntry, normalizeTeluguFuzzy, CatalogSectionEntry as _C } from '../data/seed-book';
+import { getAllActiveKnowledgeChunks, isExtendedOcrChunk } from '../data/extended-knowledge';
 import { NormalizedInput } from './normalizer';
 
 export type RetrievalScope = 'general' | 'lactation_only' | 'ingredient_lookup' | 'section_lookup';
@@ -121,10 +122,11 @@ export function retrieveVerifiedBookKnowledge(params: {
     return { status: 'off_book_refusal', chunks: [] };
   }
 
-  // 2. Explicit VERIFIED section lookup FIRST ("Explain section 3.8.11", "Table 25 Melonex Plus...")
+  // 2. Explicit VERIFIED section lookup FIRST across curated + non-blocked extended knowledge
+  const allActiveChunks = getAllActiveKnowledgeChunks();
   if (input.explicitSectionCode) {
     const codeTarget = input.explicitSectionCode.toLowerCase();
-    const exactChunk = SEED_CHUNKS.find(
+    const exactChunk = allActiveChunks.find(
       c =>
         c.is_verified &&
         (c.verification_status === 'Published' || c.verification_status === 'Verified') &&
@@ -196,7 +198,7 @@ export function retrieveVerifiedBookKnowledge(params: {
   const tokens = tokenizeForRetrieval(input.canonicalQuery);
 
   const scored: { chunk: BookChunk; score: number }[] = [];
-  for (const chunk of SEED_CHUNKS) {
+  for (const chunk of allActiveChunks) {
     const status = chunk.verification_status || (chunk.is_verified ? 'Published' : 'Extracted');
     if (!chunk.is_verified || (status !== 'Verified' && status !== 'Published')) continue;
 
@@ -206,6 +208,7 @@ export function retrieveVerifiedBookKnowledge(params: {
     }
 
     const haystacks = [
+      chunk.book_title || '',
       chunk.section_title,
       chunk.section_title_en || '',
       chunk.section_title_te || '',
@@ -255,6 +258,12 @@ export function retrieveVerifiedBookKnowledge(params: {
           tokenHits++;
         }
       }
+    }
+
+    // Prefer curated tri-lingual SEED_CHUNKS when relevance is otherwise tied
+    const isCurated = !isExtendedOcrChunk(chunk);
+    if (isCurated && score > 0) {
+      score += 12;
     }
 
     // Strict relevance threshold: block accidental single-token coincidences unless direct symptom/section match

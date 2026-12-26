@@ -12,11 +12,10 @@ import {
   Home,
   HeartPulse,
   Wheat,
-  ShieldCheck,
   PhoneCall,
   ChevronLeft,
   ChevronRight,
-  FlaskConical,
+  Sun,
 } from 'lucide-react';
 
 export function SidebarNav() {
@@ -24,28 +23,29 @@ export function SidebarNav() {
   const { t, isOnline } = useApp();
   const [collapsed, setCollapsed] = useState(false);
 
+  // Review & Audit (/admin) and AI Quality Lab (/quality-lab) hidden from sidebar UI for now (routes preserved)
   const navItems = [
     { href: '/', label: t.nav.home, icon: Home },
+    { href: '/vision', label: t.homeScene.visionLabel, icon: Sun },
     { href: '/cows', label: t.nav.cows, icon: HeartPulse },
     { href: '/surabhi', label: t.nav.surabhi, icon: Sparkles, highlight: true },
     { href: '/library', label: t.nav.library, icon: BookOpen },
     { href: '/nutrition', label: t.nav.nutrition, icon: Wheat },
     { href: '/calendar', label: t.nav.calendar, icon: Calendar },
     { href: '/community', label: t.nav.community, icon: Users },
-    { href: '/admin', label: t.nav.admin, icon: ShieldCheck },
-    { href: '/quality-lab', label: 'AI Quality Lab', icon: FlaskConical },
   ];
 
   return (
     <aside
-      className={`hidden md:flex flex-col flex-shrink-0 bg-[#FFFAED]/95 backdrop-blur-md border-r border-[#E9D4AE] sticky top-[61px] h-[calc(100dvh-61px)] transition-all duration-200 z-30 ${
-        collapsed ? 'w-20' : 'w-20 lg:w-64'
+      className={`hidden md:flex flex-col flex-shrink-0 bg-[#FFFAED]/95 backdrop-blur-md border-r border-[#E9D4AE] sticky top-16 h-[calc(100dvh-4rem)] transition-all duration-200 z-30 ${
+        collapsed ? 'w-20' : 'w-20 lg:w-60'
       }`}
     >
-      {/* Collapse Toggle (Desktop / Tablet) */}
+      {/* Collapse Toggle */}
       <div className="hidden lg:flex items-center justify-end px-3 pt-2.5">
         <button
-          onClick={() => setCollapsed(!collapsed)}
+          type="button"
+          onClick={() => setCollapsed(v => !v)}
           className="p-1.5 rounded-xl bg-[#F5E1BA]/60 hover:bg-[#FFBC4C] text-[#614337] border border-[#E9D4AE] transition"
           aria-label="Toggle Sidebar"
         >
@@ -54,7 +54,7 @@ export function SidebarNav() {
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 px-2.5 py-3 space-y-1.5 overflow-y-auto">
+      <nav className="flex-1 px-2.5 py-3 space-y-1 overflow-y-auto">
         {navItems.map(item => {
           const isActive = pathname === item.href;
           const IconComp = item.icon;
@@ -90,7 +90,7 @@ export function SidebarNav() {
         })}
       </nav>
 
-      {/* Bottom Emergency & Status Footer */}
+      {/* Quiet Bottom Emergency & Status Footer */}
       <div className="p-3 border-t border-[#E9D4AE] space-y-2">
         <a
           href="tel:1962"
@@ -106,7 +106,7 @@ export function SidebarNav() {
         <div
           className={`hidden ${
             collapsed ? '' : 'lg:flex'
-          } items-center justify-center space-x-1.5 text-[10px] font-bold py-1 ${
+          } items-center justify-center space-x-1.5 text-[10px] font-bold py-0.5 ${
             isOnline ? 'text-[#3B5E1A]' : 'text-[#D76A2E]'
           }`}
         >

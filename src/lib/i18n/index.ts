@@ -135,7 +135,7 @@ const en = {
     cowFocusPrefix: "Consulting for:",
     greetingChipLabel: "Say Namaste 👋",
     greetingChipQuery: "Namaste",
-    welcomeHint: "Say hello, describe symptoms in simple words, use voice, or upload a photo. I respond based strictly on verified Go Sanjeevani guidance."
+    welcomeHint: "Say hello, describe symptoms in simple words, use voice, or upload a photo. I respond based strictly on verified reference guidance."
   },
 
   cows: {
@@ -386,6 +386,7 @@ const en = {
   homeScene: {
     sceneAlt: "Peaceful Indian rural Gaushala sanctuary with a caretaker embracing a cow, distant shelter on the left, traditional community house on the right, and fresh green fodder in the foreground",
     careGuideLink: "Care Guide",
+    visionLabel: "Vision",
     remindersLabel: "Reminders",
     remindersTitle: "Upcoming Reminders",
     remindersEmptyTitle: "No reminders saved yet",
@@ -599,7 +600,7 @@ const te: TranslationDictionary = {
     cowFocusPrefix: "ఎంచుకున్న గోవు:",
     greetingChipLabel: "నమస్తే చెప్పండి 👋",
     greetingChipQuery: "నమస్తే",
-    welcomeHint: "సాధారణ తెలుగు, ఇంగ్లీష్ లేదా వాయిస్‌లో మీ గోమాత సమస్యను అడగండి. గో-సంజీవని గ్రంథం ప్రకారం సరైన సమాధానం అందిస్తాను."
+    welcomeHint: "సాధారణ తెలుగు, ఇంగ్లీష్ లేదా వాయిస్‌లో మీ గోమాత సమస్యను అడగండి. ధృవీకరించబడిన గ్రంథ సమాచారం ప్రకారం సరైన సమాధానం అందిస్తాను."
   },
 
   cows: {
@@ -850,6 +851,7 @@ const te: TranslationDictionary = {
   homeScene: {
     sceneAlt: "గోసేవకుడు ఆవును ఆప్యాయంగా పట్టుకుని ఉన్న ప్రశాంతమైన భారతీయ గ్రామీణ గోశాల దృశ్యం — ఎడమవైపు గోశాల, కుడివైపు రైతు వేదిక భవనం, ముందు భాగంలో పచ్చగడ్డి మేత",
     careGuideLink: "ఆరోగ్య గ్రంథం",
+    visionLabel: "దార్శనికత",
     remindersLabel: "రిమైండర్లు",
     remindersTitle: "రాబోయే రిమైండర్లు",
     remindersEmptyTitle: "ఇంకా రిమైండర్లు సేవ్ చేయబడలేదు",
@@ -1061,7 +1063,7 @@ const hi: TranslationDictionary = {
     cowFocusPrefix: "चयनित गाय:",
     greetingChipLabel: "नमस्ते कहें 👋",
     greetingChipQuery: "नमस्ते",
-    welcomeHint: "सरल हिंदी, हिंग्लिश या आवाज़ में अपनी गौमाता की समस्या पूछें या फोटो भेजें। मैं केवल सत्यापित गो-संजीवनी ज्ञान से उत्तर दूंगी।"
+    welcomeHint: "सरल हिंदी, हिंग्लिश या आवाज़ में अपनी गौमाता की समस्या पूछें या फोटो भेजें। मैं केवल सत्यापित संदर्भ ज्ञान से उत्तर दूंगी।"
   },
 
   cows: {
@@ -1312,6 +1314,7 @@ const hi: TranslationDictionary = {
   homeScene: {
     sceneAlt: "एक शांत भारतीय ग्रामीण गौशाला का दृश्य जहाँ गौसेवक गाय को स्नेह से गले लगाए है, बाईं ओर गौशाला भवन, दाईं ओर सामुदायिक चौपाल और आगे हरा चारा है",
     careGuideLink: "स्वास्थ्य ग्रंथ",
+    visionLabel: "दृष्टि",
     remindersLabel: "रिमाइंडर",
     remindersTitle: "आगामी रिमाइंडर",
     remindersEmptyTitle: "अभी कोई रिमाइंडर सहेजा नहीं गया है",

@@ -12,9 +12,9 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
-  const isHomePage = pathname === '/';
+  const isFullScreenRoute = pathname === '/' || pathname === '/vision';
 
-  if (isHomePage) {
+  if (isFullScreenRoute) {
     return (
       <div className="min-h-[100dvh] w-full relative z-0 overflow-hidden">
         {children}

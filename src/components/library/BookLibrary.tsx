@@ -184,33 +184,6 @@ export function BookLibrary() {
               </select>
               <ChevronDown className="w-4 h-4 text-[#79513A] absolute right-3 top-3 pointer-events-none" />
             </div>
-
-            <div className="grid grid-cols-3 lg:grid-cols-2 gap-2 pt-1">
-              {categoryOptions.map(cat => {
-                const isSelected = selectedCategory === cat.id;
-                const IconComp = cat.icon;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`p-2.5 rounded-2xl flex flex-col items-center justify-center text-center transition border ${
-                      isSelected
-                        ? 'bg-[#81ae46]/20 border-[#81ae46] text-[#24420A] shadow-sm font-black'
-                        : 'bg-[#FFFDF7] border-[#E9D4AE] text-[#79513A] hover:bg-[#81ae46]/10'
-                    }`}
-                  >
-                    <div
-                      className={`w-7 h-7 rounded-xl flex items-center justify-center mb-1 transition ${
-                        isSelected ? 'bg-[#81ae46] text-white' : 'bg-[#F5E1BA] text-[#614337]'
-                      }`}
-                    >
-                      <IconComp className="w-4 h-4" />
-                    </div>
-                    <span className="text-[10px] font-bold leading-tight line-clamp-1">{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
           {/* Chapters Selector */}

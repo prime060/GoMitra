@@ -8,9 +8,10 @@ import {
   CatalogSectionEntry,
   getLocalizedBookChunk
 } from '@/lib/data/seed-book';
-import { ShieldCheck, Check, AlertTriangle, FlaskConical } from 'lucide-react';
+import { ShieldCheck, Check, AlertTriangle, FlaskConical, FileCheck2, Layers } from 'lucide-react';
 import Link from 'next/link';
 import { BookChunk, OcrVerificationStatus } from '@/lib/types';
+import { DropdownMenu, DropdownItem } from '@/components/common/DropdownMenu';
 
 const ADMIN_VERIFY_STORAGE_KEY = 'gomitra_admin_verify_v1';
 const ADMIN_CATALOG_STORAGE_KEY = 'gomitra_admin_catalog_v1';
@@ -99,38 +100,59 @@ export function AdminPortal() {
         </Link>
       </div>
 
-      {/* Tabs */}
-      <div className="flex border-b border-[#E9D4AE]">
-        <button
-          onClick={() => setActiveTab('verification')}
-          className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition ${
+      {/* Section Selector Dropdown (replaces full-width horizontal tab strip) */}
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <DropdownMenu
+          prefix="View:"
+          label={
             activeTab === 'verification'
-              ? 'border-[#B85A2B] text-[#B85A2B] font-extrabold'
-              : 'border-transparent text-[#79513A] hover:text-[#382820]'
-          }`}
-        >
-          {t.admin.verificationTab} ({chunks.length})
-        </button>
-        <button
-          onClick={() => setActiveTab('ocr-queue')}
-          className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition ${
-            activeTab === 'ocr-queue'
-              ? 'border-[#B85A2B] text-[#B85A2B] font-extrabold'
-              : 'border-transparent text-[#79513A] hover:text-[#382820]'
-          }`}
-        >
-          OCR Workflow ({catalog.length})
-        </button>
-        <button
-          onClick={() => setActiveTab('audit')}
-          className={`flex-1 py-3 text-xs font-bold text-center border-b-2 transition ${
-            activeTab === 'audit'
-              ? 'border-[#B85A2B] text-[#B85A2B] font-extrabold'
-              : 'border-transparent text-[#79513A] hover:text-[#382820]'
-          }`}
-        >
-          {t.admin.auditTab}
-        </button>
+              ? t.admin.verificationTab
+              : activeTab === 'ocr-queue'
+              ? 'OCR Workflow'
+              : t.admin.auditTab
+          }
+          triggerBadge={
+            activeTab === 'verification'
+              ? chunks.length
+              : activeTab === 'ocr-queue'
+              ? catalog.length
+              : undefined
+          }
+          icon={
+            activeTab === 'verification'
+              ? FileCheck2
+              : activeTab === 'ocr-queue'
+              ? Layers
+              : AlertTriangle
+          }
+          align="left"
+          menuWidthClass="w-72"
+          items={[
+            {
+              id: 'verification',
+              label: t.admin.verificationTab,
+              badge: chunks.length,
+              icon: FileCheck2,
+              active: activeTab === 'verification',
+              onSelect: () => setActiveTab('verification'),
+            },
+            {
+              id: 'ocr-queue',
+              label: 'OCR Workflow',
+              badge: catalog.length,
+              icon: Layers,
+              active: activeTab === 'ocr-queue',
+              onSelect: () => setActiveTab('ocr-queue'),
+            },
+            {
+              id: 'audit',
+              label: t.admin.auditTab,
+              icon: AlertTriangle,
+              active: activeTab === 'audit',
+              onSelect: () => setActiveTab('audit'),
+            },
+          ] as DropdownItem[]}
+        />
       </div>
 
       {/* Content */}

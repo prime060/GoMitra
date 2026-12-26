@@ -21,10 +21,12 @@ import {
   X,
   ChevronRight,
   ShieldCheck,
-  MessageSquarePlus,
+  Plus,
   RotateCcw,
   Trash2,
   HeartPulse,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 
@@ -142,6 +144,7 @@ export function SurabhiAssistant() {
   const [isListening, setIsListening] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);
+  const [isHistorySidebarOpen, setIsHistorySidebarOpen] = useState(true);
   const [showGuidedModal, setShowGuidedModal] = useState(guidedParam);
   const [activeCowName, setActiveCowName] = useState(cowParam);
 
@@ -423,26 +426,114 @@ export function SurabhiAssistant() {
   const isFreshWelcome = messages.length <= 1 && messages[0]?.id === 'welcome';
 
   return (
-    <div className="flex flex-col lg:flex-row gap-4 h-[calc(100dvh-134px)] md:h-[calc(100dvh-92px)] lg:h-[calc(100dvh-100px)] w-full mx-auto px-2 sm:px-4 py-1 sm:py-3">
-      {/* Desktop Left Companion Panel (Saved Chats + Quick Topics + 1962) */}
-      <aside className="hidden lg:flex lg:w-72 xl:w-80 flex-col bg-[#FFFAED]/95 border border-[#E9D4AE] rounded-3xl shadow-card overflow-hidden flex-shrink-0">
-        <div className="p-4 bg-[#614337] text-white flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <Sparkles className="w-4 h-4 text-[#FFBC4C]" />
-            <span className="font-extrabold text-sm">{t.surabhi.brandName}</span>
+    <div className={`flex flex-col md:flex-row ${isHistorySidebarOpen ? 'md:gap-4' : 'gap-0'} h-[calc(100dvh-144px)] md:h-[calc(100dvh-88px)] w-full mx-auto px-2 sm:px-4 py-1 sm:py-3 transition-all duration-200`}>
+      {/* Closeable / Openable Chat History Sidebar */}
+      <aside
+        aria-hidden={!isHistorySidebarOpen}
+        className={`hidden md:flex flex-col bg-[#FFFAED]/95 border rounded-3xl shadow-card overflow-hidden flex-shrink-0 transition-all duration-200 ease-out motion-reduce:transition-none ${
+          isHistorySidebarOpen
+            ? 'md:w-64 lg:w-72 xl:w-80 border-[#E9D4AE] opacity-100'
+            : 'w-0 border-transparent opacity-0 pointer-events-none'
+        }`}
+      >
+        <div className="p-3.5 bg-[#614337] text-white flex items-center justify-between gap-2 min-w-[240px]">
+          <div className="flex items-center space-x-2 min-w-0">
+            <History className="w-4 h-4 text-[#FFBC4C] flex-shrink-0" />
+            <span className="font-extrabold text-sm truncate">{t.actions.previousChats}</span>
           </div>
-          <button
-            onClick={handleNewChat}
-            className="flex items-center space-x-1 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-3 py-1.5 rounded-xl text-xs font-black shadow-sm transition active:scale-95"
-          >
-            <MessageSquarePlus className="w-3.5 h-3.5" />
-            <span>{t.surabhi.newChat}</span>
-          </button>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            <button
+              type="button"
+              onClick={handleNewChat}
+              aria-label={t.surabhi.newChat}
+              title={t.surabhi.newChat}
+              className="w-8 h-8 rounded-xl bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] flex items-center justify-center shadow-sm transition active:scale-95 flex-shrink-0"
+            >
+              <Plus className="w-4 h-4 stroke-[2.75]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsHistorySidebarOpen(false)}
+              aria-label="Close chat history sidebar"
+              title="Close sidebar"
+              className="w-8 h-8 rounded-xl bg-[#4E352B] hover:bg-[#382820] text-[#F5E1BA] flex items-center justify-center transition active:scale-95 flex-shrink-0"
+            >
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3.5 space-y-4">
-          {/* Quick Starters */}
+        <div className="flex-1 overflow-y-auto p-3.5 space-y-4 min-w-[240px]">
+          {/* Saved Chat History */}
           <div className="space-y-1.5">
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#79513A]">
+              {t.surabhi.yourRecentChats}
+            </span>
+            {savedSessions.length > 0 ? (
+              <div className="space-y-1.5">
+                {savedSessions.map(s => (
+                  <div
+                    key={s.id}
+                    onClick={() => handleLoadSavedSession(s)}
+                    className={`p-2.5 rounded-xl border cursor-pointer flex items-center justify-between gap-2 text-xs transition ${
+                      s.id === sessionId
+                        ? 'bg-[#FFBC4C]/25 border-[#D76A2E] font-bold text-[#382820]'
+                        : 'bg-[#FFFDF7] border-[#E9D4AE] hover:border-[#81ae46] text-[#5C3A27]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate font-semibold">{s.title}</div>
+                      <div className="text-[10px] text-[#79513A]">{s.updatedAt}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={(e) => handleDeleteSavedSession(s.id, e)}
+                      className="p-1 text-[#9E8268] hover:text-[#C0392B] flex-shrink-0"
+                      title={t.surabhi.deleteChat}
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-[#79513A] font-medium bg-[#FFFDF7] border border-dashed border-[#E9D4AE] rounded-xl p-3 text-center">
+                {t.surabhi.emptyHistory}
+              </p>
+            )}
+          </div>
+
+          {/* Sample Reference Cases */}
+          <div className="space-y-1.5 pt-2 border-t border-[#E9D4AE]">
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#79513A]">
+              {t.surabhi.exampleChats}
+            </span>
+            {SAMPLE_CONVERSATION_HISTORY.slice(0, 3).map(session => {
+              const title =
+                language === 'te'
+                  ? session.title_te
+                  : language === 'hi'
+                  ? session.title_hi || session.title_en
+                  : session.title_en;
+              return (
+                <button
+                  key={session.id}
+                  onClick={() => handleSelectSampleSession(session)}
+                  className="w-full text-left p-2.5 rounded-xl bg-[#FFFDF7] border border-[#E9D4AE] hover:border-[#81ae46] text-xs transition"
+                >
+                  <div className="font-bold text-[#382820] truncate">{title}</div>
+                  {session.resolved_book_page && (
+                    <div className="text-[10px] text-[#B85A2B] font-semibold mt-0.5">
+                      {t.surabhi.pgPrefix} {session.resolved_book_page}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Quick Starters */}
+          <div className="space-y-1.5 pt-2 border-t border-[#E9D4AE]">
             <span className="text-[10px] font-black uppercase tracking-wider text-[#79513A]">
               {t.surabhi.quickSymptomsTitle}
             </span>
@@ -473,80 +564,6 @@ export function SurabhiAssistant() {
               </button>
             </div>
           </div>
-
-          {/* Saved Conversations */}
-          {savedSessions.length > 0 && (
-            <div className="space-y-1.5 pt-2 border-t border-[#E9D4AE]">
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#79513A]">
-                {t.surabhi.yourRecentChats}
-              </span>
-              <div className="space-y-1.5">
-                {savedSessions.map(s => (
-                  <div
-                    key={s.id}
-                    onClick={() => handleLoadSavedSession(s)}
-                    className={`p-2.5 rounded-xl border cursor-pointer flex items-center justify-between gap-2 text-xs transition ${
-                      s.id === sessionId
-                        ? 'bg-[#FFBC4C]/25 border-[#D76A2E] font-bold text-[#382820]'
-                        : 'bg-[#FFFDF7] border-[#E9D4AE] hover:border-[#81ae46] text-[#5C3A27]'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="truncate font-semibold">{s.title}</div>
-                      <div className="text-[10px] text-[#79513A]">{s.updatedAt}</div>
-                    </div>
-                    <button
-                      onClick={(e) => handleDeleteSavedSession(s.id, e)}
-                      className="p-1 text-[#9E8268] hover:text-[#C0392B] flex-shrink-0"
-                      title={t.surabhi.deleteChat}
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Sample Reference Cases */}
-          <div className="space-y-1.5 pt-2 border-t border-[#E9D4AE]">
-            <span className="text-[10px] font-black uppercase tracking-wider text-[#79513A]">
-              {t.surabhi.exampleChats}
-            </span>
-            {SAMPLE_CONVERSATION_HISTORY.slice(0, 3).map(session => {
-              const title =
-                language === 'te'
-                  ? session.title_te
-                  : language === 'hi'
-                  ? session.title_hi || session.title_en
-                  : session.title_en;
-              return (
-                <button
-                  key={session.id}
-                  onClick={() => handleSelectSampleSession(session)}
-                  className="w-full text-left p-2.5 rounded-xl bg-[#FFFDF7] border border-[#E9D4AE] hover:border-[#81ae46] text-xs transition"
-                >
-                  <div className="font-bold text-[#382820] truncate">{title}</div>
-                  {session.resolved_book_page && (
-                    <div className="text-[10px] text-[#B85A2B] font-semibold mt-0.5">
-                      {t.surabhi.pgPrefix} {session.resolved_book_page}
-                    </div>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Emergency Footer in Sidebar */}
-        <div className="p-3 bg-[#FDEDEC] border-t border-[#F5B7B1] flex items-center justify-between text-xs">
-          <span className="font-bold text-[#78281F] truncate">{t.emergencyHotline}</span>
-          <a
-            href="tel:1962"
-            className="bg-[#C0392B] text-white px-2.5 py-1 rounded-lg font-black text-[11px] flex-shrink-0"
-          >
-            1962
-          </a>
         </div>
       </aside>
 
@@ -555,6 +572,18 @@ export function SurabhiAssistant() {
         {/* Top Chat Header */}
         <div className="bg-[#614337] text-white px-3.5 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 border-b border-[#4E352B] flex-shrink-0">
           <div className="flex items-center space-x-2.5 min-w-0">
+            {/* Re-open Chat History Sidebar toggle on md+ when closed */}
+            {!isHistorySidebarOpen && (
+              <button
+                type="button"
+                onClick={() => setIsHistorySidebarOpen(true)}
+                aria-label="Open chat history sidebar"
+                title={t.actions.previousChats}
+                className="hidden md:flex items-center justify-center w-8 h-8 rounded-xl bg-[#4E352B] hover:bg-[#FFBC4C] text-[#F5E1BA] hover:text-[#382820] transition flex-shrink-0"
+              >
+                <PanelLeftOpen className="w-4 h-4" />
+              </button>
+            )}
             <div className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center flex-shrink-0">
               <img src="/images/logo.png" alt={t.surabhi.brandName} className="w-full h-full object-contain" />
             </div>
@@ -577,15 +606,17 @@ export function SurabhiAssistant() {
 
           <div className="flex items-center space-x-1.5 flex-shrink-0">
             <button
+              type="button"
               onClick={handleNewChat}
-              className="flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] text-xs font-black transition shadow-sm"
+              className="flex items-center justify-center w-8 h-8 rounded-xl bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] transition shadow-sm active:scale-95"
               title={t.surabhi.newChat}
+              aria-label={t.surabhi.newChat}
             >
-              <MessageSquarePlus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{t.surabhi.newChat}</span>
+              <Plus className="w-4 h-4 stroke-[2.75]" />
             </button>
 
             <button
+              type="button"
               onClick={() => setShowGuidedModal(true)}
               className="flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-[#FFFAED] hover:bg-[#F5E1BA] text-[#614337] text-xs font-bold border border-[#E9D4AE] transition shadow-sm"
               title={t.surabhi.guidedTooltip}
@@ -595,17 +626,19 @@ export function SurabhiAssistant() {
             </button>
 
             <button
+              type="button"
               onClick={() => setShowHistoryDrawer(true)}
-              className="lg:hidden p-2 rounded-xl bg-[#FFFAED] hover:bg-[#F5E1BA] text-[#614337] border border-[#E9D4AE] transition shadow-sm"
+              className="md:hidden p-2 rounded-xl bg-[#FFFAED] hover:bg-[#F5E1BA] text-[#614337] border border-[#E9D4AE] transition shadow-sm"
               title={t.actions.previousChats}
+              aria-label={t.actions.previousChats}
             >
               <History className="w-4 h-4 text-[#614337]" />
             </button>
           </div>
         </div>
 
-        {/* Mobile/Tablet Quick Inquiries Chip Bar */}
-        <div className="lg:hidden bg-[#F5E1BA] border-b border-[#E9D4AE] px-3 py-2 flex items-center space-x-2 overflow-x-auto no-scrollbar flex-shrink-0">
+        {/* Mobile Quick Inquiries Chip Bar */}
+        <div className="md:hidden bg-[#F5E1BA] border-b border-[#E9D4AE] px-3 py-2 flex items-center space-x-2 overflow-x-auto no-scrollbar flex-shrink-0">
           <button
             onClick={() => handleSendQuery(t.surabhi.greetingChipQuery)}
             className="whitespace-nowrap px-3 py-1 bg-[#FFFDF7] border border-[#E9D4AE] rounded-full text-xs font-bold text-[#382820] hover:bg-[#FFBC4C] shadow-xs transition"
@@ -935,10 +968,11 @@ export function SurabhiAssistant() {
             </div>
 
             <button
+              type="button"
               onClick={handleNewChat}
               className="w-full py-2.5 px-3 rounded-2xl bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] font-black text-xs flex items-center justify-center space-x-1.5 shadow-sm"
             >
-              <MessageSquarePlus className="w-4 h-4" />
+              <Plus className="w-4 h-4 stroke-[2.75]" />
               <span>{t.surabhi.newChat}</span>
             </button>
 
