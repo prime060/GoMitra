@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { AppProvider } from '@/lib/context/AppContext';
-import { Navbar } from '@/components/common/Navbar';
-import { BottomNav } from '@/components/common/BottomNav';
-import { SidebarNav } from '@/components/common/SidebarNav';
+import { AppShell } from '@/components/common/AppShell';
 
 export const metadata: Metadata = {
   title: 'GoMitra - Traditional Cattle Healthcare & Care Guide',
@@ -38,16 +36,9 @@ export default function RootLayout({
           aria-hidden="true"
         />
         <AppProvider>
-          <div className="min-h-screen flex flex-col relative z-0 overflow-x-clip">
-            <Navbar />
-            <div className="flex-1 flex w-full">
-              <SidebarNav />
-              <main className="flex-1 min-w-0 max-w-7xl w-full mx-auto">
-                {children}
-              </main>
-            </div>
-            <BottomNav />
-          </div>
+          <AppShell>
+            {children}
+          </AppShell>
         </AppProvider>
       </body>
     </html>

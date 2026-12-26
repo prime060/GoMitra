@@ -381,6 +381,84 @@ const en = {
     auditLog2Time: "2 hours ago",
     auditLog2Query: "User query: \"Cow cannot deliver calf stuck inside for 6 hours\"",
     auditLog2Action: "Triage action: Immediate veterinary summons triggered. Advised against manual traction."
+  },
+
+  homeScene: {
+    sceneAlt: "Peaceful Indian rural Gaushala sanctuary with a caretaker embracing a cow, distant shelter on the left, traditional community house on the right, and fresh green fodder in the foreground",
+    careGuideLink: "Care Guide",
+    remindersLabel: "Reminders",
+    remindersTitle: "Upcoming Reminders",
+    remindersEmptyTitle: "No reminders saved yet",
+    remindersEmptyDesc: "Add vaccination, deworming, or heat-cycle dates from the Reminders calendar.",
+    openCalendar: "Open Reminders Calendar",
+    pendingSuffix: "pending",
+    duePrefix: "Due",
+    settingsLabel: "Settings",
+    settingsTitle: "Display & Language",
+    languageHeading: "Language",
+    textSizeHeading: "Text Size",
+    resetSizeLabel: "Reset",
+    labelsOn: "Labels On",
+    labelsOff: "Labels Off",
+    labelsToggleAria: "Toggle scene labels",
+    helplineShort: "1962",
+    helplineTitle: "Call National Livestock Emergency Helpline 1962",
+    closeLabel: "Close",
+    profileTitle: "Namaste, Gausevak",
+    profileSubtitle: "Role-neutral local workspace",
+    profileLocalNote: "No account sign-in is connected yet. Your cattle and reminder records stay stored locally on this device.",
+    profileHerdCountLabel: "Saved in My Cows",
+    profileEmptyHerd: "No cattle records saved yet on this device.",
+    profileLanguageLabel: "Active Language",
+    profileOpenCows: "Open My Cows",
+    profileEditBtn: "Edit Profile",
+    profileSaveBtn: "Save Profile",
+    profileCancelBtn: "Cancel",
+    profileSavedNotice: "Profile saved locally on this device.",
+    profileClearBtn: "Clear",
+    profileGreetingPrefix: "Namaste",
+    profileFields: {
+      fullName: "Your Name",
+      fullNamePlaceholder: "Enter your name",
+      role: "Role",
+      roleUnset: "Not specified",
+      roleFarmer: "Gausevak / Farmer",
+      roleParavet: "Pashu Sakhi / Paravet",
+      roleVet: "Veterinarian",
+      phone: "Phone Number",
+      phonePlaceholder: "Optional contact number",
+      village: "Village / Town",
+      villagePlaceholder: "e.g. Guntur",
+      district: "District",
+      districtPlaceholder: "District",
+      state: "State",
+      statePlaceholder: "State",
+      notes: "About / Farm Notes",
+      notesPlaceholder: "Optional note about your herd or care goals"
+    },
+    hotspots: {
+      profile: {
+        title: "My Profile",
+        subtitle: "Workspace, language & herd summary"
+      },
+      surabhi: {
+        title: "Surabhi AI",
+        subtitle: "Voice & text cattle health guidance"
+      },
+      cows: {
+        title: "My Cows",
+        subtitle: "Gaushala herd & health records"
+      },
+      community: {
+        title: "Community House",
+        subtitle: "Farmer case observations & sharing"
+      },
+      nutrition: {
+        title: "Feed & Nutrition",
+        subtitle: "Fodder ration & nutrient guide"
+      }
+    },
+    cowsCountSuffix: "saved"
   }
 };
 
@@ -767,6 +845,84 @@ const te: TranslationDictionary = {
     auditLog2Time: "2 గంటల క్రితం",
     auditLog2Query: "వినియోగదారు ప్రశ్న: \"6 గంటలుగా దూడ లోపల ఇరుక్కుపోయింది, ఈనలేకపోతోంది\"",
     auditLog2Action: "చర్య: తక్షణ పశువైద్య సహాయం సూచించబడింది. బలవంతంగా లాగవద్దని హెచ్చరించబడింది."
+  },
+
+  homeScene: {
+    sceneAlt: "గోసేవకుడు ఆవును ఆప్యాయంగా పట్టుకుని ఉన్న ప్రశాంతమైన భారతీయ గ్రామీణ గోశాల దృశ్యం — ఎడమవైపు గోశాల, కుడివైపు రైతు వేదిక భవనం, ముందు భాగంలో పచ్చగడ్డి మేత",
+    careGuideLink: "ఆరోగ్య గ్రంథం",
+    remindersLabel: "రిమైండర్లు",
+    remindersTitle: "రాబోయే రిమైండర్లు",
+    remindersEmptyTitle: "ఇంకా రిమైండర్లు సేవ్ చేయబడలేదు",
+    remindersEmptyDesc: "టీకాలు, నట్టల నివారణ లేదా ఎద కాలపు తేదీలను రిమైండర్ల క్యాలెండర్‌లో జోడించండి.",
+    openCalendar: "రిమైండర్ల క్యాలెండర్ తెరవండి",
+    pendingSuffix: "పెండింగ్",
+    duePrefix: "తేదీ",
+    settingsLabel: "సెట్టింగ్స్",
+    settingsTitle: "భాష & అక్షర పరిమాణం",
+    languageHeading: "భాష",
+    textSizeHeading: "అక్షర పరిమాణం",
+    resetSizeLabel: "సాధారణ",
+    labelsOn: "పేర్లు చూపు",
+    labelsOff: "పేర్లు దాచు",
+    labelsToggleAria: "దృశ్యం పేర్లను మార్చండి",
+    helplineShort: "1962",
+    helplineTitle: "జాతీయ పశు అత్యవసర హెల్ప్‌లైన్ 1962 కి కాల్ చేయండి",
+    closeLabel: "మూసివేయి",
+    profileTitle: "నమస్తే, గోసేవక్",
+    profileSubtitle: "స్థానిక పశు సంరక్షణ వేదిక",
+    profileLocalNote: "ఖాతా సైన్-ఇన్ ఇంకా అనుసంధానించబడలేదు. మీ ఆవులు మరియు రిమైండర్ల వివరాలు ఈ పరికరంలోనే స్థానికంగా భద్రంగా ఉంటాయి.",
+    profileHerdCountLabel: "నా ఆవులలో ఉన్నవి",
+    profileEmptyHerd: "ఈ పరికరంలో ఇంకా పశువుల రికార్డులు జోడించబడలేదు.",
+    profileLanguageLabel: "ప్రస్తుత భాష",
+    profileOpenCows: "నా ఆవులు తెరవండి",
+    profileEditBtn: "ప్రొఫైల్ మార్చండి",
+    profileSaveBtn: "ప్రొఫైల్ సేవ్ చేయి",
+    profileCancelBtn: "రద్దు",
+    profileSavedNotice: "ప్రొఫైల్ ఈ పరికరంలో స్థానికంగా సేవ్ చేయబడింది.",
+    profileClearBtn: "క్లియర్",
+    profileGreetingPrefix: "నమస్తే",
+    profileFields: {
+      fullName: "మీ పేరు",
+      fullNamePlaceholder: "మీ పేరును నమోదు చేయండి",
+      role: "పాత్ర",
+      roleUnset: "పేర్కొనలేదు",
+      roleFarmer: "గోసేవక్ / రైతు",
+      roleParavet: "పశు సఖి / పారావెట్",
+      roleVet: "పశువైద్యుడు",
+      phone: "ఫోన్ నంబర్",
+      phonePlaceholder: "ఐచ్ఛిక సంప్రదింపు నంబర్",
+      village: "గ్రామం / పట్టణం",
+      villagePlaceholder: "ఉదా. గుంటూరు",
+      district: "జిల్లా",
+      districtPlaceholder: "జిల్లా",
+      state: "రాష్ట్రం",
+      statePlaceholder: "రాష్ట్రం",
+      notes: "పరిచయం / గోశాల గమనికలు",
+      notesPlaceholder: "మీ ఆవులు లేదా సంరక్షణ గురించి గమనికలు"
+    },
+    hotspots: {
+      profile: {
+        title: "నా ప్రొఫైల్",
+        subtitle: "భాష & పశువుల సంక్షిప్త వివరాలు"
+      },
+      surabhi: {
+        title: "సురభి AI",
+        subtitle: "ధ్వని & టెక్స్ట్ ఆరోగ్య సహాయం"
+      },
+      cows: {
+        title: "నా ఆవులు",
+        subtitle: "గోశాల & ఆరోగ్య రికార్డులు"
+      },
+      community: {
+        title: "రైతు వేదిక",
+        subtitle: "రైతుల అనుభవాలు & కేసుల పంచుకోలు"
+      },
+      nutrition: {
+        title: "మేత & పోషణ",
+        subtitle: "దాణా & పశువుల పోషకాహార మార్గదర్శి"
+      }
+    },
+    cowsCountSuffix: "నమోదు"
   }
 };
 
@@ -1151,6 +1307,84 @@ const hi: TranslationDictionary = {
     auditLog2Time: "2 घंटे पहले",
     auditLog2Query: "उपयोगकर्ता प्रश्न: \"6 घंटे से बछड़ा अंदर अटका हुआ है, प्रसव नहीं हो पा रहा\"",
     auditLog2Action: "कार्रवाई: तत्काल पशु चिकित्सक को बुलाने की सलाह दी गई। जबरदस्ती खींचने से मना किया गया।"
+  },
+
+  homeScene: {
+    sceneAlt: "एक शांत भारतीय ग्रामीण गौशाला का दृश्य जहाँ गौसेवक गाय को स्नेह से गले लगाए है, बाईं ओर गौशाला भवन, दाईं ओर सामुदायिक चौपाल और आगे हरा चारा है",
+    careGuideLink: "स्वास्थ्य ग्रंथ",
+    remindersLabel: "रिमाइंडर",
+    remindersTitle: "आगामी रिमाइंडर",
+    remindersEmptyTitle: "अभी कोई रिमाइंडर सहेजा नहीं गया है",
+    remindersEmptyDesc: "टीकाकरण, कृमिनाशक या मद चक्र की तिथियाँ रिमाइंडर कैलेंडर से जोड़ें।",
+    openCalendar: "रिमाइंडर कैलेंडर खोलें",
+    pendingSuffix: "लंबित",
+    duePrefix: "तिथि",
+    settingsLabel: "सेटिंग्स",
+    settingsTitle: "भाषा और अक्षर आकार",
+    languageHeading: "भाषा",
+    textSizeHeading: "अक्षर आकार",
+    resetSizeLabel: "सामान्य",
+    labelsOn: "नाम दिखें",
+    labelsOff: "नाम छिपें",
+    labelsToggleAria: "दृश्य के नाम दिखाएँ या छिपाएँ",
+    helplineShort: "1962",
+    helplineTitle: "राष्ट्रीय पशु आपातकालीन हेल्पलाइन 1962 पर कॉल करें",
+    closeLabel: "बंद करें",
+    profileTitle: "नमस्ते, गौसेवक",
+    profileSubtitle: "स्थानीय पशु देखभाल कार्यक्षेत्र",
+    profileLocalNote: "अभी कोई खाता लॉगिन जुड़ा नहीं है। आपके पशुओं और रिमाइंडर के रिकॉर्ड इसी डिवाइस पर स्थानीय रूप से सुरक्षित रहते हैं।",
+    profileHerdCountLabel: "मेरी गायों में सहेजे गए",
+    profileEmptyHerd: "इस डिवाइस पर अभी कोई पशु रिकॉर्ड नहीं है।",
+    profileLanguageLabel: "सक्रिय भाषा",
+    profileOpenCows: "मेरी गायें खोलें",
+    profileEditBtn: "प्रोफ़ाइल संपादित करें",
+    profileSaveBtn: "प्रोफ़ाइल सहेजें",
+    profileCancelBtn: "रद्द करें",
+    profileSavedNotice: "प्रोफ़ाइल इस डिवाइस पर स्थानीय रूप से सहेजी गई है।",
+    profileClearBtn: "साफ़ करें",
+    profileGreetingPrefix: "नमस्ते",
+    profileFields: {
+      fullName: "आपका नाम",
+      fullNamePlaceholder: "अपना नाम दर्ज करें",
+      role: "भूमिका",
+      roleUnset: "निर्दिष्ट नहीं",
+      roleFarmer: "गौसेवक / किसान",
+      roleParavet: "पशु सखी / पैरावेट",
+      roleVet: "पशु चिकित्सक",
+      phone: "फ़ोन नंबर",
+      phonePlaceholder: "वैकल्पिक संपर्क नंबर",
+      village: "गाँव / कस्बा",
+      villagePlaceholder: "उदा. नागपुर",
+      district: "ज़िला",
+      districtPlaceholder: "ज़िला",
+      state: "राज्य",
+      statePlaceholder: "राज्य",
+      notes: "परिचय / गौशाला टिप्पणी",
+      notesPlaceholder: "अपने पशुओं या देखभाल से जुड़ी जानकारी"
+    },
+    hotspots: {
+      profile: {
+        title: "मेरी प्रोफ़ाइल",
+        subtitle: "भाषा और पशुओं का संक्षिप्त विवरण"
+      },
+      surabhi: {
+        title: "सुरभि AI",
+        subtitle: "आवाज़ और टेक्स्ट स्वास्थ्य सहायता"
+      },
+      cows: {
+        title: "मेरी गायें",
+        subtitle: "गौशाला और स्वास्थ्य रिकॉर्ड"
+      },
+      community: {
+        title: "सामुदायिक भवन",
+        subtitle: "किसान अनुभव और मामलों की साझा जानकारी"
+      },
+      nutrition: {
+        title: "चारा और पोषण",
+        subtitle: "संतुलित आहार और पोषक मार्गदर्शन"
+      }
+    },
+    cowsCountSuffix: "दर्ज"
   }
 };
 
