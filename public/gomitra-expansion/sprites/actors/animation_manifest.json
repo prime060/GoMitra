@@ -1,0 +1,720 @@
+{
+  "tileSize": 32,
+  "spriteFiltering": "nearest",
+  "origin": {
+    "x": 0.5,
+    "y": 1
+  },
+  "player": {
+    "path": "sprites/actors/player_48x64.png",
+    "frameWidth": 48,
+    "frameHeight": 64,
+    "frames": {
+      "south": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "west": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "east": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "north": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "idle": {
+      "south": 0,
+      "west": 4,
+      "east": 8,
+      "north": 12
+    },
+    "walkFrameRate": 7,
+    "runFrameRate": 10,
+    "collision": {
+      "width": 18,
+      "height": 12,
+      "offsetX": 15,
+      "offsetY": 49
+    }
+  },
+  "cattle": {
+    "path": "sprites/actors/cattle_112x96.png",
+    "frameWidth": 112,
+    "frameHeight": 96,
+    "breedFrameRows": {
+      "gir_cow": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "sahiwal_cow": {
+        "south": 4,
+        "west": 5,
+        "east": 6,
+        "north": 7
+      },
+      "kangayam_bullock": {
+        "south": 8,
+        "west": 9,
+        "east": 10,
+        "north": 11
+      },
+      "hallikar_bullock": {
+        "south": 12,
+        "west": 13,
+        "east": 14,
+        "north": 15
+      }
+    },
+    "animationStatus": "Four directional standing frames only; use directional change with movement; commission separate walk, graze, lie-down and work animation cycles later.",
+    "individualSheets": [
+      {
+        "key": "gir_cow",
+        "path": "sprites/actors/gir_cow_112x96.png",
+        "directions": {
+          "south": 0,
+          "west": 1,
+          "east": 2,
+          "north": 3
+        }
+      },
+      {
+        "key": "sahiwal_cow",
+        "path": "sprites/actors/sahiwal_cow_112x96.png",
+        "directions": {
+          "south": 0,
+          "west": 1,
+          "east": 2,
+          "north": 3
+        }
+      },
+      {
+        "key": "kangayam_bullock",
+        "path": "sprites/actors/kangayam_bullock_112x96.png",
+        "directions": {
+          "south": 0,
+          "west": 1,
+          "east": 2,
+          "north": 3
+        }
+      },
+      {
+        "key": "hallikar_bullock",
+        "path": "sprites/actors/hallikar_bullock_112x96.png",
+        "directions": {
+          "south": 0,
+          "west": 1,
+          "east": 2,
+          "north": 3
+        }
+      }
+    ],
+    "collision": {
+      "width": 44,
+      "height": 20,
+      "offsetX": 34,
+      "offsetY": 75
+    }
+  },
+  "buildings": [
+    {
+      "key": "gokul_sabha",
+      "file": "buildings/gokul_sabha.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 192,
+        "height": 60
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "goshala",
+      "file": "buildings/goshala.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 212,
+        "height": 64
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "mandir",
+      "file": "buildings/mandir.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 142,
+        "height": 60
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "shilpashala",
+      "file": "buildings/shilpashala.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 178,
+        "height": 56
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "gram_haat",
+      "file": "buildings/gram_haat.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 166,
+        "height": 54
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "traditional_house",
+      "file": "buildings/traditional_house.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 194,
+        "height": 62
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "fodder_store",
+      "file": "buildings/fodder_store.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 178,
+        "height": 58
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "village_well",
+      "file": "buildings/village_well.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 80,
+        "height": 42
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    },
+    {
+      "key": "storage_shed",
+      "file": "buildings/storage_shed.png",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "footprint": {
+        "width": 188,
+        "height": 58
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "note": "Collision footprint is a provisional ground-plane rectangle. Adjust per map; roof should not block the entire screen rectangle."
+    }
+  ],
+  "props": [
+    {
+      "key": "neem_tree",
+      "file": "props/neem_tree.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 20,
+        "height": 18
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "bamboo_grove",
+      "file": "props/bamboo_grove.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 36,
+        "height": 20
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "tulasi_platform",
+      "file": "props/tulasi_platform.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 24,
+        "height": 22
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "jasmine_shrub",
+      "file": "props/jasmine_shrub.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 38,
+        "height": 18
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "feeding_trough",
+      "file": "props/feeding_trough.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 57,
+        "height": 27
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "water_trough",
+      "file": "props/water_trough.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 59,
+        "height": 29
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "milk_can",
+      "file": "props/milk_can.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 16,
+        "height": 11
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "woven_basket",
+      "file": "props/woven_basket.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 27,
+        "height": 16
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "bullock_cart",
+      "file": "props/bullock_cart.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 73,
+        "height": 43
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "wooden_plough",
+      "file": "props/wooden_plough.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 25,
+        "height": 13
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "fallen_wood",
+      "file": "props/fallen_wood.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 35,
+        "height": 18
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "dung_cakes",
+      "file": "props/dung_cakes.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 23,
+        "height": 15
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "earthen_pot",
+      "file": "props/earthen_pot.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 22,
+        "height": 17
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "grass_broom",
+      "file": "props/grass_broom.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 12,
+        "height": 12
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "sickle",
+      "file": "props/sickle.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 13,
+        "height": 12
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    {
+      "key": "natural_rocks",
+      "file": "props/natural_rocks.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "footprint": {
+        "width": 40,
+        "height": 24
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      }
+    }
+  ],
+  "crops": [
+    {
+      "key": "napier_young",
+      "file": "crops/napier_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "napier_mature",
+      "file": "crops/napier_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "jowar_young",
+      "file": "crops/jowar_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "jowar_mature",
+      "file": "crops/jowar_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "lucerne_young",
+      "file": "crops/lucerne_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "lucerne_mature",
+      "file": "crops/lucerne_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "palak_young",
+      "file": "crops/palak_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "palak_mature",
+      "file": "crops/palak_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "bhindi_young",
+      "file": "crops/bhindi_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "bhindi_mature",
+      "file": "crops/bhindi_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "brinjal_young",
+      "file": "crops/brinjal_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "brinjal_mature",
+      "file": "crops/brinjal_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "tomato_young",
+      "file": "crops/tomato_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "tomato_mature",
+      "file": "crops/tomato_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "pumpkin_young",
+      "file": "crops/pumpkin_young.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    },
+    {
+      "key": "pumpkin_mature",
+      "file": "crops/pumpkin_mature.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": false
+    }
+  ],
+  "deities": [
+    {
+      "key": "subramanya",
+      "file": "deities/subramanya.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "usage": "Respectful selection interface; no gameplay stat differences."
+    },
+    {
+      "key": "ganesha",
+      "file": "deities/ganesha.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "usage": "Respectful selection interface; no gameplay stat differences."
+    },
+    {
+      "key": "shiva",
+      "file": "deities/shiva.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "usage": "Respectful selection interface; no gameplay stat differences."
+    },
+    {
+      "key": "vishnu",
+      "file": "deities/vishnu.png",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "origin": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "usage": "Respectful selection interface; no gameplay stat differences."
+    }
+  ]
+}

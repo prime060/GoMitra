@@ -1,0 +1,2307 @@
+{
+  "units": "meters",
+  "camera": {
+    "type": "orthographic",
+    "position": [
+      18,
+      25,
+      29
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "viewHeight": 25
+  },
+  "instances": [
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_0",
+      "position": [
+        -12,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_1",
+      "position": [
+        -12,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_2",
+      "position": [
+        -12,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_3",
+      "position": [
+        -12,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_4",
+      "position": [
+        -12,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_5",
+      "position": [
+        -12,
+        0,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_6",
+      "position": [
+        -12,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_7",
+      "position": [
+        -8,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_8",
+      "position": [
+        -8,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_9",
+      "position": [
+        -8,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_10",
+      "position": [
+        -8,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_11",
+      "position": [
+        -8,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_12",
+      "position": [
+        -8,
+        0,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_13",
+      "position": [
+        -8,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_14",
+      "position": [
+        -4,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_15",
+      "position": [
+        -4,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_16",
+      "position": [
+        -4,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_17",
+      "position": [
+        -4,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_18",
+      "position": [
+        -4,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_19",
+      "position": [
+        -4,
+        0,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_20",
+      "position": [
+        -4,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_21",
+      "position": [
+        0,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_22",
+      "position": [
+        0,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_23",
+      "position": [
+        0,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_24",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_granite",
+      "name": "terrain_granite_25",
+      "position": [
+        0,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_26",
+      "position": [
+        0,
+        0,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_27",
+      "position": [
+        0,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_28",
+      "position": [
+        4,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_29",
+      "position": [
+        4,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_30",
+      "position": [
+        4,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_31",
+      "position": [
+        4,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_32",
+      "position": [
+        4,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_33",
+      "position": [
+        4,
+        0,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_34",
+      "position": [
+        4,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_35",
+      "position": [
+        8,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_36",
+      "position": [
+        8,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_37",
+      "position": [
+        8,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_38",
+      "position": [
+        8,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_39",
+      "position": [
+        8,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_40",
+      "position": [
+        8,
+        0,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_41",
+      "position": [
+        8,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_42",
+      "position": [
+        12,
+        0,
+        12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_43",
+      "position": [
+        12,
+        0,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_44",
+      "position": [
+        12,
+        0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_dirt",
+      "name": "terrain_dirt_45",
+      "position": [
+        12,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_46",
+      "position": [
+        12,
+        0,
+        -4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_47",
+      "position": [
+        12,
+        0,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "terrain_grass",
+      "name": "terrain_grass_48",
+      "position": [
+        12,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "gokul_sabha",
+      "name": "Gokul_Sabha",
+      "position": [
+        0,
+        0,
+        -6.3
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "goshala",
+      "name": "GoShala",
+      "position": [
+        7.0,
+        0,
+        -5.0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "mandir_vimana",
+      "name": "Mandir",
+      "position": [
+        -7.7,
+        0,
+        -5.0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "tamil_house",
+      "name": "tamil_house_52",
+      "position": [
+        -9.0,
+        0,
+        -10.4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "gram_haat",
+      "name": "Gram_Haat",
+      "position": [
+        -6.4,
+        0,
+        0.15
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "shilpashala",
+      "name": "Shilpashala",
+      "position": [
+        7.8,
+        0,
+        0.8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fodder_store",
+      "name": "fodder_store_55",
+      "position": [
+        11,
+        0,
+        -9.6
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "storage_shed",
+      "name": "storage_shed_56",
+      "position": [
+        -10.8,
+        0,
+        -0.4
+      ],
+      "yaw": 0.1,
+      "scale": 1
+    },
+    {
+      "asset": "village_well",
+      "name": "village_well_57",
+      "position": [
+        -3.5,
+        0,
+        -2.9
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "tulasi_platform",
+      "name": "tulasi_platform_58",
+      "position": [
+        -7.6,
+        0,
+        -2.9
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "deepam",
+      "name": "deepam_59",
+      "position": [
+        -8.65,
+        0,
+        -3.25
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "deepam",
+      "name": "deepam_60",
+      "position": [
+        -6.55,
+        0,
+        -3.25
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "village_pond",
+      "name": "village_pond_61",
+      "position": [
+        -7.3,
+        0,
+        7.4
+      ],
+      "yaw": 0,
+      "scale": 1.16
+    },
+    {
+      "asset": "wooden_bridge",
+      "name": "wooden_bridge_62",
+      "position": [
+        -7.3,
+        0,
+        10.2
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1
+    },
+    {
+      "asset": "feeding_trough",
+      "name": "feeding_trough_63",
+      "position": [
+        5.5,
+        0,
+        -3.55
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1
+    },
+    {
+      "asset": "water_trough",
+      "name": "water_trough_64",
+      "position": [
+        8.7,
+        0,
+        -3.4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "bullock_cart",
+      "name": "bullock_cart_65",
+      "position": [
+        9.0,
+        0,
+        -1.8
+      ],
+      "yaw": -0.31,
+      "scale": 1
+    },
+    {
+      "asset": "wooden_plough",
+      "name": "wooden_plough_66",
+      "position": [
+        6.0,
+        0,
+        2.7
+      ],
+      "yaw": 1.0471975511965976,
+      "scale": 1
+    },
+    {
+      "asset": "compost_bin",
+      "name": "compost_bin_67",
+      "position": [
+        11.0,
+        0,
+        -4.3
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "jeevamrita_barrel",
+      "name": "jeevamrita_barrel_68",
+      "position": [
+        10.8,
+        0,
+        2.7
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "dung_cakes",
+      "name": "dung_cakes_69",
+      "position": [
+        10.4,
+        0,
+        2.1
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "earthen_pot",
+      "name": "earthen_pot_70",
+      "position": [
+        -3.6,
+        0,
+        -6.5
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "earthen_pot",
+      "name": "earthen_pot_71",
+      "position": [
+        -8.2,
+        0,
+        1.6
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "milk_can",
+      "name": "milk_can_72",
+      "position": [
+        -5.1,
+        0,
+        1.9
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "woven_basket",
+      "name": "woven_basket_73",
+      "position": [
+        -5.9,
+        0,
+        1.8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fallen_wood_bundle",
+      "name": "fallen_wood_bundle_74",
+      "position": [
+        10.8,
+        0,
+        -1.0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "grass_broom",
+      "name": "grass_broom_75",
+      "position": [
+        4.6,
+        0,
+        -4.5
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_76",
+      "position": [
+        3.7,
+        0,
+        -6.1
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_77",
+      "position": [
+        3.7,
+        0,
+        -8.1
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_78",
+      "position": [
+        10.1,
+        0,
+        -6.1
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_79",
+      "position": [
+        10.1,
+        0,
+        -8.1
+      ],
+      "yaw": 1.5707963267948966,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_80",
+      "position": [
+        5,
+        0,
+        -9.1
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_81",
+      "position": [
+        7,
+        0,
+        -9.1
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_82",
+      "position": [
+        9,
+        0,
+        -9.1
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_83",
+      "position": [
+        5.0,
+        0,
+        6.35
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_84",
+      "position": [
+        3.55,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 3.244748435633434,
+      "scale": 0.8739187755555753
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_85",
+      "position": [
+        4.26,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 0.5034424130320639,
+      "scale": 0.8362410938923988
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_86",
+      "position": [
+        4.97,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 3.2942018555097605,
+      "scale": 0.7823047290247244
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_87",
+      "position": [
+        5.68,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 5.4135066662374705,
+      "scale": 0.9539576917418084
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_88",
+      "position": [
+        6.39,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 2.5208808572705848,
+      "scale": 0.9316810740270725
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_89",
+      "position": [
+        3.55,
+        0.295,
+        6.92
+      ],
+      "yaw": 0.8827457663856085,
+      "scale": 0.8478482455465721
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_90",
+      "position": [
+        4.26,
+        0.295,
+        6.92
+      ],
+      "yaw": 1.038770708965516,
+      "scale": 0.9039979486389325
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_91",
+      "position": [
+        4.97,
+        0.295,
+        6.92
+      ],
+      "yaw": 2.0266641498021274,
+      "scale": 0.8436367620664318
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_92",
+      "position": [
+        5.68,
+        0.295,
+        6.92
+      ],
+      "yaw": 2.437814507544082,
+      "scale": 0.9175698070900202
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_93",
+      "position": [
+        6.39,
+        0.295,
+        6.92
+      ],
+      "yaw": 2.3506802781617853,
+      "scale": 0.8097593612241086
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_94",
+      "position": [
+        3.55,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 0.22048603467276556,
+      "scale": 0.9480461195941841
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_95",
+      "position": [
+        4.26,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 4.934283658698248,
+      "scale": 0.8184075070940053
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_96",
+      "position": [
+        4.97,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 2.7546680920276687,
+      "scale": 0.8114449420627221
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_97",
+      "position": [
+        5.68,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 6.048219985620455,
+      "scale": 0.8184942378686367
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_98",
+      "position": [
+        6.39,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 3.3644433542300765,
+      "scale": 0.7905852005856371
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_99",
+      "position": [
+        3.55,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 1.4056436158385246,
+      "scale": 0.8902640849448944
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_100",
+      "position": [
+        4.26,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 0.954869607086273,
+      "scale": 0.932139147134408
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_101",
+      "position": [
+        4.97,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 3.7395164436572483,
+      "scale": 0.7863672608467996
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_102",
+      "position": [
+        5.68,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 3.2607041156560213,
+      "scale": 0.794695201012739
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_103",
+      "position": [
+        6.39,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 0.42110996426392966,
+      "scale": 0.8529911928445885
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_104",
+      "position": [
+        3.55,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 3.851320023707184,
+      "scale": 0.919666461220707
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_105",
+      "position": [
+        4.26,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 4.931793284242988,
+      "scale": 0.9662155209973597
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_106",
+      "position": [
+        4.97,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 1.5440271506315164,
+      "scale": 0.9427558786314021
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_107",
+      "position": [
+        5.68,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 2.8126205481724402,
+      "scale": 0.8681922862161118
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_108",
+      "position": [
+        6.39,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 5.699036577092689,
+      "scale": 0.9439509113079487
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_109",
+      "position": [
+        9.2,
+        0,
+        6.35
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_110",
+      "position": [
+        7.749999999999999,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 1.9937657213652291,
+      "scale": 0.9077346832844287
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_111",
+      "position": [
+        8.459999999999999,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 5.068756395912785,
+      "scale": 0.9136452714182735
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_112",
+      "position": [
+        9.169999999999998,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 2.3013495996299875,
+      "scale": 0.9139128892960451
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_113",
+      "position": [
+        9.879999999999999,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 3.0166294660205177,
+      "scale": 0.8055942966986328
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_114",
+      "position": [
+        10.59,
+        0.295,
+        7.4799999999999995
+      ],
+      "yaw": 5.691478047981122,
+      "scale": 0.8549802237266324
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_115",
+      "position": [
+        7.749999999999999,
+        0.295,
+        6.92
+      ],
+      "yaw": 6.024503575473743,
+      "scale": 0.8651456036682224
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_116",
+      "position": [
+        8.459999999999999,
+        0.295,
+        6.92
+      ],
+      "yaw": 0.0022221233954801884,
+      "scale": 0.840159141421851
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_117",
+      "position": [
+        9.169999999999998,
+        0.295,
+        6.92
+      ],
+      "yaw": 2.9679352746007055,
+      "scale": 0.8653197127484138
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_118",
+      "position": [
+        9.879999999999999,
+        0.295,
+        6.92
+      ],
+      "yaw": 1.4856897546067727,
+      "scale": 0.9120267095838896
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_119",
+      "position": [
+        10.59,
+        0.295,
+        6.92
+      ],
+      "yaw": 1.681433661828058,
+      "scale": 0.8052148786097008
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_120",
+      "position": [
+        7.749999999999999,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 5.527557066141551,
+      "scale": 0.929191527940951
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_121",
+      "position": [
+        8.459999999999999,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 1.6519802296915465,
+      "scale": 0.9601390773961325
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_122",
+      "position": [
+        9.169999999999998,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 2.880760811108237,
+      "scale": 0.8827241467224093
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_123",
+      "position": [
+        9.879999999999999,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 5.1450795923073604,
+      "scale": 0.9217214188716251
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_124",
+      "position": [
+        10.59,
+        0.295,
+        6.359999999999999
+      ],
+      "yaw": 1.2307153700138014,
+      "scale": 0.9460476487849689
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_125",
+      "position": [
+        7.749999999999999,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 5.697912633515363,
+      "scale": 0.9339064520675985
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_126",
+      "position": [
+        8.459999999999999,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 1.2941038699637164,
+      "scale": 0.8667146963141565
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_127",
+      "position": [
+        9.169999999999998,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 2.9240791955704877,
+      "scale": 0.8497894363134836
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_128",
+      "position": [
+        9.879999999999999,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 1.8816193549009557,
+      "scale": 0.8026540419441772
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_129",
+      "position": [
+        10.59,
+        0.295,
+        5.799999999999999
+      ],
+      "yaw": 5.165317093143224,
+      "scale": 0.9033681389328688
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_130",
+      "position": [
+        7.749999999999999,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 5.325779084090005,
+      "scale": 0.8435862434119191
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_131",
+      "position": [
+        8.459999999999999,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 2.1217644391868453,
+      "scale": 0.7808361696073747
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_132",
+      "position": [
+        9.169999999999998,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 3.4765274286613335,
+      "scale": 0.819394881742152
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_133",
+      "position": [
+        9.879999999999999,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 0.7097411718112063,
+      "scale": 0.8846963919242203
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_134",
+      "position": [
+        10.59,
+        0.295,
+        5.239999999999999
+      ],
+      "yaw": 1.8091216693134446,
+      "scale": 0.9605616388396316
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_135",
+      "position": [
+        7.1,
+        0,
+        10.35
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_136",
+      "position": [
+        5.6499999999999995,
+        0.295,
+        11.48
+      ],
+      "yaw": 5.663283423252919,
+      "scale": 0.7824583168738071
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_137",
+      "position": [
+        6.359999999999999,
+        0.295,
+        11.48
+      ],
+      "yaw": 1.061831650955252,
+      "scale": 0.855706109765139
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_138",
+      "position": [
+        7.069999999999999,
+        0.295,
+        11.48
+      ],
+      "yaw": 1.0573466052269906,
+      "scale": 0.8644760713191775
+    },
+    {
+      "asset": "tomato_mature",
+      "name": "tomato_mature_139",
+      "position": [
+        7.779999999999999,
+        0.295,
+        11.48
+      ],
+      "yaw": 2.1944817560734524,
+      "scale": 0.8636427459527474
+    },
+    {
+      "asset": "pumpkin_mature",
+      "name": "pumpkin_mature_140",
+      "position": [
+        8.489999999999998,
+        0.295,
+        11.48
+      ],
+      "yaw": 5.379804826159137,
+      "scale": 0.8940398146816313
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_141",
+      "position": [
+        5.6499999999999995,
+        0.295,
+        10.92
+      ],
+      "yaw": 4.321421003996408,
+      "scale": 0.7992967686939052
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_142",
+      "position": [
+        6.359999999999999,
+        0.295,
+        10.92
+      ],
+      "yaw": 1.7834337365039163,
+      "scale": 0.841208366934995
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_143",
+      "position": [
+        7.069999999999999,
+        0.295,
+        10.92
+      ],
+      "yaw": 1.2726062812898156,
+      "scale": 0.8163393242230585
+    },
+    {
+      "asset": "tomato_mature",
+      "name": "tomato_mature_144",
+      "position": [
+        7.779999999999999,
+        0.295,
+        10.92
+      ],
+      "yaw": 4.227370859815414,
+      "scale": 0.9002009646622453
+    },
+    {
+      "asset": "pumpkin_mature",
+      "name": "pumpkin_mature_145",
+      "position": [
+        8.489999999999998,
+        0.295,
+        10.92
+      ],
+      "yaw": 6.054474137460124,
+      "scale": 0.7867483253115758
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_146",
+      "position": [
+        5.6499999999999995,
+        0.295,
+        10.36
+      ],
+      "yaw": 0.3911450553933964,
+      "scale": 0.7997919369471034
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_147",
+      "position": [
+        6.359999999999999,
+        0.295,
+        10.36
+      ],
+      "yaw": 5.718605309362012,
+      "scale": 0.8916540489282172
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_148",
+      "position": [
+        7.069999999999999,
+        0.295,
+        10.36
+      ],
+      "yaw": 5.637904443794993,
+      "scale": 0.8088065614469561
+    },
+    {
+      "asset": "tomato_mature",
+      "name": "tomato_mature_149",
+      "position": [
+        7.779999999999999,
+        0.295,
+        10.36
+      ],
+      "yaw": 1.1148130389125832,
+      "scale": 0.9362626949030226
+    },
+    {
+      "asset": "pumpkin_mature",
+      "name": "pumpkin_mature_150",
+      "position": [
+        8.489999999999998,
+        0.295,
+        10.36
+      ],
+      "yaw": 1.2536402660342263,
+      "scale": 0.9419397498385315
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_151",
+      "position": [
+        5.6499999999999995,
+        0.295,
+        9.8
+      ],
+      "yaw": 3.9739502371886304,
+      "scale": 0.8265679375096873
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_152",
+      "position": [
+        6.359999999999999,
+        0.295,
+        9.8
+      ],
+      "yaw": 5.8690364272174556,
+      "scale": 0.843721090522978
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_153",
+      "position": [
+        7.069999999999999,
+        0.295,
+        9.8
+      ],
+      "yaw": 6.004049449470899,
+      "scale": 0.7995593463377667
+    },
+    {
+      "asset": "tomato_mature",
+      "name": "tomato_mature_154",
+      "position": [
+        7.779999999999999,
+        0.295,
+        9.8
+      ],
+      "yaw": 2.5496597739109554,
+      "scale": 0.8997522818102196
+    },
+    {
+      "asset": "pumpkin_mature",
+      "name": "pumpkin_mature_155",
+      "position": [
+        8.489999999999998,
+        0.295,
+        9.8
+      ],
+      "yaw": 4.613793162324887,
+      "scale": 0.858660563570633
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_156",
+      "position": [
+        5.6499999999999995,
+        0.295,
+        9.24
+      ],
+      "yaw": 2.0667551128008164,
+      "scale": 0.7858942050874062
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_157",
+      "position": [
+        6.359999999999999,
+        0.295,
+        9.24
+      ],
+      "yaw": 3.5168611659105906,
+      "scale": 0.9229877234437871
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_158",
+      "position": [
+        7.069999999999999,
+        0.295,
+        9.24
+      ],
+      "yaw": 0.12737388102779632,
+      "scale": 0.8244206139654371
+    },
+    {
+      "asset": "tomato_mature",
+      "name": "tomato_mature_159",
+      "position": [
+        7.779999999999999,
+        0.295,
+        9.24
+      ],
+      "yaw": 1.78964174385335,
+      "scale": 0.8892746441901836
+    },
+    {
+      "asset": "pumpkin_mature",
+      "name": "pumpkin_mature_160",
+      "position": [
+        8.489999999999998,
+        0.295,
+        9.24
+      ],
+      "yaw": 0.5728050475626203,
+      "scale": 0.8458887997386948
+    },
+    {
+      "asset": "player_south",
+      "name": "Player_Sprite",
+      "position": [
+        0.2,
+        0,
+        2.1
+      ],
+      "yaw": 0.65,
+      "scale": 1.11
+    },
+    {
+      "asset": "gir_cow_east",
+      "name": "Starter_Gir",
+      "position": [
+        -2.35,
+        0,
+        3.3
+      ],
+      "yaw": 0.65,
+      "scale": 1.08
+    },
+    {
+      "asset": "kangayam_bullock_west",
+      "name": "Starter_Kangayam",
+      "position": [
+        2.65,
+        0,
+        3.5
+      ],
+      "yaw": 0.65,
+      "scale": 1.1
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_164",
+      "position": [
+        -12,
+        0,
+        -6
+      ],
+      "yaw": 1.709986141979755,
+      "scale": 1
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_165",
+      "position": [
+        -11,
+        0,
+        3.8
+      ],
+      "yaw": 4.662720570090339,
+      "scale": 0.92
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_166",
+      "position": [
+        -13,
+        0,
+        10.4
+      ],
+      "yaw": 2.059390607355612,
+      "scale": 1.12
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_167",
+      "position": [
+        -10,
+        0,
+        10.4
+      ],
+      "yaw": 4.128898020929139,
+      "scale": 0.92
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_168",
+      "position": [
+        -12,
+        0,
+        -12
+      ],
+      "yaw": 4.607266296486589,
+      "scale": 0.92
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_169",
+      "position": [
+        -4.1,
+        0,
+        -11.6
+      ],
+      "yaw": 0.0660644743905433,
+      "scale": 1.05
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_170",
+      "position": [
+        2.4,
+        0,
+        -12.4
+      ],
+      "yaw": 4.67111890618241,
+      "scale": 1.05
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_171",
+      "position": [
+        6.8,
+        0,
+        -12
+      ],
+      "yaw": 1.9309782887954092,
+      "scale": 1.1
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_172",
+      "position": [
+        12.6,
+        0,
+        -11.8
+      ],
+      "yaw": 4.912975757866627,
+      "scale": 1.12
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_173",
+      "position": [
+        12.7,
+        0,
+        -6.6
+      ],
+      "yaw": 6.076506573080058,
+      "scale": 0.82
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_174",
+      "position": [
+        12,
+        0,
+        7.6
+      ],
+      "yaw": 4.456074472637943,
+      "scale": 0.93
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_175",
+      "position": [
+        -4.3,
+        0,
+        9.4
+      ],
+      "yaw": 5.3013318443778665,
+      "scale": 0.85
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_176",
+      "position": [
+        -1.6,
+        0,
+        -12.7
+      ],
+      "yaw": 5.667385216360999,
+      "scale": 0.87
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_177",
+      "position": [
+        11.2,
+        0,
+        -12.9
+      ],
+      "yaw": 4.837960012838807,
+      "scale": 0.9
+    },
+    {
+      "asset": "terrain_knoll",
+      "name": "terrain_knoll_178",
+      "position": [
+        -11.5,
+        -0.04,
+        -10.6
+      ],
+      "yaw": 0.3,
+      "scale": 0.7
+    },
+    {
+      "asset": "terrain_knoll",
+      "name": "terrain_knoll_179",
+      "position": [
+        11.8,
+        -0.04,
+        -11.6
+      ],
+      "yaw": 0.6,
+      "scale": 0.7
+    },
+    {
+      "asset": "terrain_knoll",
+      "name": "terrain_knoll_180",
+      "position": [
+        -12.3,
+        -0.04,
+        11.9
+      ],
+      "yaw": 2,
+      "scale": 0.7
+    },
+    {
+      "asset": "terrain_knoll",
+      "name": "terrain_knoll_181",
+      "position": [
+        -8.2,
+        -0.04,
+        -13.4
+      ],
+      "yaw": 0.7,
+      "scale": 0.7
+    },
+    {
+      "asset": "terrain_knoll",
+      "name": "terrain_knoll_182",
+      "position": [
+        12.1,
+        -0.04,
+        12.4
+      ],
+      "yaw": -0.5,
+      "scale": 0.7
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_183",
+      "position": [
+        -9.5,
+        0,
+        -2.1
+      ],
+      "yaw": 2.0366155558811,
+      "scale": 0.8133001724848061
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_184",
+      "position": [
+        -6.0,
+        0,
+        -2.2
+      ],
+      "yaw": 3.131475239321211,
+      "scale": 0.7715409375777652
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_185",
+      "position": [
+        -11,
+        0,
+        -3
+      ],
+      "yaw": 4.735622542720748,
+      "scale": 0.8361282354733408
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_186",
+      "position": [
+        -10.2,
+        0,
+        5.8
+      ],
+      "yaw": 1.3305354691467317,
+      "scale": 0.9103011139724195
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_187",
+      "position": [
+        -4.1,
+        0,
+        6.2
+      ],
+      "yaw": 2.8238502510488317,
+      "scale": 0.7680679335251774
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_188",
+      "position": [
+        3.1,
+        0,
+        -4.1
+      ],
+      "yaw": 4.589871182538168,
+      "scale": 0.9138835300885124
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_189",
+      "position": [
+        11.8,
+        0,
+        -3.3
+      ],
+      "yaw": 1.7843998090128392,
+      "scale": 0.7668322483170793
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_190",
+      "position": [
+        11.7,
+        0,
+        5.1
+      ],
+      "yaw": 1.243092477846455,
+      "scale": 0.899456086446563
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_191",
+      "position": [
+        4,
+        0,
+        12.4
+      ],
+      "yaw": 5.112272215446757,
+      "scale": 0.7911778720346376
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_192",
+      "position": [
+        -3.2,
+        0,
+        -10.5
+      ],
+      "yaw": 0.5610806153622105,
+      "scale": 0.9959823010873166
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_193",
+      "position": [
+        -5.7,
+        0,
+        -9.3
+      ],
+      "yaw": 4.8811384190056115,
+      "scale": 0.7858297694894163
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_194",
+      "position": [
+        7.778929628732477,
+        0,
+        -11.779970553173019
+      ],
+      "yaw": 4.044332637134956,
+      "scale": 0.9646531442907589
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_195",
+      "position": [
+        5.454841155136506,
+        0,
+        -11.504999518350097
+      ],
+      "yaw": 0.08307355325610799,
+      "scale": 1.1644775841205193
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_196",
+      "position": [
+        -3.911574567932888,
+        0,
+        3.895187083454921
+      ],
+      "yaw": 2.4665373251853553,
+      "scale": 0.8120565583756614
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_197",
+      "position": [
+        -7.05169011445254,
+        0,
+        10.521463267694187
+      ],
+      "yaw": 1.0779471190928,
+      "scale": 1.1527806303458665
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_198",
+      "position": [
+        9.117603913251802,
+        0,
+        -11.451783248755664
+      ],
+      "yaw": 2.6971166511441504,
+      "scale": 1.125808402325233
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_199",
+      "position": [
+        -2.7757986953379383,
+        0,
+        3.0779655255371274
+      ],
+      "yaw": 4.032889706405239,
+      "scale": 1.0677195833527717
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_200",
+      "position": [
+        -11.689242693220809,
+        0,
+        10.503722816322453
+      ],
+      "yaw": 1.594136775274729,
+      "scale": 0.8586906020135592
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_201",
+      "position": [
+        -2.4353166996770295,
+        0,
+        8.751205592493545
+      ],
+      "yaw": 3.078768148572946,
+      "scale": 0.9875473927697122
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_202",
+      "position": [
+        8.516013023308883,
+        0,
+        -10.966639413103188
+      ],
+      "yaw": 0.9820272926886535,
+      "scale": 0.9455439154750391
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_203",
+      "position": [
+        -12,
+        0,
+        6
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_204",
+      "position": [
+        -3.1,
+        0,
+        4.5
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_205",
+      "position": [
+        -9.9,
+        0,
+        10.9
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_206",
+      "position": [
+        12.6,
+        0,
+        -4.8
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_207",
+      "position": [
+        3.1,
+        0,
+        11.9
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    }
+  ]
+}

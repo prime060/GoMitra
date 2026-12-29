@@ -233,13 +233,22 @@ export function classifyIntent(
       };
     }
 
+    // Do NOT trap complete standalone questions (e.g. "what should i do after cow gives birth")
+    // inside a previous turn's clarification prompt!
+    const isStandaloneNewQuestion =
+      wordCount >= 5 &&
+      /^(what\s+(?:should|can|do)\s+i|how\s+(?:to|do\s+i|can\s+i|should\s+i)|when\s+(?:should|do|is)|is\s+(?:my|the)\s+(?:cow|bull|calf)|after\s+(?:cow|she|my\s+cow)\s+(?:gives|gave)|my\s+(?:cow|bull|calf)\s+(?:just|gave|is\s+not))/i.test(
+        trimmed
+      );
+
     if (
       (memory.pendingClarification === 'mosquito_intent' ||
         memory.pendingClarification === 'turmeric_intent' ||
         memory.pendingClarification === 'broad_symptom' ||
         memory.pendingClarification === 'photo_followup') &&
       trimmed.split(/\s+/).length <= 14 &&
-      !asksAboutBook
+      !asksAboutBook &&
+      !isStandaloneNewQuestion
     ) {
       return {
         intent: 'FOLLOW_UP',

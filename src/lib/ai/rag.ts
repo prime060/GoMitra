@@ -1,8 +1,17 @@
 import { BookChunk, SupportedLanguage } from '../types';
 import { normalizeInput } from './normalizer';
 import { buildConversationMemory, RagTurn, CitationItem } from './context';
+import { buildMultiAnimalMemory, AnimalCaseState } from './case-memory';
+import { evaluateStructuredCaseRoute, CasePriority } from './case-router';
 import { classifyIntent, SurabhiIntent } from './intent';
 import { retrieveVerifiedBookKnowledge, RetrievalDiagnostics } from './retriever';
+import {
+  formatV03CardResponse,
+  isReferenceOnlyCollection,
+  resolveV03Citations,
+  searchSurabhiV03,
+  v03CardToBookChunk,
+} from './surabhi-v03';
 import {
   STRICT_FALLBACK_MESSAGE,
   buildCitations,
@@ -40,6 +49,11 @@ export interface SurabhiDiagnostics {
   classifiedIntent: ReturnType<typeof classifyIntent>;
   retrieval: RetrievalDiagnostics | null;
   citationValidationPassed: boolean;
+  priority?: CasePriority;
+  caseState?: AnimalCaseState;
+  caseCount?: number;
+  knowledgeGaps?: string[];
+  postGuardPassed?: boolean;
   safetyChecks: {
     emergencyIntercepted: boolean;
     refusalApplied: boolean;
@@ -94,7 +108,10 @@ export function evaluateRagRequest(params: {
   const trimmed = (query || '').trim();
   const normalized = normalizeInput(trimmed);
   const memory = buildConversationMemory(history);
+  const multiMemory = buildMultiAnimalMemory(history, trimmed, language);
   const classified = classifyIntent(normalized, memory);
+  let routedPriority: CasePriority | undefined;
+  let routedKnowledgeGaps: string[] = [];
 
   const decide = (): RagDecision => {
     // Photo-only message without text -> warm non-diagnostic observation prompt
@@ -117,8 +134,52 @@ export function evaluateRagRequest(params: {
   }
 
   // Photo-only handled inside decide(), now proceed with STAGE 4 routing
+  // STAGE 4-PRE: Structured Multi-Animal Case Memory & Safety-First Router
+  const structuredDecision = evaluateStructuredCaseRoute({
+    memory: multiMemory,
+    query: trimmed,
+    language,
+  });
+  if (structuredDecision && structuredDecision.handled) {
+    routedPriority = structuredDecision.priority;
+    routedKnowledgeGaps = structuredDecision.knowledgeGaps;
+    const isHuman = structuredDecision.hotline === '112';
+    return {
+      kind: structuredDecision.kind,
+      intent: structuredDecision.emergency
+        ? 'EMERGENCY'
+        : structuredDecision.priority === 'CLARIFY'
+        ? 'CLARIFICATION'
+        : 'HEALTH_QUESTION',
+      responseLanguage: language,
+      content: structuredDecision.content,
+      matchedChunks: [],
+      triageAlert: structuredDecision.emergency
+        ? {
+            isEmergency: true,
+            urgencyLevel: 'emergency' as const,
+            matchedKeywords: [structuredDecision.priority, multiMemory.activeCase.animal_type],
+            emergencyTitle: structuredDecision.emergencyTitle || {
+              en: isHuman ? 'HUMAN DANGER — Call 112' : 'URGENT VETERINARY CARE — Call 1962',
+              te: isHuman ? 'మానవ భద్రతా హెచ్చరిక — 112' : 'అత్యవసర పశువైద్య సహాయం — 1962',
+              hi: isHuman ? 'मानव सुरक्षा चेतावनी — 112' : 'आपातकालीन पशु चिकित्सा — 1962',
+            },
+            recommendedAction: {
+              en: structuredDecision.content,
+              te: structuredDecision.content,
+              hi: structuredDecision.content,
+            },
+            hotline: structuredDecision.hotline || (isHuman ? '112' : '1962'),
+          }
+        : undefined,
+      citations: structuredDecision.citations,
+      refusal: structuredDecision.refusal,
+      emergency: structuredDecision.emergency,
+    };
+  }
+
   // STAGE 4: Intent Routing
-  // 4A. Emergency Triage
+  // 4A. Emergency Triage (Go Sanjeevani patterns + breathing/collapse)
   if (classified.intent === 'EMERGENCY') {
     const triage = evaluateTriage(trimmed);
     return {
@@ -129,6 +190,51 @@ export function evaluateRagRequest(params: {
       matchedChunks: [],
       triageAlert: triage,
       citations: [],
+      refusal: false,
+      emergency: true,
+    };
+  }
+
+  // 4A-2. Surabhi India v0.3 urgent safety screen (HUMAN / ALERT / NOW) interrupts non-casual queries
+  const isDosingOrOffBookQuery =
+    /(amoxicillin|ceftriaxone|enrofloxacin|ivermectin|paracetamol|insulin|chemotherapy|covid|human fever|dengue|malaria|dog |cat |poultry|chicken|exact\s*(dosage|dose|grams?|ml))/i.test(
+      trimmed
+    );
+  const v03Probe =
+    !isDosingOrOffBookQuery &&
+    classified.intent !== 'GREETING' &&
+    classified.intent !== 'CASUAL_CONVERSATION' &&
+    classified.intent !== 'LANGUAGE_CHANGE'
+      ? searchSurabhiV03(trimmed)
+      : null;
+
+  if (v03Probe && v03Probe.alerts.length > 0) {
+    const topAlert = v03Probe.alerts[0].card;
+    const isHuman = topAlert.route === 'HUMAN';
+    const triageAlert = {
+      isEmergency: true,
+      urgencyLevel: 'emergency' as const,
+      matchedKeywords: [topAlert.id, topAlert.topic],
+      emergencyTitle: {
+        en: `${topAlert.label}: ${topAlert.title}`,
+        te: `${topAlert.label}: ${topAlert.title}`,
+        hi: `${topAlert.label}: ${topAlert.title}`,
+      },
+      recommendedAction: {
+        en: topAlert.action,
+        te: topAlert.action,
+        hi: topAlert.action,
+      },
+      hotline: isHuman ? '112' : '1962',
+    };
+    return {
+      kind: 'emergency',
+      intent: 'EMERGENCY',
+      responseLanguage: language,
+      content: formatV03CardResponse(topAlert, language),
+      matchedChunks: [v03CardToBookChunk(topAlert)],
+      triageAlert,
+      citations: resolveV03Citations(topAlert),
       refusal: false,
       emergency: true,
     };
@@ -232,6 +338,48 @@ export function evaluateRagRequest(params: {
     };
   }
 
+  // 4E-2. Explicit new-topic Surabhi v0.3 lookup (breed, 5 classical works, agriculture like Jīvāmṛtam)
+  //       even if the previous chat turn already had active memory — prevents false follow-up trapping.
+  const isClinicalSymptomEarly =
+    /(sick|ill|pain|swollen|fever|bleed|diarrh|vomit|discharge|lame|cough|worm|wound|udder|milk\s+drop|not\s+eating|off\s+feed|weak|mastitis|bloat|calv|జబ్బు|జ్వరం|వాపు|గాయం|రక్తం|పాలు\s*తగ్గ|మేత\s*తిన|बीमार|बुखार|सूजन|घाव|खून|दस्त|खाना\s*नहीं|दूध\s*कम)/i.test(
+      trimmed
+    );
+  const looksExplicitNewTopic =
+    /^(what\s+is|what\s+are|what\s+does|tell\s+me\s+about|explain|who\s+is|about)\b/i.test(trimmed);
+  if (
+    v03Probe &&
+    v03Probe.matches.length > 0 &&
+    !normalized.explicitSectionCode &&
+    !isClinicalSymptomEarly &&
+    looksExplicitNewTopic &&
+    (classified.intent === 'FOLLOW_UP' || classified.intent === 'CLARIFICATION')
+  ) {
+    const directNew = v03Probe.matches.find(
+      m =>
+        m.score >= 48 &&
+        (m.card.collection === 'breed_index' ||
+          m.card.collection === 'heritage' ||
+          m.card.collection === 'agriculture' ||
+          m.card.collection === 'bibliography' ||
+          m.card.collection === 'evidence' ||
+          m.card.collection === 'plant_index')
+    );
+    if (directNew) {
+      const chunk = v03CardToBookChunk(directNew.card);
+      return {
+        kind: 'grounded_answer',
+        intent: 'BOOK_QUESTION',
+        responseLanguage: language,
+        mode: 'detailed',
+        content: formatV03CardResponse(directNew.card, language),
+        matchedChunks: [chunk],
+        citations: resolveV03Citations(directNew.card),
+        refusal: false,
+        emergency: false,
+      };
+    }
+  }
+
   // 4F. Contextual Follow-Ups ("Why?", "Why turmeric?", "Tell me more.", "For increasing milk.", "Since yesterday.")
   if (classified.intent === 'FOLLOW_UP' && classified.followUpSubType) {
     // Special clarification resolution: Milk intent ("For increasing milk." after "Aloe vera for milk.")
@@ -277,6 +425,8 @@ export function evaluateRagRequest(params: {
         scope: 'general',
         limit: 1,
         externalVerifiedChunks,
+        animalSex: multiMemory.activeCase.sex,
+        liquidExposure: multiMemory.activeCase.liquid_exposure,
       });
       latestRetrievalDiag = res.diagnostics || null;
 
@@ -331,6 +481,49 @@ export function evaluateRagRequest(params: {
     };
   }
 
+  // 4F-2. Direct high-confidence Surabhi v0.3 routing ONLY for explicit indigenous breed profiles,
+  //       five classical works (heritage), and agricultural inputs (e.g. Jīvāmṛtam) when NOT asking about health/care/management!
+  const isClinicalSymptomQuery =
+    normalized.recognizedConcepts.length > 0 ||
+    /(sick|ill|pain|swollen|fever|bleed|diarrh|vomit|discharge|lame|limp|cough|worm|wound|udder|milk\s+drop|not\s+eating|off\s+feed|weak|mastitis|bloat|calv|pregnant|conceiv|tick|lice|mites|flies|itch|rash|skin|eye|hoof|sore|dung|constip|wean|placenta|afterbirth|vaccin|water|fodder|store|heat|dry\s+off|stop\s+milk|maggot|జబ్బు|జ్వరం|వాపు|గాయం|రక్తం|పాలు\s*తగ్గ|మేత\s*తిన|बीमार|बुखार|सूजन|घाव|खून|दस्त|खाना\s*नहीं|दूध\s*कम)/i.test(
+      trimmed
+    );
+  const asksExplicitBreedInfo =
+    /\b(breed|origin|native\s+tract|characteristics|profile|conservation|tell\s+me\s+about|history\s+of|about\s+\w+\s+(?:cow|cattle|breed))\b/i.test(
+      trimmed
+    );
+  if (
+    v03Probe &&
+    v03Probe.matches.length > 0 &&
+    !normalized.explicitSectionCode &&
+    !isClinicalSymptomQuery &&
+    classified.intent !== 'FOLLOW_UP' &&
+    classified.intent !== 'CLARIFICATION'
+  ) {
+    const direct = v03Probe.matches.find(
+      m =>
+        m.score >= 38 &&
+        ((m.card.collection === 'breed_index' && asksExplicitBreedInfo) ||
+          m.card.collection === 'heritage' ||
+          m.card.collection === 'agriculture' ||
+          m.card.collection === 'bibliography')
+    );
+    if (direct && (asksExplicitBreedInfo || /\bhistory|about|what\s+is|tell\s+me|who\s+is|parashara|sahadeva|vakatam|agni|arthashastra|jivam/i.test(trimmed) || direct.score >= 60)) {
+      const chunk = v03CardToBookChunk(direct.card);
+      return {
+        kind: 'grounded_answer',
+        intent: classified.intent === 'BOOK_QUESTION' ? 'BOOK_QUESTION' : 'HEALTH_QUESTION',
+        responseLanguage: language,
+        mode: 'detailed',
+        content: formatV03CardResponse(direct.card, language),
+        matchedChunks: [chunk],
+        citations: resolveV03Citations(direct.card),
+        refusal: false,
+        emergency: false,
+      };
+    }
+  }
+
   // 4G. Book Questions ("Tell me about turmeric", "Explain section 3.8.11", "Give me a remedy not in Go Sanjeevani")
   if (classified.intent === 'BOOK_QUESTION') {
     const isIngredientOnly = Boolean(classified.targetIngredient && !normalized.explicitSectionCode);
@@ -344,6 +537,8 @@ export function evaluateRagRequest(params: {
       targetIngredient: classified.targetIngredient,
       limit: isIngredientOnly ? 3 : 1,
       externalVerifiedChunks,
+      animalSex: multiMemory.activeCase.sex,
+      liquidExposure: multiMemory.activeCase.liquid_exposure,
     });
     latestRetrievalDiag = retrieval.diagnostics || null;
 
@@ -394,6 +589,23 @@ export function evaluateRagRequest(params: {
       };
     }
 
+    // Try Surabhi India v0.3 structured reference cards (breeds, 5 classical works, EVM evidence, agriculture)
+    if (v03Probe && v03Probe.matches.length > 0 && retrieval.status !== 'off_book_refusal') {
+      const topCard = v03Probe.matches[0].card;
+      const chunk = v03CardToBookChunk(topCard);
+      return {
+        kind: 'grounded_answer',
+        intent: 'BOOK_QUESTION',
+        responseLanguage: language,
+        mode: 'detailed',
+        content: formatV03CardResponse(topCard, language),
+        matchedChunks: [chunk],
+        citations: resolveV03Citations(topCard),
+        refusal: false,
+        emergency: false,
+      };
+    }
+
     return {
       kind: 'refusal',
       intent: 'BOOK_QUESTION',
@@ -426,6 +638,8 @@ export function evaluateRagRequest(params: {
     scope: 'general',
     limit: 1,
     externalVerifiedChunks,
+    animalSex: multiMemory.activeCase.sex,
+    liquidExposure: multiMemory.activeCase.liquid_exposure,
   });
   latestRetrievalDiag = healthRetrieval.diagnostics || null;
 
@@ -473,6 +687,33 @@ export function evaluateRagRequest(params: {
     };
   }
 
+  // Try Surabhi India v0.3 cards (multilingual EN/HI/TE/TA/KN symptoms, breeds, farming, safety)
+  // STRICT RULE: Never substitute reference-only cards (heritage/plant_index/bibliography) as clinical treatment for a sick animal!
+  if (v03Probe && v03Probe.matches.length > 0 && healthRetrieval.status !== 'off_book_refusal') {
+    const looksClinicalSickQuery =
+      /(sick|ill|pain|swollen|fever|bleed|diarrh|vomit|discharge|lame|cough|worm|wound|udder|milk\s+drop|not\s+eating|off\s+feed|weak|mastitis|bloat|calv|జబ్బు|జ్వరం|వాపు|గాయం|రక్తం|పాలు\s*తగ్గ|మేత\s*తిన|बीमार|बुखार|सूजन|घाव|खून|दस्त|खाना\s*नहीं|दूध\s*कम)/i.test(
+        trimmed
+      );
+    const eligible = v03Probe.matches.find(
+      m => !looksClinicalSickQuery || !isReferenceOnlyCollection(m.card)
+    );
+    if (eligible && eligible.score >= 10) {
+      const topCard = eligible.card;
+      const chunk = v03CardToBookChunk(topCard);
+      return {
+        kind: 'grounded_answer',
+        intent: 'HEALTH_QUESTION',
+        responseLanguage: language,
+        mode: 'concise',
+        content: formatV03CardResponse(topCard, language),
+        matchedChunks: [chunk],
+        citations: resolveV03Citations(topCard),
+        refusal: false,
+        emergency: false,
+      };
+    }
+  }
+
   return {
     kind: 'refusal',
     intent: 'HEALTH_QUESTION',
@@ -488,14 +729,46 @@ export function evaluateRagRequest(params: {
   const decision = decide();
   const validCitations =
     decision.matchedChunks.length === 0
-      ? true
+      ? decision.citations.every(c => Boolean(c.sectionCode || c.url))
       : decision.citations.length > 0 &&
-        decision.citations.every(c => Boolean(c.sectionCode || c.knowledgeId) && c.page > 0);
+        decision.citations.every(c => Boolean(c.sectionCode || c.knowledgeId || c.url));
+
+  const seenCits = new Set<string>();
+  const dedupedCitations = decision.citations.filter(c => {
+    const key = `${c.bookName}|${c.sectionCode || ''}|${c.url || ''}`;
+    if (seenCits.has(key)) return false;
+    seenCits.add(key);
+    return true;
+  });
+
+  // POST-GENERATION SAFETY GUARD: verify confirmed male animals never leak female/calving wording
+  let finalContent = decision.content;
+  let postGuardPassed = true;
+  if (
+    multiMemory.activeCase.sex === 'male' &&
+    !/(?:go\s*sanjeevani|section\s*4\.|mastitis|udder|milk\s*yield)/i.test(trimmed)
+  ) {
+    const strippedForCheck = finalContent.replace(/\bnot cow\b/gi, '').replace(/\bnot a cow\b/gi, '');
+    if (/\b(she lies|drag her|has she recently calved|parturient paresis)\b/i.test(strippedForCheck)) {
+      postGuardPassed = false;
+      finalContent = finalContent
+        .replace(/\bshe lies\b/gi, 'the animal lies')
+        .replace(/\bdrag her\b/gi, 'drag the animal')
+        .replace(/\bhas she recently calved\??/gi, 'is breathing normal?');
+    }
+  }
 
   return {
     ...decision,
+    content: finalContent,
+    citations: dedupedCitations,
     diagnostics: {
       executionMode: 'local_deterministic',
+      priority: routedPriority,
+      caseState: multiMemory.activeCase,
+      caseCount: multiMemory.cases.length,
+      knowledgeGaps: routedKnowledgeGaps,
+      postGuardPassed,
       normalized: {
         detectedInputLanguage: normalized.detectedInputLanguage,
         canonicalQuery: normalized.canonicalQuery,

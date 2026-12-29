@@ -174,6 +174,81 @@ const CONCEPT_RULES: [string, RegExp, string][] = [
     'wounds bleeding external 3.6.1 3.8.08 3.8.09',
   ],
   [
+    'pregnancy_diagnosis',
+    /(how\s+to\s+check\s+(?:if|whether)\s+(?:a\s+|my\s+)?(?:\w+\s+){0,3}(?:cow|heifer)\s+is\s+pregnant|is\s+(?:my|the)\s+(?:\w+\s+){0,3}(?:cow|heifer)\s+pregnant|pregnancy\s+(?:check|test|diagnosis)|confirm\s+pregnancy|check\s+pregnancy|punyakoti|choodi\s+pariksha|gaay\s+gabhin\s+hai|aavu\s+choodi)/i,
+    'pregnancy diagnosis punyakoti 4.6.1 చూడి నిర్ధారణ गर्भ जांच',
+  ],
+  [
+    'post_calving_care',
+    /(after\s+(?:a\s+|my\s+|the\s+)?(?:\w+\s+){0,3}(?:cow|she|heifer)\s+(?:gives|gave)\s+birth|after\s+calving|just\s+calved|gave\s+birth\s+(?:today|yesterday|just\s+now)|post[- ]calving\s+care|care\s+after\s+(?:delivery|calving)|first\s+24\s+hours\s+after\s+(?:normal\s+)?(?:cow\s+)?delivery|eenina\s+tarvata|byane\s+ke\s+baad\s+kya)/i,
+    'post calving care after birth newborn colostrum placenta',
+  ],
+  [
+    'lameness',
+    /\b(limping|limp|lame|lameness|sore\s+hoof|foot\s*rot|hoof\s+pain|swollen\s+hoof)\b|కుంటు|लंगड़ा/i,
+    'lameness limping foot rot sore hoof',
+  ],
+  [
+    'weaning',
+    /\b(wean|weaning|calf\s+weaning|stop\s+milk.*calf)\b/i,
+    'calf weaning age starter feed',
+  ],
+  [
+    'constipation',
+    /(constipat|hard\s+(?:and\s+dry\s+)?dung|dry\s+(?:and\s+hard\s+)?dung|dung\s+(?:is\s+)?(?:very\s+|too\s+)?(?:hard|dry|pellet)|pellet\s*dung|not\s+passing\s+dung|no\s+dung|straining\s+to\s+(?:pass|defecate)|sakht\s+gobar|kabz|malabaddhakam|మలబద్ధకం|పేడ\s*గట్టిగా|कब्ज|सख्त\s*गोबर)/i,
+    'constipation hard dung 3.1.06 మలబద్ధకం कब्ज',
+  ],
+  [
+    'maggotted_wound',
+    /(maggots?|worms?\s+in\s+(?:a\s+)?wound|wound.*worms?|fly\s*strike|myiasis|పురుగులు.*గాయ|గాయ.*పురుగు|घाव.*कीड़े|कीड़े.*घाव)/i,
+    'maggots wound 3.4.11 maggot-infested wounds',
+  ],
+  [
+    'estrus_heat',
+    /(come\s+into\s+heat|comes\s+into\s+heat|coming\s+(?:in|into)\s+heat|how\s+to\s+know.*heat|signs?\s+of\s+heat|heat\s+cycle|when.*in\s+heat|standing\s+heat|estrus|oestrus)/i,
+    'estrus heat signs breeding window 4.3.3',
+  ],
+  [
+    'repeat_breeding',
+    /(failing\s+to\s+get\s+pregnant|not\s+getting\s+pregnant|keeps\s+failing.*pregnant|not\s+conceiv|repeat\s+breed|failed\s+(?:ai|insemination|mating)|not\s+settling|missed\s+conception|repeatedly\s+heat)/i,
+    'repeat breeding infertility not conceiving AI',
+  ],
+  [
+    'dry_off',
+    /(stop\s+milking|dry\s+off|drying\s+off|dry\s+period|when.*stop\s+milking|pause\s+milking)/i,
+    'dry period dry off stop milking before calving',
+  ],
+  [
+    'retained_placenta',
+    /(afterbirth|retained\s+placenta|placenta.*(?:not\s+come|not\s+fallen|hanging|stuck|retained)|jer\s+nahi|maaya\s+raledu|మాయ\s*రాలేదు|जेर\s*नहीं)/i,
+    'retained placenta afterbirth hanging',
+  ],
+  [
+    'calf_scours',
+    /(calf.*(?:loose\s*motion|diarrh|watery\s+dung|white\s+dung|white\s+loose|scours)|scours\b|white\s+loose\s*motion)/i,
+    'calf scours neonatal diarrhoea white loose motion',
+  ],
+  [
+    'vaccination',
+    /(vaccin(?:e|es|ated|ation|ating)|how\s+often.*vaccin|immuniz|teeka|टीका|టీకా)/i,
+    'vaccination schedule vaccines India 3.20.2',
+  ],
+  [
+    'water_intake',
+    /(how\s+much\s+water|daily\s+water|water\s+(?:requirement|intake)|water\s+drink\s+daily|drinking\s+water\s+daily|how\s+many\s+litres?\s+of\s+water)/i,
+    'water availability trough intake drinking water',
+  ],
+  [
+    'fodder_storage',
+    /(store\s+(?:dry\s+)?fodder|storing\s+(?:dry\s+fodder|hay|straw|fodder)|fodder\s+storage|hay\s+store|save\s+fodder|dry\s+fodder\s+for\s+summer)/i,
+    'fodder storage hay store dry months',
+  ],
+  [
+    'horn_injury',
+    /(broken\s+horn|horn\s+(?:injury|bleeding|cracked|fracture)|injured\s+horn)/i,
+    'wound broken horn bleeding',
+  ],
+  [
     'heat_breeding',
     /\b(anoestrum|heat\s+signs|repeat\s+breeding|not\s+coming\s+to\s+heat|eda|edaku)\b|ఎద|గర్భధారణ|हीट|मद/i,
     'anoestrum heat breeding 4.3.1 4.3.3 Table-31',

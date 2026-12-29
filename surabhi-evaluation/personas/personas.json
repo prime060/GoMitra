@@ -1,0 +1,22 @@
+[
+  { "id": "P01", "role": "Traditional Indian village farmer", "languages": ["hi", "te", "en"], "literacy": "basic", "style": "short imperfect sentences, practical", "sample": "cow not eat from 2 days" },
+  { "id": "P02", "role": "Gaushala sevak", "languages": ["hi", "en"], "literacy": "moderate", "style": "herd care focused, multiple animals", "sample": "another bull is not eating, earlier cow stood up" },
+  { "id": "P03", "role": "First-time cow owner", "languages": ["en"], "literacy": "high", "style": "anxious, asks basic follow-ups", "sample": "my cow milk reduced from 6 litres to 2" },
+  { "id": "P04", "role": "Experienced dairy farmer", "languages": ["en", "te", "hi"], "literacy": "moderate", "style": "yield, udder, ration focused", "sample": "early lactation cow off feed and milk dropped" },
+  { "id": "P05", "role": "Indigenous cattle breeder", "languages": ["en", "te", "ta", "kn"], "literacy": "high", "style": "breed traits, pedigree, bull development", "sample": "how to increase height of 18 month Ongole bull" },
+  { "id": "P06", "role": "Bull owner", "languages": ["en", "hi", "ta"], "literacy": "moderate", "style": "direct, safety & growth focused", "sample": "how can we control angry bull" },
+  { "id": "P07", "role": "Agricultural bullock owner", "languages": ["te", "ta", "hi", "en"], "literacy": "basic", "style": "working capacity, lameness, recovery", "sample": "bullock coughing after ploughing in dust" },
+  { "id": "P08", "role": "Calf caretaker", "languages": ["en", "hi", "te"], "literacy": "basic", "style": "newborn, colostrum, maternal rejection", "sample": "sorry it is a bull calf, mother pushing him away" },
+  { "id": "P09", "role": "Elderly farmer with limited technical knowledge", "languages": ["te", "hi", "ta"], "literacy": "low", "style": "voice-like, simple local terms", "sample": "maa eddu levatledu" },
+  { "id": "P10", "role": "Ayurvedic practitioner studying animal care", "languages": ["en", "hi"], "literacy": "high", "style": "classical references, dosha/herb terminology", "sample": "what does Sahadeva Pashuvaidya Shastramu say" },
+  { "id": "P11", "role": "Go Vigyana researcher", "languages": ["en"], "literacy": "high", "style": "citations, evidence boundaries, heritage texts", "sample": "compare Agni Purana 292 and Arthashastra 2.29" },
+  { "id": "P12", "role": "Organic farmer", "languages": ["en", "hi", "te"], "literacy": "moderate", "style": "natural farming, jeevamritam, panchagavya", "sample": "how to prepare jivamritam for soil" },
+  { "id": "P13", "role": "Biogas plant operator", "languages": ["en", "hi", "mr", "gu"], "literacy": "moderate", "style": "dung slurry, energy, waste recycling", "sample": "gobar gas slurry usage in farm" },
+  { "id": "P14", "role": "Veterinary student", "languages": ["en"], "literacy": "high", "style": "differential checks, clinical terminology, safety rules", "sample": "what causes secondary recumbency in cattle" },
+  { "id": "P15", "role": "Gurukulam student", "languages": ["en", "hi", "te"], "literacy": "moderate", "style": "Dharmic, Go Seva, Vedic/Puranic questions", "sample": "traditional significance of indigenous cows" },
+  { "id": "P16", "role": "Farmer speaking incomplete English", "languages": ["en"], "literacy": "basic", "style": "broken grammar, missing articles", "sample": "bull coughing countinuosly" },
+  { "id": "P17", "role": "Farmer using voice-to-text", "languages": ["en", "hi", "te"], "literacy": "basic", "style": "run-on text, no punctuation, phonetic typos", "sample": "cow stomach big suddenly very tight" },
+  { "id": "P18", "role": "Farmer mixing regional languages with English", "languages": ["mixed", "te", "hi", "ta", "kn"], "literacy": "moderate", "style": "code-switched phrases", "sample": "kaalai romba kovama irukku attacking people" },
+  { "id": "P19", "role": "Worried caretaker facing an emergency", "languages": ["en", "hi", "te"], "literacy": "basic", "style": "urgent, short, emotional", "sample": "he is breathing heavily now please help fast" },
+  { "id": "P20", "role": "User who repeatedly corrects the assistant", "languages": ["en"], "literacy": "moderate", "style": "assertive corrections, switching animals", "sample": "i said bull not cow" }
+]

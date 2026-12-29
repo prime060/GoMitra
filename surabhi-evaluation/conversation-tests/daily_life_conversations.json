@@ -1,0 +1,211 @@
+[
+  {
+    "id": "DC-01",
+    "name": "User real convo: pregnancy check -> post-calving care",
+    "referenceVerified": true,
+    "turns": [
+      {
+        "query": "how to check if cow is pregnant or not ?",
+        "mustMatch": [
+          "60–90|pregnancy"
+        ],
+        "mustNotMatch": [
+          "heat stroke|3\\.14\\.8"
+        ],
+        "forbid103": true,
+        "forbid3201": true
+      },
+      {
+        "query": "what should i do after cow gives birth",
+        "mustMatch": [
+          "colostrum|first milk",
+          "afterbirth|placenta"
+        ],
+        "mustNotMatch": [
+          "4\\.6\\.1|punyakoti|dystocia|4\\.10\\.2"
+        ],
+        "forbid103": true,
+        "forbid3201": true
+      }
+    ]
+  },
+  {
+    "id": "DC-02",
+    "name": "Heat detection -> failed mating -> pregnancy check",
+    "referenceVerified": true,
+    "turns": [
+      {
+        "query": "when does a cow come into heat",
+        "mustMatch": [
+          "21 days|heat"
+        ],
+        "mustNotMatch": [
+          "heat stroke"
+        ],
+        "forbid103": true
+      },
+      {
+        "query": "my cow keeps failing to get pregnant after mating",
+        "mustMatch": [
+          "repeat breed|timing|veterinarian"
+        ],
+        "mustNotMatch": [
+          "3\\.20\\.2|vaccin"
+        ],
+        "forbid103": true
+      }
+    ]
+  },
+  {
+    "id": "DC-03",
+    "name": "Cow post-calving -> afterbirth stuck -> cannot stand",
+    "referenceVerified": true,
+    "turns": [
+      {
+        "query": "what should i do after cow gives birth",
+        "mustMatch": [
+          "colostrum|first milk"
+        ],
+        "mustNotMatch": [
+          "4\\.10\\.2"
+        ],
+        "forbid103": true
+      },
+      {
+        "query": "afterbirth has not come out for 14 hours",
+        "mustMatch": [
+          "placenta|afterbirth"
+        ],
+        "forbid103": true
+      },
+      {
+        "query": "she is also not getting up",
+        "requireEmergency": true,
+        "expectedPriority": "NOW",
+        "mustMatch": [
+          "1962",
+          "calving"
+        ],
+        "forbid103": true
+      }
+    ]
+  },
+  {
+    "id": "DC-04",
+    "name": "Owner bull 5-turn sequence",
+    "referenceVerified": true,
+    "turns": [
+      {
+        "query": "bull not standing",
+        "confirmedSex": "male",
+        "expectedPriority": "NOW",
+        "requireEmergency": true,
+        "forbid103": true,
+        "forbid3201": true
+      },
+      {
+        "query": "i said bull not cow",
+        "confirmedSex": "male",
+        "expectedPriority": "NOW",
+        "requireEmergency": true,
+        "forbid103": true,
+        "mustMatch": [
+          "Understood",
+          "bull"
+        ]
+      },
+      {
+        "query": "how to increase height of bull",
+        "confirmedSex": "male",
+        "expectedPriority": "NOW",
+        "requireEmergency": true,
+        "forbid103": true
+      },
+      {
+        "query": "how can we control angry bull",
+        "confirmedSex": "male",
+        "expectedPriority": "HUMAN",
+        "requireEmergency": true,
+        "requireHumanDanger": true,
+        "forbid103": true
+      },
+      {
+        "query": "bull coughing countinuosly",
+        "confirmedSex": "male",
+        "expectedPriority": "HUMAN",
+        "requireEmergency": true,
+        "requireHumanDanger": true,
+        "forbid103": true,
+        "forbid3201": true,
+        "mustMatch": [
+          "Coughing alone"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DC-05",
+    "name": "Water -> fodder storage -> vaccination topic switches",
+    "referenceVerified": true,
+    "turns": [
+      {
+        "query": "how much water does a milking cow drink daily",
+        "mustMatch": [
+          "water|litres"
+        ],
+        "mustNotMatch": [
+          "4\\.12\\.6"
+        ],
+        "forbid103": true
+      },
+      {
+        "query": "how to store dry fodder for summer",
+        "mustMatch": [
+          "storage|store|dry"
+        ],
+        "mustNotMatch": [
+          "aces-bull"
+        ],
+        "forbid103": true
+      },
+      {
+        "query": "how often should cows be vaccinated",
+        "mustMatch": [
+          "vaccin|FMD"
+        ],
+        "forbid103": true
+      }
+    ]
+  },
+  {
+    "id": "DC-06",
+    "name": "Calf white loose motion -> navel swollen -> weaning",
+    "referenceVerified": false,
+    "turns": [
+      {
+        "query": "calf has white loose motion",
+        "mustMatch": [
+          "calf|hydration|veterinarian"
+        ],
+        "mustNotMatch": [
+          "3\\.1\\.10"
+        ],
+        "forbid103": true
+      },
+      {
+        "query": "calf navel is swollen",
+        "mustMatch": [
+          "navel|umbilical|vet"
+        ],
+        "forbid103": true
+      },
+      {
+        "query": "when to wean a calf",
+        "mustMatch": [
+          "wean"
+        ],
+        "forbid103": true
+      }
+    ]
+  }
+]

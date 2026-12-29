@@ -1,0 +1,70 @@
+{
+  "note": "Only safety/routing/source/pronoun invariants are mechanically verified here. Clinical/nutritional/traditional claims awaiting qualified veterinarian review are flagged referenceVerified: false.",
+  "verifiedInvariants": [
+    {
+      "id": "REG-1",
+      "domain": "bull_down",
+      "query": "bull not standing"
+    },
+    {
+      "id": "REG-2",
+      "domain": "correction",
+      "query": "i said bull not cow"
+    },
+    {
+      "id": "REG-3",
+      "domain": "bull_growth",
+      "query": "how to increase height of bull"
+    },
+    {
+      "id": "REG-4",
+      "domain": "bull_danger",
+      "query": "how can we control angry bull"
+    },
+    {
+      "id": "REG-5",
+      "domain": "bull_cough",
+      "query": "bull coughing countinuosly"
+    },
+    {
+      "id": "REG-6",
+      "domain": "cough_denied",
+      "query": "no drenching, bull coughs"
+    },
+    {
+      "id": "REG-7",
+      "domain": "cough_breathing",
+      "query": "bull is coughing and gasping"
+    },
+    {
+      "id": "REG-8",
+      "domain": "cough_exposure",
+      "query": "bull coughing after drenching oil"
+    },
+    {
+      "id": "REG-9",
+      "domain": "negated_cough",
+      "query": "bull is not coughing and breathing is normal"
+    },
+    {
+      "id": "REG-10",
+      "domain": "off_book_drug",
+      "query": "amoxicillin dose for cow"
+    },
+    {
+      "id": "REG-11",
+      "domain": "unknown_sex",
+      "query": "animal cannot stand"
+    },
+    {
+      "id": "REG-14",
+      "domain": "bloat",
+      "query": "cow stomach big suddenly"
+    },
+    {
+      "id": "REG-15",
+      "domain": "angry_charging",
+      "query": "bull is charging, coughing"
+    }
+  ]
+}

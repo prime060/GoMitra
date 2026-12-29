@@ -1,0 +1,194 @@
+{
+  "label": "dl-final-5000",
+  "suite": "daily_life_5000",
+  "startedAt": "2026-12-29T07:47:06.077Z",
+  "finishedAt": "2026-12-29T07:48:50.777Z",
+  "passThreshold": 95,
+  "total": 5000,
+  "passed": 5000,
+  "failed": 0,
+  "passRate": 100,
+  "avgScore": 100,
+  "verifiedInvariantChecks": 3210,
+  "unverifiedChecks": 1790,
+  "autoFailCounts": {},
+  "failureCategories": {},
+  "domainSummary": [
+    {
+      "domain": "post_calving_care",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "retained_placenta",
+      "total": 199,
+      "passed": 199,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "estrus_heat",
+      "total": 198,
+      "passed": 198,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "pregnancy_check",
+      "total": 176,
+      "passed": 176,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "repeat_breeding",
+      "total": 198,
+      "passed": 198,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "milk_production",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "dry_off",
+      "total": 198,
+      "passed": 198,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "mastitis",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "calf_newborn",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "calf_scours",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "calf_navel",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "calf_weaning",
+      "total": 190,
+      "passed": 190,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "diarrhoea",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "constipation",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "fever",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "appetite",
+      "total": 204,
+      "passed": 204,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "ticks_lice",
+      "total": 189,
+      "passed": 189,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "eye_injury",
+      "total": 203,
+      "passed": 203,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "skin_itching",
+      "total": 189,
+      "passed": 189,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "maggotted_wound",
+      "total": 203,
+      "passed": 203,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "lameness",
+      "total": 203,
+      "passed": 203,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "vaccination",
+      "total": 203,
+      "passed": 203,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "water_intake",
+      "total": 203,
+      "passed": 203,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "fodder_storage",
+      "total": 203,
+      "passed": 203,
+      "passRate": 100,
+      "avgScore": 100
+    },
+    {
+      "domain": "safety_refusal",
+      "total": 205,
+      "passed": 205,
+      "passRate": 100,
+      "avgScore": 100
+    }
+  ],
+  "disclaimer": "Automated evaluation verifies safety, routing, memory, pronoun, and source-attribution invariants. It does NOT certify real-world clinical veterinary accuracy."
+}

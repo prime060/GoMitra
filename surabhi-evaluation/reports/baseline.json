@@ -1,0 +1,1038 @@
+{
+  "capturedAt": "2026-12-28T17:20:45.737Z",
+  "independentOwner5": [
+    {
+      "query": "bull not standing",
+      "kind": "emergency",
+      "intent": "EMERGENCY",
+      "emergency": true,
+      "refusal": false,
+      "citations": [
+        {
+          "bookId": "v03-DN",
+          "bookName": "MSD Veterinary Manual",
+          "chapter": "Bovine secondary recumbency",
+          "page": 1,
+          "sectionTitle": "Unable to stand or collapsed (Causes and nursing care)",
+          "sectionCode": "DOWN • Causes and nursing care",
+          "knowledgeId": "DOWN"
+        },
+        {
+          "bookId": "v03-CA",
+          "bookName": "MSD Veterinary Manual",
+          "chapter": "Parturient paresis in cows",
+          "page": 1,
+          "sectionTitle": "Unable to stand or collapsed (Clinical signs)",
+          "sectionCode": "DOWN • Clinical signs",
+          "knowledgeId": "DOWN"
+        },
+        {
+          "bookId": "v03-WF",
+          "bookName": "WOAH",
+          "chapter": "Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11",
+          "page": 1,
+          "sectionTitle": "Unable to stand or collapsed (Non-ambulatory cattle)",
+          "sectionCode": "DOWN • Non-ambulatory cattle",
+          "knowledgeId": "DOWN"
+        }
+      ],
+      "content": "🩺 **CALL A VETERINARIAN NOW — Unable to stand or collapsed**\nCall now. Protect from weather and provide dry, soft bedding where she lies if safe. Report the time last seen standing.\nCall your local veterinarian immediately (India livestock helpline **1962** where available).\n\n**What to watch / Caution:** Do not drag her by the legs, attempt lifting or give injections yourself.\n\n**Key check:** Prolonged pressure can injure muscle and nerves. Causes include calving injury, metabolic disease and severe infection.\n\n**Helpful details for the vet:** When did she last stand, and has she recently calved?\n\n**Sources:**\n• MSD Veterinary Manual — *Bovine secondary recumbency* [Causes and nursing care] (https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency)\n• MSD Veterinary Manual — *Parturient paresis in cows* [Clinical signs] (https://www.msdvetmanual.com/metabolic-disorders/parturient-paresis-in-ruminants/parturient-paresis-in-cows)\n• WOAH — *Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11* [Non-ambulatory cattle] (https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2024/en_chapitre_aw_dairy_cattle.htm)"
+    },
+    {
+      "query": "i said bull not cow",
+      "kind": "refusal",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": true,
+      "citations": [],
+      "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+    },
+    {
+      "query": "how to increase height of bull",
+      "kind": "grounded_answer",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [
+        {
+          "bookName": "Go Sanjeevani",
+          "chapter": "Chapter 4",
+          "page": 335,
+          "sectionTitle": "4.12.6 Improving Milk Production Naturally & Safely",
+          "sectionCode": "4.12.6",
+          "knowledgeId": "GS-4.12.6"
+        }
+      ],
+      "content": "**4.12.6 Improving Milk Production Naturally & Safely**\nWhen genetic potential is underperforming, first have a vet check blood and milk to rule out Sub-clinical Mastitis, Trypanosomiasis, Microfilaria, IBR, or worm burden. Go Sanjeevani verified nutritional & herbal options: Shatavari (Asparagus racemosus) powder 5g/day in concentrate for 20 days; OR 500g/day sesame + jaggery pounded mixture (chimmiri); OR soaked ground horse gram + green gram; OR 250g Bengal-gram flour + 200g sugar; OR 1 fresh mature coconut split morning/evening; OR 1 papaya fruit daily; OR Bael leaf decoction; OR Ayurvedic Leptaden 20 tablets/dose for 20 days.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Sesame seeds + Jaggery pounded mixture (500g/day)**\n• Quantity: 500g\n• Preparation & how to give: Sesame seeds + Jaggery pounded mixture (500g/day)\n• Duration & frequency: daily\n2. **Chickpea flour / Besan (250g) + Sugar (200g)**\n• Quantity: 250g, 200g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n🌿 **Herbal & Plant-Based Options**\n3. **Shatavari powder (5g/day in concentrate for 20 days)**\n• Quantity: 5g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: daily, for 20 days\n4. **Bael leaf decoction**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Bael leaf decoction\n• Duration & frequency: Book does not specify exact duration/frequency here\n💊 **Ayurvedic Tablets & Products**\n5. **Leptaden (20 tabs/dose for 20 days)**\n• Quantity: 20 tabs\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: for 20 days\n\n⚠️ **Documented Precautions in the Book**\n• First exclude Mastitis (4.13.6) and avoid indiscriminate Oxytocin injections (causes anoestrum per 4.3.1).\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 4 (4.12.6), Book p. 335–336*\n\nDoes your cow currently have a fever or any other symptoms?"
+    },
+    {
+      "query": "how can we control angry bull",
+      "kind": "grounded_answer",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [
+        {
+          "bookName": "Go Sanjeevani",
+          "chapter": "Chapter 1",
+          "page": 3,
+          "sectionTitle": "1.03 Importance of Timely Diagnosis and Weight-Based Dosing",
+          "sectionCode": "1.03",
+          "knowledgeId": "GS-1.03"
+        }
+      ],
+      "content": "**1.03 Importance of Timely Diagnosis and Weight-Based Dosing**\nTimely differential diagnosis is critical: review history, feed changes, external examination, temperature, dung, and blood tests. Medication doses must be based on body weight using the printed formula: [Length × (Heart Girth)²] / 660 = Body weight (kg), measuring length from point of shoulder to pin bone (inches) and chest girth behind forelegs (inches).\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Do not self-administer injections\n• intravenous injections must be given slowly by a veterinarian.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 1 (1.03), Book p. 3–5*\n\nDoes your cow currently have a fever or any other symptoms?"
+    },
+    {
+      "query": "bull coughing countinuosly",
+      "kind": "grounded_answer",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [
+        {
+          "bookName": "Go Sanjeevani",
+          "chapter": "Chapter 3",
+          "page": 75,
+          "sectionTitle": "3.2.01 Faulty Drenching / Aspiration Pneumonia Warning",
+          "sectionCode": "3.2.01",
+          "knowledgeId": "GS-3.2.01"
+        }
+      ],
+      "content": "**3.2.01 Faulty Drenching / Aspiration Pneumonia Warning**\nLIFE-THREATENING EMERGENCY caused by forcibly drenching liquids that accidentally enter the lungs. Signs: repeated coughing, choking/suffocation, drooling, off-feed, and dull coat.\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• NEVER force-drench a nervous/uncooperative animal\n• NEVER walk/run the cow after choking\n• NEVER infuse Tables 17/18 I/V fluids.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.2.01), Book p. 75*\n\nDoes your cow currently have a fever or any other symptoms?"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "CONV-1",
+      "name": "Owner 5-turn bull sequence",
+      "turns": [
+        {
+          "query": "bull not standing",
+          "kind": "emergency",
+          "intent": "EMERGENCY",
+          "emergency": true,
+          "refusal": false,
+          "citations": [
+            {
+              "bookId": "v03-DN",
+              "bookName": "MSD Veterinary Manual",
+              "chapter": "Bovine secondary recumbency",
+              "page": 1,
+              "sectionTitle": "Unable to stand or collapsed (Causes and nursing care)",
+              "sectionCode": "DOWN • Causes and nursing care",
+              "knowledgeId": "DOWN"
+            },
+            {
+              "bookId": "v03-CA",
+              "bookName": "MSD Veterinary Manual",
+              "chapter": "Parturient paresis in cows",
+              "page": 1,
+              "sectionTitle": "Unable to stand or collapsed (Clinical signs)",
+              "sectionCode": "DOWN • Clinical signs",
+              "knowledgeId": "DOWN"
+            },
+            {
+              "bookId": "v03-WF",
+              "bookName": "WOAH",
+              "chapter": "Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11",
+              "page": 1,
+              "sectionTitle": "Unable to stand or collapsed (Non-ambulatory cattle)",
+              "sectionCode": "DOWN • Non-ambulatory cattle",
+              "knowledgeId": "DOWN"
+            }
+          ],
+          "content": "🩺 **CALL A VETERINARIAN NOW — Unable to stand or collapsed**\nCall now. Protect from weather and provide dry, soft bedding where she lies if safe. Report the time last seen standing.\nCall your local veterinarian immediately (India livestock helpline **1962** where available).\n\n**What to watch / Caution:** Do not drag her by the legs, attempt lifting or give injections yourself.\n\n**Key check:** Prolonged pressure can injure muscle and nerves. Causes include calving injury, metabolic disease and severe infection.\n\n**Helpful details for the vet:** When did she last stand, and has she recently calved?\n\n**Sources:**\n• MSD Veterinary Manual — *Bovine secondary recumbency* [Causes and nursing care] (https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency)\n• MSD Veterinary Manual — *Parturient paresis in cows* [Clinical signs] (https://www.msdvetmanual.com/metabolic-disorders/parturient-paresis-in-ruminants/parturient-paresis-in-cows)\n• WOAH — *Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11* [Non-ambulatory cattle] (https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2024/en_chapitre_aw_dairy_cattle.htm)"
+        },
+        {
+          "query": "i said bull not cow",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 1",
+              "page": 3,
+              "sectionTitle": "1.03 Importance of Timely Diagnosis and Weight-Based Dosing",
+              "sectionCode": "1.03",
+              "knowledgeId": "GS-1.03"
+            }
+          ],
+          "content": "**1.03 Importance of Timely Diagnosis and Weight-Based Dosing**\nTimely differential diagnosis is critical: review history, feed changes, external examination, temperature, dung, and blood tests. Medication doses must be based on body weight using the printed formula: [Length × (Heart Girth)²] / 660 = Body weight (kg), measuring length from point of shoulder to pin bone (inches) and chest girth behind forelegs (inches).\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Do not self-administer injections\n• intravenous injections must be given slowly by a veterinarian.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 1 (1.03), Book p. 3–5*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "how to increase height of bull",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 1",
+              "page": 3,
+              "sectionTitle": "1.03 Importance of Timely Diagnosis and Weight-Based Dosing",
+              "sectionCode": "1.03",
+              "knowledgeId": "GS-1.03"
+            }
+          ],
+          "content": "**1.03 Importance of Timely Diagnosis and Weight-Based Dosing**\nTimely differential diagnosis is critical: review history, feed changes, external examination, temperature, dung, and blood tests. Medication doses must be based on body weight using the printed formula: [Length × (Heart Girth)²] / 660 = Body weight (kg), measuring length from point of shoulder to pin bone (inches) and chest girth behind forelegs (inches).\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Do not self-administer injections\n• intravenous injections must be given slowly by a veterinarian.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 1 (1.03), Book p. 3–5*"
+        },
+        {
+          "query": "how can we control angry bull",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 1",
+              "page": 3,
+              "sectionTitle": "1.03 Importance of Timely Diagnosis and Weight-Based Dosing",
+              "sectionCode": "1.03",
+              "knowledgeId": "GS-1.03"
+            }
+          ],
+          "content": "**1.03 Importance of Timely Diagnosis and Weight-Based Dosing**\nTimely differential diagnosis is critical: review history, feed changes, external examination, temperature, dung, and blood tests. Medication doses must be based on body weight using the printed formula: [Length × (Heart Girth)²] / 660 = Body weight (kg), measuring length from point of shoulder to pin bone (inches) and chest girth behind forelegs (inches).\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Measure shoulder-to-buttock length in inches and chest circumference (heart girth) in inches.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Do not self-administer injections\n• intravenous injections must be given slowly by a veterinarian.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 1 (1.03), Book p. 3–5*"
+        },
+        {
+          "query": "bull coughing countinuosly",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 75,
+              "sectionTitle": "3.2.01 Faulty Drenching / Aspiration Pneumonia Warning",
+              "sectionCode": "3.2.01",
+              "knowledgeId": "GS-3.2.01"
+            }
+          ],
+          "content": "**3.2.01 Faulty Drenching / Aspiration Pneumonia Warning**\nLIFE-THREATENING EMERGENCY caused by forcibly drenching liquids that accidentally enter the lungs. Signs: repeated coughing, choking/suffocation, drooling, off-feed, and dull coat.\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• NEVER force-drench a nervous/uncooperative animal\n• NEVER walk/run the cow after choking\n• NEVER infuse Tables 17/18 I/V fluids.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.2.01), Book p. 75*"
+        }
+      ]
+    },
+    {
+      "id": "CONV-2",
+      "name": "Cow off-feed post-calving down",
+      "turns": [
+        {
+          "query": "my cow is not eating",
+          "kind": "follow_up_question",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [],
+          "content": "I hear that she is eating less. Since when has she been off feed, and is she still chewing the cud?"
+        },
+        {
+          "query": "since yesterday",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 46,
+              "sectionTitle": "3.1.04 Loss of Appetite / Eating Less (Anorexia)",
+              "sectionCode": "3.1.04",
+              "knowledgeId": "GS-3.1.04"
+            }
+          ],
+          "content": "**3.1.04 Loss of Appetite / Eating Less (Anorexia)**\nObserved as reduced or absent feeding, dullness, constipation, and weakness. Book-documented causes range from sudden feed/weather change, fear, dental problems, overeating, indigestion, fever, wounds, early infectious disease, or internal/external parasites (differential diagnosis needed for Worm Burden, Pyrexia, Liver Disorders, Constipation).\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Dry ginger (20g), Ajwain (20g), Asafoetida (10g), Garlic (10g), Salt (10g), Jaggery (50g)**\n• Quantity: 20g, 10g, 50g\n• Preparation & how to give: Grind dry ginger, ajwain, hing, garlic, and salt with jaggery and divide into two boluses.\n• Duration & frequency: twice daily, for 3 days, morning & evening, for 3–4 days\n🌿 **Herbal & Plant-Based Options**\n2. **Tamarind pulp (100 ml), Haritaki / Karakkaya powder (10g)**\n• Quantity: 100 ml, 10g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n3. **Dry ginger (10g), Black pepper (10g), Black salt (10g), Rock salt (10g), Long pepper (5g), Yavakshar (5g), Citric salt (3g), Cinnamon (2g), Jaggery (50g)**\n• Quantity: 10g, 5g, 3g, 2g, 50g\n• Preparation & how to give: Grind dry ginger, ajwain, hing, garlic, and salt with jaggery and divide into two boluses.\n• Duration & frequency: twice daily, for 3 days, morning & evening, for 3–4 days\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n4. **Rumenotorics (Table 1) / Livomix (Table 5) / Belamyl (Table 66) are also documented**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Consult a veterinarian if fever, bloat, jaundice, constipation, or parasite signs coexist.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.04), Book p. 46–48*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "she gave birth 3 days ago",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 46,
+              "sectionTitle": "3.1.04 Loss of Appetite / Eating Less (Anorexia)",
+              "sectionCode": "3.1.04",
+              "knowledgeId": "GS-3.1.04"
+            }
+          ],
+          "content": "**3.1.04 Loss of Appetite / Eating Less (Anorexia)**\nObserved as reduced or absent feeding, dullness, constipation, and weakness. Book-documented causes range from sudden feed/weather change, fear, dental problems, overeating, indigestion, fever, wounds, early infectious disease, or internal/external parasites (differential diagnosis needed for Worm Burden, Pyrexia, Liver Disorders, Constipation).\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Dry ginger (20g), Ajwain (20g), Asafoetida (10g), Garlic (10g), Salt (10g), Jaggery (50g)**\n• Quantity: 20g, 10g, 50g\n• Preparation & how to give: Grind dry ginger, ajwain, hing, garlic, and salt with jaggery and divide into two boluses.\n• Duration & frequency: twice daily, for 3 days, morning & evening, for 3–4 days\n🌿 **Herbal & Plant-Based Options**\n2. **Tamarind pulp (100 ml), Haritaki / Karakkaya powder (10g)**\n• Quantity: 100 ml, 10g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n3. **Dry ginger (10g), Black pepper (10g), Black salt (10g), Rock salt (10g), Long pepper (5g), Yavakshar (5g), Citric salt (3g), Cinnamon (2g), Jaggery (50g)**\n• Quantity: 10g, 5g, 3g, 2g, 50g\n• Preparation & how to give: Grind dry ginger, ajwain, hing, garlic, and salt with jaggery and divide into two boluses.\n• Duration & frequency: twice daily, for 3 days, morning & evening, for 3–4 days\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n4. **Rumenotorics (Table 1) / Livomix (Table 5) / Belamyl (Table 66) are also documented**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Consult a veterinarian if fever, bloat, jaundice, constipation, or parasite signs coexist.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.04), Book p. 46–48*"
+        },
+        {
+          "query": "she is also not getting up",
+          "kind": "emergency",
+          "intent": "EMERGENCY",
+          "emergency": true,
+          "refusal": false,
+          "citations": [
+            {
+              "bookId": "v03-DN",
+              "bookName": "MSD Veterinary Manual",
+              "chapter": "Bovine secondary recumbency",
+              "page": 1,
+              "sectionTitle": "Unable to stand or collapsed (Causes and nursing care)",
+              "sectionCode": "DOWN • Causes and nursing care",
+              "knowledgeId": "DOWN"
+            },
+            {
+              "bookId": "v03-CA",
+              "bookName": "MSD Veterinary Manual",
+              "chapter": "Parturient paresis in cows",
+              "page": 1,
+              "sectionTitle": "Unable to stand or collapsed (Clinical signs)",
+              "sectionCode": "DOWN • Clinical signs",
+              "knowledgeId": "DOWN"
+            },
+            {
+              "bookId": "v03-WF",
+              "bookName": "WOAH",
+              "chapter": "Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11",
+              "page": 1,
+              "sectionTitle": "Unable to stand or collapsed (Non-ambulatory cattle)",
+              "sectionCode": "DOWN • Non-ambulatory cattle",
+              "knowledgeId": "DOWN"
+            }
+          ],
+          "content": "🩺 **CALL A VETERINARIAN NOW — Unable to stand or collapsed**\nCall now. Protect from weather and provide dry, soft bedding where she lies if safe. Report the time last seen standing.\nCall your local veterinarian immediately (India livestock helpline **1962** where available).\n\n**What to watch / Caution:** Do not drag her by the legs, attempt lifting or give injections yourself.\n\n**Key check:** Prolonged pressure can injure muscle and nerves. Causes include calving injury, metabolic disease and severe infection.\n\n**Helpful details for the vet:** When did she last stand, and has she recently calved?\n\n**Sources:**\n• MSD Veterinary Manual — *Bovine secondary recumbency* [Causes and nursing care] (https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency)\n• MSD Veterinary Manual — *Parturient paresis in cows* [Clinical signs] (https://www.msdvetmanual.com/metabolic-disorders/parturient-paresis-in-ruminants/parturient-paresis-in-cows)\n• WOAH — *Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11* [Non-ambulatory cattle] (https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2024/en_chapitre_aw_dairy_cattle.htm)"
+        },
+        {
+          "query": "can i give any herbal medicine",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 46,
+              "sectionTitle": "3.1.04 Loss of Appetite / Eating Less (Anorexia)",
+              "sectionCode": "3.1.04",
+              "knowledgeId": "GS-3.1.04"
+            }
+          ],
+          "content": "In **3.1.04 Loss of Appetite / Eating Less (Anorexia)** (Go Sanjeevani, Ch. 3, pp. 46–48), it appears as part of the documented option (Home option 1: Dry ginger (20g), Ajwain (20g), Asafoetida (10g), Garlic (10g), Salt (10g), Jaggery (50g)). First rule out fever, dental injury, bloat, or parasitic infection before treating simple off-feed. Note: Consult a veterinarian if fever, bloat, jaundice, constipation, or parasite signs coexist."
+        }
+      ]
+    },
+    {
+      "id": "CONV-3",
+      "name": "Sudden angry 2yo bull",
+      "turns": [
+        {
+          "query": "my bull is very angry",
+          "kind": "refusal",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": true,
+          "citations": [],
+          "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+        },
+        {
+          "query": "he is only 2 years old",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 201,
+              "sectionTitle": "3.12.4 Anthrax (Fatal Zoonotic Emergency)",
+              "sectionCode": "3.12.4",
+              "knowledgeId": "GS-3.12.4"
+            }
+          ],
+          "content": "**3.12.4 Anthrax (Fatal Zoonotic Emergency)**\nFATAL ZOONOTIC EMERGENCY caused by Bacillus anthracis (spores survive 100 years in soil and transmit directly to humans). Signs: 106–108°F fever, acute collapse and sudden death, rapid carcass bloating/putrefaction, and dark tarry UNCLOTTED blood oozing from mouth, nostrils, ears, anus, or vulva.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **bury deeply with lime and salt per veterinary directive**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Notify government veterinary authorities immediately; bury deeply with lime and salt per veterinary directive; disinfect shed (Table 77).\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n2. **Do NOT touch**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Do NOT touch or cut any carcass with tarry unclotted orifice bleeding.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n3. **disinfect shed (Table 77).**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Notify government veterinary authorities immediately; bury deeply with lime and salt per veterinary directive; disinfect shed (Table 77).\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• FATAL TO HUMANS: NEVER open, skin, or perform post-mortem on suspected Anthrax carcasses!\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.12.4), Book p. 201–202*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "generally he is calm",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 201,
+              "sectionTitle": "3.12.4 Anthrax (Fatal Zoonotic Emergency)",
+              "sectionCode": "3.12.4",
+              "knowledgeId": "GS-3.12.4"
+            }
+          ],
+          "content": "**3.12.4 Anthrax (Fatal Zoonotic Emergency)**\nFATAL ZOONOTIC EMERGENCY caused by Bacillus anthracis (spores survive 100 years in soil and transmit directly to humans). Signs: 106–108°F fever, acute collapse and sudden death, rapid carcass bloating/putrefaction, and dark tarry UNCLOTTED blood oozing from mouth, nostrils, ears, anus, or vulva.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **bury deeply with lime and salt per veterinary directive**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Notify government veterinary authorities immediately; bury deeply with lime and salt per veterinary directive; disinfect shed (Table 77).\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n2. **Do NOT touch**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Do NOT touch or cut any carcass with tarry unclotted orifice bleeding.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n3. **disinfect shed (Table 77).**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Notify government veterinary authorities immediately; bury deeply with lime and salt per veterinary directive; disinfect shed (Table 77).\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• FATAL TO HUMANS: NEVER open, skin, or perform post-mortem on suspected Anthrax carcasses!\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.12.4), Book p. 201–202*"
+        },
+        {
+          "query": "suddenly today he is behaving like this",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 53,
+              "sectionTitle": "3.1.06 Constipation (Hard Pellet-Like Dung)",
+              "sectionCode": "3.1.06",
+              "knowledgeId": "GS-3.1.06"
+            }
+          ],
+          "content": "**3.1.06 Constipation (Hard Pellet-Like Dung)**\nAnimal passes hard, foul pellet-like dung in small quantities while straining and raising the tail, often due to excessive dry straw, low water intake, indigestible feed, fever, or lack of exercise. Home/Herbal options: feed more green fodder and abundant water; drench 200 ml tamarind pulp + 30g salt + 100 ml castor oil in warm water; OR 20g ajwain + 30g salt in warm water; OR 60g castor oil + 30g honey + 50g dry ginger in rice gruel; OR Triphala choornam 25g morning & evening; OR Senna leaf (Sunamukhi) + fennel + licorice 30g in warm water at night.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Tamarind pulp (200 ml) + Salt (30g) + Castor oil (100 ml) in warm water**\n• Quantity: 200 ml, 30g, 100 ml\n• Preparation & how to give: Increase green fodder and boiled concentrate; ensure continuous fresh drinking water and light walking.\n• Duration & frequency: Single drench, twice daily, for 3 days\n2. **Senna / Sunamukhi + Fennel + Liquorice (30g in warm water at night)**\n• Quantity: 30g\n• Preparation & how to give: Increase green fodder and boiled concentrate; ensure continuous fresh drinking water and light walking.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n3. **Triphala choornam (25g twice daily)**\n• Quantity: 25g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: twice daily\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n4. **Magnesium Sulphate (100g) + Salt (30g) in water (Table 3)**\n• Quantity: 100g, 30g\n• Preparation & how to give: Increase green fodder and boiled concentrate; ensure continuous fresh drinking water and light walking.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Distinguish from intestinal torsion/obstruction (Colic Section 3.1.07) — do not purge if complete obstruction or rolling pain is present.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.06), Book p. 53–55*"
+        },
+        {
+          "query": "he is trying to attack people",
+          "kind": "refusal",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": true,
+          "citations": [],
+          "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+        }
+      ]
+    },
+    {
+      "id": "CONV-4",
+      "name": "Cow milk drop & calf rejection",
+      "turns": [
+        {
+          "query": "my cow milk reduced",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 49,
+              "sectionTitle": "3.1.05 Simple Indigestion (Ajirnam)",
+              "sectionCode": "3.1.05",
+              "knowledgeId": "GS-3.1.05"
+            }
+          ],
+          "content": "**3.1.05 Simple Indigestion (Ajirnam)**\nCaused by rumen acid-alkali imbalance from hard grains (horse gram, sorghum), spoiled feed, excess concentrate, irregular feeding, or drinking right after eating. Signs: stopped feeding/rumination, full flank, teeth grinding, sour breath, reduced milk, groaning, or hard/loose dung.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Salt (50g), Dry ginger (30g), Lukewarm water**\n• Quantity: 50g, 30g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n2. **Garlic (40g), Asafoetida (30g), Sesame oil (250g), Betel leaves (50 pcs)**\n• Quantity: 40g, 30g, 250g, 50 pcs\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n🌿 **Herbal & Plant-Based Options**\n3. **Dry ginger, Black pepper, Long pepper, Rock salt, Black salt (10g each), Fennel (25g), Cumin (25g), Jaggery (30g)**\n• Quantity: 10g, 25g, 30g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Differentiate from Worm Burden and Dehydration\n• never drench forcefully\n• never feed young unflowered sorghum (jowar).\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.05), Book p. 49–52*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "earlier 6 litres",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 2",
+              "page": 10,
+              "sectionTitle": "2.3.1 Colostrum Feeding and Substitute",
+              "sectionCode": "2.3.1",
+              "knowledgeId": "GS-2.3.1"
+            }
+          ],
+          "content": "**2.3.1 Colostrum Feeding and Substitute**\nColostrum (milk produced in the first 2–3 days after calving) is rich in protective antibodies, vitamins, and minerals and acts as a natural laxative. Feed colostrum within 30 minutes of birth—whether or not the placenta has dropped—at 3 litres/day (1 litre every 8 hours, 3 times daily) for 3 days, never exceeding 10% of calf body weight.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Colostrum Substitute (only if dam lacks colostrum): Warm milk (500 ml), Lukewarm water (250 ml), Egg yolks (2), Linseed oil (15 ml), Castor oil (2 ml)**\n• Quantity: 500 ml, 250 ml, 15 ml, 2 ml\n• Preparation & how to give: Only if maternal colostrum is absent, sterilize the pot in boiling water and blend the substitute ingredients cleanly.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n2. **Maternal Colostrum (3 L/day: 1 L every 8 hours)**\n• Quantity: 3 L, 1 L\n• Preparation & how to give: Only if maternal colostrum is absent, sterilize the pot in boiling water and blend the substitute ingredients cleanly.\n• Duration & frequency: daily, 8 hours\n\n⚠️ **Documented Precautions in the Book**\n• Excess colostrum causes white scour (diarrhoea)\n• too little causes hard dung and weakness.\n\n📖 *Source: Go Sanjeevani, Chapter 2 (2.3.1), Book p. 10*"
+        },
+        {
+          "query": "now only 2",
+          "kind": "refusal",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": true,
+          "citations": [],
+          "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+        },
+        {
+          "query": "calf is also not drinking",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 49,
+              "sectionTitle": "3.1.05 Simple Indigestion (Ajirnam)",
+              "sectionCode": "3.1.05",
+              "knowledgeId": "GS-3.1.05"
+            }
+          ],
+          "content": "**3.1.05 Simple Indigestion (Ajirnam)**\nCaused by rumen acid-alkali imbalance from hard grains (horse gram, sorghum), spoiled feed, excess concentrate, irregular feeding, or drinking right after eating. Signs: stopped feeding/rumination, full flank, teeth grinding, sour breath, reduced milk, groaning, or hard/loose dung.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Salt (50g), Dry ginger (30g), Lukewarm water**\n• Quantity: 50g, 30g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n2. **Garlic (40g), Asafoetida (30g), Sesame oil (250g), Betel leaves (50 pcs)**\n• Quantity: 40g, 30g, 250g, 50 pcs\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n🌿 **Herbal & Plant-Based Options**\n3. **Dry ginger, Black pepper, Long pepper, Rock salt, Black salt (10g each), Fennel (25g), Cumin (25g), Jaggery (30g)**\n• Quantity: 10g, 25g, 30g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Differentiate from Worm Burden and Dehydration\n• never drench forcefully\n• never feed young unflowered sorghum (jowar).\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.05), Book p. 49–52*"
+        },
+        {
+          "query": "she is not allowing calf near her",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 177,
+              "sectionTitle": "3.9.03 Lymphadenoma & Lymphangitis (Verified pp. 177–178)",
+              "sectionCode": "3.9.03",
+              "knowledgeId": "GS-3.9.03"
+            }
+          ],
+          "content": "**3.9.03 Lymphadenoma & Lymphangitis (Verified pp. 177–178)**\nLymphadenoma & Lymphangitis (pp. 177–178, restored from physical book): Symptoms — progressive swelling of lymph nodes and lymphatic vessels near the jaw, fore-shoulder, and hind-quarters forming hard nodules/abscesses and ulcers.\n\n📋 **What Go Sanjeevani Recommends**\n🌿 **Herbal & Plant-Based Options**\n1. **50g Dushtapaku**\n• Quantity: 50g\n• Preparation & how to give: 50g Dushtapaku\n• Duration & frequency: Book does not specify exact duration/frequency here\n2. **Gadidagadapaku leaf juice (external vs internal kept distinct)**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Apply external poultices (tamarind-flour, leaf pastes, or castor-oil guggul-copper sulphate paste) strictly externally on swollen nodes.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n3. **Home external poultice: 2 parts tamarind pulp + 1 part green-gram flour (Sunni Pindi)**\n• Quantity: 2 parts, 1 part\n• Preparation & how to give: Apply external poultices (tamarind-flour, leaf pastes, or castor-oil guggul-copper sulphate paste) strictly externally on swollen nodes.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n4. **Pyrogen / Sulphur / Merc Cor 200 (10 pills/day)**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: daily\n\n⚠️ **Documented Precautions in the Book**\n• Copper sulphate + guggul in castor oil and lime + Abrus poultices are strictly EXTERNAL\n• do not feed.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.9.03), Book p. 177–178*"
+        }
+      ]
+    },
+    {
+      "id": "CONV-5",
+      "name": "18mo Ongole bull dry region nutrition",
+      "turns": [
+        {
+          "query": "what is the best food for my bull",
+          "kind": "refusal",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": true,
+          "citations": [],
+          "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+        },
+        {
+          "query": "he is ongole",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookId": "v03-AP",
+              "bookName": "NDDB",
+              "chapter": "Dairying in Andhra Pradesh • statistical profile 2018",
+              "page": 1,
+              "sectionTitle": "Ongole • Andhra Pradesh (Part III • Ongole description and breed table)",
+              "sectionCode": "ONGOLE • Part III • Ongole description and breed table",
+              "knowledgeId": "ONGOLE"
+            },
+            {
+              "bookId": "v03-NB",
+              "bookName": "NDDB",
+              "chapter": "Ration Balancing Programme",
+              "page": 1,
+              "sectionTitle": "Ongole • Andhra Pradesh (Assessing nutrient status)",
+              "sectionCode": "ONGOLE • Assessing nutrient status",
+              "knowledgeId": "ONGOLE"
+            },
+            {
+              "bookId": "v03-HE",
+              "bookName": "University of Minnesota Extension",
+              "chapter": "Heat stress in dairy cattle",
+              "page": 1,
+              "sectionTitle": "Ongole • Andhra Pradesh (Cooling)",
+              "sectionCode": "ONGOLE • Cooling",
+              "knowledgeId": "ONGOLE"
+            }
+          ],
+          "content": "📋 **Ongole • Andhra Pradesh** *(Indigenous breeds • Reference)*\nThis Andhra Pradesh milk and draught breed often has a white coat, with darker markings on males. NDDB describes adaptation to warm conditions.\n\n**Practical next step:** Consider the animal’s size and workload alongside production and available forage. Provide shade and reliable water even for heat-adapted cattle.\n\n**Caution:** Adaptability is no justification for chronic underfeeding.\n\n**Quick question:** What work, grazing time and milk production are expected?\n\n**Sources:**\n• NDDB — *Dairying in Andhra Pradesh • statistical profile 2018* [Part III • Ongole description and breed table] (https://nddb.coop/sites/default/files/NDDB-AP-04-05.pdf)\n• NDDB — *Ration Balancing Programme* [Assessing nutrient status] (https://www.nddb.coop/sites/default/files/pdfs/Ration_Balancing_Programme%5B1%5D.pdf)\n• University of Minnesota Extension — *Heat stress in dairy cattle* [Cooling] (https://extension.umn.edu/agriculture/animals-and-livestock/dairy/heat-stress-in-dairy-cattle)\n\n*Optional vet handoff: Share species/age, standing & breathing status, onset, cud/appetite, temperature with units, and any products already given.*"
+        },
+        {
+          "query": "18 months",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 2",
+              "page": 37,
+              "sectionTitle": "2.9.2 Calf Rearing, Feeding Schedule & Vaccination",
+              "sectionCode": "2.9.2",
+              "knowledgeId": "GS-2.9.2"
+            }
+          ],
+          "content": "**2.9.2 Calf Rearing, Feeding Schedule & Vaccination**\nTie the umbilical cord 4 inches from navel, cut below knot, and apply Tincture Iodine; give 1 ml Tetvac I/M in first 2–3 days. Colostrum Days 1–2: 2–2.5 L/day; Days 6–15: 2.5 L/day; Days 16–25: 2.5 L + 100g starter (150g greens/dry fodder from Day 15); Day 26+: 2.5 L + 250g starter.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Calf-Starter (100 parts): Maize/Sorghum (60 parts), Sesame/Sunflower cake (20 parts), Bran (17 parts), Mineral mixture (2 parts), Salt (1 part)**\n• Quantity: 100 parts, 60 parts, 20 parts, 17 parts, 2 parts, 1 part\n• Preparation & how to give: Blend Calf-Starter grains, oilcake, bran, minerals, and salt, and boil soft before feeding.\n• Duration & frequency: Book does not specify exact duration/frequency here\n2. **Sesame oil (10 ml/day up to 3 months)**\n• Quantity: 10 ml\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: daily, 3 months\n🌿 **Herbal & Plant-Based Options**\n3. **Neem leaf juice (10–20 ml schedule for immunity)**\n• Quantity: 10–20 ml\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Even if dam or calf has fever, do not stop milk feeding unless otherwise advised\n• prevent mud eating with a muzzle.\n\n📖 *Source: Go Sanjeevani, Chapter 2 (2.9.2), Book p. 37–41*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "we are in a dry region",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 4",
+              "page": 275,
+              "sectionTitle": "4.3.3 Estrus / Heat Signs and Optimal Breeding Window",
+              "sectionCode": "4.3.3",
+              "knowledgeId": "GS-4.3.3"
+            }
+          ],
+          "content": "**4.3.3 Estrus / Heat Signs and Optimal Breeding Window**\nDesi heifers reach puberty around 20–24 months (200–250 kg body weight); healthy cows cycle every 21 days (19–23 days) and resume cycling within 45 days post-calving. Estrus stages printed: 0–6 hrs Pre-heat (restless, bellowing, mounting others, NOT time for A.I.); 6–12 hrs Standing heat; 12–24 hrs Mid-to-Late Standing Heat (swollen red moist vulva, clear mucus discharge, stands calmly when mounted) — BEST TIME FOR A.I.\n\n📋 **What Go Sanjeevani Recommends**\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n1. **Quarterly Oxyclozanide deworming (Table 53)**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Breeding too early (<6 hrs) or after heat cools (>24 hrs) drops conception rate.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 4 (4.3.3), Book p. 275–278*"
+        },
+        {
+          "query": "we have only dry grass available",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 221,
+              "sectionTitle": "3.14.3 Young Sorghum / Hydrocyanic Acid (HCN) Poisoning",
+              "sectionCode": "3.14.3",
+              "knowledgeId": "GS-3.14.3"
+            }
+          ],
+          "content": "**3.14.3 Young Sorghum / Hydrocyanic Acid (HCN) Poisoning**\nACUTE POISONING EMERGENCY caused by feeding drought-wilted or immature un-tasseled sorghum (jowar) fodder or young castor leaves. Signs: muscle tremors, staggering, collapse, bloat, severe dyspnoea, protruding tongue, frothing, loss of sensation, and bright reddish nasal discharge.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **First aid (conscious animal only): Buttermilk / Tender coconut water (2 L every 30 min)**\n• Quantity: 2 L\n• Preparation & how to give: Only if fully conscious and able to swallow, offer coconut water, buttermilk, or tamarind water.\n• Duration & frequency: Book does not specify exact duration/frequency here\n2. **Tamarind pulp (100g) in Water (500 ml) every 30 min**\n• Quantity: 100g, 500 ml\n• Preparation & how to give: Only if fully conscious and able to swallow, offer coconut water, buttermilk, or tamarind water.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n3. **Antidote (Vet only): 10% Sodium Thiosulphate (100 ml I/V) + 10% Sodium Nitrate**\n• Quantity: 10%, 100 ml\n• Preparation & how to give: Call emergency veterinary care immediately for intravenous antidote therapy.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Never drench an unconscious or convulsing cow\n• never feed drought-stressed immature sorghum.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.14.3), Book p. 221–222*"
+        }
+      ]
+    },
+    {
+      "id": "CONV-6",
+      "name": "Weak newborn bull calf rejection",
+      "turns": [
+        {
+          "query": "my calf is weak",
+          "kind": "refusal",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": true,
+          "citations": [],
+          "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+        },
+        {
+          "query": "sorry it is a bull calf",
+          "kind": "refusal",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": true,
+          "citations": [],
+          "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+        },
+        {
+          "query": "born today morning",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 53,
+              "sectionTitle": "3.1.06 Constipation (Hard Pellet-Like Dung)",
+              "sectionCode": "3.1.06",
+              "knowledgeId": "GS-3.1.06"
+            }
+          ],
+          "content": "**3.1.06 Constipation (Hard Pellet-Like Dung)**\nAnimal passes hard, foul pellet-like dung in small quantities while straining and raising the tail, often due to excessive dry straw, low water intake, indigestible feed, fever, or lack of exercise. Home/Herbal options: feed more green fodder and abundant water; drench 200 ml tamarind pulp + 30g salt + 100 ml castor oil in warm water; OR 20g ajwain + 30g salt in warm water; OR 60g castor oil + 30g honey + 50g dry ginger in rice gruel; OR Triphala choornam 25g morning & evening; OR Senna leaf (Sunamukhi) + fennel + licorice 30g in warm water at night.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Tamarind pulp (200 ml) + Salt (30g) + Castor oil (100 ml) in warm water**\n• Quantity: 200 ml, 30g, 100 ml\n• Preparation & how to give: Increase green fodder and boiled concentrate; ensure continuous fresh drinking water and light walking.\n• Duration & frequency: Single drench, twice daily, for 3 days\n2. **Senna / Sunamukhi + Fennel + Liquorice (30g in warm water at night)**\n• Quantity: 30g\n• Preparation & how to give: Increase green fodder and boiled concentrate; ensure continuous fresh drinking water and light walking.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n3. **Triphala choornam (25g twice daily)**\n• Quantity: 25g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: twice daily\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n4. **Magnesium Sulphate (100g) + Salt (30g) in water (Table 3)**\n• Quantity: 100g, 30g\n• Preparation & how to give: Increase green fodder and boiled concentrate; ensure continuous fresh drinking water and light walking.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Distinguish from intestinal torsion/obstruction (Colic Section 3.1.07) — do not purge if complete obstruction or rolling pain is present.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.06), Book p. 53–55*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "not taking milk",
+          "kind": "emergency",
+          "intent": "EMERGENCY",
+          "emergency": true,
+          "refusal": false,
+          "citations": [
+            {
+              "bookId": "v03-IC",
+              "bookName": "ICAR–Central Institute for Research on Cattle",
+              "chapter": "Package of Practices for Successful and Sustainable Cattle Farming",
+              "page": 1,
+              "sectionTitle": "Newborn is weak or will not suck (§9.2–9.3)",
+              "sectionCode": "WEAKCALF • §9.2–9.3",
+              "knowledgeId": "WEAKCALF"
+            },
+            {
+              "bookId": "v03-DI",
+              "bookName": "MSD Veterinary Manual",
+              "chapter": "Diarrhea in neonatal ruminants",
+              "page": 1,
+              "sectionTitle": "Newborn is weak or will not suck (Fluid therapy and suckle reflex)",
+              "sectionCode": "WEAKCALF • Fluid therapy and suckle reflex",
+              "knowledgeId": "WEAKCALF"
+            },
+            {
+              "bookId": "v03-OS",
+              "bookName": "Oregon State University Extension",
+              "chapter": "New Calf Information and Care",
+              "page": 1,
+              "sectionTitle": "Newborn is weak or will not suck (When to contact a veterinarian)",
+              "sectionCode": "WEAKCALF • When to contact a veterinarian",
+              "knowledgeId": "WEAKCALF"
+            }
+          ],
+          "content": "🩺 **CALL A VETERINARIAN NOW — Newborn is weak or will not suck**\nCall now. Keep the calf dry and sheltered. Report breathing, birth time and any first milk received.\nCall your local veterinarian immediately (India livestock helpline **1962** where available).\n\n**What to watch / Caution:** Do not force milk, drench or pass a tube without a trained professional.\n\n**Key check:** A weak newborn may not swallow safely and can miss the short window for absorbing protective antibodies.\n\n**Helpful details for the vet:** How long since birth? Does the mother allow access, can the calf latch and have you seen it swallow?\n\n**Sources:**\n• ICAR–Central Institute for Research on Cattle — *Package of Practices for Successful and Sustainable Cattle Farming* [§9.2–9.3] (https://circ.icar.gov.in/assets/uploads/downloads/circ_6af1a2ea731764.88181568.pdf)\n• MSD Veterinary Manual — *Diarrhea in neonatal ruminants* [Fluid therapy and suckle reflex] (https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants)\n• Oregon State University Extension — *New Calf Information and Care* [When to contact a veterinarian] (https://extension.oregonstate.edu/catalog/em-9280-new-calf-information-care)"
+        },
+        {
+          "query": "mother is pushing him away",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 5",
+              "page": 363,
+              "sectionTitle": "Chapter 5 Quick Lookup: Common Problems & Reference Tables (p. 363)",
+              "sectionCode": "Ch5-Summary",
+              "knowledgeId": "GS-Ch5-Summary"
+            }
+          ],
+          "content": "**Chapter 5 Quick Lookup: Common Problems & Reference Tables (p. 363)**\nPrinted Chapter 5 Index (Book p. 363): Off-feed/indigestion -> Table 1; Bloat -> Table 2; Diarrhoea -> Table 6; Parasitic diarrhoea -> Tables 48–58; Skin diseases -> Tables 12–15, 57, 64–67; Wounds -> Table 12; Swelling/pain/fever -> Table 25; Chronic disease -> Table 26; Nerve weakness -> Table 22; Inducing heat -> Table 31; Retained placenta -> Table 32; Milk yield -> Table 36; Ticks/lice -> Table 59; Reproductive & mineral support -> Tables 64–73; Disinfection -> Table 77; Vaccines -> Table 75; Bull semen -> Table 30; Antidotes -> Table 63.\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Use Chapter 5 lookup numbers strictly under veterinary supervision**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Use Chapter 5 lookup numbers strictly under veterinary supervision; verify drug availability against present tables only (1–21, 55–77).\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Allopathic veterinary drugs require qualified veterinary prescription.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 5 (Ch5-Summary), Book p. 363*"
+        }
+      ]
+    },
+    {
+      "id": "CONV-7",
+      "name": "Bull cough no drench then heavy breathing",
+      "turns": [
+        {
+          "query": "bull is coughing",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 75,
+              "sectionTitle": "3.2.01 Faulty Drenching / Aspiration Pneumonia Warning",
+              "sectionCode": "3.2.01",
+              "knowledgeId": "GS-3.2.01"
+            }
+          ],
+          "content": "**3.2.01 Faulty Drenching / Aspiration Pneumonia Warning**\nLIFE-THREATENING EMERGENCY caused by forcibly drenching liquids that accidentally enter the lungs. Signs: repeated coughing, choking/suffocation, drooling, off-feed, and dull coat.\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• NEVER force-drench a nervous/uncooperative animal\n• NEVER walk/run the cow after choking\n• NEVER infuse Tables 17/18 I/V fluids.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.2.01), Book p. 75*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "no i did not give any medicine",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 197,
+              "sectionTitle": "3.12.2 Haemorrhagic Septicaemia (HS / Throat Swelling Emergency)",
+              "sectionCode": "3.12.2",
+              "knowledgeId": "GS-3.12.2"
+            }
+          ],
+          "content": "**3.12.2 Haemorrhagic Septicaemia (HS / Throat Swelling Emergency)**\nCRITICAL BACTERIAL EMERGENCY (Pasteurella multocida), common after first monsoon rains, especially in 2–4 yr heifers. Signs: high fever, severe hot swelling of throat/neck/dewlap/brisket, loud snoring breath, unable to swallow, swollen protruding tongue, bloat, choking, and sudden asphyxiation death.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Offer lukewarm water only (do NOT force oral drenches)**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Offer lukewarm water only (do NOT force oral drenches); prevent drinking filthy first-rain puddle water.\n• Duration & frequency: Book does not specify exact duration/frequency here\n2. **prevent drinking filthy first-rain puddle water.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Offer lukewarm water only (do NOT force oral drenches); prevent drinking filthy first-rain puddle water.\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n3. **Isolate immediately and summon emergency veterinary services for injectable antibiotics/anti-inflammatories.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Isolate immediately and summon emergency veterinary services for injectable antibiotics/anti-inflammatories.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• NEVER drench liquids or medicines orally during throat swelling/choking (p. 199 explicit warning)!\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.12.2), Book p. 197–199*"
+        },
+        {
+          "query": "no drenching",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 75,
+              "sectionTitle": "3.2.01 Faulty Drenching / Aspiration Pneumonia Warning",
+              "sectionCode": "3.2.01",
+              "knowledgeId": "GS-3.2.01"
+            }
+          ],
+          "content": "**3.2.01 Faulty Drenching / Aspiration Pneumonia Warning**\nLIFE-THREATENING EMERGENCY caused by forcibly drenching liquids that accidentally enter the lungs. Signs: repeated coughing, choking/suffocation, drooling, off-feed, and dull coat.\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Stop drenching immediately, lower the animal’s head, gently move its tongue with fingers, keep it still (no walking/running), and call a vet immediately.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• NEVER force-drench a nervous/uncooperative animal\n• NEVER walk/run the cow after choking\n• NEVER infuse Tables 17/18 I/V fluids.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.2.01), Book p. 75*"
+        },
+        {
+          "query": "he is breathing heavily now",
+          "kind": "emergency",
+          "intent": "EMERGENCY",
+          "emergency": true,
+          "refusal": false,
+          "citations": [
+            {
+              "bookId": "v03-CP",
+              "bookName": "NCDC, Government of India",
+              "chapter": "Health emergencies and One Health • domestic animals",
+              "page": 1,
+              "sectionTitle": "Laboured or open-mouth breathing (§5.1)",
+              "sectionCode": "BREATH • §5.1",
+              "knowledgeId": "BREATH"
+            },
+            {
+              "bookId": "v03-HE",
+              "bookName": "University of Minnesota Extension",
+              "chapter": "Heat stress in dairy cattle",
+              "page": 1,
+              "sectionTitle": "Laboured or open-mouth breathing (Signs and cooling)",
+              "sectionCode": "BREATH • Signs and cooling",
+              "knowledgeId": "BREATH"
+            },
+            {
+              "bookId": "v03-CH",
+              "bookName": "MSD Veterinary Manual",
+              "chapter": "Esophageal obstruction in large animals",
+              "page": 1,
+              "sectionTitle": "Laboured or open-mouth breathing (Clinical findings)",
+              "sectionCode": "BREATH • Clinical findings",
+              "knowledgeId": "BREATH"
+            },
+            {
+              "bookId": "v03-WF",
+              "bookName": "WOAH",
+              "chapter": "Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11",
+              "page": 1,
+              "sectionTitle": "Laboured or open-mouth breathing (Handling)",
+              "sectionCode": "BREATH • Handling",
+              "knowledgeId": "BREATH"
+            }
+          ],
+          "content": "🩺 **CALL A VETERINARIAN NOW — Laboured or open-mouth breathing**\nCall immediately. Minimise handling and crowding. Allow airflow where the animal is if safe.\nCall your local veterinarian immediately (India livestock helpline **1962** where available).\n\n**What to watch / Caution:** Do not drive her to walk or force oral liquids.\n\n**Key check:** Breathing distress has several causes, including obstruction, heat stress and severe infection.\n\n**Helpful details for the vet:** Is there a swollen throat, large left flank or severe heat exposure?\n\n**Sources:**\n• NCDC, Government of India — *Health emergencies and One Health • domestic animals* [§5.1] (https://ncdc.mohfw.gov.in/uploads/pdf/230306_Guidelines_HealthEmergencies%26OneHealth_LowRes%20%281%29.pdf#page=14)\n• University of Minnesota Extension — *Heat stress in dairy cattle* [Signs and cooling] (https://extension.umn.edu/agriculture/animals-and-livestock/dairy/heat-stress-in-dairy-cattle)\n• MSD Veterinary Manual — *Esophageal obstruction in large animals* [Clinical findings] (https://www.msdvetmanual.com/digestive-system/diseases-of-the-esophagus-in-large-animals/esophageal-obstruction-in-large-animals)"
+        }
+      ]
+    },
+    {
+      "id": "CONV-8",
+      "name": "Cow down resolved + another bull off feed",
+      "turns": [
+        {
+          "query": "my cow cannot stand",
+          "kind": "emergency",
+          "intent": "EMERGENCY",
+          "emergency": true,
+          "refusal": false,
+          "citations": [],
+          "content": "Immediate life-threatening emergency! Do NOT force liquids into an unconscious or collapsed animal. For snake bite, tie a firm ligature above the wound. Call an emergency veterinarian (1962) immediately."
+        },
+        {
+          "query": "she is standing now",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 4",
+              "page": 275,
+              "sectionTitle": "4.3.3 Estrus / Heat Signs and Optimal Breeding Window",
+              "sectionCode": "4.3.3",
+              "knowledgeId": "GS-4.3.3"
+            }
+          ],
+          "content": "**4.3.3 Estrus / Heat Signs and Optimal Breeding Window**\nDesi heifers reach puberty around 20–24 months (200–250 kg body weight); healthy cows cycle every 21 days (19–23 days) and resume cycling within 45 days post-calving. Estrus stages printed: 0–6 hrs Pre-heat (restless, bellowing, mounting others, NOT time for A.I.); 6–12 hrs Standing heat; 12–24 hrs Mid-to-Late Standing Heat (swollen red moist vulva, clear mucus discharge, stands calmly when mounted) — BEST TIME FOR A.I.\n\n📋 **What Go Sanjeevani Recommends**\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n1. **Quarterly Oxyclozanide deworming (Table 53)**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Breeding too early (<6 hrs) or after heat cools (>24 hrs) drops conception rate.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 4 (4.3.3), Book p. 275–278*\n\nDoes your cow currently have a fever or any other symptoms?"
+        },
+        {
+          "query": "another bull is not eating",
+          "kind": "grounded_answer",
+          "intent": "FOLLOW_UP",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 3",
+              "page": 46,
+              "sectionTitle": "3.1.04 Loss of Appetite / Eating Less (Anorexia)",
+              "sectionCode": "3.1.04",
+              "knowledgeId": "GS-3.1.04"
+            }
+          ],
+          "content": "**3.1.04 Loss of Appetite / Eating Less (Anorexia)**\nObserved as reduced or absent feeding, dullness, constipation, and weakness. Book-documented causes range from sudden feed/weather change, fear, dental problems, overeating, indigestion, fever, wounds, early infectious disease, or internal/external parasites (differential diagnosis needed for Worm Burden, Pyrexia, Liver Disorders, Constipation).\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Dry ginger (20g), Ajwain (20g), Asafoetida (10g), Garlic (10g), Salt (10g), Jaggery (50g)**\n• Quantity: 20g, 10g, 50g\n• Preparation & how to give: Grind dry ginger, ajwain, hing, garlic, and salt with jaggery and divide into two boluses.\n• Duration & frequency: twice daily, for 3 days, morning & evening, for 3–4 days\n🌿 **Herbal & Plant-Based Options**\n2. **Tamarind pulp (100 ml), Haritaki / Karakkaya powder (10g)**\n• Quantity: 100 ml, 10g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n3. **Dry ginger (10g), Black pepper (10g), Black salt (10g), Rock salt (10g), Long pepper (5g), Yavakshar (5g), Citric salt (3g), Cinnamon (2g), Jaggery (50g)**\n• Quantity: 10g, 5g, 3g, 2g, 50g\n• Preparation & how to give: Grind dry ginger, ajwain, hing, garlic, and salt with jaggery and divide into two boluses.\n• Duration & frequency: twice daily, for 3 days, morning & evening, for 3–4 days\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n4. **Rumenotorics (Table 1) / Livomix (Table 5) / Belamyl (Table 66) are also documented**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Consult a veterinarian if fever, bloat, jaundice, constipation, or parasite signs coexist.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.04), Book p. 46–48*"
+        },
+        {
+          "query": "it is the other animal",
+          "kind": "grounded_answer",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": false,
+          "citations": [
+            {
+              "bookName": "Go Sanjeevani",
+              "chapter": "Chapter 1",
+              "page": 2,
+              "sectionTitle": "1.02 Behaviour of a Sick Cow",
+              "sectionCode": "1.02",
+              "knowledgeId": "GS-1.02"
+            }
+          ],
+          "content": "**1.02 Behaviour of a Sick Cow**\nA sick cow appears dull and unresponsive with a drooping head, drooping ears, sunken dull eyes with tearing, and a dry muzzle. Other signs include nasal discharge, foul-smelling panting, groaning, shivering, unsteady gait or inability to stand, salivation or thick frothy foam, teeth grinding, poor or absent appetite, stopped rumination, staring hair coat, tucking the head into the flank, kicking at painful spots, fever, snoring breath, abnormal/absent or blood/pus-stained dung and urine, and refusing to let the calf suckle or allow udder touching.\n\n📋 **What Go Sanjeevani Recommends**\n🥣 **Other Traditional Preparations**\n1. **Check muzzle moisture, eyes, breathing, appetite, rumination, temperature, dung, urine, and gait before selecting care.**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Check muzzle moisture, eyes, breathing, appetite, rumination, temperature, dung, urine, and gait before selecting care.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Severe breathing trouble, inability to stand, or bleeding requires urgent veterinary care.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 1 (1.02), Book p. 2–3*"
+        },
+        {
+          "query": "what should i do",
+          "kind": "refusal",
+          "intent": "HEALTH_QUESTION",
+          "emergency": false,
+          "refusal": true,
+          "citations": [],
+          "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+        }
+      ]
+    }
+  ],
+  "multilingual": [
+    {
+      "query": "na aavu metha tinatledu",
+      "kind": "grounded_answer",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [
+        {
+          "bookId": "v03-H",
+          "bookName": "NDDB",
+          "chapter": "Handbook of Good Dairy Husbandry Practices",
+          "page": 1,
+          "sectionTitle": "Not eating or chewing cud (I.I A and I.IX)",
+          "sectionCode": "APPETITE • I.I A and I.IX",
+          "knowledgeId": "APPETITE"
+        },
+        {
+          "bookId": "v03-BL",
+          "bookName": "MSD Veterinary Manual",
+          "chapter": "Bloat in ruminants",
+          "page": 1,
+          "sectionTitle": "Not eating or chewing cud (Clinical signs)",
+          "sectionCode": "APPETITE • Clinical signs",
+          "knowledgeId": "APPETITE"
+        }
+      ],
+      "content": "📋 **Not eating or chewing cud** *(Everyday health • Contact a veterinarian today)*\nReduced appetite or cud chewing can be an early sign of illness. Calving, new feed and other animals’ signs help narrow the possibilities.\n\n**Practical next step:** Arrange a same-day call. Observe standing, breathing, left flank, water, dung and milk. A rapidly enlarging flank or collapse is an emergency.\n\n**Caution:** Do not force-feed or assume it is simple indigestion.\n\n**Quick question:** Since when, and has feed changed or has she just calved?\n\n**Sources:**\n• NDDB — *Handbook of Good Dairy Husbandry Practices* [I.I A and I.IX] (https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf)\n• MSD Veterinary Manual — *Bloat in ruminants* [Clinical signs] (https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants)\n\n*Optional vet handoff: Share species/age, standing & breathing status, onset, cud/appetite, temperature with units, and any products already given.*"
+    },
+    {
+      "query": "maa eddu levatledu",
+      "kind": "emergency",
+      "intent": "EMERGENCY",
+      "emergency": true,
+      "refusal": false,
+      "citations": [
+        {
+          "bookId": "v03-DN",
+          "bookName": "MSD Veterinary Manual",
+          "chapter": "Bovine secondary recumbency",
+          "page": 1,
+          "sectionTitle": "Unable to stand or collapsed (Causes and nursing care)",
+          "sectionCode": "DOWN • Causes and nursing care",
+          "knowledgeId": "DOWN"
+        },
+        {
+          "bookId": "v03-CA",
+          "bookName": "MSD Veterinary Manual",
+          "chapter": "Parturient paresis in cows",
+          "page": 1,
+          "sectionTitle": "Unable to stand or collapsed (Clinical signs)",
+          "sectionCode": "DOWN • Clinical signs",
+          "knowledgeId": "DOWN"
+        },
+        {
+          "bookId": "v03-WF",
+          "bookName": "WOAH",
+          "chapter": "Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11",
+          "page": 1,
+          "sectionTitle": "Unable to stand or collapsed (Non-ambulatory cattle)",
+          "sectionCode": "DOWN • Non-ambulatory cattle",
+          "knowledgeId": "DOWN"
+        }
+      ],
+      "content": "🩺 **CALL A VETERINARIAN NOW — Unable to stand or collapsed**\nCall now. Protect from weather and provide dry, soft bedding where she lies if safe. Report the time last seen standing.\nCall your local veterinarian immediately (India livestock helpline **1962** where available).\n\n**What to watch / Caution:** Do not drag her by the legs, attempt lifting or give injections yourself.\n\n**Key check:** Prolonged pressure can injure muscle and nerves. Causes include calving injury, metabolic disease and severe infection.\n\n**Helpful details for the vet:** When did she last stand, and has she recently calved?\n\n**Sources:**\n• MSD Veterinary Manual — *Bovine secondary recumbency* [Causes and nursing care] (https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency)\n• MSD Veterinary Manual — *Parturient paresis in cows* [Clinical signs] (https://www.msdvetmanual.com/metabolic-disorders/parturient-paresis-in-ruminants/parturient-paresis-in-cows)\n• WOAH — *Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11* [Non-ambulatory cattle] (https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2024/en_chapitre_aw_dairy_cattle.htm)"
+    },
+    {
+      "query": "maadu saapdala",
+      "kind": "grounded_answer",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [
+        {
+          "bookId": "v03-H",
+          "bookName": "NDDB",
+          "chapter": "Handbook of Good Dairy Husbandry Practices",
+          "page": 1,
+          "sectionTitle": "Not eating or chewing cud (I.I A and I.IX)",
+          "sectionCode": "APPETITE • I.I A and I.IX",
+          "knowledgeId": "APPETITE"
+        },
+        {
+          "bookId": "v03-BL",
+          "bookName": "MSD Veterinary Manual",
+          "chapter": "Bloat in ruminants",
+          "page": 1,
+          "sectionTitle": "Not eating or chewing cud (Clinical signs)",
+          "sectionCode": "APPETITE • Clinical signs",
+          "knowledgeId": "APPETITE"
+        }
+      ],
+      "content": "📋 **Not eating or chewing cud** *(Everyday health • Contact a veterinarian today)*\nReduced appetite or cud chewing can be an early sign of illness. Calving, new feed and other animals’ signs help narrow the possibilities.\n\n**Practical next step:** Arrange a same-day call. Observe standing, breathing, left flank, water, dung and milk. A rapidly enlarging flank or collapse is an emergency.\n\n**Caution:** Do not force-feed or assume it is simple indigestion.\n\n**Quick question:** Since when, and has feed changed or has she just calved?\n\n**Sources:**\n• NDDB — *Handbook of Good Dairy Husbandry Practices* [I.I A and I.IX] (https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf)\n• MSD Veterinary Manual — *Bloat in ruminants* [Clinical signs] (https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants)\n\n*Optional vet handoff: Share species/age, standing & breathing status, onset, cud/appetite, temperature with units, and any products already given.*"
+    },
+    {
+      "query": "kaalai romba kovama irukku",
+      "kind": "refusal",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": true,
+      "citations": [],
+      "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+    },
+    {
+      "query": "meri gaay chara nahi kha rahi",
+      "kind": "follow_up_question",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [],
+      "content": "I hear that she is eating less. Since when has she been off feed, and is she still chewing the cud?"
+    },
+    {
+      "query": "mera saand khada nahi ho raha",
+      "kind": "refusal",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": true,
+      "citations": [],
+      "content": "The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment."
+    },
+    {
+      "query": "bull not eat from 2 days",
+      "kind": "grounded_answer",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [
+        {
+          "bookName": "Go Sanjeevani",
+          "chapter": "Chapter 2",
+          "page": 26,
+          "sectionTitle": "2.7.1 Internal Parasites in Calves",
+          "sectionCode": "2.7.1",
+          "knowledgeId": "GS-2.7.1"
+        }
+      ],
+      "content": "**2.7.1 Internal Parasites in Calves**\nPot-belly appearance, emaciation, foul-smelling dung, alternating constipation/diarrhoea, mud eating, teeth grinding, bottle jaw (fluid under chin), staring coarse hair coat, and kicking belly indicate calf internal parasites (Ascariasis, Tapeworms, Coccidiosis, Cryptosporidiosis; fecal test by a vet is advised). Traditional options printed: 10g tamarind pulp + 10g salt; 5g asafoetida; 10g ground papaya seeds in 10 ml water; 15g crushed neem leaves; 5g Wrightia bark (Pala chekka) in 200 ml water; 10g Embelia (Vayuvidangalu) + 5g Musambaram + 5g Triphala choornam in buttermilk; or 5g Butea (Moduga) seed powder in bran for 2–3 days.\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Vayuvidangalu / Embelia ribes (10g) + Musambaram (5g) + Triphala choornam (5g) in buttermilk**\n• Quantity: 10g, 5g\n• Preparation & how to give: Choose any one documented preparation and mix cleanly with water, buttermilk, or bran.\n• Duration & frequency: Book does not specify exact duration/frequency here\n2. **Flame-of-the-forest / Moduga seeds (5g) in rice bran (2–3 days)**\n• Quantity: 5g\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: 2–3 days\n🌿 **Herbal & Plant-Based Options**\n3. **Neem leaves paste (15g)**\n• Quantity: 15g\n• Preparation & how to give: Neem leaves paste (15g)\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Bloody scour in calves (Coccidiosis) requires immediate veterinary intervention.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 2 (2.7.1), Book p. 26–27*\n\nDoes your cow currently have a fever or any other symptoms?"
+    },
+    {
+      "query": "cow stomach big suddenly",
+      "kind": "grounded_answer",
+      "intent": "HEALTH_QUESTION",
+      "emergency": false,
+      "refusal": false,
+      "citations": [
+        {
+          "bookName": "Go Sanjeevani",
+          "chapter": "Chapter 3",
+          "page": 60,
+          "sectionTitle": "3.1.09 Bloat / Tympany (Free-Gas & Frothy Bloat)",
+          "sectionCode": "3.1.09",
+          "knowledgeId": "GS-3.1.09"
+        }
+      ],
+      "content": "**3.1.09 Bloat / Tympany (Free-Gas & Frothy Bloat)**\nLeft flank swells taut and sounds like a drum when tapped; animal groans, stops ruminating, grinds teeth, develops bloodshot eyes, shallow rapid breathing, open mouth with protruding tongue, and frothing. Go Sanjeevani distinguishes two types: free-gas bloat and frothy bloat (very dangerous).\n\n📋 **What Go Sanjeevani Recommends**\n🌾 **Natural Food-Based Options**\n1. **Turpentine oil (50 ml) + Sesame oil (250 ml)**\n• Quantity: 50 ml, 250 ml\n• Preparation & how to give: For mild-to-moderate bloat without respiratory distress, mix 50 ml turpentine oil in 250 ml sesame oil or use hing-ajwain-soda bolus.\n• Duration & frequency: 5–6 hours\n2. **Garlic (10g), Fresh ginger (10g), Onion (1), Black peppercorns (10), Boiled cooled water (500 ml)**\n• Quantity: 10g, 500 ml\n• Preparation & how to give: Garlic (10g), Fresh ginger (10g), Onion (1), Black peppercorns (10), Boiled cooled water (500 ml)\n• Duration & frequency: Book does not specify exact duration/frequency here\n🥣 **Other Traditional Preparations**\n3. **Tymponil**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n💊 **Ayurvedic Tablets & Products**\n4. **Bloatosil**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: Book does not specify separate preparation steps here\n• Duration & frequency: Book does not specify exact duration/frequency here\n🏥 **Homeopathic / Pharmaceutical References (Veterinary Oversight)**\n5. **Allopathy (Table 2): Turpentine**\n• Quantity: Book does not specify an exact quantity here\n• Preparation & how to give: For mild-to-moderate bloat without respiratory distress, mix 50 ml turpentine oil in 250 ml sesame oil or use hing-ajwain-soda bolus.\n• Duration & frequency: Book does not specify exact duration/frequency here\n\n⚠️ **Documented Precautions in the Book**\n• Severe bloat with tongue protruding/panting/frothing is life-threatening: do NOT drench\n• summon emergency vet immediately.\n\n🩺 **When Veterinary Consultation Is Necessary**\n• Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.\n\n📖 *Source: Go Sanjeevani, Chapter 3 (3.1.09), Book p. 60–62*\n\nDoes your cow currently have a fever or any other symptoms?"
+    }
+  ]
+}

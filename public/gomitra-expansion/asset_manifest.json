@@ -1,0 +1,4756 @@
+{
+  "version": "2.0",
+  "units": "metres",
+  "coordinate_system": "glTF Y-up, +Z forward",
+  "assets": [
+    {
+      "key": "gokul_sabha",
+      "category": "architecture",
+      "file": "models/architecture/gokul_sabha.glb",
+      "description": "Tamil rural tiled-verandah Gokul Sabha; separately named roof geometry.",
+      "size_m": {
+        "width": 7.75,
+        "height": 4.142,
+        "depth": 5.82
+      },
+      "bounds_gltf": {
+        "min": [
+          -3.875,
+          0.0,
+          -2.78
+        ],
+        "max": [
+          3.875,
+          4.142,
+          3.04
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.35
+          ],
+          "size": [
+            7.0,
+            0.9,
+            3.072
+          ]
+        }
+      ],
+      "roofNodes": [
+        "gokul_sabha__roof_shell",
+        "gokul_sabha__roof_tiles",
+        "gokul_sabha__roof_frame",
+        "gokul_sabha__roof_ridge"
+      ],
+      "triangles": 5383
+    },
+    {
+      "key": "tamil_house",
+      "category": "architecture",
+      "file": "models/architecture/tamil_house.glb",
+      "description": "Tamil rural tiled-verandah house; separately named roof geometry.",
+      "size_m": {
+        "width": 5.95,
+        "height": 3.612,
+        "depth": 4.62
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.975,
+          0.0,
+          -2.18
+        ],
+        "max": [
+          2.975,
+          3.612,
+          2.44
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.35
+          ],
+          "size": [
+            5.2,
+            0.9,
+            2.3040000000000003
+          ]
+        }
+      ],
+      "roofNodes": [
+        "tamil_house__roof_shell",
+        "tamil_house__roof_tiles",
+        "tamil_house__roof_frame",
+        "tamil_house__roof_ridge"
+      ],
+      "triangles": 3994
+    },
+    {
+      "key": "goshala",
+      "category": "architecture",
+      "file": "models/architecture/goshala.glb",
+      "description": "Open-sided two-bay traditional cattle shelter; separate roof nodes, stone plinth, timber and rail partitions.",
+      "size_m": {
+        "width": 8.27,
+        "height": 3.892,
+        "depth": 4.78
+      },
+      "bounds_gltf": {
+        "min": [
+          -4.135,
+          0.0,
+          -2.39
+        ],
+        "max": [
+          4.135,
+          3.892,
+          2.39
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -3.62,
+            0.45,
+            0
+          ],
+          "size": [
+            0.24,
+            0.9,
+            3.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            3.62,
+            0.45,
+            0
+          ],
+          "size": [
+            0.24,
+            0.9,
+            3.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -1.78
+          ],
+          "size": [
+            7.1,
+            0.9,
+            0.22
+          ]
+        }
+      ],
+      "roofNodes": [
+        "goshala__roof_shell",
+        "goshala__roof_tiles",
+        "goshala__roof_frame",
+        "goshala__roof_ridge"
+      ],
+      "triangles": 7172
+    },
+    {
+      "key": "mandir_vimana",
+      "category": "architecture",
+      "file": "models/architecture/mandir_vimana.glb",
+      "description": "Modest Dravidian-inspired village granite shrine, open entrance, tiered vimana, sculpted cornices, brass kalasam; no deity sculpture included.",
+      "size_m": {
+        "width": 3.793,
+        "height": 5.66,
+        "depth": 3.691
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.896,
+          0.0,
+          -1.671
+        ],
+        "max": [
+          1.896,
+          5.66,
+          2.02
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.25
+          ],
+          "size": [
+            3.15,
+            0.9,
+            2.65
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 1592
+    },
+    {
+      "key": "shilpashala",
+      "category": "architecture",
+      "file": "models/architecture/shilpashala.glb",
+      "description": "Traditional Indian open workshop, wooden tool rack, low bench and tiled roof.",
+      "size_m": {
+        "width": 6.06,
+        "height": 3.692,
+        "depth": 4.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -3.03,
+          0.0,
+          -2.06
+        ],
+        "max": [
+          3.03,
+          3.692,
+          2.06
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -1.33
+          ],
+          "size": [
+            5.1,
+            0.9,
+            0.25
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.5,
+            0.45,
+            -0.0
+          ],
+          "size": [
+            0.23,
+            0.9,
+            2.9
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.5,
+            0.45,
+            -0.4
+          ],
+          "size": [
+            0.23,
+            0.9,
+            2.1
+          ]
+        }
+      ],
+      "roofNodes": [
+        "shilpashala__roof_shell",
+        "shilpashala__roof_tiles",
+        "shilpashala__roof_frame",
+        "shilpashala__roof_ridge"
+      ],
+      "triangles": 3636
+    },
+    {
+      "key": "gram_haat",
+      "category": "architecture",
+      "file": "models/architecture/gram_haat.glb",
+      "description": "Indian village market stall with stitched cloth canopy, timber frame, baskets and milk-can silhouettes.",
+      "size_m": {
+        "width": 4.793,
+        "height": 2.73,
+        "depth": 2.943
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.397,
+          0.0,
+          -1.472
+        ],
+        "max": [
+          2.397,
+          2.73,
+          1.472
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.35
+          ],
+          "size": [
+            4.4,
+            0.9,
+            1.27
+          ]
+        }
+      ],
+      "roofNodes": [
+        "gram_haat__roof_canopy",
+        "gram_haat__roof_trim"
+      ],
+      "triangles": 5168
+    },
+    {
+      "key": "fodder_store",
+      "category": "architecture",
+      "file": "models/architecture/fodder_store.glb",
+      "description": "Traditional dry fodder shed with thatch-and-timber roof and hay stacks",
+      "size_m": {
+        "width": 5.49,
+        "height": 3.27,
+        "depth": 3.834
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.745,
+          0.0,
+          -1.917
+        ],
+        "max": [
+          2.745,
+          3.27,
+          1.917
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.5
+          ],
+          "size": [
+            4.6,
+            0.9,
+            2.304
+          ]
+        }
+      ],
+      "roofNodes": [
+        "fodder_store__roof_thatch",
+        "fodder_store__roof_ridge"
+      ],
+      "triangles": 4252
+    },
+    {
+      "key": "storage_shed",
+      "category": "architecture",
+      "file": "models/architecture/storage_shed.glb",
+      "description": "Stone and plaster grain/material shed with timber double doors",
+      "size_m": {
+        "width": 4.87,
+        "height": 3.252,
+        "depth": 3.88
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.435,
+          0.0,
+          -1.94
+        ],
+        "max": [
+          2.435,
+          3.252,
+          1.94
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.5
+          ],
+          "size": [
+            4.0,
+            0.9,
+            2.304
+          ]
+        }
+      ],
+      "roofNodes": [
+        "storage_shed__roof_shell",
+        "storage_shed__roof_tiles",
+        "storage_shed__roof_frame",
+        "storage_shed__roof_ridge"
+      ],
+      "triangles": 2940
+    },
+    {
+      "key": "village_well",
+      "category": "props",
+      "file": "models/props/village_well.glb",
+      "description": "Circular granite village well, timber pulley, rope and suspended bucket.",
+      "size_m": {
+        "width": 2.02,
+        "height": 2.515,
+        "depth": 1.56
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.01,
+          0.0,
+          -0.78
+        ],
+        "max": [
+          1.01,
+          2.515,
+          0.78
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            1.45,
+            0.9,
+            1.45
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 1880
+    },
+    {
+      "key": "feeding_trough",
+      "category": "props",
+      "file": "models/props/feeding_trough.glb",
+      "description": "Timber cattle feeding trough with fodder, open top.",
+      "size_m": {
+        "width": 1.68,
+        "height": 0.795,
+        "depth": 0.75
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.84,
+          0.0,
+          -0.375
+        ],
+        "max": [
+          0.84,
+          0.795,
+          0.375
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            1.48,
+            0.9,
+            0.58
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 996
+    },
+    {
+      "key": "water_trough",
+      "category": "props",
+      "file": "models/props/water_trough.glb",
+      "description": "Cut-granite water trough with open inner geometry and water surface.",
+      "size_m": {
+        "width": 1.59,
+        "height": 0.655,
+        "depth": 0.85
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.795,
+          0.02,
+          -0.425
+        ],
+        "max": [
+          0.795,
+          0.675,
+          0.425
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            1.5,
+            0.9,
+            0.78
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 144
+    },
+    {
+      "key": "bullock_cart",
+      "category": "props",
+      "file": "models/props/bullock_cart.glb",
+      "description": "Traditional two-wheel wooden bullock cart; spoked wheels, shafts, axle and plank bed. No attached animal.",
+      "size_m": {
+        "width": 2.02,
+        "height": 1.41,
+        "depth": 3.702
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.01,
+          -0.047,
+          -1.185
+        ],
+        "max": [
+          1.01,
+          1.362,
+          2.517
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            1.75,
+            0.9,
+            2.8
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 2396
+    },
+    {
+      "key": "wooden_plough",
+      "category": "props",
+      "file": "models/props/wooden_plough.glb",
+      "description": "Traditional Indian wooden agricultural plough with beam, handle, binding and iron share.",
+      "size_m": {
+        "width": 0.28,
+        "height": 1.21,
+        "depth": 2.702
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.14,
+          0.035,
+          -1.14
+        ],
+        "max": [
+          0.14,
+          1.245,
+          1.562
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1016
+    },
+    {
+      "key": "earthen_pot",
+      "category": "props",
+      "file": "models/props/earthen_pot.glb",
+      "description": "Traditional reddish earthen water vessel with hollow opening.",
+      "size_m": {
+        "width": 0.728,
+        "height": 0.65,
+        "depth": 0.728
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.364,
+          0.0,
+          -0.364
+        ],
+        "max": [
+          0.364,
+          0.65,
+          0.364
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1240
+    },
+    {
+      "key": "milk_can",
+      "category": "props",
+      "file": "models/props/milk_can.glb",
+      "description": "Stainless steel Indian milk can with lid and handles.",
+      "size_m": {
+        "width": 0.54,
+        "height": 0.69,
+        "depth": 0.404
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.27,
+          0.0,
+          -0.202
+        ],
+        "max": [
+          0.27,
+          0.69,
+          0.202
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1288
+    },
+    {
+      "key": "woven_basket",
+      "category": "props",
+      "file": "models/props/woven_basket.glb",
+      "description": "Round bamboo woven produce basket, open interior geometry.",
+      "size_m": {
+        "width": 0.818,
+        "height": 0.292,
+        "depth": 0.818
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.409,
+          0.0,
+          -0.409
+        ],
+        "max": [
+          0.409,
+          0.292,
+          0.409
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2440
+    },
+    {
+      "key": "dung_cakes",
+      "category": "props",
+      "file": "models/props/dung_cakes.glb",
+      "description": "Stack of five sun-dried Gomaya cakes, illustrative craft product.",
+      "size_m": {
+        "width": 0.605,
+        "height": 0.339,
+        "depth": 0.586
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.317,
+          0.0,
+          -0.286
+        ],
+        "max": [
+          0.288,
+          0.339,
+          0.3
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 880
+    },
+    {
+      "key": "fallen_wood_bundle",
+      "category": "props",
+      "file": "models/props/fallen_wood_bundle.glb",
+      "description": "Bundle of fallen dry wood, not a standing-tree harvesting tool.",
+      "size_m": {
+        "width": 0.726,
+        "height": 0.711,
+        "depth": 1.231
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.363,
+          -0.195,
+          -0.618
+        ],
+        "max": [
+          0.363,
+          0.515,
+          0.613
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 672
+    },
+    {
+      "key": "grass_broom",
+      "category": "props",
+      "file": "models/props/grass_broom.glb",
+      "description": "Traditional Indian grass broom, bound handle.",
+      "size_m": {
+        "width": 0.308,
+        "height": 0.861,
+        "depth": 0.183
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.153,
+          0.019,
+          -0.091
+        ],
+        "max": [
+          0.155,
+          0.88,
+          0.091
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1036
+    },
+    {
+      "key": "sickle",
+      "category": "props",
+      "file": "models/props/sickle.glb",
+      "description": "Small curved harvesting sickle with wooden grip.",
+      "size_m": {
+        "width": 0.435,
+        "height": 0.535,
+        "depth": 0.086
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.045,
+          0.035,
+          -0.043
+        ],
+        "max": [
+          0.39,
+          0.57,
+          0.043
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 72
+    },
+    {
+      "key": "deepam",
+      "category": "props",
+      "file": "models/props/deepam.glb",
+      "description": "Traditional brass standing oil lamp for appropriate temple decoration; flame is a symbolic nonanimated mesh.",
+      "size_m": {
+        "width": 0.5,
+        "height": 0.805,
+        "depth": 0.492
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.25,
+          0.0,
+          -0.246
+        ],
+        "max": [
+          0.25,
+          0.805,
+          0.246
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 424
+    },
+    {
+      "key": "fence_section",
+      "category": "props",
+      "file": "models/props/fence_section.glb",
+      "description": "Modular traditional timber/bamboo paddock fence. Connect end-to-end.",
+      "size_m": {
+        "width": 2.077,
+        "height": 1.08,
+        "depth": 0.179
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.036,
+          0.0,
+          -0.09
+        ],
+        "max": [
+          1.04,
+          1.08,
+          0.09
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            2.0,
+            0.9,
+            0.17
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 656
+    },
+    {
+      "key": "wooden_bridge",
+      "category": "props",
+      "file": "models/props/wooden_bridge.glb",
+      "description": "Small rural wooden footbridge with plank deck and gentle rise, for a narrow channel.",
+      "size_m": {
+        "width": 3.088,
+        "height": 1.053,
+        "depth": 1.4
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.544,
+          0.056,
+          -0.7
+        ],
+        "max": [
+          1.544,
+          1.11,
+          0.7
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0.68
+          ],
+          "size": [
+            2.7,
+            0.9,
+            0.11
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.68
+          ],
+          "size": [
+            2.7,
+            0.9,
+            0.11
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 360
+    },
+    {
+      "key": "compost_bin",
+      "category": "props",
+      "file": "models/props/compost_bin.glb",
+      "description": "Open masonry compost holding bin, separated from clean food processing.",
+      "size_m": {
+        "width": 1.91,
+        "height": 0.8,
+        "depth": 1.515
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.955,
+          0.0,
+          -0.765
+        ],
+        "max": [
+          0.955,
+          0.8,
+          0.75
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            1.9,
+            0.9,
+            1.5
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 768
+    },
+    {
+      "key": "jeevamrita_barrel",
+      "category": "props",
+      "file": "models/props/jeevamrita_barrel.glb",
+      "description": "Lidded earthen fermenting vessel with wooden stirring implement. No instructional dosage or recipe baked into model.",
+      "size_m": {
+        "width": 0.88,
+        "height": 1.309,
+        "depth": 0.88
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.44,
+          0.0,
+          -0.44
+        ],
+        "max": [
+          0.44,
+          1.309,
+          0.44
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 528
+    },
+    {
+      "key": "neem_tree",
+      "category": "vegetation",
+      "file": "models/vegetation/neem_tree.glb",
+      "description": "Native neem-inspired broad tree with branching trunk, layered angular leaf canopy and roots.",
+      "size_m": {
+        "width": 4.462,
+        "height": 4.31,
+        "depth": 4.116
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.108,
+          -0.02,
+          -2.01
+        ],
+        "max": [
+          2.354,
+          4.29,
+          2.107
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.46,
+            0.9,
+            0.46
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 3124
+    },
+    {
+      "key": "bamboo_grove",
+      "category": "vegetation",
+      "file": "models/vegetation/bamboo_grove.glb",
+      "description": "Cluster of segmented bamboo culms and lanceolate leaves.",
+      "size_m": {
+        "width": 3.048,
+        "height": 3.757,
+        "depth": 3.062
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.624,
+          -0.012,
+          -1.507
+        ],
+        "max": [
+          1.424,
+          3.745,
+          1.555
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.75,
+            0.9,
+            0.75
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 9768
+    },
+    {
+      "key": "coconut_palm",
+      "category": "vegetation",
+      "file": "models/vegetation/coconut_palm.glb",
+      "description": "Stylised coconut palm, common in South Indian village landscapes.",
+      "size_m": {
+        "width": 4.248,
+        "height": 5.202,
+        "depth": 4.283
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.833,
+          -0.005,
+          -2.146
+        ],
+        "max": [
+          2.414,
+          5.197,
+          2.137
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.37,
+            0.9,
+            0.37
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 2672
+    },
+    {
+      "key": "tulasi_platform",
+      "category": "vegetation",
+      "file": "models/vegetation/tulasi_platform.glb",
+      "description": "Tulasi plant in traditional terracotta courtyard vrindavan platform.",
+      "size_m": {
+        "width": 0.86,
+        "height": 1.354,
+        "depth": 0.86
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.43,
+          0.0,
+          -0.43
+        ],
+        "max": [
+          0.43,
+          1.354,
+          0.43
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.68,
+            0.9,
+            0.68
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 836
+    },
+    {
+      "key": "jasmine_shrub",
+      "category": "vegetation",
+      "file": "models/vegetation/jasmine_shrub.glb",
+      "description": "Rounded flowering jasmine shrub with small white flowers.",
+      "size_m": {
+        "width": 1.311,
+        "height": 0.714,
+        "depth": 1.167
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.642,
+          0.089,
+          -0.556
+        ],
+        "max": [
+          0.669,
+          0.803,
+          0.611
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 4992
+    },
+    {
+      "key": "grass_tuft",
+      "category": "vegetation",
+      "file": "models/vegetation/grass_tuft.glb",
+      "description": "Clump of regional green grasses for paths, banks and field edges.",
+      "size_m": {
+        "width": 0.558,
+        "height": 0.427,
+        "depth": 0.542
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.251,
+          0.0,
+          -0.264
+        ],
+        "max": [
+          0.307,
+          0.427,
+          0.279
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 76
+    },
+    {
+      "key": "granite_rocks",
+      "category": "vegetation",
+      "file": "models/vegetation/granite_rocks.glb",
+      "description": "Small cluster of naturally coloured granite field stones.",
+      "size_m": {
+        "width": 1.13,
+        "height": 0.454,
+        "depth": 0.778
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.592,
+          -0.054,
+          -0.467
+        ],
+        "max": [
+          0.538,
+          0.4,
+          0.312
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 168
+    },
+    {
+      "key": "napier_young",
+      "category": "crops",
+      "file": "models/crops/napier_young.glb",
+      "description": "Napier fodder grass young 3D crop",
+      "size_m": {
+        "width": 0.543,
+        "height": 0.588,
+        "depth": 0.551
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.263,
+          -0.001,
+          -0.276
+        ],
+        "max": [
+          0.28,
+          0.588,
+          0.276
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 288
+    },
+    {
+      "key": "napier_mature",
+      "category": "crops",
+      "file": "models/crops/napier_mature.glb",
+      "description": "Napier fodder grass mature 3D crop",
+      "size_m": {
+        "width": 0.892,
+        "height": 1.266,
+        "depth": 0.906
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.432,
+          -0.0,
+          -0.453
+        ],
+        "max": [
+          0.46,
+          1.265,
+          0.453
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 288
+    },
+    {
+      "key": "jowar_young",
+      "category": "crops",
+      "file": "models/crops/jowar_young.glb",
+      "description": "Jowar sorghum young 3D crop",
+      "size_m": {
+        "width": 0.543,
+        "height": 0.679,
+        "depth": 0.394
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.263,
+          -0.001,
+          -0.276
+        ],
+        "max": [
+          0.28,
+          0.678,
+          0.119
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 160
+    },
+    {
+      "key": "jowar_mature",
+      "category": "crops",
+      "file": "models/crops/jowar_mature.glb",
+      "description": "Jowar sorghum mature 3D crop",
+      "size_m": {
+        "width": 0.892,
+        "height": 1.651,
+        "depth": 0.752
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.432,
+          -0.0,
+          -0.453
+        ],
+        "max": [
+          0.46,
+          1.651,
+          0.299
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 560
+    },
+    {
+      "key": "lucerne_young",
+      "category": "crops",
+      "file": "models/crops/lucerne_young.glb",
+      "description": "Lucerne legume fodder young 3D crop",
+      "size_m": {
+        "width": 0.251,
+        "height": 0.297,
+        "depth": 0.251
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.125,
+          -0.005,
+          -0.125
+        ],
+        "max": [
+          0.125,
+          0.292,
+          0.125
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 624
+    },
+    {
+      "key": "lucerne_mature",
+      "category": "crops",
+      "file": "models/crops/lucerne_mature.glb",
+      "description": "Lucerne legume fodder mature 3D crop",
+      "size_m": {
+        "width": 0.534,
+        "height": 0.735,
+        "depth": 0.534
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.267,
+          -0.005,
+          -0.267
+        ],
+        "max": [
+          0.267,
+          0.73,
+          0.267
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1128
+    },
+    {
+      "key": "palak_young",
+      "category": "crops",
+      "file": "models/crops/palak_young.glb",
+      "description": "Palak spinach young 3D crop",
+      "size_m": {
+        "width": 0.26,
+        "height": 0.14,
+        "depth": 0.309
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.117,
+          0.015,
+          -0.177
+        ],
+        "max": [
+          0.143,
+          0.155,
+          0.132
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 192
+    },
+    {
+      "key": "palak_mature",
+      "category": "crops",
+      "file": "models/crops/palak_mature.glb",
+      "description": "Palak spinach mature 3D crop",
+      "size_m": {
+        "width": 0.665,
+        "height": 0.315,
+        "depth": 0.596
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.335,
+          0.015,
+          -0.287
+        ],
+        "max": [
+          0.33,
+          0.33,
+          0.308
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 192
+    },
+    {
+      "key": "bhindi_young",
+      "category": "crops",
+      "file": "models/crops/bhindi_young.glb",
+      "description": "Bhindi okra young 3D crop",
+      "size_m": {
+        "width": 0.267,
+        "height": 0.392,
+        "depth": 0.264
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.133,
+          -0.001,
+          -0.129
+        ],
+        "max": [
+          0.134,
+          0.391,
+          0.135
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 136
+    },
+    {
+      "key": "bhindi_mature",
+      "category": "crops",
+      "file": "models/crops/bhindi_mature.glb",
+      "description": "Bhindi okra mature 3D crop",
+      "size_m": {
+        "width": 0.56,
+        "height": 0.831,
+        "depth": 0.552
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.277,
+          -0.001,
+          -0.269
+        ],
+        "max": [
+          0.283,
+          0.83,
+          0.282
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 262
+    },
+    {
+      "key": "brinjal_young",
+      "category": "crops",
+      "file": "models/crops/brinjal_young.glb",
+      "description": "Brinjal aubergine young 3D crop",
+      "size_m": {
+        "width": 0.267,
+        "height": 0.308,
+        "depth": 0.264
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.133,
+          -0.002,
+          -0.129
+        ],
+        "max": [
+          0.134,
+          0.306,
+          0.135
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 136
+    },
+    {
+      "key": "brinjal_mature",
+      "category": "crops",
+      "file": "models/crops/brinjal_mature.glb",
+      "description": "Brinjal aubergine mature 3D crop",
+      "size_m": {
+        "width": 0.586,
+        "height": 0.663,
+        "depth": 0.581
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.303,
+          -0.013,
+          -0.287
+        ],
+        "max": [
+          0.283,
+          0.65,
+          0.294
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 376
+    },
+    {
+      "key": "tomato_young",
+      "category": "crops",
+      "file": "models/crops/tomato_young.glb",
+      "description": "Tomato young 3D crop",
+      "size_m": {
+        "width": 0.267,
+        "height": 0.34,
+        "depth": 0.264
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.133,
+          -0.001,
+          -0.129
+        ],
+        "max": [
+          0.134,
+          0.339,
+          0.135
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 136
+    },
+    {
+      "key": "tomato_mature",
+      "category": "crops",
+      "file": "models/crops/tomato_mature.glb",
+      "description": "Tomato mature 3D crop",
+      "size_m": {
+        "width": 0.584,
+        "height": 0.721,
+        "depth": 0.587
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.301,
+          -0.001,
+          -0.287
+        ],
+        "max": [
+          0.283,
+          0.72,
+          0.3
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 376
+    },
+    {
+      "key": "pumpkin_young",
+      "category": "crops",
+      "file": "models/crops/pumpkin_young.glb",
+      "description": "Pumpkin vine young 3D crop",
+      "size_m": {
+        "width": 0.367,
+        "height": 0.091,
+        "depth": 0.376
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.177,
+          0.028,
+          -0.188
+        ],
+        "max": [
+          0.19,
+          0.119,
+          0.188
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 112
+    },
+    {
+      "key": "pumpkin_mature",
+      "category": "crops",
+      "file": "models/crops/pumpkin_mature.glb",
+      "description": "Pumpkin vine mature 3D crop",
+      "size_m": {
+        "width": 0.791,
+        "height": 0.35,
+        "depth": 0.787
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.367,
+          0.0,
+          -0.394
+        ],
+        "max": [
+          0.424,
+          0.35,
+          0.394
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 252
+    },
+    {
+      "key": "terrain_grass",
+      "category": "terrain",
+      "file": "models/terrain/terrain_grass.glb",
+      "description": "Square pasture terrain module, ground origin",
+      "size_m": {
+        "width": 4.0,
+        "height": 0.12,
+        "depth": 4.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.0,
+          -0.12,
+          -2.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 12
+    },
+    {
+      "key": "terrain_dirt",
+      "category": "terrain",
+      "file": "models/terrain/terrain_dirt.glb",
+      "description": "Earthen path terrain module",
+      "size_m": {
+        "width": 4.0,
+        "height": 0.12,
+        "depth": 4.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.0,
+          -0.12,
+          -2.0
+        ],
+        "max": [
+          2.0,
+          0.0,
+          2.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 12
+    },
+    {
+      "key": "terrain_tilled",
+      "category": "terrain",
+      "file": "models/terrain/terrain_tilled.glb",
+      "description": "Prepared field module",
+      "size_m": {
+        "width": 4.0,
+        "height": 0.238,
+        "depth": 4.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.0,
+          -0.12,
+          -2.0
+        ],
+        "max": [
+          2.0,
+          0.119,
+          2.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 180
+    },
+    {
+      "key": "terrain_granite",
+      "category": "terrain",
+      "file": "models/terrain/terrain_granite.glb",
+      "description": "Village courtyard paving module",
+      "size_m": {
+        "width": 4.0,
+        "height": 0.167,
+        "depth": 4.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.0,
+          -0.12,
+          -2.0
+        ],
+        "max": [
+          2.0,
+          0.047,
+          2.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 780
+    },
+    {
+      "key": "farm_plot",
+      "category": "terrain",
+      "file": "models/terrain/farm_plot.glb",
+      "description": "Individual raised soil plot with walking edges and seven visible furrows.",
+      "size_m": {
+        "width": 3.95,
+        "height": 0.292,
+        "depth": 3.26
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.975,
+          0.0,
+          -1.63
+        ],
+        "max": [
+          1.975,
+          0.292,
+          1.63
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 228
+    },
+    {
+      "key": "village_pond",
+      "category": "terrain",
+      "file": "models/terrain/village_pond.glb",
+      "description": "Irregular village pond with granite embankment, water plane and lotus details. The actual water mesh is separately named.",
+      "size_m": {
+        "width": 5.508,
+        "height": 0.29,
+        "depth": 4.263
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.707,
+          0.004,
+          -2.188
+        ],
+        "max": [
+          2.801,
+          0.295,
+          2.075
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "zone",
+          "shape": "ellipse",
+          "center": [
+            0,
+            0.12,
+            0
+          ],
+          "radius": [
+            2.2,
+            1.65
+          ],
+          "tag": "water_no_walk"
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 1178
+    },
+    {
+      "key": "terrain_knoll",
+      "category": "terrain",
+      "file": "models/terrain/terrain_knoll.glb",
+      "description": "Soft raised grassy landscape mesh (actual geometry) for forest edges.",
+      "size_m": {
+        "width": 6.0,
+        "height": 0.68,
+        "depth": 5.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -3.0,
+          0.0,
+          -2.5
+        ],
+        "max": [
+          3.0,
+          0.68,
+          2.5
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 200
+    },
+    {
+      "key": "gir_cow_mesh",
+      "category": "actors",
+      "file": "models/actors/gir_cow_mesh.glb",
+      "description": "Gir cow full 3D stylised zebu mesh; static, unrigged, no texture-dependent silhouette.",
+      "size_m": {
+        "width": 0.96,
+        "height": 1.856,
+        "depth": 2.683
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.48,
+          0.002,
+          -1.104
+        ],
+        "max": [
+          0.48,
+          1.858,
+          1.579
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 3064,
+      "asset_type": "true_3d_static_breed_mesh",
+      "rigged": false
+    },
+    {
+      "key": "sahiwal_cow_mesh",
+      "category": "actors",
+      "file": "models/actors/sahiwal_cow_mesh.glb",
+      "description": "Sahiwal cow full 3D stylised zebu mesh; static, unrigged, no texture-dependent silhouette.",
+      "size_m": {
+        "width": 0.803,
+        "height": 1.795,
+        "depth": 2.684
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.402,
+          0.002,
+          -1.106
+        ],
+        "max": [
+          0.401,
+          1.797,
+          1.579
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2920,
+      "asset_type": "true_3d_static_breed_mesh",
+      "rigged": false
+    },
+    {
+      "key": "kangayam_bullock_mesh",
+      "category": "actors",
+      "file": "models/actors/kangayam_bullock_mesh.glb",
+      "description": "Kangayam bullock full 3D stylised zebu mesh; static, unrigged, no texture-dependent silhouette.",
+      "size_m": {
+        "width": 1.02,
+        "height": 2.171,
+        "depth": 2.68
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.51,
+          0.002,
+          -1.101
+        ],
+        "max": [
+          0.51,
+          2.173,
+          1.579
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2664,
+      "asset_type": "true_3d_static_breed_mesh",
+      "rigged": false
+    },
+    {
+      "key": "hallikar_bullock_mesh",
+      "category": "actors",
+      "file": "models/actors/hallikar_bullock_mesh.glb",
+      "description": "Hallikar bullock full 3D stylised zebu mesh; static, unrigged, no texture-dependent silhouette.",
+      "size_m": {
+        "width": 1.02,
+        "height": 2.334,
+        "depth": 2.686
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.51,
+          0.002,
+          -1.107
+        ],
+        "max": [
+          0.51,
+          2.336,
+          1.579
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2664,
+      "asset_type": "true_3d_static_breed_mesh",
+      "rigged": false
+    },
+    {
+      "key": "player_south",
+      "category": "actors",
+      "file": "models/actors/player_south.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 1.395,
+        "height": 1.86,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.697,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          0.697,
+          1.86,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/player_south_idle.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "player_west",
+      "category": "actors",
+      "file": "models/actors/player_west.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 1.395,
+        "height": 1.86,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.697,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          0.697,
+          1.86,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/player_west_idle.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "player_east",
+      "category": "actors",
+      "file": "models/actors/player_east.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 1.395,
+        "height": 1.86,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.697,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          0.697,
+          1.86,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/player_east_idle.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "player_north",
+      "category": "actors",
+      "file": "models/actors/player_north.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 1.395,
+        "height": 1.86,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.697,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          0.697,
+          1.86,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/player_north_idle.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "gir_cow_south",
+      "category": "actors",
+      "file": "models/actors/gir_cow_south.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/gir_cow_south.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "gir_cow_west",
+      "category": "actors",
+      "file": "models/actors/gir_cow_west.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/gir_cow_west.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "gir_cow_east",
+      "category": "actors",
+      "file": "models/actors/gir_cow_east.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/gir_cow_east.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "gir_cow_north",
+      "category": "actors",
+      "file": "models/actors/gir_cow_north.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/gir_cow_north.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "sahiwal_cow_south",
+      "category": "actors",
+      "file": "models/actors/sahiwal_cow_south.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/sahiwal_cow_south.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "sahiwal_cow_west",
+      "category": "actors",
+      "file": "models/actors/sahiwal_cow_west.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/sahiwal_cow_west.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "sahiwal_cow_east",
+      "category": "actors",
+      "file": "models/actors/sahiwal_cow_east.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/sahiwal_cow_east.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "sahiwal_cow_north",
+      "category": "actors",
+      "file": "models/actors/sahiwal_cow_north.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.193,
+        "height": 1.88,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.097,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.097,
+          1.88,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/sahiwal_cow_north.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "kangayam_bullock_south",
+      "category": "actors",
+      "file": "models/actors/kangayam_bullock_south.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/kangayam_bullock_south.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "kangayam_bullock_west",
+      "category": "actors",
+      "file": "models/actors/kangayam_bullock_west.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/kangayam_bullock_west.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "kangayam_bullock_east",
+      "category": "actors",
+      "file": "models/actors/kangayam_bullock_east.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/kangayam_bullock_east.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "kangayam_bullock_north",
+      "category": "actors",
+      "file": "models/actors/kangayam_bullock_north.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/kangayam_bullock_north.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "hallikar_bullock_south",
+      "category": "actors",
+      "file": "models/actors/hallikar_bullock_south.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/hallikar_bullock_south.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "hallikar_bullock_west",
+      "category": "actors",
+      "file": "models/actors/hallikar_bullock_west.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/hallikar_bullock_west.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "hallikar_bullock_east",
+      "category": "actors",
+      "file": "models/actors/hallikar_bullock_east.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/hallikar_bullock_east.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "hallikar_bullock_north",
+      "category": "actors",
+      "file": "models/actors/hallikar_bullock_north.glb",
+      "description": "HD-2D original pixel character on a vertical textured quad. Directional art is not a sculpted animal or animated mesh.",
+      "size_m": {
+        "width": 2.38,
+        "height": 2.04,
+        "depth": 0.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.19,
+          0.0,
+          -0.0
+        ],
+        "max": [
+          1.19,
+          2.04,
+          -0.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2,
+      "asset_type": "hd2d_billboard",
+      "texture_file": "sprites/actors/hallikar_bullock_north.png",
+      "rigged": false,
+      "billboard_pivot": "bottom_center"
+    },
+    {
+      "key": "banyan_tree",
+      "category": "vegetation",
+      "file": "models/vegetation/banyan_tree.glb",
+      "description": "Banyan with aerial roots \u2014 procedurally branched original tree, independent canopy and branches.",
+      "size_m": {
+        "width": 11.666,
+        "height": 7.433,
+        "depth": 10.736
+      },
+      "bounds_gltf": {
+        "min": [
+          -5.707,
+          -0.063,
+          -5.375
+        ],
+        "max": [
+          5.959,
+          7.37,
+          5.361
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.7,
+            0.9,
+            0.7
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 10156
+    },
+    {
+      "key": "peepal_tree",
+      "category": "vegetation",
+      "file": "models/vegetation/peepal_tree.glb",
+      "description": "Peepal wide canopy \u2014 procedurally branched original tree, independent canopy and branches.",
+      "size_m": {
+        "width": 8.42,
+        "height": 6.993,
+        "depth": 8.135
+      },
+      "bounds_gltf": {
+        "min": [
+          -3.944,
+          -0.063,
+          -4.106
+        ],
+        "max": [
+          4.477,
+          6.93,
+          4.029
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.7,
+            0.9,
+            0.7
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 7124
+    },
+    {
+      "key": "mango_tree",
+      "category": "vegetation",
+      "file": "models/vegetation/mango_tree.glb",
+      "description": "Mango fruit tree \u2014 procedurally branched original tree, independent canopy and branches.",
+      "size_m": {
+        "width": 6.708,
+        "height": 5.893,
+        "depth": 6.93
+      },
+      "bounds_gltf": {
+        "min": [
+          -3.137,
+          -0.063,
+          -3.593
+        ],
+        "max": [
+          3.571,
+          5.83,
+          3.337
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.7,
+            0.9,
+            0.7
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 10364
+    },
+    {
+      "key": "tamarind_tree",
+      "category": "vegetation",
+      "file": "models/vegetation/tamarind_tree.glb",
+      "description": "Tamarind spreading canopy \u2014 procedurally branched original tree, independent canopy and branches.",
+      "size_m": {
+        "width": 9.159,
+        "height": 6.553,
+        "depth": 8.611
+      },
+      "bounds_gltf": {
+        "min": [
+          -4.621,
+          -0.063,
+          -4.254
+        ],
+        "max": [
+          4.539,
+          6.49,
+          4.357
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.7,
+            0.9,
+            0.7
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 8388
+    },
+    {
+      "key": "palmyra_palm",
+      "category": "vegetation",
+      "file": "models/vegetation/palmyra_palm.glb",
+      "description": "Indian palmyra palm with radial fan leaves",
+      "size_m": {
+        "width": 4.8,
+        "height": 6.033,
+        "depth": 4.8
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.4,
+          -0.026,
+          -2.4
+        ],
+        "max": [
+          2.4,
+          6.007,
+          2.4
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.5,
+            0.9,
+            0.5
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 1656
+    },
+    {
+      "key": "tall_grass_cluster",
+      "category": "vegetation",
+      "file": "models/vegetation/tall_grass_cluster.glb",
+      "description": "Tall native grass blades, detachable leaf mesh for shader wind.",
+      "size_m": {
+        "width": 1.153,
+        "height": 0.942,
+        "depth": 1.355
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.546,
+          0.0,
+          -0.681
+        ],
+        "max": [
+          0.608,
+          0.942,
+          0.674
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 172
+    },
+    {
+      "key": "forest_fern",
+      "category": "vegetation",
+      "file": "models/vegetation/forest_fern.glb",
+      "description": "Forest ground fern with paired leaflet fronds.",
+      "size_m": {
+        "width": 1.536,
+        "height": 0.454,
+        "depth": 1.558
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.778,
+          0.305,
+          -0.779
+        ],
+        "max": [
+          0.758,
+          0.76,
+          0.779
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 432
+    },
+    {
+      "key": "wildflower_patch",
+      "category": "vegetation",
+      "file": "models/vegetation/wildflower_patch.glb",
+      "description": "Small subdued native-inspired flowers, no medicinal identification implied.",
+      "size_m": {
+        "width": 0.759,
+        "height": 0.434,
+        "depth": 0.774
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.413,
+          0.0,
+          -0.391
+        ],
+        "max": [
+          0.346,
+          0.434,
+          0.383
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2080
+    },
+    {
+      "key": "forest_boulder",
+      "category": "forest",
+      "file": "models/forest/forest_boulder.glb",
+      "description": "Large irregular granite field boulder with darker exposed facets.",
+      "size_m": {
+        "width": 3.292,
+        "height": 2.21,
+        "depth": 2.153
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.66,
+          -0.06,
+          -1.069
+        ],
+        "max": [
+          1.632,
+          2.15,
+          1.084
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            2.7,
+            0.9,
+            2.2
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 270
+    },
+    {
+      "key": "mountain_ridge",
+      "category": "forest",
+      "file": "models/forest/mountain_ridge.glb",
+      "description": "Modular multi-peak granite ridge, terrain boundary backdrop.",
+      "size_m": {
+        "width": 26.089,
+        "height": 9.738,
+        "depth": 10.411
+      },
+      "bounds_gltf": {
+        "min": [
+          -12.966,
+          0.0,
+          -4.787
+        ],
+        "max": [
+          13.124,
+          9.738,
+          5.624
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "zone",
+          "tag": "non_walkable",
+          "shape": "box",
+          "center": [
+            0,
+            4,
+            0
+          ],
+          "size": [
+            18,
+            8,
+            10
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 231
+    },
+    {
+      "key": "granite_cave",
+      "category": "forest",
+      "file": "models/forest/granite_cave.glb",
+      "description": "Open stone cave tunnel, 3.4 m wide interior passage; entrance/front +Z.",
+      "size_m": {
+        "width": 6.923,
+        "height": 3.77,
+        "depth": 7.554
+      },
+      "bounds_gltf": {
+        "min": [
+          -3.428,
+          -0.36,
+          -3.6
+        ],
+        "max": [
+          3.496,
+          3.41,
+          3.954
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2.25,
+            0.45,
+            0
+          ],
+          "size": [
+            1.15,
+            0.9,
+            7.5
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.25,
+            0.45,
+            0
+          ],
+          "size": [
+            1.15,
+            0.9,
+            7.5
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 860
+    },
+    {
+      "key": "river_straight",
+      "category": "forest",
+      "file": "models/forest/river_straight.glb",
+      "description": "Modular flowing river segment; water_surface separately named, align endpoints along world Z.",
+      "size_m": {
+        "width": 3.87,
+        "height": 0.44,
+        "depth": 8.561
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.918,
+          -0.18,
+          -4.229
+        ],
+        "max": [
+          1.952,
+          0.26,
+          4.332
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "zone",
+          "tag": "water_no_walk",
+          "shape": "box",
+          "center": [
+            0,
+            0.03,
+            0
+          ],
+          "size": [
+            3.0,
+            0.4,
+            8.0
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 1184
+    },
+    {
+      "key": "river_curve",
+      "category": "forest",
+      "file": "models/forest/river_curve.glb",
+      "description": "Modular flowing river segment; water_surface separately named, align endpoints along world Z.",
+      "size_m": {
+        "width": 4.53,
+        "height": 0.44,
+        "depth": 8.487
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.827,
+          -0.18,
+          -4.148
+        ],
+        "max": [
+          2.703,
+          0.26,
+          4.339
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "zone",
+          "tag": "water_no_walk",
+          "shape": "box",
+          "center": [
+            0,
+            0.03,
+            0
+          ],
+          "size": [
+            3.0,
+            0.4,
+            8.0
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 1184
+    },
+    {
+      "key": "waterfall",
+      "category": "forest",
+      "file": "models/forest/waterfall.glb",
+      "description": "Rock ledge with detached vertical flowing water mesh, shader-ready.",
+      "size_m": {
+        "width": 7.041,
+        "height": 3.6,
+        "depth": 1.809
+      },
+      "bounds_gltf": {
+        "min": [
+          -3.511,
+          -0.36,
+          -1.301
+        ],
+        "max": [
+          3.53,
+          3.24,
+          0.508
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.9
+          ],
+          "size": [
+            5.0,
+            0.9,
+            1.6
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 888
+    },
+    {
+      "key": "forest_footbridge",
+      "category": "forest",
+      "file": "models/forest/forest_footbridge.glb",
+      "description": "Traditional timber pedestrian bridge over 3 m water crossing.",
+      "size_m": {
+        "width": 2.2,
+        "height": 1.55,
+        "depth": 5.695
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.1,
+          0.02,
+          -2.895
+        ],
+        "max": [
+          1.1,
+          1.57,
+          2.8
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.05,
+            0.45,
+            0
+          ],
+          "size": [
+            0.16,
+            0.9,
+            4.8
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.05,
+            0.45,
+            0
+          ],
+          "size": [
+            0.16,
+            0.9,
+            4.8
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 564
+    },
+    {
+      "key": "stepping_stones",
+      "category": "forest",
+      "file": "models/forest/stepping_stones.glb",
+      "description": "A sequence of five granite stepping stones for shallow water crossing.",
+      "size_m": {
+        "width": 1.261,
+        "height": 0.4,
+        "depth": 3.566
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.648,
+          -0.1,
+          -1.763
+        ],
+        "max": [
+          0.613,
+          0.3,
+          1.803
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 270
+    },
+    {
+      "key": "stone_stair_set",
+      "category": "world",
+      "file": "models/world/stone_stair_set.glb",
+      "description": "Seven actual granite steps, rise 0.17 m per step; from +Z front upwards.",
+      "size_m": {
+        "width": 2.4,
+        "height": 1.19,
+        "depth": 2.72
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.2,
+          0.0,
+          -1.23
+        ],
+        "max": [
+          1.2,
+          1.19,
+          1.49
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 84
+    },
+    {
+      "key": "village_gateway",
+      "category": "world",
+      "file": "models/world/village_gateway.glb",
+      "description": "Traditional South Indian timber and tiled gateway, clear central passage.",
+      "size_m": {
+        "width": 5.25,
+        "height": 3.742,
+        "depth": 1.56
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.625,
+          0.0,
+          -0.78
+        ],
+        "max": [
+          2.625,
+          3.742,
+          0.78
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2.05,
+            0.45,
+            0
+          ],
+          "size": [
+            0.55,
+            0.9,
+            0.64
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.05,
+            0.45,
+            0
+          ],
+          "size": [
+            0.55,
+            0.9,
+            0.64
+          ]
+        }
+      ],
+      "roofNodes": [
+        "village_gateway__roof_shell",
+        "village_gateway__roof_tiles",
+        "village_gateway__roof_frame",
+        "village_gateway__roof_ridge"
+      ],
+      "triangles": 1668
+    },
+    {
+      "key": "forest_trail_gate",
+      "category": "world",
+      "file": "models/world/forest_trail_gate.glb",
+      "description": "Simple rural timber trail gate, open crossing, separate blank direction sign.",
+      "size_m": {
+        "width": 3.55,
+        "height": 2.58,
+        "depth": 0.34
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.775,
+          0.0,
+          -0.14
+        ],
+        "max": [
+          1.775,
+          2.58,
+          0.2
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.55,
+            0.45,
+            0
+          ],
+          "size": [
+            0.42,
+            0.9,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.55,
+            0.45,
+            0
+          ],
+          "size": [
+            0.42,
+            0.9,
+            0.42
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 48
+    },
+    {
+      "key": "market_entry_arch",
+      "category": "world",
+      "file": "models/world/market_entry_arch.glb",
+      "description": "Tamil village market entrance with striped cotton shade and timber columns.",
+      "size_m": {
+        "width": 4.8,
+        "height": 3.115,
+        "depth": 1.09
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.4,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          2.4,
+          3.115,
+          0.59
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -2.2,
+            0.45,
+            0
+          ],
+          "size": [
+            0.42,
+            0.9,
+            0.42
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            2.2,
+            0.45,
+            0
+          ],
+          "size": [
+            0.42,
+            0.9,
+            0.42
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 288
+    },
+    {
+      "key": "cattle_pasture_gate",
+      "category": "world",
+      "file": "models/world/cattle_pasture_gate.glb",
+      "description": "Two rail cattle paddock gate, separate hinged panel (static mesh).",
+      "size_m": {
+        "width": 3.23,
+        "height": 1.6,
+        "depth": 0.23
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.615,
+          0.0,
+          -0.115
+        ],
+        "max": [
+          1.615,
+          1.6,
+          0.115
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            -1.5,
+            0.45,
+            0
+          ],
+          "size": [
+            0.25,
+            0.9,
+            0.25
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            1.5,
+            0.45,
+            0
+          ],
+          "size": [
+            0.25,
+            0.9,
+            0.25
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 72
+    },
+    {
+      "key": "pasture_shade_shelter",
+      "category": "world",
+      "file": "models/world/pasture_shade_shelter.glb",
+      "description": "Open shade shelter with large thatch roof, accessible from all sides.",
+      "size_m": {
+        "width": 5.4,
+        "height": 3.76,
+        "depth": 3.955
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.7,
+          0.0,
+          -1.977
+        ],
+        "max": [
+          2.7,
+          3.76,
+          1.977
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [
+        "pasture_shade_shelter__roof_thatch",
+        "pasture_shade_shelter__roof_ridge"
+      ],
+      "triangles": 924
+    },
+    {
+      "key": "haystack",
+      "category": "props",
+      "file": "models/props/haystack.glb",
+      "description": "Traditional dried fodder stack with tied ridges.",
+      "size_m": {
+        "width": 2.12,
+        "height": 1.78,
+        "depth": 1.742
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.063,
+          -0.06,
+          -0.879
+        ],
+        "max": [
+          1.057,
+          1.72,
+          0.863
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            2.0,
+            0.9,
+            1.6
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 596
+    },
+    {
+      "key": "fodder_rack",
+      "category": "props",
+      "file": "models/props/fodder_rack.glb",
+      "description": "Open timber fodder rack accessible to cattle.",
+      "size_m": {
+        "width": 2.175,
+        "height": 1.09,
+        "depth": 0.92
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.115,
+          0.0,
+          -0.46
+        ],
+        "max": [
+          1.06,
+          1.09,
+          0.46
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            2.05,
+            0.9,
+            0.85
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 864
+    },
+    {
+      "key": "grazing_water_tank",
+      "category": "props",
+      "file": "models/props/grazing_water_tank.glb",
+      "description": "Large open stone cattle watering tank.",
+      "size_m": {
+        "width": 2.65,
+        "height": 0.75,
+        "depth": 1.45
+      },
+      "bounds_gltf": {
+        "min": [
+          -1.325,
+          0.0,
+          -0.725
+        ],
+        "max": [
+          1.325,
+          0.75,
+          0.725
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            2.6,
+            0.9,
+            1.4
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 72
+    },
+    {
+      "key": "grain_sack",
+      "category": "market",
+      "file": "models/market/grain_sack.glb",
+      "description": "Jute sack with filled grain shape.",
+      "size_m": {
+        "width": 0.636,
+        "height": 0.71,
+        "depth": 0.511
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.324,
+          -0.02,
+          -0.26
+        ],
+        "max": [
+          0.312,
+          0.69,
+          0.25
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 372
+    },
+    {
+      "key": "produce_crate",
+      "category": "market",
+      "file": "models/market/produce_crate.glb",
+      "description": "Wooden slatted crate open top.",
+      "size_m": {
+        "width": 0.975,
+        "height": 0.49,
+        "depth": 0.655
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.488,
+          0.0,
+          -0.327
+        ],
+        "max": [
+          0.488,
+          0.49,
+          0.327
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 156
+    },
+    {
+      "key": "brass_uruli",
+      "category": "market",
+      "file": "models/market/brass_uruli.glb",
+      "description": "Traditional open brass uruli vessel.",
+      "size_m": {
+        "width": 1.017,
+        "height": 0.348,
+        "depth": 0.8
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.508,
+          0.0,
+          -0.4
+        ],
+        "max": [
+          0.508,
+          0.348,
+          0.4
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 832
+    },
+    {
+      "key": "vendor_stool",
+      "category": "market",
+      "file": "models/market/vendor_stool.glb",
+      "description": "Low 4-legged wooden Indian shop stool.",
+      "size_m": {
+        "width": 0.54,
+        "height": 0.52,
+        "depth": 0.43
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.27,
+          0.015,
+          -0.215
+        ],
+        "max": [
+          0.27,
+          0.535,
+          0.215
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            0
+          ],
+          "size": [
+            0.45,
+            0.9,
+            0.45
+          ]
+        }
+      ],
+      "roofNodes": [],
+      "triangles": 60
+    },
+    {
+      "key": "balance_scale",
+      "category": "market",
+      "file": "models/market/balance_scale.glb",
+      "description": "Traditional two-pan market weighing balance.",
+      "size_m": {
+        "width": 1.38,
+        "height": 0.83,
+        "depth": 0.44
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.69,
+          0.0,
+          -0.22
+        ],
+        "max": [
+          0.69,
+          0.83,
+          0.22
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 528
+    },
+    {
+      "key": "stall_dairy",
+      "category": "market",
+      "file": "models/market/stall_dairy.glb",
+      "description": "Traditional rural Indian dairy shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_dairy__roof_canopy",
+        "stall_dairy__roof_valance"
+      ],
+      "triangles": 1432
+    },
+    {
+      "key": "stall_grain",
+      "category": "market",
+      "file": "models/market/stall_grain.glb",
+      "description": "Traditional rural Indian grain shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_grain__roof_canopy",
+        "stall_grain__roof_valance"
+      ],
+      "triangles": 1456
+    },
+    {
+      "key": "stall_herb",
+      "category": "market",
+      "file": "models/market/stall_herb.glb",
+      "description": "Traditional rural Indian herb shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_herb__roof_canopy",
+        "stall_herb__roof_valance"
+      ],
+      "triangles": 1648
+    },
+    {
+      "key": "stall_mineral",
+      "category": "market",
+      "file": "models/market/stall_mineral.glb",
+      "description": "Traditional rural Indian mineral shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_mineral__roof_canopy",
+        "stall_mineral__roof_valance"
+      ],
+      "triangles": 1456
+    },
+    {
+      "key": "stall_tools",
+      "category": "market",
+      "file": "models/market/stall_tools.glb",
+      "description": "Traditional rural Indian tools shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_tools__roof_canopy",
+        "stall_tools__roof_valance"
+      ],
+      "triangles": 712
+    },
+    {
+      "key": "stall_pottery",
+      "category": "market",
+      "file": "models/market/stall_pottery.glb",
+      "description": "Traditional rural Indian pottery shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_pottery__roof_canopy",
+        "stall_pottery__roof_valance"
+      ],
+      "triangles": 1672
+    },
+    {
+      "key": "stall_seed",
+      "category": "market",
+      "file": "models/market/stall_seed.glb",
+      "description": "Traditional rural Indian seed shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_seed__roof_canopy",
+        "stall_seed__roof_valance"
+      ],
+      "triangles": 1456
+    },
+    {
+      "key": "stall_vegetable",
+      "category": "market",
+      "file": "models/market/stall_vegetable.glb",
+      "description": "Traditional rural Indian vegetable shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_vegetable__roof_canopy",
+        "stall_vegetable__roof_valance"
+      ],
+      "triangles": 3256
+    },
+    {
+      "key": "stall_jaggery",
+      "category": "market",
+      "file": "models/market/stall_jaggery.glb",
+      "description": "Traditional rural Indian jaggery shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_jaggery__roof_canopy",
+        "stall_jaggery__roof_valance"
+      ],
+      "triangles": 1456
+    },
+    {
+      "key": "stall_craft",
+      "category": "market",
+      "file": "models/market/stall_craft.glb",
+      "description": "Traditional rural Indian craft shop; open frontage, discrete canopy and sign nodes.",
+      "size_m": {
+        "width": 4.452,
+        "height": 3.04,
+        "depth": 3.12
+      },
+      "bounds_gltf": {
+        "min": [
+          -2.22,
+          0.0,
+          -1.425
+        ],
+        "max": [
+          2.232,
+          3.04,
+          1.695
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.45,
+            -0.45
+          ],
+          "size": [
+            3.95,
+            0.9,
+            1.32
+          ]
+        }
+      ],
+      "roofNodes": [
+        "stall_craft__roof_canopy",
+        "stall_craft__roof_valance"
+      ],
+      "triangles": 1456
+    },
+    {
+      "key": "spotted_deer",
+      "category": "wildlife",
+      "file": "models/wildlife/spotted_deer.glb",
+      "description": "Original stylised Indian chital deer, static mesh, separated limbs and ears.",
+      "size_m": {
+        "width": 0.76,
+        "height": 1.7,
+        "depth": 2.091
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.38,
+          0.0,
+          -0.92
+        ],
+        "max": [
+          0.38,
+          1.7,
+          1.171
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 2256
+    },
+    {
+      "key": "peacock",
+      "category": "wildlife",
+      "file": "models/wildlife/peacock.glb",
+      "description": "Indian peafowl male folded tail, original stylised static mesh.",
+      "size_m": {
+        "width": 0.605,
+        "height": 1.246,
+        "depth": 1.871
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.302,
+          0.086,
+          -1.27
+        ],
+        "max": [
+          0.302,
+          1.332,
+          0.601
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1000
+    },
+    {
+      "key": "indian_squirrel",
+      "category": "wildlife",
+      "file": "models/wildlife/indian_squirrel.glb",
+      "description": "Small stylised Indian palm squirrel with striped back.",
+      "size_m": {
+        "width": 0.254,
+        "height": 0.538,
+        "depth": 0.981
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.126,
+          0.002,
+          -0.665
+        ],
+        "max": [
+          0.128,
+          0.54,
+          0.316
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 782
+    },
+    {
+      "key": "bonnet_macaque",
+      "category": "wildlife",
+      "file": "models/wildlife/bonnet_macaque.glb",
+      "description": "Stylised South Indian bonnet macaque, static non-interactive wildlife.",
+      "size_m": {
+        "width": 0.652,
+        "height": 0.965,
+        "depth": 1.357
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.325,
+          0.025,
+          -1.067
+        ],
+        "max": [
+          0.327,
+          0.99,
+          0.29
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1148
+    },
+    {
+      "key": "forest_bird",
+      "category": "wildlife",
+      "file": "models/wildlife/forest_bird.glb",
+      "description": "Small non-species-specific Indian forest bird with separated wing geometry.",
+      "size_m": {
+        "width": 0.58,
+        "height": 0.29,
+        "depth": 0.77
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.29,
+          0.11,
+          -0.41
+        ],
+        "max": [
+          0.29,
+          0.4,
+          0.36
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 322
+    },
+    {
+      "key": "butterfly",
+      "category": "wildlife",
+      "file": "models/wildlife/butterfly.glb",
+      "description": "Butterfly with separately named wings for runtime flutter animation.",
+      "size_m": {
+        "width": 0.62,
+        "height": 0.06,
+        "depth": 0.3
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.31,
+          0.001,
+          -0.13
+        ],
+        "max": [
+          0.31,
+          0.061,
+          0.17
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 128
+    },
+    {
+      "key": "dragonfly",
+      "category": "wildlife",
+      "file": "models/wildlife/dragonfly.glb",
+      "description": "Small dragonfly with four separated wing silhouettes.",
+      "size_m": {
+        "width": 0.6,
+        "height": 0.056,
+        "depth": 0.34
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.3,
+          0.008,
+          -0.23
+        ],
+        "max": [
+          0.3,
+          0.064,
+          0.11
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 44
+    },
+    {
+      "key": "npc_farmer_mesh",
+      "category": "actors",
+      "file": "models/actors/npc_farmer_mesh.glb",
+      "description": "Farmer stylised Indian static 3D person; separately named body parts for future rig.",
+      "size_m": {
+        "width": 0.69,
+        "height": 2.0,
+        "depth": 0.353
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.345,
+          0.02,
+          -0.158
+        ],
+        "max": [
+          0.345,
+          2.02,
+          0.195
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1000
+    },
+    {
+      "key": "npc_sevak_mesh",
+      "category": "actors",
+      "file": "models/actors/npc_sevak_mesh.glb",
+      "description": "Goshala sevak stylised Indian static 3D person; separately named body parts for future rig.",
+      "size_m": {
+        "width": 0.69,
+        "height": 2.0,
+        "depth": 0.353
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.345,
+          0.02,
+          -0.158
+        ],
+        "max": [
+          0.345,
+          2.02,
+          0.195
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1000
+    },
+    {
+      "key": "npc_vendor_mesh",
+      "category": "actors",
+      "file": "models/actors/npc_vendor_mesh.glb",
+      "description": "Market vendor stylised Indian static 3D person; separately named body parts for future rig.",
+      "size_m": {
+        "width": 0.69,
+        "height": 2.0,
+        "depth": 0.354
+      },
+      "bounds_gltf": {
+        "min": [
+          -0.345,
+          0.02,
+          -0.159
+        ],
+        "max": [
+          0.345,
+          2.02,
+          0.195
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 1000
+    },
+    {
+      "key": "gokulam_terrain",
+      "category": "terrain",
+      "file": "models/terrain/gokulam_terrain.glb",
+      "description": "gokulam full sampled rolling terrain; world bounds and runtime height grid in matching map JSON.",
+      "size_m": {
+        "width": 146.0,
+        "height": 7.873,
+        "depth": 146.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -73.0,
+          -1.405,
+          -73.0
+        ],
+        "max": [
+          73.0,
+          6.468,
+          73.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 42632
+    },
+    {
+      "key": "forest_terrain",
+      "category": "terrain",
+      "file": "models/terrain/forest_terrain.glb",
+      "description": "forest full sampled rolling terrain; world bounds and runtime height grid in matching map JSON.",
+      "size_m": {
+        "width": 326.0,
+        "height": 12.593,
+        "depth": 326.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -163.0,
+          -0.25,
+          -163.0
+        ],
+        "max": [
+          163.0,
+          12.343,
+          163.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 61952
+    },
+    {
+      "key": "marketplace_terrain",
+      "category": "terrain",
+      "file": "models/terrain/marketplace_terrain.glb",
+      "description": "marketplace full sampled rolling terrain; world bounds and runtime height grid in matching map JSON.",
+      "size_m": {
+        "width": 96.0,
+        "height": 0.14,
+        "depth": 91.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -48.0,
+          -0.07,
+          -45.5
+        ],
+        "max": [
+          48.0,
+          0.07,
+          45.5
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 18032
+    },
+    {
+      "key": "forest_winding_river",
+      "category": "terrain",
+      "file": "models/terrain/forest_winding_river.glb",
+      "description": "Continuous water surface fitted to forest channel; apply runtime flow map, ripple and planar reflection.",
+      "size_m": {
+        "width": 26.084,
+        "height": 0.0,
+        "depth": 300.0
+      },
+      "bounds_gltf": {
+        "min": [
+          -31.042,
+          0.025,
+          -150.0
+        ],
+        "max": [
+          -4.958,
+          0.025,
+          150.0
+        ]
+      },
+      "origin": "ground-contact center unless noted",
+      "front": "positive Z in glTF",
+      "colliders": [],
+      "roofNodes": [],
+      "triangles": 300
+    }
+  ],
+  "source": "Original Level 1 + original three-map expansion",
+  "maps": {
+    "gokulam": {
+      "layout": "scene/gokulam/layout.json",
+      "demo": "scene/gokulam/gokulam_world.glb",
+      "heightfield": "scene/gokulam/heightfield.json"
+    },
+    "forest": {
+      "layout": "scene/forest/layout.json",
+      "demo": "scene/forest/forest_world.glb",
+      "heightfield": "scene/forest/heightfield.json"
+    },
+    "marketplace": {
+      "layout": "scene/marketplace/layout.json",
+      "demo": "scene/marketplace/marketplace_world.glb",
+      "heightfield": "scene/marketplace/heightfield.json"
+    }
+  }
+}

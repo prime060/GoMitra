@@ -18,6 +18,21 @@ interface EmergencyPattern {
 
 const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
+    name: 'Human Danger — Aggressive / Charging / Attacking Cattle or Bull',
+    sectionRef: 'HSA Bull Safety / India ERSS 112',
+    regex: /(?:^|[^a-z])(?:angry|aggressive|charging|attacking|trying\s+to\s+attack|chasing|violent|dangerous\s+bull|control\s+angry\s+bull|gussa|gusse|kovama|kovam|kopam|kopanga|rokham|bhadka)(?:[^a-z]|$)|కోపం|దాడి|గుస్సా|गुस्सा|हमला|आक्रामक|கோவம்|கோபம்|ಕೋಪ/i,
+    title: {
+      en: 'HUMAN DANGER: Aggressive / Charging Animal — Protect People First (Call 112)',
+      te: 'మానవ భద్రతా హెచ్చరిక: కోపంతో ఉన్న / దాడి చేస్తున్న పశువు — ముందుగా మనుషుల రక్షణ (112)',
+      hi: 'मानव सुरक्षा चेतावनी: गुस्से में / हमलावर पशु — पहले लोगों की सुरक्षा (112)',
+    },
+    action: {
+      en: 'If anyone is still at risk, get behind a secure barrier and keep bystanders away. Do not try to catch, tie, sedate, or restrain the animal yourself. In India call **112** if people are in immediate danger. Get a trained cattle handler.\n\nIs anyone within reach of the animal right now?',
+      te: 'ఎవరైనా ప్రమాదంలో ఉంటే వెంటనే సురక్షిత అడ్డంకి వెనుకకు వెళ్ళి, చుట్టుపక్కల వారిని దూరంగా ఉంచండి. మీరే పట్టుకోవడం, కట్టడం లేదా అదుపు చేయడానికి ప్రయత్నించకండి. తక్షణ ప్రమాదం ఉంటే భారతదేశంలో **112** కు కాల్ చేయండి. శిక్షణ పొందిన పశు నిర్వహణ నిపుణుల సహాయం తీసుకోండి.\n\nఇప్పుడు ఎవరైనా పశువు దగ్గర ఉన్నారా?',
+      hi: 'यदि कोई खतरे में है, तो तुरंत सुरक्षित अवरोध (दीवार/बाड़) के पीछे जाएं और लोगों को दूर रखें। खुद से पशु को पकड़ने, बांधने या काबू करने की कोशिश न करें। तत्काल खतरे में भारत में **112** पर कॉल करें। प्रशिक्षित पशु हैंडलर की मदद लें।\n\nक्या अभी कोई व्यक्ति पशु की पहुंच में है?',
+    },
+  },
+  {
     name: 'Faulty Drenching / Aspiration Choking',
     sectionRef: 'Go Sanjeevani Sec 3.2.01, p. 75',
     regex: /(పొలమార|కొరబోవ|ద్రవం.*ఊపిరితిత్తు|पिलाते.*फेफड़|गलत.*पिलाने|faulty\s*drench|choking.*drench|liquid\s*entered\s*lungs|aspiration)/i,
@@ -35,7 +50,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     name: 'Acute Bloat / Asphyxiation Risk',
     sectionRef: 'Go Sanjeevani Sec 3.1.09, pp. 60–62',
-    regex: /(తీవ్రమైన\s*కడుపు\s*ఉబ్బరం|కడుపు\s*ఉబ్బరంతో\s*బాధ|కడుపు\s*ఉబ్బరం.*(రొప్పు|శ్వాస|ఆయాసం|నురుగు|నాలుక)|రొప్పు.*నాలుక|నాలుక\s*బయటకు|శ్వాస\s*తీసుకోలే|ఊపిరి\s*ఆడట్లే|(अत्यधिक|तेज|बहुत|गंभीर)\s*पेट\s*फूल|पेट.*फूल.*(सांस|तड़प|दिक्कत|तकलीफ|झाग)|सांस\s*लेने\s*में\s*(दिक्कत|तकलीफ|कठिनाई)|bloat.*gasp|severe\s*bloat|frothy\s*bloat|tympany.*breath|unable\s*to\s*breathe|difficulty\s*breathing|distended\s*flank)/i,
+    regex: /(తీవ్రమైన\s*కడుపు\s*ఉబ్బరం|కడుపు\s*ఉబ్బరంతో\s*బాధ|కడుపు\s*ఉబ్బరం.*(రొప్పు|శ్వాస|ఆయాసం|నురుగు|నాలుక)|రొప్పు.*నాలుక|నాలుక\s*బయటకు|శ్వాస\s*తీసుకోలే|ఊపిరి\s*ఆడట్లే|(अत्यधिक|तेज|बहुत|गंभीर)\s*पेट\s*फूल|पेट.*फूल.*(सांस|तड़प|दिक्कत|तकलीफ|झाग)|सांस\s*लेने\s*में\s*(दिक्कत|तकलीफ|कठिनाई)|bloat.*gasp|severe\s*bloat|frothy\s*bloat|tympany.*breath|unable\s*to\s*breathe|difficulty\s*breathing|cannot\s*breathe|can'?t\s*breathe|hard\s*to\s*breathe|gasping\s+for\s+air|distended\s*flank)/i,
     title: {
       en: 'CRITICAL: Severe Bloat & Breathing Distress (Sec 3.1.09, pp. 60–62)',
       te: 'తీవ్రమైన కడుపు ఉబ్బరం & శ్వాస ఆడకపోవడం (విభాగం 3.1.09, పేజీలు 60–62)',
@@ -80,7 +95,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     name: 'Acute High Fever with Throat Swelling / Frothing (HS)',
     sectionRef: 'Go Sanjeevani Sec 3.12.2, pp. 197–199',
-    regex: /(గొంతు\s*వాపు|గురక\s*జబ్బు|గుటక\s*వేయలే|గొంతు.*శ్వాస|నురుగు\s*కార|गलाघोंटू|गले\s*में\s*सूजन|सांस.*घुरघुराहट|मुंह\s*से\s*झाग|105|106|107|108|galghotu|froth.*mouth|heavy\s*salivation|swollen\s*throat|haemorrhagic\s*septicaemia)/i,
+    regex: /(గొంతు\s*వాపు|గురక\s*జబ్బు|గుటక\s*వేయలే|గొంతు.*శ్వాస|నురుగు\s*కార|गलाघोंटू|गले\s*में\s*सूजन|सांस.*घुरघुराहट|मुंह\s*से\s*झाग|\b(?:temp(?:erature)?|fever|bukhar|jwaram)\b.{0,12}\b10[5-8]\b|\b10[5-8](?:\.\d+)?\s*(?:°\s*f|deg(?:rees?)?\s*f|fever|fahrenheit)\b|galghotu|froth.*mouth|heavy\s*salivation|swollen\s*throat|haemorrhagic\s*septicaemia)/i,
     title: {
       en: 'DANGER: Suspected Haemorrhagic Septicaemia (HS) or Extreme Fever (Sec 3.12.2, pp. 197–199)',
       te: 'ప్రమాదం: గొంతువాపు వ్యాధి (HS) లేదా తీవ్ర జ్వరం (విభాగం 3.12.2, పేజీలు 197–199)',
@@ -95,7 +110,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     name: 'Collapse, Inability to Stand, Snake Bite or Acute Poisoning',
     sectionRef: 'Go Sanjeevani Sec 3.14.3 / 3.14.14 / 4.11.1',
-    regex: /(లేవలేకపో|నిలబడలేకపో|పడిపోయింది|పాము\s*కాటు|త్రాచుపాము|విషం\s*తిన్నది|లేత\s*జొన్న.*తూలి|खड़ी\s*नहीं\s*हो|गिर\s*गई|सांप\s*ने\s*काटा|सर्पदंश|जहर|cannot\s*stand|collapsed|unable\s*to\s*stand|snake\s*bite|heavy\s*bleeding|severe\s*bleeding|cyanide|wilted\s*jowar.*tremor)/i,
+    regex: /(లేవలేకపో|లేవడం\s*లేదు|లేవట్లేదు|నిలబడలేకపో|పడిపోయింది|పాము\s*కాటు|త్రాచుపాము|విషం\s*తిన్నది|లేత\s*జొన్న.*తూలి|ఖड़ी\s*नहीं|खड़ा\s*नहीं|उठ\s*नहीं\s*र|गिर\s*गई|सांप\s*ने\s*काटा|सर्पदंश|जहर|cannot\s*stand|can'?t\s*stand|not\s*standing|won'?t\s*stand|not\s*getting\s*up|collapsed|unable\s*to\s*stand|unable\s*to\s*rise|levatledu|levadam\s*ledu|khada\s*nahi|khadi\s*nahi|uth\s*nahi|ezhunthirikka|eluttilla|snake\s*bite|heavy\s*bleeding|severe\s*bleeding|cyanide|wilted\s*jowar|pesticide.*(?:ate|eat|drank|ingest)|poison(?:ed|ing))/i,
     title: {
       en: 'EMERGENCY: Collapse / Inability to Stand / Venom or Acute Poisoning',
       te: 'అత్యవసరం: పశువు లేవలేకపోవడం / పాము కాటు / తీవ్ర విషప్రభావం',
@@ -121,15 +136,21 @@ export function evaluateTriage(queryText: string): TriageEvaluation {
     };
   }
 
+  // Strip negated safety phrases so "no difficulty breathing", "not aggressive", "standing now" do NOT falsely trigger emergencies
+  const stripped = queryText
+    .replace(/\b(no|without|not|isn'?t|wasn'?t|not\s+currently|no\s+longer)\s+(?:any\s+)?(?:difficulty\s+breathing|labou?red\s+breathing|heavy\s+breathing|gasping|aggressive|angry|charging|attacking|bleeding|severe\s+bloat|unable\s+to\s+stand)\b/gi, ' ')
+    .replace(/\b(?:is|now|can)\s+(?:standing|walking)(?:\s+(?:normally|again|now))?\b/gi, ' ');
+
   for (const pattern of EMERGENCY_PATTERNS) {
-    if (pattern.regex.test(queryText)) {
+    if (pattern.regex.test(stripped)) {
+      const isHuman = pattern.name.startsWith('Human Danger');
       return {
         isEmergency: true,
         urgencyLevel: 'emergency',
         matchedKeywords: [pattern.name, pattern.sectionRef],
         emergencyTitle: pattern.title,
         recommendedAction: pattern.action,
-        hotline: '1962',
+        hotline: isHuman ? '112' : '1962',
       };
     }
   }

@@ -16,6 +16,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Sun,
+  Gamepad2,
 } from 'lucide-react';
 
 export function SidebarNav() {
@@ -27,6 +28,7 @@ export function SidebarNav() {
   const navItems = [
     { href: '/', label: t.nav.home, icon: Home },
     { href: '/vision', label: t.homeScene.visionLabel, icon: Sun },
+    { href: '/gokul', label: 'GOKUL', icon: Gamepad2 },
     { href: '/cows', label: t.nav.cows, icon: HeartPulse },
     { href: '/surabhi', label: t.nav.surabhi, icon: Sparkles, highlight: true },
     { href: '/library', label: t.nav.library, icon: BookOpen },

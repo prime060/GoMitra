@@ -9,6 +9,7 @@ import {
   Home,
   Users,
   Sun,
+  Gamepad2,
 } from 'lucide-react';
 import { useApp } from '@/lib/context/AppContext';
 import { Reminder } from '@/lib/types';
@@ -68,6 +69,17 @@ export function FloatingControls({
 
         {/* Top-right floating unified utility cluster */}
         <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 pt-1 sm:pt-2">
+          {/* GOKUL HD-2D Game Entry */}
+          <Link
+            href="/gokul"
+            aria-label="Play GOKUL"
+            title="Enter GOKUL — HD-2D Bharatiya Village"
+            className={`${pillSurface} min-h-[44px] min-w-[44px] px-3 rounded-2xl inline-flex items-center justify-center gap-1.5 text-xs font-extrabold hover:border-[#C86428]`}
+          >
+            <Gamepad2 className="w-4 h-4 text-[#C86428]" />
+            <span className="hidden md:inline">GOKUL</span>
+          </Link>
+
           {/* Vision Showcase Trigger */}
           <button
             type="button"

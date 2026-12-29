@@ -1,0 +1,1667 @@
+{
+  "style": "Original rendered low-poly pixel-resolution RGBA action sheets; use nearest-neighbour sampling. Each cell has distinct articulated pose. Direction order south west east north.",
+  "sheets": [
+    {
+      "key": "player",
+      "action": "idle",
+      "path": "sprites/animated/player/player_idle.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "player",
+      "action": "walk",
+      "path": "sprites/animated/player/player_walk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 1,
+          "cue": "footstep"
+        },
+        {
+          "frame": 4,
+          "cue": "footstep"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "run",
+      "path": "sprites/animated/player/player_run.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 12,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 1,
+          "cue": "footstep"
+        },
+        {
+          "frame": 4,
+          "cue": "footstep"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "stairs",
+      "path": "sprites/animated/player/player_stairs.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 1,
+          "cue": "footsteps_stone"
+        },
+        {
+          "frame": 4,
+          "cue": "footsteps_stone"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "well",
+      "path": "sprites/animated/player/player_well.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": false,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 2,
+          "cue": "well_rope_bucket"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "plant",
+      "path": "sprites/animated/player/player_plant.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": false,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 3,
+          "cue": "planting_soil"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "pet",
+      "path": "sprites/animated/player/player_pet.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 6,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "player",
+      "action": "feed",
+      "path": "sprites/animated/player/player_feed.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 6,
+      "loop": false,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 3,
+          "cue": "feed_complete"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "water",
+      "path": "sprites/animated/player/player_water.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 6,
+      "loop": false,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 3,
+          "cue": "water_splash"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "darshan",
+      "path": "sprites/animated/player/player_darshan.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": false,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 3,
+          "cue": "temple_bell"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "sweep",
+      "path": "sprites/animated/player/player_sweep.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 3,
+          "cue": "broom_sweep"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "milk",
+      "path": "sprites/animated/player/player_milk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 2,
+          "cue": "milk_pour"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "pickup",
+      "path": "sprites/animated/player/player_pickup.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": false,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 4,
+          "cue": "pickup_complete"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "carry",
+      "path": "sprites/animated/player/player_carry.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 8,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "player",
+      "action": "harvest",
+      "path": "sprites/animated/player/player_harvest.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": false,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": [
+        {
+          "frame": 3,
+          "cue": "harvest_complete"
+        }
+      ]
+    },
+    {
+      "key": "player",
+      "action": "craft",
+      "path": "sprites/animated/player/player_craft.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 6,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "player",
+      "action": "talk",
+      "path": "sprites/animated/player/player_talk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 6,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "gir_cow",
+      "action": "idle",
+      "path": "sprites/animated/cattle/gir_cow_idle.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "gir_cow",
+      "action": "walk",
+      "path": "sprites/animated/cattle/gir_cow_walk.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "gir_cow",
+      "action": "graze",
+      "path": "sprites/animated/cattle/gir_cow_graze.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "gir_cow",
+      "action": "drink",
+      "path": "sprites/animated/cattle/gir_cow_drink.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "gir_cow",
+      "action": "rest",
+      "path": "sprites/animated/cattle/gir_cow_rest.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 4,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sahiwal_cow",
+      "action": "idle",
+      "path": "sprites/animated/cattle/sahiwal_cow_idle.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sahiwal_cow",
+      "action": "walk",
+      "path": "sprites/animated/cattle/sahiwal_cow_walk.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sahiwal_cow",
+      "action": "graze",
+      "path": "sprites/animated/cattle/sahiwal_cow_graze.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sahiwal_cow",
+      "action": "drink",
+      "path": "sprites/animated/cattle/sahiwal_cow_drink.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sahiwal_cow",
+      "action": "rest",
+      "path": "sprites/animated/cattle/sahiwal_cow_rest.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 4,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "kangayam_bullock",
+      "action": "idle",
+      "path": "sprites/animated/cattle/kangayam_bullock_idle.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "kangayam_bullock",
+      "action": "walk",
+      "path": "sprites/animated/cattle/kangayam_bullock_walk.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "kangayam_bullock",
+      "action": "graze",
+      "path": "sprites/animated/cattle/kangayam_bullock_graze.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "kangayam_bullock",
+      "action": "drink",
+      "path": "sprites/animated/cattle/kangayam_bullock_drink.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "kangayam_bullock",
+      "action": "rest",
+      "path": "sprites/animated/cattle/kangayam_bullock_rest.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 4,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "hallikar_bullock",
+      "action": "idle",
+      "path": "sprites/animated/cattle/hallikar_bullock_idle.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "hallikar_bullock",
+      "action": "walk",
+      "path": "sprites/animated/cattle/hallikar_bullock_walk.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "hallikar_bullock",
+      "action": "graze",
+      "path": "sprites/animated/cattle/hallikar_bullock_graze.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "hallikar_bullock",
+      "action": "drink",
+      "path": "sprites/animated/cattle/hallikar_bullock_drink.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "hallikar_bullock",
+      "action": "rest",
+      "path": "sprites/animated/cattle/hallikar_bullock_rest.png",
+      "cellWidth": 112,
+      "cellHeight": 96,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 4,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "farmer",
+      "action": "idle",
+      "path": "sprites/animated/npc/farmer_idle.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "farmer",
+      "action": "walk",
+      "path": "sprites/animated/npc/farmer_walk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "farmer",
+      "action": "talk",
+      "path": "sprites/animated/npc/farmer_talk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sevak",
+      "action": "idle",
+      "path": "sprites/animated/npc/sevak_idle.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sevak",
+      "action": "walk",
+      "path": "sprites/animated/npc/sevak_walk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "sevak",
+      "action": "talk",
+      "path": "sprites/animated/npc/sevak_talk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "vendor",
+      "action": "idle",
+      "path": "sprites/animated/npc/vendor_idle.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "vendor",
+      "action": "walk",
+      "path": "sprites/animated/npc/vendor_walk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "vendor",
+      "action": "talk",
+      "path": "sprites/animated/npc/vendor_talk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "customer",
+      "action": "idle",
+      "path": "sprites/animated/npc/customer_idle.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "customer",
+      "action": "walk",
+      "path": "sprites/animated/npc/customer_walk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 7,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "customer",
+      "action": "talk",
+      "path": "sprites/animated/npc/customer_talk.png",
+      "cellWidth": 64,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 5,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "butterfly",
+      "action": "flutter",
+      "path": "sprites/animated/wildlife/butterfly_flutter.png",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 9,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "dragonfly",
+      "action": "flutter",
+      "path": "sprites/animated/wildlife/dragonfly_flutter.png",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 9,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "bird",
+      "action": "flutter",
+      "path": "sprites/animated/wildlife/bird_flutter.png",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 9,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    },
+    {
+      "key": "deer",
+      "action": "walk",
+      "path": "sprites/animated/wildlife/deer_walk.png",
+      "cellWidth": 80,
+      "cellHeight": 80,
+      "columns": 6,
+      "rows": 4,
+      "directionRows": {
+        "south": 0,
+        "west": 1,
+        "east": 2,
+        "north": 3
+      },
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 9,
+      "loop": true,
+      "origin": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "events": []
+    }
+  ]
+}

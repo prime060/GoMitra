@@ -1,0 +1,1525 @@
+{
+  "id": "marketplace",
+  "route": "/gokul/marketplace",
+  "size_m": [
+    70,
+    65
+  ],
+  "playerSpawn": [
+    0,
+    -0.0,
+    25
+  ],
+  "camera": {
+    "viewHeight": 16,
+    "minScale": 0.8,
+    "maxScale": 1.2,
+    "pitchDegrees": [
+      24,
+      62
+    ],
+    "boundaryPadding": 4
+  },
+  "playableBounds": {
+    "minX": -35.0,
+    "maxX": 35.0,
+    "minZ": -32.5,
+    "maxZ": 32.5
+  },
+  "terrainHeightfield": "scene/marketplace/heightfield.json",
+  "gates": [
+    {
+      "destination": "gokulam",
+      "position": [
+        0,
+        -0.0,
+        29
+      ],
+      "triggerRadius": 2.0,
+      "arrival": [
+        0,
+        0.487,
+        48
+      ],
+      "prompt": "Do you want to enter Gokulam?",
+      "confirmRequired": true
+    }
+  ],
+  "instances": [
+    {
+      "asset": "marketplace_terrain",
+      "name": "Terrain",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "market_entry_arch",
+      "name": "Gokulam_Gate",
+      "position": [
+        0,
+        -0.0,
+        29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "player_south",
+      "name": "Spawn_Placeholder",
+      "position": [
+        0,
+        -0.0,
+        25
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "preview_player"
+    },
+    {
+      "asset": "stall_dairy",
+      "name": "Shop_dairy",
+      "position": [
+        -11,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_dairy",
+      "position": [
+        -11,
+        0,
+        -11.5
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "produce_crate",
+      "name": "produce_crate_5",
+      "position": [
+        -8.2,
+        0.069,
+        -11.6
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "stall_grain",
+      "name": "Shop_grain",
+      "position": [
+        -3,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_grain",
+      "position": [
+        -3,
+        0,
+        -11.5
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "grain_sack",
+      "name": "grain_sack_8",
+      "position": [
+        -0.2,
+        0.002,
+        -11.75
+      ],
+      "yaw": 0,
+      "scale": 1.1
+    },
+    {
+      "asset": "stall_herb",
+      "name": "Shop_herb",
+      "position": [
+        6,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_herb",
+      "position": [
+        6,
+        0,
+        -11.5
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "produce_crate",
+      "name": "produce_crate_11",
+      "position": [
+        8.8,
+        -0.069,
+        -11.6
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "stall_mineral",
+      "name": "Shop_mineral",
+      "position": [
+        14,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_mineral",
+      "position": [
+        14,
+        0,
+        -11.5
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "grain_sack",
+      "name": "grain_sack_14",
+      "position": [
+        16.8,
+        -0.008,
+        -11.75
+      ],
+      "yaw": 0,
+      "scale": 1.1
+    },
+    {
+      "asset": "stall_tools",
+      "name": "Shop_tools",
+      "position": [
+        22,
+        0,
+        -12
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_tools",
+      "position": [
+        22,
+        0,
+        -11.5
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "produce_crate",
+      "name": "produce_crate_17",
+      "position": [
+        24.8,
+        0.067,
+        -11.6
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "stall_pottery",
+      "name": "Shop_pottery",
+      "position": [
+        -21,
+        0,
+        9
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_pottery",
+      "position": [
+        -21,
+        0,
+        8.5
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "produce_crate",
+      "name": "produce_crate_20",
+      "position": [
+        -18.2,
+        0.009,
+        9.4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "stall_seed",
+      "name": "Shop_seed",
+      "position": [
+        -12,
+        0,
+        9
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_seed",
+      "position": [
+        -12,
+        0,
+        8.5
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "grain_sack",
+      "name": "grain_sack_23",
+      "position": [
+        -9.2,
+        -0.069,
+        9.25
+      ],
+      "yaw": 0,
+      "scale": 1.1
+    },
+    {
+      "asset": "stall_vegetable",
+      "name": "Shop_vegetable",
+      "position": [
+        6,
+        0,
+        9
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_vegetable",
+      "position": [
+        6,
+        0,
+        8.5
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "produce_crate",
+      "name": "produce_crate_26",
+      "position": [
+        8.8,
+        0.069,
+        9.4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "stall_jaggery",
+      "name": "Shop_jaggery",
+      "position": [
+        14,
+        0,
+        9
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_jaggery",
+      "position": [
+        14,
+        0,
+        8.5
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "grain_sack",
+      "name": "grain_sack_29",
+      "position": [
+        16.8,
+        0.008,
+        9.25
+      ],
+      "yaw": 0,
+      "scale": 1.1
+    },
+    {
+      "asset": "stall_craft",
+      "name": "Shop_craft",
+      "position": [
+        23,
+        0,
+        9
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "shop"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "Vendor_craft",
+      "position": [
+        23,
+        0,
+        8.5
+      ],
+      "yaw": 3.1416,
+      "scale": 1,
+      "role": "vendor"
+    },
+    {
+      "asset": "produce_crate",
+      "name": "produce_crate_32",
+      "position": [
+        25.8,
+        -0.069,
+        9.4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "goshala",
+      "name": "Cattle_Trading_Paddock",
+      "position": [
+        -24,
+        0,
+        -24
+      ],
+      "yaw": 0,
+      "scale": 0.85,
+      "role": "shop"
+    },
+    {
+      "asset": "gir_cow_mesh",
+      "name": "Trade_Cow",
+      "position": [
+        -20,
+        0,
+        -21
+      ],
+      "yaw": 0,
+      "scale": 0.9,
+      "role": "trade_preview"
+    },
+    {
+      "asset": "kangayam_bullock_mesh",
+      "name": "Trade_Bullock",
+      "position": [
+        -25,
+        0,
+        -21
+      ],
+      "yaw": 1,
+      "scale": 0.9,
+      "role": "trade_preview"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "npc_vendor_mesh_36",
+      "position": [
+        10.698,
+        0.002,
+        0.219
+      ],
+      "yaw": 3.565,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "npc_vendor_mesh_37",
+      "position": [
+        -0.582,
+        0.003,
+        -2.595
+      ],
+      "yaw": 5.9256,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_farmer_mesh",
+      "name": "npc_farmer_mesh_38",
+      "position": [
+        21.268,
+        -0.021,
+        3.298
+      ],
+      "yaw": 2.3414,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_farmer_mesh",
+      "name": "npc_farmer_mesh_39",
+      "position": [
+        -10.577,
+        0.033,
+        -3.458
+      ],
+      "yaw": 4.482,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_farmer_mesh",
+      "name": "npc_farmer_mesh_40",
+      "position": [
+        -14.232,
+        -0.021,
+        3.846
+      ],
+      "yaw": 1.3339,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_sevak_mesh",
+      "name": "npc_sevak_mesh_41",
+      "position": [
+        7.973,
+        -0.028,
+        -2.792
+      ],
+      "yaw": 0.0128,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_farmer_mesh",
+      "name": "npc_farmer_mesh_42",
+      "position": [
+        17.15,
+        0.0,
+        0.093
+      ],
+      "yaw": 3.8884,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_vendor_mesh",
+      "name": "npc_vendor_mesh_43",
+      "position": [
+        16.828,
+        -0.001,
+        -1.048
+      ],
+      "yaw": 2.0236,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "npc_sevak_mesh",
+      "name": "npc_sevak_mesh_44",
+      "position": [
+        6.641,
+        -0.003,
+        -0.357
+      ],
+      "yaw": 5.8293,
+      "scale": 1,
+      "role": "shopper"
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_45",
+      "position": [
+        -30,
+        0.037,
+        -26
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_46",
+      "position": [
+        -30,
+        -0.016,
+        23
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_47",
+      "position": [
+        29,
+        0.019,
+        23
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_48",
+      "position": [
+        31,
+        -0.02,
+        -24
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_49",
+      "position": [
+        -17,
+        0.004,
+        27
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_50",
+      "position": [
+        18,
+        0.005,
+        27
+      ],
+      "yaw": 0,
+      "scale": 0.8
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_51",
+      "position": [
+        -38,
+        -0.032,
+        -35.0
+      ],
+      "yaw": 6.0816,
+      "scale": 0.98
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_52",
+      "position": [
+        38,
+        0.032,
+        -35.0
+      ],
+      "yaw": 4.3546,
+      "scale": 0.81
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_53",
+      "position": [
+        -35.0,
+        -0.001,
+        -36
+      ],
+      "yaw": 3.0423,
+      "scale": 1.03
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_54",
+      "position": [
+        -35.0,
+        0.001,
+        36
+      ],
+      "yaw": 0.2949,
+      "scale": 0.75
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_55",
+      "position": [
+        -38,
+        -0.036,
+        -30.3
+      ],
+      "yaw": 5.834,
+      "scale": 0.9
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_56",
+      "position": [
+        38,
+        0.036,
+        -30.3
+      ],
+      "yaw": 1.9549,
+      "scale": 0.8
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_57",
+      "position": [
+        -30.3,
+        0.04,
+        -36
+      ],
+      "yaw": 5.0083,
+      "scale": 1.04
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_58",
+      "position": [
+        -30.3,
+        -0.04,
+        36
+      ],
+      "yaw": 1.3814,
+      "scale": 0.93
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_59",
+      "position": [
+        -38,
+        -0.024,
+        -25.6
+      ],
+      "yaw": 4.9664,
+      "scale": 0.86
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_60",
+      "position": [
+        38,
+        0.024,
+        -25.6
+      ],
+      "yaw": 2.1687,
+      "scale": 0.9
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_61",
+      "position": [
+        -25.6,
+        0.054,
+        -36
+      ],
+      "yaw": 6.087,
+      "scale": 0.92
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_62",
+      "position": [
+        -25.6,
+        -0.054,
+        36
+      ],
+      "yaw": 3.4896,
+      "scale": 0.74
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_63",
+      "position": [
+        -38,
+        0.0,
+        -20.9
+      ],
+      "yaw": 3.1854,
+      "scale": 0.89
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_64",
+      "position": [
+        38,
+        -0.0,
+        -20.9
+      ],
+      "yaw": 4.1566,
+      "scale": 0.77
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_65",
+      "position": [
+        -20.9,
+        0.031,
+        -36
+      ],
+      "yaw": 5.8435,
+      "scale": 0.91
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_66",
+      "position": [
+        -20.9,
+        -0.031,
+        36
+      ],
+      "yaw": 4.3689,
+      "scale": 0.81
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_67",
+      "position": [
+        -38,
+        0.024,
+        -16.2
+      ],
+      "yaw": 4.0611,
+      "scale": 0.86
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_68",
+      "position": [
+        38,
+        -0.024,
+        -16.2
+      ],
+      "yaw": 5.3427,
+      "scale": 0.8
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_69",
+      "position": [
+        -16.2,
+        -0.012,
+        -36
+      ],
+      "yaw": 5.2822,
+      "scale": 0.99
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_70",
+      "position": [
+        -16.2,
+        0.012,
+        36
+      ],
+      "yaw": 1.8281,
+      "scale": 0.82
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_71",
+      "position": [
+        -38,
+        0.037,
+        -11.5
+      ],
+      "yaw": 4.7184,
+      "scale": 0.81
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_72",
+      "position": [
+        38,
+        -0.037,
+        -11.5
+      ],
+      "yaw": 1.061,
+      "scale": 0.93
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_73",
+      "position": [
+        -11.5,
+        -0.047,
+        -36
+      ],
+      "yaw": 1.0709,
+      "scale": 0.75
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_74",
+      "position": [
+        -11.5,
+        0.047,
+        36
+      ],
+      "yaw": 0.4844,
+      "scale": 0.84
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_75",
+      "position": [
+        -38,
+        0.032,
+        -6.8
+      ],
+      "yaw": 0.2367,
+      "scale": 0.86
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_76",
+      "position": [
+        38,
+        -0.032,
+        -6.8
+      ],
+      "yaw": 5.2704,
+      "scale": 0.91
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_77",
+      "position": [
+        -6.8,
+        -0.051,
+        -36
+      ],
+      "yaw": 1.5878,
+      "scale": 0.92
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_78",
+      "position": [
+        -6.8,
+        0.051,
+        36
+      ],
+      "yaw": 5.5485,
+      "scale": 0.75
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_79",
+      "position": [
+        -38,
+        0.011,
+        -2.1
+      ],
+      "yaw": 1.6741,
+      "scale": 0.79
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_80",
+      "position": [
+        38,
+        -0.011,
+        -2.1
+      ],
+      "yaw": 1.6995,
+      "scale": 0.84
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_81",
+      "position": [
+        -2.1,
+        -0.02,
+        -36
+      ],
+      "yaw": 2.5747,
+      "scale": 0.9
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_82",
+      "position": [
+        -38,
+        -0.014,
+        2.6
+      ],
+      "yaw": 3.6909,
+      "scale": 0.8
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_83",
+      "position": [
+        38,
+        0.014,
+        2.6
+      ],
+      "yaw": 4.7097,
+      "scale": 0.73
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_84",
+      "position": [
+        2.6,
+        0.024,
+        -36
+      ],
+      "yaw": 0.8606,
+      "scale": 0.79
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_85",
+      "position": [
+        -38,
+        -0.033,
+        7.3
+      ],
+      "yaw": 4.1097,
+      "scale": 0.86
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_86",
+      "position": [
+        38,
+        0.033,
+        7.3
+      ],
+      "yaw": 4.2322,
+      "scale": 0.98
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_87",
+      "position": [
+        7.3,
+        0.052,
+        -36
+      ],
+      "yaw": 2.006,
+      "scale": 0.84
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_88",
+      "position": [
+        7.3,
+        -0.052,
+        36
+      ],
+      "yaw": 3.0841,
+      "scale": 0.98
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_89",
+      "position": [
+        -38,
+        -0.036,
+        12.0
+      ],
+      "yaw": 3.2272,
+      "scale": 0.93
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_90",
+      "position": [
+        38,
+        0.036,
+        12.0
+      ],
+      "yaw": 1.3988,
+      "scale": 0.97
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_91",
+      "position": [
+        12.0,
+        0.045,
+        -36
+      ],
+      "yaw": 5.1482,
+      "scale": 0.81
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_92",
+      "position": [
+        12.0,
+        -0.045,
+        36
+      ],
+      "yaw": 0.2398,
+      "scale": 1.02
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_93",
+      "position": [
+        -38,
+        -0.022,
+        16.7
+      ],
+      "yaw": 0.1484,
+      "scale": 0.87
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_94",
+      "position": [
+        38,
+        0.022,
+        16.7
+      ],
+      "yaw": 0.2851,
+      "scale": 0.87
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_95",
+      "position": [
+        16.7,
+        0.007,
+        -36
+      ],
+      "yaw": 1.1596,
+      "scale": 0.83
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_96",
+      "position": [
+        16.7,
+        -0.007,
+        36
+      ],
+      "yaw": 1.5658,
+      "scale": 0.98
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_97",
+      "position": [
+        -38,
+        0.003,
+        21.4
+      ],
+      "yaw": 3.7807,
+      "scale": 0.77
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_98",
+      "position": [
+        38,
+        -0.003,
+        21.4
+      ],
+      "yaw": 3.782,
+      "scale": 0.77
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_99",
+      "position": [
+        21.4,
+        -0.035,
+        -36
+      ],
+      "yaw": 3.0632,
+      "scale": 0.98
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_100",
+      "position": [
+        21.4,
+        0.035,
+        36
+      ],
+      "yaw": 1.3495,
+      "scale": 0.83
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_101",
+      "position": [
+        -38,
+        0.026,
+        26.1
+      ],
+      "yaw": 4.2889,
+      "scale": 0.93
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_102",
+      "position": [
+        38,
+        -0.026,
+        26.1
+      ],
+      "yaw": 3.0892,
+      "scale": 0.97
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_103",
+      "position": [
+        26.1,
+        -0.054,
+        -36
+      ],
+      "yaw": 2.7146,
+      "scale": 1.0
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_104",
+      "position": [
+        26.1,
+        0.054,
+        36
+      ],
+      "yaw": 0.3778,
+      "scale": 0.81
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_105",
+      "position": [
+        -38,
+        0.037,
+        30.8
+      ],
+      "yaw": 1.9878,
+      "scale": 0.73
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_106",
+      "position": [
+        38,
+        -0.037,
+        30.8
+      ],
+      "yaw": 0.0934,
+      "scale": 0.82
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_107",
+      "position": [
+        30.8,
+        -0.036,
+        -36
+      ],
+      "yaw": 0.3861,
+      "scale": 0.84
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_108",
+      "position": [
+        30.8,
+        0.036,
+        36
+      ],
+      "yaw": 0.9738,
+      "scale": 1.04
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_109",
+      "position": [
+        -38,
+        0.03,
+        35.5
+      ],
+      "yaw": 4.6282,
+      "scale": 0.96
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_110",
+      "position": [
+        38,
+        -0.03,
+        35.5
+      ],
+      "yaw": 3.3725,
+      "scale": 0.92
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_111",
+      "position": [
+        35.5,
+        0.006,
+        -36
+      ],
+      "yaw": 5.1537,
+      "scale": 0.75
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_112",
+      "position": [
+        35.5,
+        -0.006,
+        36
+      ],
+      "yaw": 2.5057,
+      "scale": 0.73
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_113",
+      "position": [
+        -30.0,
+        0.051,
+        -29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_114",
+      "position": [
+        -27.7,
+        0.063,
+        -29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_115",
+      "position": [
+        -25.4,
+        0.065,
+        -29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_116",
+      "position": [
+        -23.1,
+        0.056,
+        -29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_117",
+      "position": [
+        -20.8,
+        0.037,
+        -29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_118",
+      "position": [
+        -18.5,
+        0.012,
+        -29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_119",
+      "position": [
+        -16.2,
+        -0.015,
+        -29
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "bullock_cart",
+      "name": "bullock_cart_120",
+      "position": [
+        -26,
+        -0.04,
+        -4
+      ],
+      "yaw": 4.4699,
+      "scale": 0.96
+    },
+    {
+      "asset": "bullock_cart",
+      "name": "bullock_cart_121",
+      "position": [
+        25,
+        -0.02,
+        2
+      ],
+      "yaw": 1.1645,
+      "scale": 0.96
+    },
+    {
+      "asset": "bullock_cart",
+      "name": "bullock_cart_122",
+      "position": [
+        -13,
+        -0.014,
+        19
+      ],
+      "yaw": 0.2847,
+      "scale": 0.96
+    },
+    {
+      "asset": "bullock_cart",
+      "name": "bullock_cart_123",
+      "position": [
+        20,
+        -0.0,
+        -21
+      ],
+      "yaw": 4.4732,
+      "scale": 0.96
+    },
+    {
+      "asset": "vendor_stool",
+      "name": "vendor_stool_124",
+      "position": [
+        -8,
+        -0.054,
+        15
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "vendor_stool",
+      "name": "vendor_stool_125",
+      "position": [
+        8,
+        0.06,
+        14
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "vendor_stool",
+      "name": "vendor_stool_126",
+      "position": [
+        -25,
+        0.0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "vendor_stool",
+      "name": "vendor_stool_127",
+      "position": [
+        19,
+        0.003,
+        -1
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "balance_scale",
+      "name": "balance_scale_128",
+      "position": [
+        -12,
+        0.058,
+        -10
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "balance_scale",
+      "name": "balance_scale_129",
+      "position": [
+        14,
+        -0.041,
+        -10
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "balance_scale",
+      "name": "balance_scale_130",
+      "position": [
+        7,
+        0.066,
+        11
+      ],
+      "yaw": 0,
+      "scale": 1
+    }
+  ],
+  "notes": "Use modular layout OR baked preview GLB, not both. Preview character and trade cattle are placeholders; replace from game state."
+}

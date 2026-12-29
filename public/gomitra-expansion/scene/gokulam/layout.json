@@ -1,0 +1,5791 @@
+{
+  "id": "gokulam",
+  "route": "/gokul",
+  "size_m": [
+    120,
+    120
+  ],
+  "playerSpawn": [
+    0,
+    0.4984712653630511,
+    42
+  ],
+  "camera": {
+    "viewHeight": 17,
+    "minScale": 0.8,
+    "maxScale": 1.2,
+    "pitchDegrees": [
+      24,
+      62
+    ],
+    "boundaryPadding": 4
+  },
+  "playableBounds": {
+    "minX": -60.0,
+    "maxX": 60.0,
+    "minZ": -60.0,
+    "maxZ": 60.0
+  },
+  "terrainHeightfield": "scene/gokulam/heightfield.json",
+  "gates": [
+    {
+      "destination": "forest",
+      "position": [
+        0,
+        0.22492084101498605,
+        -53
+      ],
+      "triggerRadius": 2.0,
+      "arrival": [
+        0,
+        1.261,
+        138
+      ],
+      "prompt": "Do you want to enter the Forest?",
+      "confirmRequired": true
+    },
+    {
+      "destination": "marketplace",
+      "position": [
+        0,
+        0.49068752408070615,
+        53
+      ],
+      "triggerRadius": 2.0,
+      "arrival": [
+        0,
+        -0.0,
+        24
+      ],
+      "prompt": "Do you want to enter the Marketplace?",
+      "confirmRequired": true
+    }
+  ],
+  "instances": [
+    {
+      "asset": "gokulam_terrain",
+      "name": "Terrain",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "gokul_sabha",
+      "name": "Gokul_Sabha",
+      "position": [
+        -8,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "mandir_vimana",
+      "name": "Mandir",
+      "position": [
+        -34,
+        0,
+        -25
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "goshala",
+      "name": "Goshala",
+      "position": [
+        27,
+        0,
+        -21
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "shilpashala",
+      "name": "Shilpashala",
+      "position": [
+        26,
+        0,
+        13
+      ],
+      "yaw": 0.08,
+      "scale": 1
+    },
+    {
+      "asset": "tamil_house",
+      "name": "Sevak_House",
+      "position": [
+        -14,
+        0,
+        -27
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fodder_store",
+      "name": "Fodder_Store",
+      "position": [
+        34,
+        0,
+        -19
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "storage_shed",
+      "name": "Stockroom",
+      "position": [
+        20,
+        0,
+        -27
+      ],
+      "yaw": 0.15,
+      "scale": 1
+    },
+    {
+      "asset": "village_pond",
+      "name": "Jalashaya",
+      "position": [
+        -29,
+        0,
+        23
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "village_well",
+      "name": "Well",
+      "position": [
+        -4,
+        0,
+        6
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "village_gateway",
+      "name": "Market_Gate",
+      "position": [
+        0,
+        0.491,
+        53
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "forest_trail_gate",
+      "name": "Forest_Gate",
+      "position": [
+        0,
+        0.225,
+        -53
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "pasture_shade_shelter",
+      "name": "Pasture_Shade",
+      "position": [
+        36,
+        0.376,
+        3
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "tulasi_platform",
+      "name": "tulasi_platform_13",
+      "position": [
+        -34,
+        -0.0,
+        -20
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "deepam",
+      "name": "deepam_14",
+      "position": [
+        -35,
+        -0.0,
+        -22
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "deepam",
+      "name": "deepam_15",
+      "position": [
+        -33,
+        -0.0,
+        -22
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "water_trough",
+      "name": "water_trough_16",
+      "position": [
+        24,
+        0.0,
+        -16
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fodder_rack",
+      "name": "fodder_rack_17",
+      "position": [
+        30,
+        0.0,
+        -16
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "grazing_water_tank",
+      "name": "grazing_water_tank_18",
+      "position": [
+        36,
+        0.067,
+        8
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "haystack",
+      "name": "haystack_19",
+      "position": [
+        33,
+        0.0,
+        -17
+      ],
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "asset": "haystack",
+      "name": "haystack_20",
+      "position": [
+        34,
+        0.0,
+        -16
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "bullock_cart",
+      "name": "bullock_cart_21",
+      "position": [
+        19,
+        0.255,
+        7
+      ],
+      "yaw": 0,
+      "scale": 1.1
+    },
+    {
+      "asset": "wooden_plough",
+      "name": "wooden_plough_22",
+      "position": [
+        23,
+        0.0,
+        10
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "compost_bin",
+      "name": "compost_bin_23",
+      "position": [
+        33,
+        -0.0,
+        15
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "jeevamrita_barrel",
+      "name": "jeevamrita_barrel_24",
+      "position": [
+        34,
+        -0.006,
+        15
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "earthen_pot",
+      "name": "earthen_pot_25",
+      "position": [
+        -5,
+        0.0,
+        4
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "wooden_bridge",
+      "name": "wooden_bridge_26",
+      "position": [
+        -29,
+        -0.0,
+        26
+      ],
+      "yaw": 0,
+      "scale": 1.2
+    },
+    {
+      "asset": "grass_broom",
+      "name": "grass_broom_27",
+      "position": [
+        27,
+        0.0,
+        -17
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "dung_cakes",
+      "name": "dung_cakes_28",
+      "position": [
+        32,
+        0.0,
+        -16
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_29",
+      "position": [
+        16.0,
+        -0.719,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_30",
+      "position": [
+        18.15,
+        -0.369,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_31",
+      "position": [
+        20.3,
+        -0.127,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_32",
+      "position": [
+        22.45,
+        -0.0,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_33",
+      "position": [
+        24.6,
+        -0.0,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_34",
+      "position": [
+        26.75,
+        -0.0,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_35",
+      "position": [
+        28.9,
+        0.0,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_36",
+      "position": [
+        31.05,
+        0.0,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_37",
+      "position": [
+        33.2,
+        0.071,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_38",
+      "position": [
+        35.35,
+        0.227,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_39",
+      "position": [
+        37.5,
+        0.433,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_40",
+      "position": [
+        39.65,
+        0.654,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_41",
+      "position": [
+        41.8,
+        0.741,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_42",
+      "position": [
+        43.95,
+        0.676,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_43",
+      "position": [
+        46.1,
+        0.575,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_44",
+      "position": [
+        48.25,
+        0.449,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_45",
+      "position": [
+        50.4,
+        0.324,
+        -31
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_46",
+      "position": [
+        53,
+        0.168,
+        -29.0
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_47",
+      "position": [
+        53,
+        0.088,
+        -26.9
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_48",
+      "position": [
+        53,
+        0.043,
+        -24.8
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_49",
+      "position": [
+        53,
+        0.035,
+        -22.7
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_50",
+      "position": [
+        53,
+        0.063,
+        -20.6
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_51",
+      "position": [
+        53,
+        0.122,
+        -18.5
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_52",
+      "position": [
+        53,
+        0.205,
+        -16.4
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_53",
+      "position": [
+        53,
+        0.303,
+        -14.3
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_54",
+      "position": [
+        53,
+        0.406,
+        -12.2
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_55",
+      "position": [
+        53,
+        0.504,
+        -10.1
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_56",
+      "position": [
+        53,
+        0.585,
+        -8.0
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_57",
+      "position": [
+        53,
+        0.64,
+        -5.9
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_58",
+      "position": [
+        53,
+        0.661,
+        -3.8
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "fence_section",
+      "name": "fence_section_59",
+      "position": [
+        53,
+        0.642,
+        -1.7
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "cattle_pasture_gate",
+      "name": "cattle_pasture_gate_60",
+      "position": [
+        53,
+        0.503,
+        2
+      ],
+      "yaw": 1.5708,
+      "scale": 1
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_61",
+      "position": [
+        20.0,
+        0,
+        28.0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_62",
+      "position": [
+        18.65,
+        0.3,
+        26.89
+      ],
+      "yaw": 3.9531,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_63",
+      "position": [
+        18.65,
+        0.3,
+        27.63
+      ],
+      "yaw": 3.5594,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_64",
+      "position": [
+        18.65,
+        0.3,
+        28.37
+      ],
+      "yaw": 4.5647,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_65",
+      "position": [
+        18.65,
+        0.3,
+        29.11
+      ],
+      "yaw": 6.1814,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_66",
+      "position": [
+        19.55,
+        0.3,
+        26.89
+      ],
+      "yaw": 1.6097,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_67",
+      "position": [
+        19.55,
+        0.3,
+        27.63
+      ],
+      "yaw": 1.004,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_68",
+      "position": [
+        19.55,
+        0.3,
+        28.37
+      ],
+      "yaw": 0.975,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_69",
+      "position": [
+        19.55,
+        0.3,
+        29.11
+      ],
+      "yaw": 5.019,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_70",
+      "position": [
+        20.45,
+        0.3,
+        26.89
+      ],
+      "yaw": 3.4253,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_71",
+      "position": [
+        20.45,
+        0.3,
+        27.63
+      ],
+      "yaw": 5.8289,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_72",
+      "position": [
+        20.45,
+        0.3,
+        28.37
+      ],
+      "yaw": 1.4184,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_73",
+      "position": [
+        20.45,
+        0.3,
+        29.11
+      ],
+      "yaw": 2.8369,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_74",
+      "position": [
+        21.35,
+        0.3,
+        26.89
+      ],
+      "yaw": 4.5803,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_75",
+      "position": [
+        21.35,
+        0.3,
+        27.63
+      ],
+      "yaw": 0.3126,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_76",
+      "position": [
+        21.35,
+        0.3,
+        28.37
+      ],
+      "yaw": 5.9391,
+      "scale": 0.88
+    },
+    {
+      "asset": "napier_mature",
+      "name": "napier_mature_77",
+      "position": [
+        21.35,
+        0.3,
+        29.11
+      ],
+      "yaw": 3.1017,
+      "scale": 0.88
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_78",
+      "position": [
+        25.1,
+        0,
+        28.0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_79",
+      "position": [
+        23.75,
+        0.3,
+        26.89
+      ],
+      "yaw": 2.0728,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_80",
+      "position": [
+        23.75,
+        0.3,
+        27.63
+      ],
+      "yaw": 2.393,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_81",
+      "position": [
+        23.75,
+        0.3,
+        28.37
+      ],
+      "yaw": 3.1853,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_82",
+      "position": [
+        23.75,
+        0.3,
+        29.11
+      ],
+      "yaw": 1.5551,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_83",
+      "position": [
+        24.65,
+        0.3,
+        26.89
+      ],
+      "yaw": 3.7405,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_84",
+      "position": [
+        24.65,
+        0.3,
+        27.63
+      ],
+      "yaw": 2.8902,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_85",
+      "position": [
+        24.65,
+        0.3,
+        28.37
+      ],
+      "yaw": 1.5936,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_86",
+      "position": [
+        24.65,
+        0.3,
+        29.11
+      ],
+      "yaw": 0.4164,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_87",
+      "position": [
+        25.55,
+        0.3,
+        26.89
+      ],
+      "yaw": 2.8222,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_88",
+      "position": [
+        25.55,
+        0.3,
+        27.63
+      ],
+      "yaw": 5.1869,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_89",
+      "position": [
+        25.55,
+        0.3,
+        28.37
+      ],
+      "yaw": 0.2805,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_90",
+      "position": [
+        25.55,
+        0.3,
+        29.11
+      ],
+      "yaw": 2.2147,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_91",
+      "position": [
+        26.45,
+        0.3,
+        26.89
+      ],
+      "yaw": 3.5444,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_92",
+      "position": [
+        26.45,
+        0.3,
+        27.63
+      ],
+      "yaw": 0.6429,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_93",
+      "position": [
+        26.45,
+        0.3,
+        28.37
+      ],
+      "yaw": 1.7729,
+      "scale": 0.88
+    },
+    {
+      "asset": "jowar_mature",
+      "name": "jowar_mature_94",
+      "position": [
+        26.45,
+        0.3,
+        29.11
+      ],
+      "yaw": 5.6221,
+      "scale": 0.88
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_95",
+      "position": [
+        30.2,
+        0,
+        28.0
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_96",
+      "position": [
+        28.85,
+        0.3,
+        26.89
+      ],
+      "yaw": 2.6638,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_97",
+      "position": [
+        28.85,
+        0.3,
+        27.63
+      ],
+      "yaw": 2.3528,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_98",
+      "position": [
+        28.85,
+        0.3,
+        28.37
+      ],
+      "yaw": 2.3436,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_99",
+      "position": [
+        28.85,
+        0.3,
+        29.11
+      ],
+      "yaw": 5.1746,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_100",
+      "position": [
+        29.75,
+        0.3,
+        26.89
+      ],
+      "yaw": 5.2955,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_101",
+      "position": [
+        29.75,
+        0.3,
+        27.63
+      ],
+      "yaw": 3.6764,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_102",
+      "position": [
+        29.75,
+        0.3,
+        28.37
+      ],
+      "yaw": 2.073,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_103",
+      "position": [
+        29.75,
+        0.3,
+        29.11
+      ],
+      "yaw": 5.7122,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_104",
+      "position": [
+        30.65,
+        0.3,
+        26.89
+      ],
+      "yaw": 5.1847,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_105",
+      "position": [
+        30.65,
+        0.3,
+        27.63
+      ],
+      "yaw": 2.8985,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_106",
+      "position": [
+        30.65,
+        0.3,
+        28.37
+      ],
+      "yaw": 1.572,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_107",
+      "position": [
+        30.65,
+        0.3,
+        29.11
+      ],
+      "yaw": 0.7317,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_108",
+      "position": [
+        31.55,
+        0.3,
+        26.89
+      ],
+      "yaw": 5.3497,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_109",
+      "position": [
+        31.55,
+        0.3,
+        27.63
+      ],
+      "yaw": 2.8713,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_110",
+      "position": [
+        31.55,
+        0.3,
+        28.37
+      ],
+      "yaw": 2.4778,
+      "scale": 0.88
+    },
+    {
+      "asset": "lucerne_mature",
+      "name": "lucerne_mature_111",
+      "position": [
+        31.55,
+        0.3,
+        29.11
+      ],
+      "yaw": 2.05,
+      "scale": 0.88
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_112",
+      "position": [
+        20.0,
+        0,
+        32.3
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_113",
+      "position": [
+        18.65,
+        0.3,
+        31.19
+      ],
+      "yaw": 4.1983,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_114",
+      "position": [
+        18.65,
+        0.3,
+        31.93
+      ],
+      "yaw": 3.6282,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_115",
+      "position": [
+        18.65,
+        0.3,
+        32.67
+      ],
+      "yaw": 5.0382,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_116",
+      "position": [
+        18.65,
+        0.3,
+        33.41
+      ],
+      "yaw": 2.3861,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_117",
+      "position": [
+        19.55,
+        0.3,
+        31.19
+      ],
+      "yaw": 0.4773,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_118",
+      "position": [
+        19.55,
+        0.3,
+        31.93
+      ],
+      "yaw": 5.4545,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_119",
+      "position": [
+        19.55,
+        0.3,
+        32.67
+      ],
+      "yaw": 1.2814,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_120",
+      "position": [
+        19.55,
+        0.3,
+        33.41
+      ],
+      "yaw": 3.2195,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_121",
+      "position": [
+        20.45,
+        0.3,
+        31.19
+      ],
+      "yaw": 0.2533,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_122",
+      "position": [
+        20.45,
+        0.3,
+        31.93
+      ],
+      "yaw": 0.349,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_123",
+      "position": [
+        20.45,
+        0.3,
+        32.67
+      ],
+      "yaw": 1.8678,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_124",
+      "position": [
+        20.45,
+        0.3,
+        33.41
+      ],
+      "yaw": 3.746,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_125",
+      "position": [
+        21.35,
+        0.3,
+        31.19
+      ],
+      "yaw": 0.6921,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_126",
+      "position": [
+        21.35,
+        0.3,
+        31.93
+      ],
+      "yaw": 1.7082,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_127",
+      "position": [
+        21.35,
+        0.3,
+        32.67
+      ],
+      "yaw": 0.3985,
+      "scale": 0.88
+    },
+    {
+      "asset": "palak_mature",
+      "name": "palak_mature_128",
+      "position": [
+        21.35,
+        0.3,
+        33.41
+      ],
+      "yaw": 2.5597,
+      "scale": 0.88
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_129",
+      "position": [
+        25.1,
+        0,
+        32.3
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_130",
+      "position": [
+        23.75,
+        0.3,
+        31.19
+      ],
+      "yaw": 4.7077,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_131",
+      "position": [
+        23.75,
+        0.3,
+        31.93
+      ],
+      "yaw": 2.5928,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_132",
+      "position": [
+        23.75,
+        0.3,
+        32.67
+      ],
+      "yaw": 5.1281,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_133",
+      "position": [
+        23.75,
+        0.3,
+        33.41
+      ],
+      "yaw": 5.0661,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_134",
+      "position": [
+        24.65,
+        0.3,
+        31.19
+      ],
+      "yaw": 0.4435,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_135",
+      "position": [
+        24.65,
+        0.3,
+        31.93
+      ],
+      "yaw": 0.1358,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_136",
+      "position": [
+        24.65,
+        0.3,
+        32.67
+      ],
+      "yaw": 3.5646,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_137",
+      "position": [
+        24.65,
+        0.3,
+        33.41
+      ],
+      "yaw": 5.7308,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_138",
+      "position": [
+        25.55,
+        0.3,
+        31.19
+      ],
+      "yaw": 2.4962,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_139",
+      "position": [
+        25.55,
+        0.3,
+        31.93
+      ],
+      "yaw": 2.6333,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_140",
+      "position": [
+        25.55,
+        0.3,
+        32.67
+      ],
+      "yaw": 2.2814,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_141",
+      "position": [
+        25.55,
+        0.3,
+        33.41
+      ],
+      "yaw": 0.709,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_142",
+      "position": [
+        26.45,
+        0.3,
+        31.19
+      ],
+      "yaw": 5.6522,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_143",
+      "position": [
+        26.45,
+        0.3,
+        31.93
+      ],
+      "yaw": 3.7249,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_144",
+      "position": [
+        26.45,
+        0.3,
+        32.67
+      ],
+      "yaw": 4.5148,
+      "scale": 0.88
+    },
+    {
+      "asset": "bhindi_mature",
+      "name": "bhindi_mature_145",
+      "position": [
+        26.45,
+        0.3,
+        33.41
+      ],
+      "yaw": 1.3681,
+      "scale": 0.88
+    },
+    {
+      "asset": "farm_plot",
+      "name": "farm_plot_146",
+      "position": [
+        30.2,
+        0,
+        32.3
+      ],
+      "yaw": 0,
+      "scale": 1
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_147",
+      "position": [
+        28.85,
+        0.3,
+        31.19
+      ],
+      "yaw": 1.3057,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_148",
+      "position": [
+        28.85,
+        0.3,
+        31.93
+      ],
+      "yaw": 5.59,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_149",
+      "position": [
+        28.85,
+        0.3,
+        32.67
+      ],
+      "yaw": 0.1561,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_150",
+      "position": [
+        28.85,
+        0.3,
+        33.41
+      ],
+      "yaw": 5.1365,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_151",
+      "position": [
+        29.75,
+        0.3,
+        31.19
+      ],
+      "yaw": 4.6129,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_152",
+      "position": [
+        29.75,
+        0.3,
+        31.93
+      ],
+      "yaw": 1.3899,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_153",
+      "position": [
+        29.75,
+        0.3,
+        32.67
+      ],
+      "yaw": 2.1515,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_154",
+      "position": [
+        29.75,
+        0.3,
+        33.41
+      ],
+      "yaw": 1.5169,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_155",
+      "position": [
+        30.65,
+        0.3,
+        31.19
+      ],
+      "yaw": 5.6045,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_156",
+      "position": [
+        30.65,
+        0.3,
+        31.93
+      ],
+      "yaw": 5.6836,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_157",
+      "position": [
+        30.65,
+        0.3,
+        32.67
+      ],
+      "yaw": 3.7364,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_158",
+      "position": [
+        30.65,
+        0.3,
+        33.41
+      ],
+      "yaw": 4.0848,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_159",
+      "position": [
+        31.55,
+        0.3,
+        31.19
+      ],
+      "yaw": 2.8518,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_160",
+      "position": [
+        31.55,
+        0.3,
+        31.93
+      ],
+      "yaw": 3.7299,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_161",
+      "position": [
+        31.55,
+        0.3,
+        32.67
+      ],
+      "yaw": 4.2284,
+      "scale": 0.88
+    },
+    {
+      "asset": "brinjal_mature",
+      "name": "brinjal_mature_162",
+      "position": [
+        31.55,
+        0.3,
+        33.41
+      ],
+      "yaw": 3.5732,
+      "scale": 0.88
+    },
+    {
+      "asset": "gir_cow_mesh",
+      "name": "Starter_Cow",
+      "position": [
+        32,
+        0.334,
+        -8
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "starter_cow"
+    },
+    {
+      "asset": "kangayam_bullock_mesh",
+      "name": "Starter_Bullock",
+      "position": [
+        23,
+        0.822,
+        -6
+      ],
+      "yaw": 0.9,
+      "scale": 1,
+      "role": "starter_bullock"
+    },
+    {
+      "asset": "player_south",
+      "name": "Spawn_Placeholder",
+      "position": [
+        0,
+        0.498,
+        42
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "preview_player"
+    },
+    {
+      "asset": "npc_sevak_mesh",
+      "name": "Sevak",
+      "position": [
+        -12,
+        -0.0,
+        -23
+      ],
+      "yaw": 0,
+      "scale": 1,
+      "role": "npc"
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_167",
+      "position": [
+        -17,
+        -0.434,
+        11
+      ],
+      "yaw": 1.2961,
+      "scale": 1.1
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_168",
+      "position": [
+        -37,
+        -0.0,
+        -19
+      ],
+      "yaw": 0.371,
+      "scale": 0.9
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_169",
+      "position": [
+        20,
+        0.008,
+        -12
+      ],
+      "yaw": 2.6484,
+      "scale": 1
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_170",
+      "position": [
+        32,
+        0.222,
+        -9
+      ],
+      "yaw": 5.3046,
+      "scale": 1
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_171",
+      "position": [
+        -28,
+        -0.16,
+        10
+      ],
+      "yaw": 4.1552,
+      "scale": 0.95
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_172",
+      "position": [
+        -39,
+        0.31,
+        -11
+      ],
+      "yaw": 2.8768,
+      "scale": 1
+    },
+    {
+      "asset": "coconut_palm",
+      "name": "coconut_palm_173",
+      "position": [
+        21,
+        0.0,
+        17
+      ],
+      "yaw": 4.2391,
+      "scale": 1
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_174",
+      "position": [
+        -43,
+        -0.861,
+        27
+      ],
+      "yaw": 1.2039,
+      "scale": 1.5
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_175",
+      "position": [
+        -25,
+        -0.0,
+        29
+      ],
+      "yaw": 5.119,
+      "scale": 1
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_176",
+      "position": [
+        42,
+        -0.806,
+        23
+      ],
+      "yaw": 5.858,
+      "scale": 0.9
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_177",
+      "position": [
+        40,
+        0.409,
+        -12
+      ],
+      "yaw": 4.8656,
+      "scale": 1.2
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_178",
+      "position": [
+        -30,
+        0.986,
+        -44
+      ],
+      "yaw": 3.1087,
+      "scale": 0.92
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_179",
+      "position": [
+        43.138,
+        0.416,
+        -56.279
+      ],
+      "yaw": 4.8418,
+      "scale": 1.14
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_180",
+      "position": [
+        -45.839,
+        -1.291,
+        28.219
+      ],
+      "yaw": 0.8825,
+      "scale": 0.94
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_181",
+      "position": [
+        -26.499,
+        1.563,
+        -56.134
+      ],
+      "yaw": 1.1961,
+      "scale": 0.81
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_182",
+      "position": [
+        -22.676,
+        1.002,
+        44.819
+      ],
+      "yaw": 2.6007,
+      "scale": 0.88
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_183",
+      "position": [
+        -15.964,
+        1.156,
+        48.366
+      ],
+      "yaw": 3.1259,
+      "scale": 1.03
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_184",
+      "position": [
+        23.939,
+        -0.052,
+        -55.382
+      ],
+      "yaw": 5.5078,
+      "scale": 0.98
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_185",
+      "position": [
+        -40.279,
+        0.828,
+        52.856
+      ],
+      "yaw": 0.8895,
+      "scale": 0.9
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_186",
+      "position": [
+        -41.709,
+        0.214,
+        46.726
+      ],
+      "yaw": 4.9796,
+      "scale": 0.89
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_187",
+      "position": [
+        -35.292,
+        0.848,
+        50.407
+      ],
+      "yaw": 3.723,
+      "scale": 0.82
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_188",
+      "position": [
+        -52.349,
+        0.93,
+        -40.068
+      ],
+      "yaw": 4.1906,
+      "scale": 0.93
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_189",
+      "position": [
+        -12.761,
+        0.549,
+        -43.056
+      ],
+      "yaw": 0.3508,
+      "scale": 1.19
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_190",
+      "position": [
+        -53.838,
+        0.686,
+        -18.477
+      ],
+      "yaw": 2.4657,
+      "scale": 0.88
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_191",
+      "position": [
+        -19.768,
+        1.09,
+        43.58
+      ],
+      "yaw": 5.6707,
+      "scale": 1.1
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_192",
+      "position": [
+        -43.607,
+        0.538,
+        1.075
+      ],
+      "yaw": 2.1945,
+      "scale": 1.12
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_193",
+      "position": [
+        48.135,
+        -0.634,
+        36.595
+      ],
+      "yaw": 3.8094,
+      "scale": 1.19
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_194",
+      "position": [
+        -35.651,
+        0.296,
+        44.761
+      ],
+      "yaw": 1.7236,
+      "scale": 1.02
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_195",
+      "position": [
+        29.588,
+        0.23,
+        -44.28
+      ],
+      "yaw": 1.3082,
+      "scale": 1.1
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_196",
+      "position": [
+        55.451,
+        1.435,
+        -44.856
+      ],
+      "yaw": 4.1712,
+      "scale": 1.14
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_197",
+      "position": [
+        -56.931,
+        0.291,
+        37.671
+      ],
+      "yaw": 5.8196,
+      "scale": 1.0
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_198",
+      "position": [
+        25.256,
+        -0.238,
+        49.822
+      ],
+      "yaw": 2.1834,
+      "scale": 1.07
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_199",
+      "position": [
+        -27.815,
+        0.87,
+        46.623
+      ],
+      "yaw": 2.091,
+      "scale": 1.0
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_200",
+      "position": [
+        51.846,
+        -0.01,
+        7.597
+      ],
+      "yaw": 1.0247,
+      "scale": 1.1
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_201",
+      "position": [
+        47.571,
+        0.382,
+        -28.456
+      ],
+      "yaw": 3.9572,
+      "scale": 1.0
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_202",
+      "position": [
+        52.197,
+        1.168,
+        -50.211
+      ],
+      "yaw": 3.8797,
+      "scale": 0.87
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_203",
+      "position": [
+        -54.062,
+        0.033,
+        46.093
+      ],
+      "yaw": 0.0569,
+      "scale": 1.03
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_204",
+      "position": [
+        53.551,
+        1.216,
+        56.604
+      ],
+      "yaw": 1.5608,
+      "scale": 1.14
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_205",
+      "position": [
+        52.427,
+        1.106,
+        -43.807
+      ],
+      "yaw": 3.8596,
+      "scale": 1.1
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_206",
+      "position": [
+        -26.795,
+        1.108,
+        50.738
+      ],
+      "yaw": 0.5104,
+      "scale": 0.86
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_207",
+      "position": [
+        -55.289,
+        1.131,
+        -35.205
+      ],
+      "yaw": 3.781,
+      "scale": 0.89
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_208",
+      "position": [
+        -7.772,
+        0.505,
+        -54.188
+      ],
+      "yaw": 4.3257,
+      "scale": 1.11
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_209",
+      "position": [
+        52.407,
+        0.554,
+        -35.202
+      ],
+      "yaw": 5.7975,
+      "scale": 0.87
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_210",
+      "position": [
+        -55.772,
+        0.347,
+        10.468
+      ],
+      "yaw": 2.3578,
+      "scale": 0.8
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_211",
+      "position": [
+        -54.969,
+        -0.358,
+        27.122
+      ],
+      "yaw": 6.2133,
+      "scale": 1.18
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_212",
+      "position": [
+        -48.559,
+        0.668,
+        -36.099
+      ],
+      "yaw": 1.5225,
+      "scale": 1.04
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_213",
+      "position": [
+        51.76,
+        1.079,
+        -44.128
+      ],
+      "yaw": 2.2698,
+      "scale": 0.89
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_214",
+      "position": [
+        56.903,
+        -0.057,
+        12.644
+      ],
+      "yaw": 1.3342,
+      "scale": 0.84
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_215",
+      "position": [
+        -51.74,
+        0.665,
+        -31.153
+      ],
+      "yaw": 3.3132,
+      "scale": 0.86
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_216",
+      "position": [
+        -25.909,
+        1.351,
+        -53.533
+      ],
+      "yaw": 5.3462,
+      "scale": 0.81
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_217",
+      "position": [
+        10.082,
+        0.497,
+        51.728
+      ],
+      "yaw": 5.3532,
+      "scale": 0.88
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_218",
+      "position": [
+        -54.474,
+        0.21,
+        -56.783
+      ],
+      "yaw": 1.5547,
+      "scale": 0.87
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_219",
+      "position": [
+        -43.372,
+        0.005,
+        -28.001
+      ],
+      "yaw": 5.1425,
+      "scale": 1.19
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_220",
+      "position": [
+        44.815,
+        0.621,
+        -30.539
+      ],
+      "yaw": 4.2008,
+      "scale": 1.13
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_221",
+      "position": [
+        -49.727,
+        -1.065,
+        25.717
+      ],
+      "yaw": 3.2011,
+      "scale": 0.81
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_222",
+      "position": [
+        26.969,
+        -0.307,
+        50.639
+      ],
+      "yaw": 0.6937,
+      "scale": 0.9
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_223",
+      "position": [
+        -54.209,
+        0.662,
+        -49.4
+      ],
+      "yaw": 5.8345,
+      "scale": 0.84
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_224",
+      "position": [
+        43.931,
+        -0.784,
+        30.686
+      ],
+      "yaw": 1.3316,
+      "scale": 0.98
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_225",
+      "position": [
+        -55.247,
+        0.939,
+        -4.609
+      ],
+      "yaw": 0.0432,
+      "scale": 0.97
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_226",
+      "position": [
+        -33.789,
+        0.562,
+        46.361
+      ],
+      "yaw": 1.3022,
+      "scale": 0.89
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_227",
+      "position": [
+        50.574,
+        -0.997,
+        17.602
+      ],
+      "yaw": 1.0132,
+      "scale": 1.0
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_228",
+      "position": [
+        44.027,
+        0.817,
+        -34.905
+      ],
+      "yaw": 0.099,
+      "scale": 1.0
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_229",
+      "position": [
+        51.807,
+        0.499,
+        -34.432
+      ],
+      "yaw": 2.8786,
+      "scale": 1.07
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_230",
+      "position": [
+        42.255,
+        0.546,
+        -49.406
+      ],
+      "yaw": 3.7378,
+      "scale": 1.11
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_231",
+      "position": [
+        48.139,
+        -0.79,
+        34.526
+      ],
+      "yaw": 4.7621,
+      "scale": 1.15
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_232",
+      "position": [
+        -37.544,
+        0.372,
+        46.33
+      ],
+      "yaw": 3.2986,
+      "scale": 1.13
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_233",
+      "position": [
+        20.456,
+        -0.029,
+        48.238
+      ],
+      "yaw": 5.0869,
+      "scale": 1.18
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_234",
+      "position": [
+        32.229,
+        -0.279,
+        47.514
+      ],
+      "yaw": 2.0635,
+      "scale": 0.88
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_235",
+      "position": [
+        24.417,
+        -0.09,
+        -46.652
+      ],
+      "yaw": 4.8276,
+      "scale": 1.2
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_236",
+      "position": [
+        -50.417,
+        0.629,
+        -4.063
+      ],
+      "yaw": 2.9526,
+      "scale": 0.94
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_237",
+      "position": [
+        -13.489,
+        1.041,
+        50.481
+      ],
+      "yaw": 1.1985,
+      "scale": 0.86
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_238",
+      "position": [
+        45.376,
+        0.55,
+        -29.461
+      ],
+      "yaw": 0.9884,
+      "scale": 0.88
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_239",
+      "position": [
+        49.966,
+        0.146,
+        46.896
+      ],
+      "yaw": 3.0334,
+      "scale": 1.02
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_240",
+      "position": [
+        -49.27,
+        -0.581,
+        14.567
+      ],
+      "yaw": 1.5907,
+      "scale": 1.12
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_241",
+      "position": [
+        -38.975,
+        1.211,
+        55.298
+      ],
+      "yaw": 0.9655,
+      "scale": 0.99
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_242",
+      "position": [
+        -56.504,
+        1.053,
+        -24.367
+      ],
+      "yaw": 4.6175,
+      "scale": 1.16
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_243",
+      "position": [
+        56.501,
+        0.998,
+        -2.086
+      ],
+      "yaw": 5.3545,
+      "scale": 0.92
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_244",
+      "position": [
+        42.793,
+        -0.085,
+        52.526
+      ],
+      "yaw": 2.0007,
+      "scale": 0.86
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_245",
+      "position": [
+        -51.363,
+        0.84,
+        -45.082
+      ],
+      "yaw": 1.9658,
+      "scale": 0.88
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_246",
+      "position": [
+        53.806,
+        -0.924,
+        18.054
+      ],
+      "yaw": 0.3749,
+      "scale": 1.1
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_247",
+      "position": [
+        14.213,
+        -0.082,
+        -50.9
+      ],
+      "yaw": 5.3961,
+      "scale": 1.0
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_248",
+      "position": [
+        -30.326,
+        1.419,
+        54.746
+      ],
+      "yaw": 5.8663,
+      "scale": 1.01
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_249",
+      "position": [
+        51.687,
+        0.047,
+        -23.797
+      ],
+      "yaw": 1.3,
+      "scale": 0.97
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_250",
+      "position": [
+        -11.543,
+        0.939,
+        56.357
+      ],
+      "yaw": 1.6773,
+      "scale": 1.07
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_251",
+      "position": [
+        34.758,
+        -0.329,
+        48.666
+      ],
+      "yaw": 3.9682,
+      "scale": 0.94
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_252",
+      "position": [
+        52.754,
+        0.537,
+        49.07
+      ],
+      "yaw": 4.9014,
+      "scale": 1.16
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_253",
+      "position": [
+        -36.768,
+        0.96,
+        -43.632
+      ],
+      "yaw": 2.4906,
+      "scale": 0.95
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_254",
+      "position": [
+        -37.989,
+        0.81,
+        51.387
+      ],
+      "yaw": 1.769,
+      "scale": 1.19
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_255",
+      "position": [
+        47.37,
+        -0.647,
+        14.047
+      ],
+      "yaw": 2.5127,
+      "scale": 0.83
+    },
+    {
+      "asset": "palmyra_palm",
+      "name": "palmyra_palm_256",
+      "position": [
+        49.982,
+        0.416,
+        -10.265
+      ],
+      "yaw": 1.4018,
+      "scale": 1.18
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_257",
+      "position": [
+        -45.385,
+        -1.099,
+        32.744
+      ],
+      "yaw": 3.7445,
+      "scale": 0.9
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_258",
+      "position": [
+        33.258,
+        -0.15,
+        -54.427
+      ],
+      "yaw": 1.0412,
+      "scale": 0.99
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_259",
+      "position": [
+        40.427,
+        -0.174,
+        44.736
+      ],
+      "yaw": 4.2328,
+      "scale": 1.05
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_260",
+      "position": [
+        51.836,
+        0.216,
+        -15.685
+      ],
+      "yaw": 4.6783,
+      "scale": 0.85
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_261",
+      "position": [
+        -47.401,
+        0.799,
+        -50.555
+      ],
+      "yaw": 0.1782,
+      "scale": 0.93
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_262",
+      "position": [
+        5.97,
+        0.632,
+        50.539
+      ],
+      "yaw": 0.7337,
+      "scale": 0.84
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_263",
+      "position": [
+        -16.8,
+        0.797,
+        -50.712
+      ],
+      "yaw": 4.1834,
+      "scale": 0.93
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_264",
+      "position": [
+        -52.249,
+        -0.692,
+        20.142
+      ],
+      "yaw": 6.0238,
+      "scale": 1.11
+    },
+    {
+      "asset": "mango_tree",
+      "name": "mango_tree_265",
+      "position": [
+        -33.655,
+        1.696,
+        -55.985
+      ],
+      "yaw": 5.0855,
+      "scale": 0.85
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_266",
+      "position": [
+        -10.657,
+        -0.07,
+        10.277
+      ],
+      "yaw": 1.7522,
+      "scale": 1.43
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_267",
+      "position": [
+        -5.388,
+        -0.652,
+        -20.353
+      ],
+      "yaw": 2.5925,
+      "scale": 0.94
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_268",
+      "position": [
+        39.254,
+        0.872,
+        -35.988
+      ],
+      "yaw": 0.7017,
+      "scale": 0.96
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_269",
+      "position": [
+        -13.295,
+        -0.284,
+        13.195
+      ],
+      "yaw": 0.8405,
+      "scale": 0.82
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_270",
+      "position": [
+        42.07,
+        0.922,
+        -38.727
+      ],
+      "yaw": 5.0886,
+      "scale": 1.07
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_271",
+      "position": [
+        40.746,
+        0.463,
+        -3.563
+      ],
+      "yaw": 2.8096,
+      "scale": 0.89
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_272",
+      "position": [
+        12.303,
+        -0.286,
+        -20.805
+      ],
+      "yaw": 2.9746,
+      "scale": 1.3
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_273",
+      "position": [
+        48.096,
+        0.973,
+        -45.984
+      ],
+      "yaw": 4.1261,
+      "scale": 0.94
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_274",
+      "position": [
+        -16.672,
+        0.799,
+        -46.808
+      ],
+      "yaw": 2.4801,
+      "scale": 0.99
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_275",
+      "position": [
+        -15.218,
+        0.715,
+        -50.344
+      ],
+      "yaw": 0.4551,
+      "scale": 0.73
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_276",
+      "position": [
+        -31.391,
+        1.156,
+        52.278
+      ],
+      "yaw": 1.2635,
+      "scale": 0.68
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_277",
+      "position": [
+        -12.114,
+        0.542,
+        28.549
+      ],
+      "yaw": 2.1511,
+      "scale": 1.14
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_278",
+      "position": [
+        8.876,
+        -1.4,
+        -29.714
+      ],
+      "yaw": 0.7759,
+      "scale": 0.7
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_279",
+      "position": [
+        -8.477,
+        0.488,
+        -53.492
+      ],
+      "yaw": 5.704,
+      "scale": 0.79
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_280",
+      "position": [
+        52.585,
+        0.526,
+        -9.028
+      ],
+      "yaw": 2.4426,
+      "scale": 1.22
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_281",
+      "position": [
+        46.608,
+        0.689,
+        -34.103
+      ],
+      "yaw": 2.3549,
+      "scale": 0.82
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_282",
+      "position": [
+        47.046,
+        -0.723,
+        34.806
+      ],
+      "yaw": 2.2217,
+      "scale": 0.77
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_283",
+      "position": [
+        28.178,
+        0.138,
+        -36.342
+      ],
+      "yaw": 4.3888,
+      "scale": 0.86
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_284",
+      "position": [
+        -34.407,
+        1.517,
+        -53.714
+      ],
+      "yaw": 0.8658,
+      "scale": 1.0
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_285",
+      "position": [
+        -31.943,
+        0.166,
+        1.135
+      ],
+      "yaw": 4.7978,
+      "scale": 1.27
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_286",
+      "position": [
+        -25.172,
+        0.052,
+        -34.111
+      ],
+      "yaw": 3.0328,
+      "scale": 0.96
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_287",
+      "position": [
+        -20.307,
+        0.13,
+        -35.339
+      ],
+      "yaw": 0.8836,
+      "scale": 1.08
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_288",
+      "position": [
+        -25.471,
+        -0.407,
+        -17.06
+      ],
+      "yaw": 5.5189,
+      "scale": 1.37
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_289",
+      "position": [
+        33.397,
+        0.144,
+        -31.73
+      ],
+      "yaw": 4.8049,
+      "scale": 0.92
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_290",
+      "position": [
+        53.921,
+        1.378,
+        -49.773
+      ],
+      "yaw": 6.0614,
+      "scale": 0.91
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_291",
+      "position": [
+        -41.126,
+        1.145,
+        -49.884
+      ],
+      "yaw": 1.0987,
+      "scale": 0.79
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_292",
+      "position": [
+        -39.674,
+        -0.357,
+        11.771
+      ],
+      "yaw": 4.9056,
+      "scale": 0.95
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_293",
+      "position": [
+        45.371,
+        0.37,
+        -16.67
+      ],
+      "yaw": 4.6395,
+      "scale": 1.29
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_294",
+      "position": [
+        45.823,
+        0.857,
+        -37.543
+      ],
+      "yaw": 4.4736,
+      "scale": 0.78
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_295",
+      "position": [
+        36.137,
+        0.129,
+        -29.049
+      ],
+      "yaw": 1.5984,
+      "scale": 1.23
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_296",
+      "position": [
+        -4.353,
+        -0.645,
+        -22.279
+      ],
+      "yaw": 1.6734,
+      "scale": 0.71
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_297",
+      "position": [
+        -44.329,
+        0.022,
+        -27.074
+      ],
+      "yaw": 1.6523,
+      "scale": 1.41
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_298",
+      "position": [
+        11.995,
+        0.164,
+        41.941
+      ],
+      "yaw": 3.8316,
+      "scale": 0.9
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_299",
+      "position": [
+        -48.172,
+        0.623,
+        -6.969
+      ],
+      "yaw": 1.7038,
+      "scale": 0.78
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_300",
+      "position": [
+        22.938,
+        -0.094,
+        53.66
+      ],
+      "yaw": 5.33,
+      "scale": 1.24
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_301",
+      "position": [
+        53.47,
+        -0.035,
+        41.507
+      ],
+      "yaw": 4.2062,
+      "scale": 1.13
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_302",
+      "position": [
+        -19.809,
+        -0.399,
+        10.69
+      ],
+      "yaw": 4.3406,
+      "scale": 1.02
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_303",
+      "position": [
+        -14.656,
+        0.462,
+        -39.812
+      ],
+      "yaw": 4.1023,
+      "scale": 1.35
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_304",
+      "position": [
+        32.174,
+        0.604,
+        -5.74
+      ],
+      "yaw": 0.9712,
+      "scale": 0.81
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_305",
+      "position": [
+        16.938,
+        0.119,
+        47.415
+      ],
+      "yaw": 1.2251,
+      "scale": 1.28
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_306",
+      "position": [
+        -4.354,
+        -0.536,
+        -12.886
+      ],
+      "yaw": 5.7017,
+      "scale": 1.19
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_307",
+      "position": [
+        51.988,
+        -0.203,
+        9.625
+      ],
+      "yaw": 4.1617,
+      "scale": 0.75
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_308",
+      "position": [
+        20.305,
+        0.362,
+        5.193
+      ],
+      "yaw": 4.3511,
+      "scale": 0.76
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_309",
+      "position": [
+        -46.985,
+        0.899,
+        -47.476
+      ],
+      "yaw": 0.6467,
+      "scale": 1.09
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_310",
+      "position": [
+        12.428,
+        0.312,
+        46.482
+      ],
+      "yaw": 0.9737,
+      "scale": 0.74
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_311",
+      "position": [
+        44.457,
+        -0.904,
+        28.271
+      ],
+      "yaw": 3.6167,
+      "scale": 1.38
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_312",
+      "position": [
+        48.645,
+        0.188,
+        3.975
+      ],
+      "yaw": 1.6828,
+      "scale": 0.73
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_313",
+      "position": [
+        -8.702,
+        -0.643,
+        -17.357
+      ],
+      "yaw": 1.435,
+      "scale": 0.69
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_314",
+      "position": [
+        -40.499,
+        -0.454,
+        28.742
+      ],
+      "yaw": 0.9213,
+      "scale": 0.76
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_315",
+      "position": [
+        -46.325,
+        -0.341,
+        11.313
+      ],
+      "yaw": 1.3147,
+      "scale": 1.34
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_316",
+      "position": [
+        -31.347,
+        1.263,
+        -48.53
+      ],
+      "yaw": 3.7108,
+      "scale": 1.27
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_317",
+      "position": [
+        -53.204,
+        0.708,
+        -27.76
+      ],
+      "yaw": 0.4859,
+      "scale": 0.94
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_318",
+      "position": [
+        3.993,
+        0.431,
+        -1.364
+      ],
+      "yaw": 0.6507,
+      "scale": 0.72
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_319",
+      "position": [
+        37.112,
+        0.758,
+        -41.567
+      ],
+      "yaw": 6.266,
+      "scale": 1.11
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_320",
+      "position": [
+        -36.268,
+        -0.175,
+        9.231
+      ],
+      "yaw": 5.3017,
+      "scale": 1.08
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_321",
+      "position": [
+        49.22,
+        -1.079,
+        30.882
+      ],
+      "yaw": 2.0126,
+      "scale": 1.38
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_322",
+      "position": [
+        -17.931,
+        1.085,
+        53.606
+      ],
+      "yaw": 6.0274,
+      "scale": 1.3
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_323",
+      "position": [
+        -33.184,
+        0.233,
+        -4.048
+      ],
+      "yaw": 0.5633,
+      "scale": 1.36
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_324",
+      "position": [
+        6.592,
+        1.002,
+        -2.1
+      ],
+      "yaw": 4.9231,
+      "scale": 0.71
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_325",
+      "position": [
+        -22.27,
+        0.978,
+        -45.764
+      ],
+      "yaw": 4.2255,
+      "scale": 0.86
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_326",
+      "position": [
+        -33.082,
+        -0.13,
+        7.903
+      ],
+      "yaw": 0.8047,
+      "scale": 1.22
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_327",
+      "position": [
+        15.701,
+        -0.021,
+        40.825
+      ],
+      "yaw": 1.6374,
+      "scale": 1.11
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_328",
+      "position": [
+        35.787,
+        0.58,
+        -5.057
+      ],
+      "yaw": 0.4401,
+      "scale": 0.92
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_329",
+      "position": [
+        -49.812,
+        0.729,
+        -48.62
+      ],
+      "yaw": 3.9987,
+      "scale": 0.85
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_330",
+      "position": [
+        -15.687,
+        -0.225,
+        -7.479
+      ],
+      "yaw": 2.1682,
+      "scale": 1.12
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_331",
+      "position": [
+        -13.416,
+        0.091,
+        23.56
+      ],
+      "yaw": 0.4077,
+      "scale": 0.98
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_332",
+      "position": [
+        3.351,
+        0.446,
+        3.74
+      ],
+      "yaw": 2.1216,
+      "scale": 1.09
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_333",
+      "position": [
+        -44.153,
+        -0.378,
+        41.158
+      ],
+      "yaw": 3.0403,
+      "scale": 0.99
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_334",
+      "position": [
+        33.355,
+        0.224,
+        -47.759
+      ],
+      "yaw": 0.0499,
+      "scale": 0.7
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_335",
+      "position": [
+        51.966,
+        1.108,
+        -52.77
+      ],
+      "yaw": 4.9713,
+      "scale": 0.8
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_336",
+      "position": [
+        18.921,
+        1.345,
+        1.565
+      ],
+      "yaw": 0.4878,
+      "scale": 1.08
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_337",
+      "position": [
+        -17.741,
+        -0.867,
+        -13.84
+      ],
+      "yaw": 1.8797,
+      "scale": 1.14
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_338",
+      "position": [
+        -5.641,
+        -0.194,
+        -27.307
+      ],
+      "yaw": 5.9931,
+      "scale": 0.69
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_339",
+      "position": [
+        -34.504,
+        1.288,
+        -49.214
+      ],
+      "yaw": 0.9449,
+      "scale": 1.12
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_340",
+      "position": [
+        -41.12,
+        -0.417,
+        17.563
+      ],
+      "yaw": 3.8775,
+      "scale": 1.01
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_341",
+      "position": [
+        43.411,
+        0.903,
+        -43.457
+      ],
+      "yaw": 3.2367,
+      "scale": 1.11
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_342",
+      "position": [
+        -16.751,
+        0.745,
+        -43.965
+      ],
+      "yaw": 6.0838,
+      "scale": 0.93
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_343",
+      "position": [
+        -18.618,
+        -0.142,
+        -7.117
+      ],
+      "yaw": 2.1255,
+      "scale": 0.88
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_344",
+      "position": [
+        -50.716,
+        -0.554,
+        36.705
+      ],
+      "yaw": 0.0128,
+      "scale": 0.9
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_345",
+      "position": [
+        -37.929,
+        -0.597,
+        34.277
+      ],
+      "yaw": 1.4098,
+      "scale": 1.31
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_346",
+      "position": [
+        -47.888,
+        -0.739,
+        36.195
+      ],
+      "yaw": 5.3241,
+      "scale": 1.0
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_347",
+      "position": [
+        -28.529,
+        0.929,
+        -43.359
+      ],
+      "yaw": 6.1751,
+      "scale": 1.16
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_348",
+      "position": [
+        -40.397,
+        1.295,
+        -53.464
+      ],
+      "yaw": 4.8441,
+      "scale": 1.37
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_349",
+      "position": [
+        -42.859,
+        0.415,
+        3.167
+      ],
+      "yaw": 1.1358,
+      "scale": 1.23
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_350",
+      "position": [
+        15.089,
+        -0.58,
+        -42.17
+      ],
+      "yaw": 3.8544,
+      "scale": 0.9
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_351",
+      "position": [
+        38.474,
+        -0.497,
+        18.617
+      ],
+      "yaw": 1.1688,
+      "scale": 0.74
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_352",
+      "position": [
+        -44.872,
+        0.188,
+        -17.009
+      ],
+      "yaw": 0.3379,
+      "scale": 0.82
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_353",
+      "position": [
+        18.676,
+        0.29,
+        -7.024
+      ],
+      "yaw": 5.0671,
+      "scale": 1.18
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_354",
+      "position": [
+        11.29,
+        -0.238,
+        -47.562
+      ],
+      "yaw": 2.9063,
+      "scale": 0.97
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_355",
+      "position": [
+        -53.461,
+        -0.071,
+        51.474
+      ],
+      "yaw": 3.1423,
+      "scale": 0.9
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_356",
+      "position": [
+        46.664,
+        0.938,
+        -45.633
+      ],
+      "yaw": 1.3732,
+      "scale": 0.99
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_357",
+      "position": [
+        -51.825,
+        0.889,
+        -38.841
+      ],
+      "yaw": 6.2002,
+      "scale": 1.44
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_358",
+      "position": [
+        -38.78,
+        0.364,
+        -37.308
+      ],
+      "yaw": 1.6334,
+      "scale": 0.78
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_359",
+      "position": [
+        43.352,
+        0.552,
+        -50.352
+      ],
+      "yaw": 1.9222,
+      "scale": 1.27
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_360",
+      "position": [
+        7.239,
+        -0.563,
+        -19.779
+      ],
+      "yaw": 2.4899,
+      "scale": 1.17
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_361",
+      "position": [
+        -45.94,
+        -1.188,
+        20.995
+      ],
+      "yaw": 5.5962,
+      "scale": 1.35
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_362",
+      "position": [
+        -16.793,
+        -0.764,
+        -11.451
+      ],
+      "yaw": 2.2857,
+      "scale": 0.89
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_363",
+      "position": [
+        9.934,
+        -0.064,
+        22.926
+      ],
+      "yaw": 2.6915,
+      "scale": 1.27
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_364",
+      "position": [
+        10.668,
+        0.115,
+        20.127
+      ],
+      "yaw": 5.7559,
+      "scale": 1.42
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_365",
+      "position": [
+        -7.588,
+        0.065,
+        17.382
+      ],
+      "yaw": 4.3761,
+      "scale": 0.99
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_366",
+      "position": [
+        -53.315,
+        -0.184,
+        39.251
+      ],
+      "yaw": 2.7253,
+      "scale": 1.11
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_367",
+      "position": [
+        3.964,
+        -1.333,
+        -27.527
+      ],
+      "yaw": 3.2275,
+      "scale": 1.19
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_368",
+      "position": [
+        -53.719,
+        0.798,
+        -5.718
+      ],
+      "yaw": 0.2393,
+      "scale": 0.9
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_369",
+      "position": [
+        -25.994,
+        1.076,
+        49.793
+      ],
+      "yaw": 2.8694,
+      "scale": 0.73
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_370",
+      "position": [
+        -35.255,
+        1.179,
+        -46.798
+      ],
+      "yaw": 3.3838,
+      "scale": 0.83
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_371",
+      "position": [
+        37.153,
+        -0.124,
+        41.341
+      ],
+      "yaw": 0.6579,
+      "scale": 0.95
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_372",
+      "position": [
+        -39.845,
+        0.006,
+        -16.282
+      ],
+      "yaw": 2.9092,
+      "scale": 1.12
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_373",
+      "position": [
+        -20.25,
+        1.14,
+        53.125
+      ],
+      "yaw": 2.1295,
+      "scale": 0.68
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_374",
+      "position": [
+        -46.267,
+        -1.073,
+        32.492
+      ],
+      "yaw": 1.912,
+      "scale": 1.43
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_375",
+      "position": [
+        35.349,
+        0.574,
+        -3.046
+      ],
+      "yaw": 3.1581,
+      "scale": 1.21
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_376",
+      "position": [
+        -52.417,
+        -0.571,
+        33.047
+      ],
+      "yaw": 4.5129,
+      "scale": 0.97
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_377",
+      "position": [
+        -19.152,
+        -0.122,
+        -7.643
+      ],
+      "yaw": 0.3904,
+      "scale": 0.84
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_378",
+      "position": [
+        -45.302,
+        0.647,
+        -2.769
+      ],
+      "yaw": 2.5785,
+      "scale": 0.8
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_379",
+      "position": [
+        7.34,
+        0.054,
+        -10.279
+      ],
+      "yaw": 5.6274,
+      "scale": 1.35
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_380",
+      "position": [
+        11.077,
+        -0.703,
+        -22.471
+      ],
+      "yaw": 1.6529,
+      "scale": 0.85
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_381",
+      "position": [
+        6.142,
+        -0.026,
+        -49.831
+      ],
+      "yaw": 5.4051,
+      "scale": 1.11
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_382",
+      "position": [
+        36.546,
+        0.187,
+        5.603
+      ],
+      "yaw": 1.9945,
+      "scale": 0.88
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_383",
+      "position": [
+        -11.975,
+        0.254,
+        24.529
+      ],
+      "yaw": 4.9848,
+      "scale": 0.75
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_384",
+      "position": [
+        44.294,
+        0.395,
+        -19.567
+      ],
+      "yaw": 1.1593,
+      "scale": 0.91
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_385",
+      "position": [
+        19.884,
+        0.634,
+        -5.895
+      ],
+      "yaw": 1.6496,
+      "scale": 0.93
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_386",
+      "position": [
+        33.659,
+        0.281,
+        4.081
+      ],
+      "yaw": 1.7889,
+      "scale": 1.22
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_387",
+      "position": [
+        -39.276,
+        0.103,
+        44.545
+      ],
+      "yaw": 4.0912,
+      "scale": 1.01
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_388",
+      "position": [
+        -39.211,
+        0.3,
+        -11.301
+      ],
+      "yaw": 2.0625,
+      "scale": 1.02
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_389",
+      "position": [
+        47.02,
+        0.855,
+        -38.351
+      ],
+      "yaw": 4.1682,
+      "scale": 1.38
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_390",
+      "position": [
+        24.243,
+        1.177,
+        -2.581
+      ],
+      "yaw": 5.692,
+      "scale": 1.05
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_391",
+      "position": [
+        36.148,
+        -0.117,
+        42.387
+      ],
+      "yaw": 5.2323,
+      "scale": 1.13
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_392",
+      "position": [
+        6.053,
+        0.353,
+        38.532
+      ],
+      "yaw": 3.8577,
+      "scale": 1.33
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_393",
+      "position": [
+        -36.005,
+        -0.029,
+        -14.679
+      ],
+      "yaw": 3.0063,
+      "scale": 1.15
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_394",
+      "position": [
+        -26.776,
+        -0.364,
+        -15.684
+      ],
+      "yaw": 1.8461,
+      "scale": 0.7
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_395",
+      "position": [
+        -46.227,
+        0.688,
+        -38.052
+      ],
+      "yaw": 5.4464,
+      "scale": 1.26
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_396",
+      "position": [
+        30.712,
+        0.403,
+        -37.29
+      ],
+      "yaw": 4.4284,
+      "scale": 1.08
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_397",
+      "position": [
+        7.066,
+        0.06,
+        -10.307
+      ],
+      "yaw": 3.713,
+      "scale": 1.32
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_398",
+      "position": [
+        -39.232,
+        1.071,
+        -45.566
+      ],
+      "yaw": 2.5392,
+      "scale": 1.2
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_399",
+      "position": [
+        -14.472,
+        0.607,
+        31.226
+      ],
+      "yaw": 6.169,
+      "scale": 1.33
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_400",
+      "position": [
+        -32.134,
+        0.376,
+        -38.148
+      ],
+      "yaw": 1.908,
+      "scale": 1.43
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_401",
+      "position": [
+        -48.028,
+        0.588,
+        -1.266
+      ],
+      "yaw": 2.0884,
+      "scale": 1.4
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_402",
+      "position": [
+        -37.343,
+        0.47,
+        -6.629
+      ],
+      "yaw": 6.199,
+      "scale": 1.31
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_403",
+      "position": [
+        -23.858,
+        -0.272,
+        -11.818
+      ],
+      "yaw": 1.4238,
+      "scale": 1.33
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_404",
+      "position": [
+        -8.457,
+        -0.424,
+        -12.019
+      ],
+      "yaw": 4.3041,
+      "scale": 1.05
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_405",
+      "position": [
+        -34.369,
+        -0.379,
+        36.266
+      ],
+      "yaw": 4.1236,
+      "scale": 0.7
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_406",
+      "position": [
+        43.781,
+        0.429,
+        -15.248
+      ],
+      "yaw": 3.0646,
+      "scale": 1.28
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_407",
+      "position": [
+        -21.027,
+        0.39,
+        -37.475
+      ],
+      "yaw": 6.106,
+      "scale": 1.32
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_408",
+      "position": [
+        7.841,
+        0.955,
+        10.467
+      ],
+      "yaw": 3.1684,
+      "scale": 1.39
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_409",
+      "position": [
+        -34.12,
+        0.305,
+        -37.71
+      ],
+      "yaw": 3.2919,
+      "scale": 0.66
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_410",
+      "position": [
+        42.398,
+        -0.533,
+        34.363
+      ],
+      "yaw": 1.7686,
+      "scale": 1.15
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_411",
+      "position": [
+        -25.213,
+        -0.279,
+        8.892
+      ],
+      "yaw": 2.6875,
+      "scale": 0.98
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_412",
+      "position": [
+        51.287,
+        -1.204,
+        20.986
+      ],
+      "yaw": 1.2412,
+      "scale": 0.88
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_413",
+      "position": [
+        -6.269,
+        0.425,
+        25.572
+      ],
+      "yaw": 5.4124,
+      "scale": 0.92
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_414",
+      "position": [
+        -7.421,
+        -0.046,
+        -37.515
+      ],
+      "yaw": 1.4412,
+      "scale": 1.22
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_415",
+      "position": [
+        -24.165,
+        -0.123,
+        -30.964
+      ],
+      "yaw": 5.6361,
+      "scale": 0.86
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_416",
+      "position": [
+        -43.135,
+        0.04,
+        -18.278
+      ],
+      "yaw": 2.1934,
+      "scale": 1.29
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_417",
+      "position": [
+        6.581,
+        0.026,
+        -11.23
+      ],
+      "yaw": 1.6252,
+      "scale": 0.66
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_418",
+      "position": [
+        23.059,
+        0.544,
+        2.783
+      ],
+      "yaw": 1.7445,
+      "scale": 1.34
+    },
+    {
+      "asset": "granite_rocks",
+      "name": "granite_rocks_419",
+      "position": [
+        -35.872,
+        0.299,
+        3.236
+      ],
+      "yaw": 4.5693,
+      "scale": 1.18
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_420",
+      "position": [
+        -30.181,
+        0.672,
+        45.584
+      ],
+      "yaw": 2.7155,
+      "scale": 1.07
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_421",
+      "position": [
+        -6.701,
+        0.918,
+        50.889
+      ],
+      "yaw": 5.5623,
+      "scale": 1.36
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_422",
+      "position": [
+        53.82,
+        0.003,
+        41.53
+      ],
+      "yaw": 6.1481,
+      "scale": 1.05
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_423",
+      "position": [
+        -20.812,
+        -0.373,
+        -19.902
+      ],
+      "yaw": 3.0359,
+      "scale": 0.81
+    },
+    {
+      "asset": "grass_tuft",
+      "name": "grass_tuft_424",
+      "position": [
+        -20.57,
+        0.857,
+        -43.875
+      ],
+      "yaw": 4.3341,
+      "scale": 1.33
+    },
+    {
+      "asset": "jasmine_shrub",
+      "name": "jasmine_shrub_425",
+      "position": [
+        -53.619,
+        0.756,
+        -2.68
+      ],
+      "yaw": 0.2798,
+      "scale": 1.35
+    },
+    {
+      "asset": "wildflower_patch",
+      "name": "wildflower_patch_426",
+      "position": [
+        -44.723,
+        0.023,
+        -25.646
+      ],
+      "yaw": 2.2284,
+      "scale": 0.89
+    },
+    {
+      "asset": "tall_grass_cluster",
+      "name": "tall_grass_cluster_427",
+      "position": [
+        -5.704,
+        -0.19,
+        -37.277
+      ],
+      "yaw": 2.836,
+      "scale": 0.9
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_428",
+      "position": [
+        -64,
+        0.68,
+        -64.0
+      ],
+      "yaw": 2.777,
+      "scale": 1.07
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_429",
+      "position": [
+        64,
+        2.838,
+        -64.0
+      ],
+      "yaw": 2.1009,
+      "scale": 1.09
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_430",
+      "position": [
+        -64.0,
+        0.68,
+        -64
+      ],
+      "yaw": 3.0787,
+      "scale": 1.2
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_431",
+      "position": [
+        -64.0,
+        0.831,
+        64
+      ],
+      "yaw": 5.2272,
+      "scale": 1.18
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_432",
+      "position": [
+        -64,
+        1.111,
+        -58.5
+      ],
+      "yaw": 0.5241,
+      "scale": 0.98
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_433",
+      "position": [
+        64,
+        3.237,
+        -58.5
+      ],
+      "yaw": 1.1756,
+      "scale": 1.01
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_434",
+      "position": [
+        -58.5,
+        0.738,
+        -64
+      ],
+      "yaw": 2.0611,
+      "scale": 1.24
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_435",
+      "position": [
+        -58.5,
+        1.0,
+        64
+      ],
+      "yaw": 2.7401,
+      "scale": 1.32
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_436",
+      "position": [
+        -64,
+        1.656,
+        -53.0
+      ],
+      "yaw": 1.5841,
+      "scale": 0.92
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_437",
+      "position": [
+        64,
+        3.406,
+        -53.0
+      ],
+      "yaw": 3.95,
+      "scale": 1.13
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_438",
+      "position": [
+        -53.0,
+        1.109,
+        -64
+      ],
+      "yaw": 4.3844,
+      "scale": 0.99
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_439",
+      "position": [
+        -53.0,
+        1.445,
+        64
+      ],
+      "yaw": 3.0496,
+      "scale": 1.04
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_440",
+      "position": [
+        -64,
+        2.127,
+        -47.5
+      ],
+      "yaw": 5.7061,
+      "scale": 1.33
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_441",
+      "position": [
+        64,
+        3.254,
+        -47.5
+      ],
+      "yaw": 2.459,
+      "scale": 1.25
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_442",
+      "position": [
+        -47.5,
+        1.673,
+        -64
+      ],
+      "yaw": 2.1898,
+      "scale": 1.25
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_443",
+      "position": [
+        -47.5,
+        2.04,
+        64
+      ],
+      "yaw": 4.8117,
+      "scale": 1.14
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_444",
+      "position": [
+        -64,
+        2.406,
+        -42.0
+      ],
+      "yaw": 0.3455,
+      "scale": 1.25
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_445",
+      "position": [
+        64,
+        2.807,
+        -42.0
+      ],
+      "yaw": 5.7285,
+      "scale": 0.95
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_446",
+      "position": [
+        -42.0,
+        2.241,
+        -64
+      ],
+      "yaw": 4.8356,
+      "scale": 1.11
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_447",
+      "position": [
+        -42.0,
+        2.588,
+        64
+      ],
+      "yaw": 4.2783,
+      "scale": 1.09
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_448",
+      "position": [
+        -64,
+        2.48,
+        -36.5
+      ],
+      "yaw": 3.8645,
+      "scale": 1.24
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_449",
+      "position": [
+        64,
+        2.211,
+        -36.5
+      ],
+      "yaw": 2.2564,
+      "scale": 1.12
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_450",
+      "position": [
+        -36.5,
+        2.63,
+        -64
+      ],
+      "yaw": 5.5313,
+      "scale": 1.1
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_451",
+      "position": [
+        -36.5,
+        2.911,
+        64
+      ],
+      "yaw": 2.1342,
+      "scale": 1.11
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_452",
+      "position": [
+        -64,
+        2.433,
+        -31.0
+      ],
+      "yaw": 4.7741,
+      "scale": 1.33
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_453",
+      "position": [
+        64,
+        1.673,
+        -31.0
+      ],
+      "yaw": 2.9669,
+      "scale": 1.26
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_454",
+      "position": [
+        -31.0,
+        2.742,
+        -64
+      ],
+      "yaw": 2.6088,
+      "scale": 1.03
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_455",
+      "position": [
+        -31.0,
+        2.92,
+        64
+      ],
+      "yaw": 2.6016,
+      "scale": 1.2
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_456",
+      "position": [
+        -64,
+        2.383,
+        -25.5
+      ],
+      "yaw": 4.1003,
+      "scale": 1.18
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_457",
+      "position": [
+        64,
+        1.377,
+        -25.5
+      ],
+      "yaw": 3.4671,
+      "scale": 1.12
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_458",
+      "position": [
+        -25.5,
+        2.601,
+        -64
+      ],
+      "yaw": 2.8281,
+      "scale": 1.09
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_459",
+      "position": [
+        -25.5,
+        2.652,
+        64
+      ],
+      "yaw": 0.5843,
+      "scale": 1.29
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_460",
+      "position": [
+        -64,
+        2.417,
+        -20.0
+      ],
+      "yaw": 0.5104,
+      "scale": 1.28
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_461",
+      "position": [
+        64,
+        1.4,
+        -20.0
+      ],
+      "yaw": 0.7596,
+      "scale": 1.01
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_462",
+      "position": [
+        -20.0,
+        2.328,
+        -64
+      ],
+      "yaw": 3.5908,
+      "scale": 1.09
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_463",
+      "position": [
+        -20.0,
+        2.244,
+        64
+      ],
+      "yaw": 3.3744,
+      "scale": 1.24
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_464",
+      "position": [
+        -64,
+        2.545,
+        -14.5
+      ],
+      "yaw": 1.6327,
+      "scale": 1.26
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_465",
+      "position": [
+        64,
+        1.679,
+        -14.5
+      ],
+      "yaw": 0.8915,
+      "scale": 1.15
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_466",
+      "position": [
+        -14.5,
+        2.076,
+        -64
+      ],
+      "yaw": 4.1605,
+      "scale": 1.23
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_467",
+      "position": [
+        -14.5,
+        1.869,
+        64
+      ],
+      "yaw": 1.3329,
+      "scale": 0.96
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_468",
+      "position": [
+        -64,
+        2.701,
+        -9.0
+      ],
+      "yaw": 1.4098,
+      "scale": 0.99
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_469",
+      "position": [
+        64,
+        2.036,
+        -9.0
+      ],
+      "yaw": 4.3011,
+      "scale": 1.3
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_470",
+      "position": [
+        -9.0,
+        1.953,
+        -64
+      ],
+      "yaw": 3.0863,
+      "scale": 1.17
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_471",
+      "position": [
+        -9.0,
+        1.651,
+        64
+      ],
+      "yaw": 0.1532,
+      "scale": 1.22
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_472",
+      "position": [
+        -64,
+        2.784,
+        -3.5
+      ],
+      "yaw": 3.5222,
+      "scale": 1.29
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_473",
+      "position": [
+        64,
+        2.264,
+        -3.5
+      ],
+      "yaw": 5.3369,
+      "scale": 0.97
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_474",
+      "position": [
+        -64,
+        2.718,
+        2.0
+      ],
+      "yaw": 3.4245,
+      "scale": 1.0
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_475",
+      "position": [
+        64,
+        2.217,
+        2.0
+      ],
+      "yaw": 2.6802,
+      "scale": 1.34
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_476",
+      "position": [
+        -64,
+        2.499,
+        7.5
+      ],
+      "yaw": 2.5389,
+      "scale": 0.98
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_477",
+      "position": [
+        64,
+        1.883,
+        7.5
+      ],
+      "yaw": 0.8806,
+      "scale": 1.34
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_478",
+      "position": [
+        7.5,
+        2.044,
+        -64
+      ],
+      "yaw": 2.386,
+      "scale": 1.27
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_479",
+      "position": [
+        7.5,
+        1.723,
+        64
+      ],
+      "yaw": 3.1894,
+      "scale": 1.12
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_480",
+      "position": [
+        -64,
+        2.202,
+        13.0
+      ],
+      "yaw": 2.6268,
+      "scale": 1.33
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_481",
+      "position": [
+        64,
+        1.39,
+        13.0
+      ],
+      "yaw": 3.06,
+      "scale": 0.92
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_482",
+      "position": [
+        13.0,
+        1.877,
+        -64
+      ],
+      "yaw": 0.4619,
+      "scale": 1.27
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_483",
+      "position": [
+        13.0,
+        1.641,
+        64
+      ],
+      "yaw": 4.6945,
+      "scale": 1.14
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_484",
+      "position": [
+        -64,
+        1.938,
+        18.5
+      ],
+      "yaw": 0.2268,
+      "scale": 0.91
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_485",
+      "position": [
+        64,
+        0.951,
+        18.5
+      ],
+      "yaw": 1.3479,
+      "scale": 1.09
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_486",
+      "position": [
+        18.5,
+        1.536,
+        -64
+      ],
+      "yaw": 0.6326,
+      "scale": 1.3
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_487",
+      "position": [
+        18.5,
+        1.417,
+        64
+      ],
+      "yaw": 3.3532,
+      "scale": 1.07
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_488",
+      "position": [
+        -64,
+        1.799,
+        24.0
+      ],
+      "yaw": 0.3361,
+      "scale": 1.19
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_489",
+      "position": [
+        64,
+        0.77,
+        24.0
+      ],
+      "yaw": 5.9961,
+      "scale": 1.03
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_490",
+      "position": [
+        24.0,
+        1.121,
+        -64
+      ],
+      "yaw": 5.248,
+      "scale": 0.96
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_491",
+      "position": [
+        24.0,
+        1.135,
+        64
+      ],
+      "yaw": 1.1032,
+      "scale": 1.23
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_492",
+      "position": [
+        -64,
+        1.805,
+        29.5
+      ],
+      "yaw": 4.7921,
+      "scale": 0.93
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_493",
+      "position": [
+        64,
+        0.953,
+        29.5
+      ],
+      "yaw": 5.3152,
+      "scale": 1.12
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_494",
+      "position": [
+        29.5,
+        0.798,
+        -64
+      ],
+      "yaw": 5.1575,
+      "scale": 1.07
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_495",
+      "position": [
+        29.5,
+        0.943,
+        64
+      ],
+      "yaw": 3.6403,
+      "scale": 0.92
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_496",
+      "position": [
+        -64,
+        1.889,
+        35.0
+      ],
+      "yaw": 4.1438,
+      "scale": 1.21
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_497",
+      "position": [
+        64,
+        1.465,
+        35.0
+      ],
+      "yaw": 5.8122,
+      "scale": 0.95
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_498",
+      "position": [
+        35.0,
+        0.723,
+        -64
+      ],
+      "yaw": 1.2622,
+      "scale": 1.18
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_499",
+      "position": [
+        35.0,
+        0.979,
+        64
+      ],
+      "yaw": 6.0684,
+      "scale": 1.14
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_500",
+      "position": [
+        -64,
+        1.933,
+        40.5
+      ],
+      "yaw": 5.1173,
+      "scale": 0.94
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_501",
+      "position": [
+        64,
+        2.14,
+        40.5
+      ],
+      "yaw": 4.6962,
+      "scale": 1.34
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_502",
+      "position": [
+        40.5,
+        0.964,
+        -64
+      ],
+      "yaw": 1.9056,
+      "scale": 1.11
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_503",
+      "position": [
+        40.5,
+        1.298,
+        64
+      ],
+      "yaw": 1.8301,
+      "scale": 1.21
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_504",
+      "position": [
+        -64,
+        1.831,
+        46.0
+      ],
+      "yaw": 1.1773,
+      "scale": 1.23
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_505",
+      "position": [
+        64,
+        2.763,
+        46.0
+      ],
+      "yaw": 0.5816,
+      "scale": 1.02
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_506",
+      "position": [
+        46.0,
+        1.466,
+        -64
+      ],
+      "yaw": 0.6877,
+      "scale": 1.17
+    },
+    {
+      "asset": "banyan_tree",
+      "name": "banyan_tree_507",
+      "position": [
+        46.0,
+        1.832,
+        64
+      ],
+      "yaw": 1.4711,
+      "scale": 1.13
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_508",
+      "position": [
+        -64,
+        1.554,
+        51.5
+      ],
+      "yaw": 5.4431,
+      "scale": 1.25
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_509",
+      "position": [
+        64,
+        3.154,
+        51.5
+      ],
+      "yaw": 5.8075,
+      "scale": 0.93
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_510",
+      "position": [
+        51.5,
+        2.068,
+        -64
+      ],
+      "yaw": 5.1122,
+      "scale": 1.28
+    },
+    {
+      "asset": "neem_tree",
+      "name": "neem_tree_511",
+      "position": [
+        51.5,
+        2.418,
+        64
+      ],
+      "yaw": 2.5044,
+      "scale": 0.97
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_512",
+      "position": [
+        -64,
+        1.183,
+        57.0
+      ],
+      "yaw": 4.5539,
+      "scale": 1.15
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_513",
+      "position": [
+        64,
+        3.238,
+        57.0
+      ],
+      "yaw": 1.1117,
+      "scale": 1.14
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_514",
+      "position": [
+        57.0,
+        2.571,
+        -64
+      ],
+      "yaw": 3.7683,
+      "scale": 1.2
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_515",
+      "position": [
+        57.0,
+        2.857,
+        64
+      ],
+      "yaw": 3.2931,
+      "scale": 1.04
+    },
+    {
+      "asset": "bamboo_grove",
+      "name": "bamboo_grove_516",
+      "position": [
+        -64,
+        0.878,
+        62.5
+      ],
+      "yaw": 0.0606,
+      "scale": 1.25
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_517",
+      "position": [
+        64,
+        3.065,
+        62.5
+      ],
+      "yaw": 0.6794,
+      "scale": 1.3
+    },
+    {
+      "asset": "peepal_tree",
+      "name": "peepal_tree_518",
+      "position": [
+        62.5,
+        2.822,
+        -64
+      ],
+      "yaw": 3.9674,
+      "scale": 1.11
+    },
+    {
+      "asset": "tamarind_tree",
+      "name": "tamarind_tree_519",
+      "position": [
+        62.5,
+        3.006,
+        64
+      ],
+      "yaw": 0.8403,
+      "scale": 1.12
+    }
+  ],
+  "notes": "Use modular layout OR baked preview GLB, not both. Preview character and trade cattle are placeholders; replace from game state."
+}

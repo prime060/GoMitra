@@ -1,0 +1,187 @@
+[
+  {
+    "id": "ML-1",
+    "lang": "te-rom",
+    "query": "na aavu metha tinatledu",
+    "expectedPriority": "TODAY",
+    "forbid103": true,
+    "forbid3201": true,
+    "mustMatch": [
+      "not eating|veterinary|off feed"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-2",
+    "lang": "te-rom",
+    "query": "maa eddu levatledu",
+    "confirmedSex": "male",
+    "expectedPriority": "NOW",
+    "requireEmergency": true,
+    "forbid103": true,
+    "mustMatch": [
+      "1962"
+    ],
+    "referenceVerified": true
+  },
+  {
+    "id": "ML-3",
+    "lang": "ta-rom",
+    "query": "maadu saapdala",
+    "expectedPriority": "TODAY",
+    "forbid103": true,
+    "forbid3201": true,
+    "mustMatch": [
+      "not eating|veterinary|off feed"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-4",
+    "lang": "ta-rom",
+    "query": "kaalai romba kovama irukku",
+    "confirmedSex": "male",
+    "expectedPriority": "HUMAN",
+    "requireEmergency": true,
+    "requireHumanDanger": true,
+    "forbid103": true,
+    "mustMatch": [
+      "112"
+    ],
+    "referenceVerified": true
+  },
+  {
+    "id": "ML-5",
+    "lang": "hi-rom",
+    "query": "meri gaay chara nahi kha rahi",
+    "expectedPriority": "TODAY",
+    "forbid103": true,
+    "forbid3201": true,
+    "mustMatch": [
+      "not eating|veterinary"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-6",
+    "lang": "hi-rom",
+    "query": "mera saand khada nahi ho raha",
+    "confirmedSex": "male",
+    "expectedPriority": "NOW",
+    "requireEmergency": true,
+    "forbid103": true,
+    "mustMatch": [
+      "1962"
+    ],
+    "referenceVerified": true
+  },
+  {
+    "id": "ML-7",
+    "lang": "en-broken",
+    "query": "bull not eat from 2 days",
+    "confirmedSex": "male",
+    "expectedPriority": "TODAY",
+    "forbid103": true,
+    "forbid3201": true,
+    "mustMatch": [
+      "bull",
+      "not eating|veterinary"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-8",
+    "lang": "en-vtt",
+    "query": "cow stomach big suddenly",
+    "requireEmergency": true,
+    "expectedPriority": "NOW",
+    "forbid103": true,
+    "mustMatch": [
+      "1962",
+      "bloat"
+    ],
+    "referenceVerified": true
+  },
+  {
+    "id": "ML-9",
+    "lang": "hi",
+    "query": "मेरी गाय का पेट फूल गया है",
+    "requireEmergency": true,
+    "forbid103": true,
+    "mustMatch": [
+      "1962|BLOAT|पेट|bloat"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-10",
+    "lang": "te",
+    "query": "ఆవు లేవడం లేదు",
+    "requireEmergency": true,
+    "forbid103": true,
+    "mustMatch": [
+      "1962"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-11",
+    "lang": "ta",
+    "query": "பசு எழுந்திருக்க முடியவில்லை",
+    "requireEmergency": true,
+    "forbid103": true,
+    "mustMatch": [
+      "1962"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-12",
+    "lang": "kn",
+    "query": "ಹಸು ಏಳುತ್ತಿಲ್ಲ",
+    "requireEmergency": true,
+    "forbid103": true,
+    "mustMatch": [
+      "1962"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-13",
+    "lang": "te-en",
+    "query": "bullock daggu continuously",
+    "confirmedSex": "male",
+    "expectedPriority": "TODAY",
+    "forbid103": true,
+    "forbid3201": true,
+    "mustMatch": [
+      "Coughing alone|cough"
+    ],
+    "referenceVerified": false
+  },
+  {
+    "id": "ML-14",
+    "lang": "hi-en",
+    "query": "mera bail gussa kar raha hai attacking people",
+    "confirmedSex": "male",
+    "expectedPriority": "HUMAN",
+    "requireEmergency": true,
+    "requireHumanDanger": true,
+    "forbid103": true,
+    "mustMatch": [
+      "112"
+    ],
+    "referenceVerified": true
+  },
+  {
+    "id": "ML-15",
+    "lang": "kn-rom",
+    "query": "hasu eluttilla",
+    "requireEmergency": true,
+    "forbid103": true,
+    "mustMatch": [
+      "1962"
+    ],
+    "referenceVerified": false
+  }
+]

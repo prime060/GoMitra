@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   Sun,
   PhoneCall,
+  Gamepad2,
 } from 'lucide-react';
 import { useApp } from '@/lib/context/AppContext';
 import { DisplaySettingsControl } from './DisplaySettingsControl';
@@ -50,6 +51,14 @@ export function Navbar() {
 
   // Review & Audit (/admin) and AI Quality Lab (/quality-lab) hidden from UI menus for now (routes preserved)
   const moreMenuItems: DropdownItem[] = [
+    {
+      id: 'gokul',
+      label: 'GOKUL Game',
+      description: 'HD-2D Bharatiya world',
+      icon: Gamepad2,
+      href: '/gokul',
+      tone: 'accent',
+    },
     {
       id: 'vision',
       label: t.homeScene.visionLabel,

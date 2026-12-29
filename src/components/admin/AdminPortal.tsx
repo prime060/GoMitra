@@ -91,13 +91,22 @@ export function AdminPortal() {
             {t.admin.portalSubtitle}
           </p>
         </div>
-        <Link
-          href="/quality-lab"
-          className="inline-flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-4 py-2.5 rounded-2xl text-xs font-black shadow-tactile self-start sm:self-auto flex-shrink-0"
-        >
-          <FlaskConical className="w-4 h-4" />
-          <span>Surabhi AI Quality Lab</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto flex-shrink-0">
+          <Link
+            href="/admin/surabhi-evaluation"
+            className="inline-flex items-center space-x-1.5 bg-[#81ae46] hover:bg-[#6e963a] text-white px-4 py-2.5 rounded-2xl text-xs font-black shadow-tactile"
+          >
+            <ShieldCheck className="w-4 h-4" />
+            <span>Surabhi QA Evaluation</span>
+          </Link>
+          <Link
+            href="/quality-lab"
+            className="inline-flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-4 py-2.5 rounded-2xl text-xs font-black shadow-tactile"
+          >
+            <FlaskConical className="w-4 h-4" />
+            <span>Surabhi AI Quality Lab</span>
+          </Link>
+        </div>
       </div>
 
       {/* Section Selector Dropdown (replaces full-width horizontal tab strip) */}

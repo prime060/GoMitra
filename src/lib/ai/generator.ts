@@ -7,9 +7,9 @@ import { CasualSubType, ClarificationSubType, FollowUpSubType } from './intent';
 import { formatNaturalFirstResponse } from './formatter';
 
 export const STRICT_FALLBACK_MESSAGE: Record<SupportedLanguage, string> = {
-  en: 'The available Go Sanjeevani knowledge does not provide a verified answer to this question. Please consult a qualified veterinarian.',
-  te: 'లభ్యమైన గో-సంజీవని గ్రంథ సమాచారం ప్రకారం ఈ ప్రశ్నకు ధృవీకరించబడిన సమాధానం అందుబాటులో లేదు. దయచేసి అర్హత కలిగిన పశువైద్యుడిని సంప్రదించండి.',
-  hi: 'उपलब्ध गो-संजीवनी ज्ञान इस प्रश्न का कोई सत्यापित उत्तर प्रदान नहीं करता है। कृपया किसी योग्य पशु चिकित्सक से परामर्श लें।',
+  en: 'The currently loaded verified knowledge sources do not provide a confirmed answer to this question. Please consult a qualified veterinarian before attempting any treatment.',
+  te: 'ప్రస్తుతం అందుబాటులో ఉన్న ధృవీకరించబడిన గ్రంథ సమాచారం ప్రకారం ఈ ప్రశ్నకు ఖచ్చితమైన సమాధానం లేదు. ఏదైనా చికిత్సకు ముందు అర్హత కలిగిన పశువైద్యుడిని సంప్రదించండి.',
+  hi: 'वर्तमान में उपलब्ध सत्यापित ज्ञान स्रोतों में इस प्रश्न का कोई पुष्ट उत्तर नहीं है। किसी भी उपचार से पहले कृपया योग्य पशु चिकित्सक से परामर्श लें।',
 };
 
 function getBookTitle(lang: SupportedLanguage): string {

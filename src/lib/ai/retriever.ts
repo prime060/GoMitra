@@ -36,15 +36,34 @@ const COMBINATION_OR_MISSING_DOSE_REGEX =
 
 const RETRIEVAL_STOP_WORDS = new Set([
   'the', 'is', 'am', 'are', 'was', 'were', 'in', 'on', 'at', 'of', 'for', 'to', 'and', 'or', 'my',
-  'cow', 'cows', 'gowmata', 'cattle', 'calf', 'what', 'how', 'when', 'why', 'where', 'which', 'who',
+  'cow', 'cows', 'gowmata', 'cattle', 'calf', 'bull', 'bulls', 'bullock', 'bullocks', 'ox', 'oxen', 'male', 'female',
+  'what', 'how', 'when', 'why', 'where', 'which', 'who',
   'can', 'give', 'has', 'have', 'had', 'not', 'from', 'with', 'about', 'book', 'go', 'sanjeevani',
-  'does', 'it', 'a', 'an', 'she', 'me', 'you', 'your', 'tell', 'more', 'if', 'try', 'apply',
+  'does', 'it', 'a', 'an', 'she', 'he', 'his', 'her', 'me', 'you', 'your', 'tell', 'more', 'if', 'try', 'apply',
   'using', 'use', 'take', 'make', 'mix', 'mixture', 'please', 'should', 'would', 'could', 'this',
   'that', 'these', 'those', 'they', 'them', 'then', 'there', 'just', 'only', 'want', 'know', 'help',
   'explain', 'section', 'chapter', 'page', 'say', 'according', 'problem', 'issue', 'goshala',
+  'said', 'sorry', 'mean', 'meant', 'other', 'another', 'different', 'animal', 'earlier', 'now',
+  'today', 'yesterday', 'morning', 'night', 'since', 'years', 'year', 'months', 'month', 'old', 'days', 'day',
+  'generally', 'usually', 'normally', 'calm', 'suddenly', 'behaving', 'like', 'trying', 'people',
+  'increase', 'height', 'taller', 'grow', 'growing', 'angry', 'control', 'handle', 'standing', 'stand',
+  'cannot', 'cant', 'wont', 'still', 'best', 'food', 'region', 'available', 'litres', 'liters', 'reduced',
+  'very', 'also', 'near', 'away', 'pushing', 'allowing', 'medicine', 'any', 'did', 'drenching',
   'ఆవు', 'ఆవుకు', 'గోవు', 'గోవుకు', 'ఏమి', 'ఎలా', 'ఇవ్వాలి', 'చేయాలి', 'ఉంది', 'లేదా', 'మరియు', 'గురించి',
   'गाय', 'को', 'क्या', 'कैसे', 'है', 'हैं', 'और', 'के', 'में', 'की', 'से', 'दें', 'बारे',
 ]);
+
+const FEMALE_REPRO_SECTIONS = new Set([
+  '4.3.1', '4.3.2', '4.3.3', '4.3.4', '4.10.1', '4.10.2', '4.10.3', '4.10.4', '4.10.5', '4.10.6', '4.10.7',
+  '4.12.1', '4.12.2', '4.12.3', '4.12.4', '4.12.5', '4.12.6', '4.13.1', '4.13.2', '4.13.3', '4.13.4', '4.13.5', '4.13.6',
+  'Table-31', 'Table-32', 'Table-36', 'Table-37',
+]);
+
+const WEIGHT_ESTIMATION_REQUEST_RE =
+  /\b(body\s*weight|weight\s*(?:formula|estimat|calculat|chart|table)|heart\s*girth|girth\s*formula|how\s+to\s+weigh|dose\s*calculat|dosage\s*calculat|1\.03)\b|బరువు\s*సూత్రం|మోతాదుల\s*నిర్ణయం|वजन\s*का\s*सूत्र/i;
+
+const FAULTY_DRENCH_EXPOSURE_RE =
+  /\b(faulty\s*drench|polamar|korabov|3\.2\.01)\b|పొలమార|కొరబోవ|गलत.*पिलाने/i;
 
 const INGREDIENT_TERMS_MAP: Record<string, RegExp> = {
   turmeric: /\b(turmeric)\b|పసుపు|हल्दी/i,
@@ -111,8 +130,18 @@ export function retrieveVerifiedBookKnowledge(params: {
   targetIngredient?: string;
   limit?: number;
   externalVerifiedChunks?: BookChunk[];
+  animalSex?: 'male' | 'female' | 'unknown';
+  liquidExposure?: 'yes' | 'no' | 'unknown';
 }): RetrievalResult {
-  const { input, scope = 'general', targetIngredient, limit = 3, externalVerifiedChunks } = params;
+  const {
+    input,
+    scope = 'general',
+    targetIngredient,
+    limit = 3,
+    externalVerifiedChunks,
+    animalSex = 'unknown',
+    liquidExposure = 'unknown',
+  } = params;
 
   // 1. Refuse off-book drugs, invented non-book remedies, illegal combinations, or missing dosages
   if (
@@ -197,13 +226,94 @@ export function retrieveVerifiedBookKnowledge(params: {
   const qLower = input.canonicalQuery.toLowerCase();
   const tokens = tokenizeForRetrieval(input.canonicalQuery);
 
+  const wantsWeightEstimation = WEIGHT_ESTIMATION_REQUEST_RE.test(input.trimmed);
+  const hasDrenchingContext =
+    liquidExposure === 'yes' || FAULTY_DRENCH_EXPOSURE_RE.test(input.trimmed);
+
   const scored: { chunk: BookChunk; score: number }[] = [];
   for (const chunk of allActiveChunks) {
     const status = chunk.verification_status || (chunk.is_verified ? 'Published' : 'Extracted');
     if (!chunk.is_verified || (status !== 'Verified' && status !== 'Published')) continue;
 
-    let score = 0;
-    if (chunk.section_code && qLower.includes(chunk.section_code.toLowerCase())) {
+    const code = chunk.section_code || '';
+    // STRICT PRE-RANKING FILTERS (ANTIGRAVITY.md #7)
+    // 1. Exclude GS-1.03 unless weight estimation / dosing formula is explicitly requested
+    if (code === '1.03' && !wantsWeightEstimation && input.explicitSectionCode !== '1.03') {
+      continue;
+    }
+    // 1B. Exclude PDF cover page GM-p1 unless user explicitly asks about the Gaushala manual
+    if (code === 'GM-p1' && !/gaushala\s+manual|manual\s+cover/i.test(input.trimmed)) {
+      continue;
+    }
+    // 2. Restrict GS-3.2.01 strictly to confirmed liquid/drenching exposure or explicit study questions
+    if (code === '3.2.01' && !hasDrenchingContext && input.explicitSectionCode !== '3.2.01') {
+      continue;
+    }
+    // 3. Block female reproductive / lactation / udder sections for confirmed male animals
+    if (
+      animalSex === 'male' &&
+      (FEMALE_REPRO_SECTIONS.has(code) || /^4\.(3|10|12|13)\./.test(code)) &&
+      !input.explicitSectionCode
+    ) {
+      continue;
+    }
+    // 4. Do NOT let Heat Stroke (3.14.8) hijack pregnancy-diagnosis questions
+    if (
+      code === '3.14.8' &&
+      input.recognizedConcepts.includes('pregnancy_diagnosis') &&
+      !/heat\s*stroke|sun\s*stroke|hot\s*sun|panting/i.test(input.trimmed)
+    ) {
+      continue;
+    }
+    // 5. Do NOT let Difficult Calving emergency (4.10.2) hijack normal post-calving care questions
+    if (
+      code === '4.10.2' &&
+      input.recognizedConcepts.includes('post_calving_care') &&
+      !/stuck|prolonged|cannot\s+deliver|dystocia|emergency/i.test(input.trimmed)
+    ) {
+      continue;
+    }
+    // 6. Do NOT let Ear Sore (3.8.08) hijack ANY non-ear sore/wound/hoof/teat query
+    if (
+      code === '3.8.08' &&
+      !/\bear\b|చెవి|कान/i.test(input.trimmed)
+    ) {
+      continue;
+    }
+    // 7. Do NOT let Vaccination (3.20.2) hijack repeat-breeding / fertility questions
+    if (
+      code === '3.20.2' &&
+      input.recognizedConcepts.includes('repeat_breeding') &&
+      !input.recognizedConcepts.includes('vaccination')
+    ) {
+      continue;
+    }
+    // 8. Do NOT let Milk Production (4.12.6) hijack water-intake questions
+    if (
+      code === '4.12.6' &&
+      input.recognizedConcepts.includes('water_intake') &&
+      !/increase\s+milk|more\s+milk|milk\s+yield/i.test(input.trimmed)
+    ) {
+      continue;
+    }
+    // 9. Do NOT let adult watery diarrhoea (3.1.10) hijack calf scours / white loose motion
+    if (code === '3.1.10' && input.recognizedConcepts.includes('calf_scours')) {
+      continue;
+    }
+    // 10. Do NOT let dense pharmaceutical Table-32 override simple retained-placenta care
+    if (code === 'Table-32' && input.recognizedConcepts.includes('retained_placenta') && !/table/i.test(input.trimmed)) {
+      continue;
+    }
+    // 11. Boost exact constipation & maggotted wound Go Sanjeevani sections
+    let conceptBoost = 0;
+    if (code === '3.1.06' && input.recognizedConcepts.includes('constipation')) conceptBoost += 35;
+    if (code === '3.4.11' && input.recognizedConcepts.includes('maggotted_wound')) conceptBoost += 35;
+    if (code === '3.20.2' && input.recognizedConcepts.includes('vaccination')) conceptBoost += 30;
+    if (code === '4.3.3' && input.recognizedConcepts.includes('estrus_heat')) conceptBoost += 30;
+    if (code === '4.3.1' && input.recognizedConcepts.includes('repeat_breeding')) conceptBoost += 30;
+
+    let score = conceptBoost;
+    if (code && qLower.includes(code.toLowerCase())) {
       score += 100;
     }
 
@@ -260,14 +370,11 @@ export function retrieveVerifiedBookKnowledge(params: {
       }
     }
 
-    // Prefer curated tri-lingual SEED_CHUNKS when relevance is otherwise tied
+    // Require genuine base relevance BEFORE applying curated tie-break bonus
+    const baseScore = score;
     const isCurated = !isExtendedOcrChunk(chunk);
-    if (isCurated && score > 0) {
-      score += 12;
-    }
-
-    // Strict relevance threshold: block accidental single-token coincidences unless direct symptom/section match
-    if (score >= 18 || (tokenHits >= 2 && score >= 14)) {
+    if (baseScore >= 20 || (tokenHits >= 2 && baseScore >= 16)) {
+      if (isCurated) score += 12;
       scored.push({ chunk, score });
     }
   }

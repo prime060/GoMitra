@@ -1,0 +1,411 @@
+{
+  "format": "PCM16 WAV preferred for gapless loops; MP3 alternatives included for web delivery. Loop boundaries are crossfaded.",
+  "defaultGains": {
+    "master": 0.75,
+    "music": 0.25,
+    "ambience": 0.2,
+    "animal": 0.3,
+    "npc": 0.35,
+    "action": 0.6,
+    "ui": 0.5
+  },
+  "maps": {
+    "gokulam": {
+      "music": "gokulam_bansuri",
+      "ambience": "gokulam_ambience",
+      "spatialLoops": [
+        "breeze_spatial_loop"
+      ],
+      "occasionalSfx": [
+        "cow_soft_moo",
+        "forest_bird_chirps"
+      ]
+    },
+    "forest": {
+      "music": null,
+      "ambience": "forest_ambience",
+      "spatialLoops": [
+        "river_spatial_loop",
+        "insects_spatial_loop"
+      ],
+      "occasionalSfx": [
+        "forest_bird_chirps"
+      ]
+    },
+    "marketplace": {
+      "music": null,
+      "ambience": "market_ambience",
+      "spatialLoops": [],
+      "occasionalSfx": [
+        "market_chime"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "key": "gokulam_bansuri",
+      "wav": "audio/music/gokulam_bansuri.wav",
+      "mp3": "audio/music/gokulam_bansuri.mp3",
+      "duration": 40.65,
+      "sampleRate": 48000,
+      "channels": 2,
+      "loop": true,
+      "spatial": false,
+      "peakDbFS": -7.7,
+      "rmsDbFS": -21.0,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "gokulam_ambience",
+      "wav": "audio/ambience/gokulam_ambience.wav",
+      "mp3": "audio/ambience/gokulam_ambience.mp3",
+      "duration": 30.3,
+      "sampleRate": 48000,
+      "channels": 2,
+      "loop": true,
+      "spatial": false,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -32.88,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "forest_ambience",
+      "wav": "audio/ambience/forest_ambience.wav",
+      "mp3": "audio/ambience/forest_ambience.mp3",
+      "duration": 33.7,
+      "sampleRate": 48000,
+      "channels": 2,
+      "loop": true,
+      "spatial": false,
+      "peakDbFS": -6.18,
+      "rmsDbFS": -27.0,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "market_ambience",
+      "wav": "audio/ambience/market_ambience.wav",
+      "mp3": "audio/ambience/market_ambience.mp3",
+      "duration": 28.15,
+      "sampleRate": 48000,
+      "channels": 2,
+      "loop": true,
+      "spatial": false,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -27.46,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "river_spatial_loop",
+      "wav": "audio/ambience/river_spatial_loop.wav",
+      "mp3": "audio/ambience/river_spatial_loop.mp3",
+      "duration": 13.7,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": true,
+      "spatial": true,
+      "peakDbFS": -9.37,
+      "rmsDbFS": -28.0,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "breeze_spatial_loop",
+      "wav": "audio/ambience/breeze_spatial_loop.wav",
+      "mp3": "audio/ambience/breeze_spatial_loop.mp3",
+      "duration": 12.8,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": true,
+      "spatial": true,
+      "peakDbFS": -11.35,
+      "rmsDbFS": -30.0,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "insects_spatial_loop",
+      "wav": "audio/ambience/insects_spatial_loop.wav",
+      "mp3": "audio/ambience/insects_spatial_loop.mp3",
+      "duration": 10.7,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": true,
+      "spatial": true,
+      "peakDbFS": -16.3,
+      "rmsDbFS": -31.0,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "footsteps_grass",
+      "wav": "audio/sfx/footsteps_grass.wav",
+      "mp3": "audio/sfx/footsteps_grass.mp3",
+      "duration": 1.32,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -31.08,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "footsteps_dirt",
+      "wav": "audio/sfx/footsteps_dirt.wav",
+      "mp3": "audio/sfx/footsteps_dirt.mp3",
+      "duration": 1.56,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -31.82,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "footsteps_stone",
+      "wav": "audio/sfx/footsteps_stone.wav",
+      "mp3": "audio/sfx/footsteps_stone.mp3",
+      "duration": 1.75,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -26.46,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "well_rope_bucket",
+      "wav": "audio/sfx/well_rope_bucket.wav",
+      "mp3": "audio/sfx/well_rope_bucket.mp3",
+      "duration": 3.86,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -33.72,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "planting_soil",
+      "wav": "audio/sfx/planting_soil.wav",
+      "mp3": "audio/sfx/planting_soil.mp3",
+      "duration": 2.45,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -34.1,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "cow_soft_moo",
+      "wav": "audio/sfx/cow_soft_moo.wav",
+      "mp3": "audio/sfx/cow_soft_moo.mp3",
+      "duration": 1.55,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -6.95,
+      "rmsDbFS": -24.0,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "temple_bell",
+      "wav": "audio/sfx/temple_bell.wav",
+      "mp3": "audio/sfx/temple_bell.mp3",
+      "duration": 3.78,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -28.8,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "market_chime",
+      "wav": "audio/sfx/market_chime.wav",
+      "mp3": "audio/sfx/market_chime.mp3",
+      "duration": 0.6,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": false,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -33.58,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "milk_pour",
+      "wav": "audio/sfx/milk_pour.wav",
+      "mp3": "audio/sfx/milk_pour.mp3",
+      "duration": 2.35,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -35.39,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "broom_sweep",
+      "wav": "audio/sfx/broom_sweep.wav",
+      "mp3": "audio/sfx/broom_sweep.mp3",
+      "duration": 1.71,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -31.63,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "water_splash",
+      "wav": "audio/sfx/water_splash.wav",
+      "mp3": "audio/sfx/water_splash.mp3",
+      "duration": 1.89,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -33.49,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "forest_bird_chirps",
+      "wav": "audio/sfx/forest_bird_chirps.wav",
+      "mp3": "audio/sfx/forest_bird_chirps.mp3",
+      "duration": 8.0,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -3.0,
+      "rmsDbFS": -29.79,
+      "source": "Original Sound-generated audio; gain-staged runtime edit"
+    },
+    {
+      "key": "step_grass_1",
+      "wav": "audio/sfx/step_grass_1.wav",
+      "mp3": "audio/sfx/step_grass_1.mp3",
+      "duration": 0.26,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -30.34,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "step_grass_2",
+      "wav": "audio/sfx/step_grass_2.wav",
+      "mp3": "audio/sfx/step_grass_2.mp3",
+      "duration": 0.33,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -27.42,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "step_dirt_1",
+      "wav": "audio/sfx/step_dirt_1.wav",
+      "mp3": "audio/sfx/step_dirt_1.mp3",
+      "duration": 0.28,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -28.01,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "step_dirt_2",
+      "wav": "audio/sfx/step_dirt_2.wav",
+      "mp3": "audio/sfx/step_dirt_2.mp3",
+      "duration": 0.36,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -28.92,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "step_dirt_3",
+      "wav": "audio/sfx/step_dirt_3.wav",
+      "mp3": "audio/sfx/step_dirt_3.mp3",
+      "duration": 0.3,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -27.22,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "step_stone_1",
+      "wav": "audio/sfx/step_stone_1.wav",
+      "mp3": "audio/sfx/step_stone_1.mp3",
+      "duration": 0.33,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -25.63,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "step_stone_2",
+      "wav": "audio/sfx/step_stone_2.wav",
+      "mp3": "audio/sfx/step_stone_2.mp3",
+      "duration": 0.29,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -21.31,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "step_stone_3",
+      "wav": "audio/sfx/step_stone_3.wav",
+      "mp3": "audio/sfx/step_stone_3.mp3",
+      "duration": 0.38,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": true,
+      "peakDbFS": -4.0,
+      "rmsDbFS": -23.94,
+      "source": "Edited single transient from original Sound-generated footstep take"
+    },
+    {
+      "key": "ui_click",
+      "wav": "audio/sfx/ui_click.wav",
+      "mp3": "audio/sfx/ui_click.mp3",
+      "duration": 0.17,
+      "sampleRate": 48000,
+      "channels": 1,
+      "loop": false,
+      "spatial": false,
+      "peakDbFS": -7.0,
+      "rmsDbFS": -32.19,
+      "source": "Short derived edit of the original market chime; not a separately generated wooden click"
+    }
+  ],
+  "review": "Signal duration, decode, peak and RMS checked. Listener review unavailable in this workspace; audition before shipping."
+}

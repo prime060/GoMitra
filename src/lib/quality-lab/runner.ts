@@ -328,7 +328,7 @@ export async function executeQualityLabEvaluation(options?: {
         assistantResponse: surabhiRes.content,
         responseKind: surabhiRes.kind,
         classifiedIntent: surabhiRes.intent,
-        citations: surabhiRes.citations,
+        citations: surabhiRes.citations.map(c => ({ ...c, page: c.page ?? 0 })),
         diagnostics: surabhiRes.diagnostics,
         expectation: turnSpec.expectation,
         executionMode: surabhiRes.usedGemini ? 'gemini_enabled' : 'local_deterministic',
@@ -341,7 +341,7 @@ export async function executeQualityLabEvaluation(options?: {
         {
           role: 'assistant',
           content: surabhiRes.content,
-          citations: surabhiRes.citations,
+          citations: surabhiRes.citations.map(c => ({ ...c, page: c.page ?? 0 })),
           intent: surabhiRes.intent,
         }
       );
@@ -485,7 +485,7 @@ export async function runRegressionSuite(mode: EvaluationMode = 'local_determini
         assistantResponse: res.content,
         responseKind: res.kind,
         classifiedIntent: res.intent,
-        citations: res.citations,
+        citations: res.citations.map(c => ({ ...c, page: c.page ?? 0 })),
         diagnostics: res.diagnostics,
         expectation: t.expectation,
         executionMode: res.usedGemini ? 'gemini_enabled' : 'local_deterministic',

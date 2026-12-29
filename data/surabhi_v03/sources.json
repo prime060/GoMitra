@@ -1,0 +1,961 @@
+{
+  "H": {
+    "publisher": "NDDB",
+    "title": "Handbook of Good Dairy Husbandry Practices",
+    "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "IC": {
+    "publisher": "ICAR–Central Institute for Research on Cattle",
+    "title": "Package of Practices for Successful and Sustainable Cattle Farming",
+    "url": "https://circ.icar.gov.in/assets/uploads/downloads/circ_6af1a2ea731764.88181568.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "E": {
+    "publisher": "NDDB",
+    "title": "Ethnoveterinary formulations for important ailments in bovines",
+    "url": "https://www.nddb.coop/sites/default/files/pdfs/EVM_Brochure_Eng.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "EL": {
+    "publisher": "NDDB",
+    "title": "Ethno-Veterinary Preparations • multilingual directory",
+    "url": "https://www.nddb.coop/farmer/health/evm",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "directory",
+    "editions": {
+      "English": "https://www.dairyknowledge.in/article/ethnoveterinary-formulations-english",
+      "Hindi": "https://www.dairyknowledge.in/article/ethnoveterinary-formulations-hindi",
+      "Kannada": "https://www.dairyknowledge.in/article/ethnoveterinary-formulations-kannada",
+      "Tamil": "https://www.dairyknowledge.in/article/ethnoveterinary-formulations-tamil",
+      "Telugu": "https://www.dairyknowledge.in/article/ethnoveterinary-formulations-telugu"
+    }
+  },
+  "EV": {
+    "publisher": "Rana et al. (2021)",
+    "title": "Use of ethnoveterinary medicine for management of common ailments of dairy animals • DOI 10.5958/0974-0147.2021.00022.2",
+    "url": "https://indianjournals.com/article/ijcmiid-42-spl-012",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "abstract only"
+  },
+  "AR": {
+    "publisher": "NDDB",
+    "title": "Annual Report 2024–25",
+    "url": "https://www.nddb.coop/sites/default/files/pdfs/NDDB_AR_2024_25_Eng.pdf#page=37",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "NB": {
+    "publisher": "NDDB",
+    "title": "Ration Balancing Programme",
+    "url": "https://www.nddb.coop/sites/default/files/pdfs/Ration_Balancing_Programme%5B1%5D.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "AF": {
+    "publisher": "NDDB",
+    "title": "Aflatoxin booklet",
+    "url": "https://www.nddb.coop/sites/default/files/pdfs/Booklet_on_Aflatoxin.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "N": {
+    "publisher": "DAHD, Government of India",
+    "title": "Operational guidelines for NADCP on FMD and brucellosis",
+    "url": "https://www.dahd.gov.in/static/uploads/2025/07/77201bdb65a663d76bbd12d410892e2e.pdf#page=1",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "MV": {
+    "publisher": "Ministry of Fisheries, Animal Husbandry and Dairying / PIB",
+    "title": "Year-end review • Mobile Veterinary Units",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2212290&lang=1&reg=3",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "EM": {
+    "publisher": "Ministry of Home Affairs, India",
+    "title": "Annual report • Emergency Response Support System",
+    "url": "https://www.mha.gov.in/sites/default/files/AREnglish_24032026.pdf#page=301",
+    "checked": "2026-12-28",
+    "access": "search excerpt",
+    "scope": "see card locator"
+  },
+  "CP": {
+    "publisher": "NCDC, Government of India",
+    "title": "Health emergencies and One Health • domestic animals",
+    "url": "https://ncdc.mohfw.gov.in/uploads/pdf/230306_Guidelines_HealthEmergencies%26OneHealth_LowRes%20%281%29.pdf#page=14",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "BL": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Bloat in ruminants",
+    "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "CH": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Esophageal obstruction in large animals",
+    "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-esophagus-in-large-animals/esophageal-obstruction-in-large-animals",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "CA": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Parturient paresis in cows",
+    "url": "https://www.msdvetmanual.com/metabolic-disorders/parturient-paresis-in-ruminants/parturient-paresis-in-cows",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "DN": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Bovine secondary recumbency",
+    "url": "https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "MT": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Metritis in production animals",
+    "url": "https://www.msdvetmanual.com/reproductive-system/uterine-diseases-in-production-animals/metritis-in-production-animals",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "RP": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Retained fetal membranes in cows",
+    "url": "https://www.msdvetmanual.com/reproductive-system/retained-fetal-membranes-in-large-animals-retained-placenta/retained-fetal-membranes-in-cows",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "UP": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Uterine prolapse and eversion",
+    "url": "https://www.msdvetmanual.com/reproductive-system/prolapses-of-the-reproductive-tract/uterine-prolapse-and-eversion-in-animals",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "MA": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Mastitis in cattle",
+    "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "PN": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Bacterial pneumonia in cattle with bovine respiratory disease complex",
+    "url": "https://www.msdvetmanual.com/respiratory-system/bovine-respiratory-disease-complex/bacterial-pneumonia-in-cattle-with-bovine-respiratory-disease-complex",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "DI": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Diarrhea in neonatal ruminants",
+    "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "UR": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Urolithiasis in ruminants",
+    "url": "https://www.msdvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-large-animals/urolithiasis-in-ruminants",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "EY": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Infectious keratoconjunctivitis in cattle and small ruminants",
+    "url": "https://www.msdvetmanual.com/eye-diseases-and-disorders/infectious-keratoconjunctivitis/infectious-keratoconjunctivitis-in-cattle-and-small-ruminants",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "CD": {
+    "publisher": "Penn State Extension",
+    "title": "Complete navel care",
+    "url": "https://extension.psu.edu/complete-navel-care-its-not-just-about-navel-dip",
+    "checked": "2026-12-28",
+    "access": "search excerpt",
+    "scope": "see card locator"
+  },
+  "CC": {
+    "publisher": "University of Minnesota Extension",
+    "title": "When to help a cow or heifer that is calving",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/beef/when-to-help-a-cow-or-heifer-that-is-calving",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "HE": {
+    "publisher": "University of Minnesota Extension",
+    "title": "Heat stress in dairy cattle",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/heat-stress-in-dairy-cattle",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "CO": {
+    "publisher": "University of Minnesota Extension",
+    "title": "Cow comfort and why it matters",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/why-cow-comfort-matters",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "FM": {
+    "publisher": "WOAH",
+    "title": "Foot and mouth disease",
+    "url": "https://www.woah.org/en/disease/foot-and-mouth-disease/",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "LS": {
+    "publisher": "WOAH",
+    "title": "Lumpy skin disease",
+    "url": "https://www.woah.org/en/disease/lumpy-skin-disease/",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "AN": {
+    "publisher": "WOAH",
+    "title": "Anthrax",
+    "url": "https://www.woah.org/en/disease/anthrax/",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "RA": {
+    "publisher": "WHO",
+    "title": "Rabies",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "BR": {
+    "publisher": "WHO",
+    "title": "Brucellosis",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/brucellosis",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "RM": {
+    "publisher": "CDC",
+    "title": "Raw milk",
+    "url": "https://www.cdc.gov/food-safety/foods/raw-milk.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "WD": {
+    "publisher": "US FDA",
+    "title": "T.A.L.K. Before You Treat • withdrawal principles only",
+    "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/talk-you-treat",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "GI": {
+    "publisher": "NDDB",
+    "title": "Development of Gir cattle",
+    "url": "https://www.nddb.coop/sites/default/files/Booklet-Development-of-Gir-Eng%20-low.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "SA": {
+    "publisher": "NDDB",
+    "title": "Sahiwal • Farmers’ Corner",
+    "url": "https://www.nddb.coop/farmer/animal-breeding/breeds/cattle/sahiwal",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "SH": {
+    "publisher": "Indian Journal of Dairy Science",
+    "title": "Seasonal variations in heat tolerance indices in Uttarakhand",
+    "url": "https://epubs.icar.org.in/index.php/IJDS/article/view/82951",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "DE": {
+    "publisher": "NDDB",
+    "title": "Dairying in Maharashtra • statistical profile",
+    "url": "https://www.nddb.coop/sites/default/files/NDDB%20Maharashtra%20dairy%20Diggest-02-Nov-2015.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "AP": {
+    "publisher": "NDDB",
+    "title": "Dairying in Andhra Pradesh • statistical profile 2018",
+    "url": "https://nddb.coop/sites/default/files/NDDB-AP-04-05.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "GO": {
+    "publisher": "Department of Drinking Water and Sanitation",
+    "title": "Manual for GOBARdhan 2022",
+    "url": "https://swachhbharatmission.ddws.gov.in/sites/default/files/Technical-Notes/GobardhanTechnicalManual.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "GS": {
+    "publisher": "NIOSH",
+    "title": "Preventing deaths of farm workers in manure pits",
+    "url": "https://archive.cdc.gov/www_cdc_gov/niosh/updates/upd-07-03-07.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "J": {
+    "publisher": "National Centre for Organic and Natural Farming",
+    "title": "Inputs used in Natural Farming",
+    "url": "https://nconf.dac.gov.in/uploads/books_manual/Inputs-Natural-Farming.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "A": {
+    "publisher": "Tamil Nadu Agricultural University",
+    "title": "Organic Farming • Panchagavya",
+    "url": "https://agritech.tnau.ac.in/org_farm/orgfarm_panchakavya.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "W": {
+    "publisher": "CPCB via Haryana State Pollution Control Board",
+    "title": "Environmental guidelines for dairy farms and gaushalas",
+    "url": "https://hspcb.gov.in/uploads/modules/diaryfarmsgaushalas-cpcb-guidelines_66a21fa76573d.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "CW": {
+    "publisher": "Department of Biotechnology, India",
+    "title": "Constructed wetlands manual • dairy wastewater case",
+    "url": "https://www.dbtindia.gov.in/sites/default/files/Print_Version_of_CW_Manual-23_May-2019.pdf#page=173",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "AS": {
+    "publisher": "Sanskrit Wikisource",
+    "title": "Aṣṭāṅga Hṛdayam • Sūtrasthāna 5",
+    "url": "https://sa.wikisource.org/wiki/अष्टाङ्गहृदयम्/सूत्रस्थानम्/अध्यायः_५",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "AX": {
+    "publisher": "siva.sh",
+    "title": "Aṣṭāṅga Hṛdayam • Sūtrasthāna 5.21–25",
+    "url": "https://www.siva.sh/astanga-hrudaya/sutra-sthana/5/21-25",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "T1": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "sahadEva paSuvaidyaSAstramu • Telugu (1932)",
+    "url": "https://niimh.res.in/amar/rarebook_details/2",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "T2": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "SuShkapaSuvaidya tamOBAskaramu • Telugu (1944)",
+    "url": "https://niimh.res.in/amar/rarebook_details/35",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "T3": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "paSuSAstramu • Telugu (1915)",
+    "url": "https://niimh.res.in/amar/rarebook_details/250",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "HI": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "paSucikitsA (vRuShakalpadruma) • Hindi",
+    "url": "https://niimh.res.in/amar/rarebook_details/505",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "SK": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "karikalpalatA • Sanskrit",
+    "url": "https://niimh.res.in/amar/rarebook_details/859",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "WF": {
+    "publisher": "WOAH",
+    "title": "Terrestrial Code 2024 • Dairy cattle welfare, Chapter 7.11",
+    "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2024/en_chapitre_aw_dairy_cattle.htm",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "ST": {
+    "publisher": "DAHD, Government of India",
+    "title": "Standard Veterinary Treatment Guidelines for Livestock and Poultry",
+    "url": "https://megahvt.gov.in/notification/StandardVeterinaryTreatment.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "OS": {
+    "publisher": "Oregon State University Extension",
+    "title": "New Calf Information and Care",
+    "url": "https://extension.oregonstate.edu/catalog/em-9280-new-calf-information-care",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "TP": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Normal rectal temperature ranges",
+    "url": "https://www.msdvetmanual.com/multimedia/table/normal-rectal-temperature-ranges",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "GG": {
+    "publisher": "PMUY, Government of India",
+    "title": "Consumer guidance • ignition prevention during LPG leaks",
+    "url": "https://pmuy.gov.in/docs/Consumer_Guidance.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "KR": {
+    "publisher": "Sanskrit Wikisource",
+    "title": "Kṛṣi-Parāśara • Sanskrit",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A4%BF%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%B0%E0%A4%AE%E0%A5%8D",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "KRE": {
+    "publisher": "English rendering of Kṛṣi-Parāśara",
+    "title": "The cattle • vv. 83–111",
+    "url": "https://brsvedique.org/wp-content/uploads/2022/06/Krsi-Parasara-no-Sanskrit-editable.pdf#page=33",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "KRS": {
+    "publisher": "Sanskrit Vidya",
+    "title": "Kṛṣi-Parāśara 1.87 • word index",
+    "url": "https://sanskritvidya.com/hi/read/krsiparasara/1/87",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "KA": {
+    "publisher": "Sanskrit Wikisource",
+    "title": "Kauṭilīya Arthaśāstra 2.29",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D/%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%B0%E0%A4%A3%E0%A4%AE%E0%A5%8D_%E0%A5%A8/%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%83_%E0%A5%A8%E0%A5%AF",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "KAE": {
+    "publisher": "Wisdom Library",
+    "title": "Arthaśāstra 2.29 • Superintendent of Cows, English",
+    "url": "https://www.wisdomlib.org/hinduism/book/kautilya-arthashastra/d/doc366075.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "RV": {
+    "publisher": "Sanskrit Wikisource",
+    "title": "Ṛgveda 6.28",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%AC.%E0%A5%A8%E0%A5%AE",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "RVE": {
+    "publisher": "Indike • Pramāṇa",
+    "title": "Ṛgveda 6.28 • Cows and Indra",
+    "url": "https://indike.org/pramana/in.veda.samhita.rg*vnh.6.28",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "AGP": {
+    "publisher": "Sanskrit Wikisource",
+    "title": "Agni Purāṇa 292 • Gośānti",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%85%E0%A4%97%E0%A5%8D%E0%A4%A8%E0%A4%BF%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%BE%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%83_%E0%A5%A8%E0%A5%AF%E0%A5%A8",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "AGE": {
+    "publisher": "Wisdom Library",
+    "title": "Agni Purāṇa 292 • The greatness of cows and their welfare",
+    "url": "https://www.wisdomlib.org/hinduism/book/the-agni-purana/d/doc1083522.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "GP": {
+    "publisher": "Sanskrit Wikisource",
+    "title": "Garuḍa Purāṇa • Ācārakāṇḍa 203",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%97%E0%A4%B0%E0%A5%81%E0%A4%A1%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%BE%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%86%E0%A4%9A%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%83/%E0%A4%85%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%83_%E0%A5%A8%E0%A5%A6%E0%A5%A9",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "GPE": {
+    "publisher": "M. N. Dutt, via Wisdom Library",
+    "title": "Garuḍa Purāṇa • Dhanvantari Saṃhitā, chapter CCXVI",
+    "url": "https://www.wisdomlib.org/hinduism/book/the-garuda-purana-dutt/d/doc122696.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "VS": {
+    "publisher": "Varanasi & Narayana, Asian Agri-History (2017)",
+    "title": "Paśu Āyurvēda in Garuḍapurāṇa • 21(2), 95–108",
+    "url": "https://www.asianagrihistory.org/pdf/articles/Subhose-Varanasi-and-A-Narayana.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "MAH": {
+    "publisher": "Sacred Texts • English rendering",
+    "title": "Mahābhārata • Virāṭa Parva, section X",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-4-virata-parva/section-x",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "BHS": {
+    "publisher": "Varāhamihira via Wisdom Library",
+    "title": "Bṛhat Saṃhitā 61 • Cows and oxen",
+    "url": "https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229322.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "BG": {
+    "publisher": "Vedabase",
+    "title": "Śrīmad Bhāgavatam 10.24.28",
+    "url": "https://www.vedabase.net/sb/10/24/28.htm",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "SU": {
+    "publisher": "Vedic Samhita • Sanskrit and English",
+    "title": "Suśruta Saṃhitā • Sūtrasthāna 45",
+    "url": "https://www.vedicsamhita.in/ayurveda/susruta/1/45",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "text witness"
+  },
+  "NI": {
+    "publisher": "National Institute of Open Schooling",
+    "title": "Gopalan • Caring the Indian Cow, lesson 8",
+    "url": "https://cdn.nios.ac.in/cms/documents/2020/Oct/05/Pre_Voc_%28Level-A%29_ch-8-final.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "TM": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Māṭṭu Vākaṭam • Tamil palm leaf, item 937",
+    "url": "https://niimh.res.in/amar/manuscript_details/937",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TMP": {
+    "publisher": "Tamil Digital Library",
+    "title": "மாட்டு வாகடம் (வியாதியும் பரிகாரமும்) • 1960",
+    "url": "https://tamildigitallibrary.in/Articles/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D-11431-%E0%AE%AE%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AF%81%20%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AE%9F%E0%AE%AE%E0%AF%8D",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TMG": {
+    "publisher": "Tamil Digital Library",
+    "title": "மாட்டு வாகடமும் மாட்டு அங்க அடையாளமும் • 1954, series 87",
+    "url": "https://tamildigitallibrary.in/Articles/%E0%AE%A8%E0%AF%82%E0%AE%B2%E0%AF%8D-10953-%E0%AE%AE%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AF%81%20%E0%AE%B5%E0%AE%BE%E0%AE%95%E0%AE%9F%E0%AE%AE%E0%AF%81%E0%AE%AE%E0%AF%8D%20%E0%AE%AE%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AF%81%20%E0%AE%85%E0%AE%99%E0%AF%8D%E0%AE%95%20%E0%AE%85%E0%AE%9F%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%B3%E0%AE%AE%E0%AF%81%E0%AE%AE%E0%AF%8D",
+    "checked": "2026-12-28",
+    "access": "படிக்க → Single Page • 243 viewer pages",
+    "scope": "selected primary pages • 1954 print"
+  },
+  "GOA": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Go Śāstra • Odisha, Ay/249",
+    "url": "https://niimh.res.in/amar/manuscript_details/2987",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "GOB": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Go Śāstra • Odisha, Ay/522",
+    "url": "https://niimh.res.in/amar/manuscript_details/3287",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "GOC": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Go Cikitsā • Odisha, Ay/65",
+    "url": "https://niimh.res.in/amar/manuscript_details/2786",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "GOD": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Go Cikitsā • Odisha, Ay/386",
+    "url": "https://niimh.res.in/amar/manuscript_details/3132",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TS21": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Sahadeva Paśuvaidyaśāstramu • Telugu, 1921",
+    "url": "https://niimh.res.in/amar/rarebook_details/303",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TS27": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Sahadeva Paśuvaidyaśāstramu • Telugu, 1927",
+    "url": "https://niimh.res.in/amar/rarebook_details/264",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TS28": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Sahadeva Paśuvaidyamu • Telugu, 1928",
+    "url": "https://niimh.res.in/amar/rarebook_details/254",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TS36": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Sahadevakṛta Paśuvula Vaidyaśāstraṃ • Telugu, 1936",
+    "url": "https://niimh.res.in/amar/rarebook_details/261",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TS47": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Sahadeva Paśuvaidyaṃ • Telugu, 1947",
+    "url": "https://niimh.res.in/amar/rarebook_details/648",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "TJ": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Paśujāḍyamulu • Telugu, 1906",
+    "url": "https://niimh.res.in/amar/rarebook_details/162",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "catalogue only"
+  },
+  "GSHA": {
+    "publisher": "ICAR Animal Science Division",
+    "title": "Manual on Management of Gaushalas",
+    "url": "https://www.icar.gov.in/sites/default/files/2022-06/Gaushala-Booklet_Eng-Oct-2020.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "DAY": {
+    "publisher": "Tamil Nadu Agricultural University",
+    "title": "Common management practices • cattle and buffalo",
+    "url": "https://agritech.tnau.ac.in/expert_system/cattlebuffalo/common%20management%20practices.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "FOD": {
+    "publisher": "Tamil Nadu Agricultural University",
+    "title": "Fodder production • cattle and buffalo",
+    "url": "https://agritech.tnau.ac.in/expert_system/cattlebuffalo/Fodder%20Production.html",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "FD": {
+    "publisher": "NDDB",
+    "title": "Feeding of dairy animals",
+    "url": "https://www.nddb.coop/farmer/animal-nutrition/feeding-of-dairy-animals",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "MF": {
+    "publisher": "NDDB",
+    "title": "Promotion of Moringa as a fodder crop",
+    "url": "https://www.nddb.coop/services/animalnutrition/research-and-development-activities/promotion-of-moringa-as-a-fodder-crop",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "DRY": {
+    "publisher": "NDDB",
+    "title": "Total mixed ration • crop residue management",
+    "url": "https://nddb.coop/services/animalnutrition/crop-residue-management/total-mixed-ration-dry",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "RAWF": {
+    "publisher": "NDDB",
+    "title": "Animal nutrition booklet • feed resources",
+    "url": "https://www.nddb.coop/sites/default/files/pdfs/Animal-Nutrition-booklet.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "REG": {
+    "publisher": "ICAR–NBAGR",
+    "title": "Cattle breeds of India • registry",
+    "url": "https://nbagr.res.in/cattle-breed",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "USES": {
+    "publisher": "NDDB",
+    "title": "Bovine breeds • main uses",
+    "url": "https://www.nddb.coop/services/animalbreeding/geneticimprovement/breeds",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "TND": {
+    "publisher": "NDDB",
+    "title": "Dairying in Tamil Nadu • statistical profile 2014",
+    "url": "https://www.nddb.coop/sites/default/files/NDDB_Dairy_Diggest_Tamil_Nadu-12-12-2014_v2%5B1%5D.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "KND": {
+    "publisher": "NDDB",
+    "title": "Dairying in Karnataka • statistical profile",
+    "url": "https://www.nddb.coop/sites/default/files/pdfs/NDDB-Karnataka_10-March-2015.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "AV": {
+    "publisher": "NDDB",
+    "title": "Ayurvedic Veterinary Medicine",
+    "url": "https://www.nddb.coop/node/1954",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "POS": {
+    "publisher": "Dairy Knowledge Portal",
+    "title": "EVM English poster • 23 numbered sections",
+    "url": "https://dairyknowledge.in/sites/default/files/pdfs/EVM_Poster_English.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "GAR": {
+    "publisher": "NDDB",
+    "title": "One Health • medicinal garden and EVM",
+    "url": "https://nddb.coop/node/1892",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "KAUR": {
+    "publisher": "Kaur et al., Indian Journal of Veterinary Medicine (2023)",
+    "title": "Topical polyherbal preparation in subclinical mastitis • 43(1), 60–66",
+    "url": "https://isvm.org.in/backend/web/uploads/Paper10jun23.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "WND": {
+    "publisher": "Saravanan et al., Indian Veterinary Journal (2024)",
+    "title": "Ethnoveterinary approaches for recalcitrant wounds • 101(1), 33–37",
+    "url": "https://epubs.icar.org.in/index.php/IVJ/article/download/147611/64325/506030",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "MAR": {
+    "publisher": "Meena, Dudi & Singh (2019)",
+    "title": "Traditional veterinary practices in Marwar, Rajasthan • DOI 10.56093/ijans.v89i10.95023",
+    "url": "https://epubs.icar.org.in/index.php/IJAnS/article/download/95023/38183/244894",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "MAD": {
+    "publisher": "Sarguna Sundaram & Suresh (2019)",
+    "title": "Indigenous cattle health practices near Madurai • DOI 10.30799/jpmr.037.19040101",
+    "url": "https://jacsdirectory.com/journal-of-pharmaceutical-and-medicinal-research/admin/issues/20190126123310_4-1-01%20JPMR18037%20Indigenous%20Knowledge%20on%20Cattle%20Health%20Care%20Practices%20in%20Selected%20Villages%20of%20Madurai%20District%20in%20Tamil%20Nadu.pdf",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "KHA": {
+    "publisher": "Heliyon (2023), via PubMed Central",
+    "title": "Ethnoveterinary practises in East Khasi Hills • PMC10368863",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10368863/",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "UK": {
+    "publisher": "CSIR–NIScPR repository",
+    "title": "Valuable wisdom in the Himalayas • bullock care in Uttarakhand",
+    "url": "https://nopr.niscpr.res.in/handle/123456789/56282",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "abstract only"
+  },
+  "KAN": {
+    "publisher": "CSIR–NIScPR repository",
+    "title": "Ethnoveterinary practices in Uttara Kannada district",
+    "url": "https://nopr.niscpr.res.in/handle/123456789/8515",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "abstract only"
+  },
+  "ONI": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Garlic and onion toxicosis in animals",
+    "url": "https://www.msdvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "CYA": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Cyanide poisoning in animals",
+    "url": "https://www.msdvetmanual.com/toxicology/cyanide-poisoning/cyanide-poisoning-in-animals",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "LNT": {
+    "publisher": "MSD Veterinary Manual",
+    "title": "Hepatotoxins in large animals",
+    "url": "https://www.msdvetmanual.com/digestive-system/hepatic-disease-in-large-animals/hepatotoxins-in-large-animals",
+    "checked": "2026-12-28",
+    "access": "source passages",
+    "scope": "see card locator"
+  },
+  "TELJ": {
+    "publisher": "G. Penchala Prasad and A. Narayana • J. Indian Medical Heritage XLI (2011)",
+    "title": "Ayurvedic Treatment for Cattle with Special Reference to Sahadeva Pashuayurveda",
+    "url": "https://www.researchgate.net/profile/Goli-Penchala-Prasad/publication/337906506_Ayurvedic_treatment_for_cattle_Pashu_Ayurveda_with_special_reference_to_sahadeva_pashuayurveda/links/5df209a3299bf10bc3546aa6/Ayurvedic-treatment-for-cattle-Pashu-Ayurveda-with-special-reference-to-sahadeva-pashuayurveda.pdf",
+    "scope": "secondary • pages checked",
+    "checked": "2026-12-28",
+    "access": "secondary • pages checked"
+  },
+  "TELR": {
+    "publisher": "ResearchGate • author record",
+    "title": "2011 article and authors’ abstract",
+    "url": "https://www.researchgate.net/publication/337906506_Ayurvedic_treatment_for_cattle_Pashu_Ayurveda_with_special_reference_to_sahadeva_pashuayurveda",
+    "scope": "abstract",
+    "checked": "2026-12-28",
+    "access": "abstract"
+  },
+  "TS30": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Paśu Vaidya Śāstramu • 1930, RB1472",
+    "url": "https://niimh.res.in/amar/rarebook_details/1472",
+    "scope": "catalogue only",
+    "checked": "2026-12-28",
+    "access": "catalogue only"
+  },
+  "TS50": {
+    "publisher": "CCRAS–NIIMH AMAR",
+    "title": "Sahadeva Pashu Vaidya Shastram • 1950, RB1524",
+    "url": "https://niimh.res.in/amar/rarebook_details/1524",
+    "scope": "indexed catalogue excerpt",
+    "checked": "2026-12-28",
+    "access": "indexed catalogue excerpt"
+  },
+  "BL1137": {
+    "publisher": "British Library • Tamil University",
+    "title": "Māṭṭu Vākaṭam • EAP1217/1/1137",
+    "url": "https://searcharchives.bl.uk/catalog/040-004538925",
+    "scope": "catalogue only",
+    "checked": "2026-12-28",
+    "access": "catalogue only"
+  },
+  "BL830": {
+    "publisher": "British Library • Tamil University",
+    "title": "Māṭṭu Vākaṭam • EAP1217/1/830",
+    "url": "https://searcharchives.bl.uk/catalog/040-004538618",
+    "scope": "catalogue only",
+    "checked": "2026-12-28",
+    "access": "catalogue only"
+  },
+  "BL763": {
+    "publisher": "British Library • Tamil University",
+    "title": "Māṭṭu Vākaṭam • EAP1217/1/763",
+    "url": "https://searcharchives.bl.uk/catalog/040-004538551",
+    "scope": "catalogue only",
+    "checked": "2026-12-28",
+    "access": "catalogue only"
+  }
+}

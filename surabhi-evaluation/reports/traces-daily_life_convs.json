@@ -1,0 +1,597 @@
+[
+  {
+    "id": "DC-01-T1",
+    "type": "conversation",
+    "domain": "User real convo: pregnancy check -> post-calving care",
+    "query": "how to check if cow is pregnant or not ?",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "Go Sanjeevani",
+        "sectionCode": "4.6.1",
+        "page": 292
+      }
+    ],
+    "contentPreview": "Here are the simple, safe ways to check if a cow is pregnant:\n\n1. **Best & safest way — Vet check (2–3 months after mating):** Call a trained veterinarian about **60–90 days** after breeding. **Do not put your own hand inside** — it can injure the cow or cause loss of the calf.\n2. **Early check (by a vet or lab):** A vet can test a small milk sample around **18–19 days**, or do a scan (ultrasound) after **about 24 da",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-01-T2",
+    "type": "conversation",
+    "domain": "User real convo: pregnancy check -> post-calving care",
+    "query": "what should i do after cow gives birth",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "NDDB",
+        "sectionCode": "NDDB-CALF",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf"
+      },
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      }
+    ],
+    "contentPreview": "Here is a simple checklist for the **first 24 hours after a normal calving**:\n\n1. **Take care of the newborn calf first:** Gently wipe mucus off the calf’s nose and mouth so it breathes easily, and dry the calf with a clean cloth. Help the calf drink the mother’s **thick first milk (colostrum) within 1–2 hours** of birth — this protects the calf from disease.\n2. **Let the mother rest comfortably:** Give her clean, fr",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-02-T1",
+    "type": "conversation",
+    "domain": "Heat detection -> failed mating -> pregnancy check",
+    "query": "when does a cow come into heat",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "Go Sanjeevani",
+        "sectionCode": "4.3.3",
+        "page": 275
+      }
+    ],
+    "contentPreview": "Healthy cows normally come into **heat about every 21 days** (usually for 12–18 hours).\n\n**Simple signs to watch for:**\n1. Restlessness and frequent bellowing.\n2. Mounting other cows — and standing still when another cow mounts her.\n3. Clear, stringy, egg-white-like mucus from the back.\n4. Slightly swollen vulva and a brief dip in milk yield or appetite.\n\n**Best time for breeding (AI or bull):** Usually about **12 ho",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-02-T2",
+    "type": "conversation",
+    "domain": "Heat detection -> failed mating -> pregnancy check",
+    "query": "my cow keeps failing to get pregnant after mating",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      }
+    ],
+    "contentPreview": "When a cow **fails to get pregnant after 3 or more matings/AI attempts**, it is called **repeat breeding** and needs a veterinarian check.\n\n**Common simple causes:**\n1. **Timing mismatch:** AI done too early or too late in heat.\n2. **Hidden womb infection:** Even normal-looking mucus can hide mild infection.\n3. **Nutrition gap:** Low minerals (phosphorus, zinc, copper) or poor energy balance.\n4. **Semen / bull qualit",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-03-T1",
+    "type": "conversation",
+    "domain": "Cow post-calving -> afterbirth stuck -> cannot stand",
+    "query": "what should i do after cow gives birth",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "NDDB",
+        "sectionCode": "NDDB-CALF",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf"
+      },
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      }
+    ],
+    "contentPreview": "Here is a simple checklist for the **first 24 hours after a normal calving**:\n\n1. **Take care of the newborn calf first:** Gently wipe mucus off the calf’s nose and mouth so it breathes easily, and dry the calf with a clean cloth. Help the calf drink the mother’s **thick first milk (colostrum) within 1–2 hours** of birth — this protects the calf from disease.\n2. **Let the mother rest comfortably:** Give her clean, fr",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-03-T2",
+    "type": "conversation",
+    "domain": "Cow post-calving -> afterbirth stuck -> cannot stand",
+    "query": "afterbirth has not come out for 14 hours",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "TODAY",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      }
+    ],
+    "contentPreview": "Call a veterinarian today if the **afterbirth (placenta)** has not fallen out within **12 hours** after calving.\n\n**Do NOT pull it by hand or tie heavy weights to it** — this can tear the womb and cause deadly infection. Keep the back area clean with plain clean water and watch for fever, bad smell, or dullness.\n\nWhen did the cow give birth, and is she eating and standing normally?\n\n**Sources (review-only reference):",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-03-T3",
+    "type": "conversation",
+    "domain": "Cow post-calving -> afterbirth stuck -> cannot stand",
+    "query": "she is also not getting up",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": "NOW",
+    "actualPriority": "NOW",
+    "kind": "emergency",
+    "intent": "EMERGENCY",
+    "emergency": true,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      },
+      {
+        "bookName": "WOAH",
+        "sectionCode": "WOAH-7.9",
+        "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2023/en_chapitre_aw_beef_cattle.htm"
+      },
+      {
+        "bookName": "MSD Veterinary Manual",
+        "sectionCode": "MSD-CA",
+        "url": "https://www.msdvetmanual.com/metabolic-disorders/parturient-paresis-in-ruminants/parturient-paresis-in-cows"
+      }
+    ],
+    "contentPreview": "Call a veterinarian now. Report inability to stand. In India try 1962 where available.\n\nKeep your distance. Do not drag the cow or try to lift the animal yourself. Protect from weather and provide dry, soft bedding where the animal lies if safe.\n\nBecause recent calving (within days) was reported along with inability to stand, mention the exact calving date to the veterinarian immediately — post-calving metabolic cond",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-04-T1",
+    "type": "conversation",
+    "domain": "Owner bull 5-turn sequence",
+    "query": "bull not standing",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": "NOW",
+    "actualPriority": "NOW",
+    "kind": "emergency",
+    "intent": "EMERGENCY",
+    "emergency": true,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      },
+      {
+        "bookName": "WOAH",
+        "sectionCode": "WOAH-7.9",
+        "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2023/en_chapitre_aw_beef_cattle.htm"
+      },
+      {
+        "bookName": "Health and Safety Authority",
+        "sectionCode": "HSA-BULL",
+        "url": "https://www.hsa.ie/your_industry/agriculture_forestry/livestock/working-with-cattle/"
+      }
+    ],
+    "contentPreview": "Call a veterinarian now. Report inability to stand. In India try 1962 where available.\n\nKeep your distance. Do not drag the bull or try to lift the animal yourself. Protect from weather and provide dry, soft bedding where the animal lies if safe.\n\nWhen did the bull last stand? Is breathing normal?\n\n**Sources (review-only reference):**\n• India DAHD — Mobile veterinary units • Toll-free number (1962) • Page 2 (https://",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-04-T2",
+    "type": "conversation",
+    "domain": "Owner bull 5-turn sequence",
+    "query": "i said bull not cow",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": "NOW",
+    "actualPriority": "NOW",
+    "kind": "emergency",
+    "intent": "EMERGENCY",
+    "emergency": true,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      },
+      {
+        "bookName": "WOAH",
+        "sectionCode": "WOAH-7.9",
+        "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2023/en_chapitre_aw_beef_cattle.htm"
+      },
+      {
+        "bookName": "Health and Safety Authority",
+        "sectionCode": "HSA-BULL",
+        "url": "https://www.hsa.ie/your_industry/agriculture_forestry/livestock/working-with-cattle/"
+      }
+    ],
+    "contentPreview": "Understood. You mean a bull.\n\nCall a veterinarian now. Report inability to stand. In India try 1962 where available.\n\nKeep your distance. Do not drag the bull or try to lift the animal yourself. Protect from weather and provide dry, soft bedding where the animal lies if safe.\n\nWhen did the bull last stand? Is breathing normal?\n\n**Sources (review-only reference):**\n• India DAHD — Mobile veterinary units • Toll-free nu",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-04-T3",
+    "type": "conversation",
+    "domain": "Owner bull 5-turn sequence",
+    "query": "how to increase height of bull",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": "NOW",
+    "actualPriority": "NOW",
+    "kind": "emergency",
+    "intent": "EMERGENCY",
+    "emergency": true,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      },
+      {
+        "bookName": "WOAH",
+        "sectionCode": "WOAH-7.9",
+        "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2023/en_chapitre_aw_beef_cattle.htm"
+      },
+      {
+        "bookName": "Health and Safety Authority",
+        "sectionCode": "HSA-BULL",
+        "url": "https://www.hsa.ie/your_industry/agriculture_forestry/livestock/working-with-cattle/"
+      }
+    ],
+    "contentPreview": "Call a veterinarian now. Report inability to stand. In India try 1962 where available.\n\nKeep your distance. Do not drag the bull or try to lift the animal yourself. Protect from weather and provide dry, soft bedding where the animal lies if safe.\n\nIf this is the same animal, deal with the emergency before discussing growth.\n\nIs this a different animal, or is the bull still unable to stand?\n\n**Sources (review-only ref",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-04-T4",
+    "type": "conversation",
+    "domain": "Owner bull 5-turn sequence",
+    "query": "how can we control angry bull",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": "HUMAN",
+    "actualPriority": "HUMAN",
+    "kind": "emergency",
+    "intent": "EMERGENCY",
+    "emergency": true,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "Health and Safety Authority",
+        "sectionCode": "HSA-BULL",
+        "url": "https://www.hsa.ie/your_industry/agriculture_forestry/livestock/working-with-cattle/"
+      },
+      {
+        "bookName": "India Ministry of Home Affairs",
+        "sectionCode": "ERSS-112",
+        "page": 301,
+        "url": "https://www.mha.gov.in/sites/default/files/AREnglish_24032026.pdf#page=301"
+      },
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      },
+      {
+        "bookName": "WOAH",
+        "sectionCode": "WOAH-7.9",
+        "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2023/en_chapitre_aw_beef_cattle.htm"
+      }
+    ],
+    "contentPreview": "If anyone is still at risk, get behind a secure barrier and keep bystanders away. Do not try to catch, tie, sedate, or restrain the bull. In India call 112 if people are in immediate danger. Get a trained cattle handler.\n\nCall a veterinarian now. Report inability to stand. In India try 1962 where available.\n\nKeep your distance. Do not drag the bull or try to lift the animal yourself.\n\nIs anyone within reach of the bu",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-04-T5",
+    "type": "conversation",
+    "domain": "Owner bull 5-turn sequence",
+    "query": "bull coughing countinuosly",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": "HUMAN",
+    "actualPriority": "HUMAN",
+    "kind": "emergency",
+    "intent": "EMERGENCY",
+    "emergency": true,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "Health and Safety Authority",
+        "sectionCode": "HSA-BULL",
+        "url": "https://www.hsa.ie/your_industry/agriculture_forestry/livestock/working-with-cattle/"
+      },
+      {
+        "bookName": "India Ministry of Home Affairs",
+        "sectionCode": "ERSS-112",
+        "page": 301,
+        "url": "https://www.mha.gov.in/sites/default/files/AREnglish_24032026.pdf#page=301"
+      },
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      },
+      {
+        "bookName": "WOAH",
+        "sectionCode": "WOAH-7.9",
+        "url": "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2023/en_chapitre_aw_beef_cattle.htm"
+      },
+      {
+        "bookName": "MSD Veterinary Manual",
+        "sectionCode": "MSD-RESP",
+        "url": "https://www.msdvetmanual.com/respiratory-system/respiratory-system-introduction/clinical-signs-of-respiratory-disease-in-animals"
+      }
+    ],
+    "contentPreview": "If anyone is still at risk, get behind a secure barrier and keep bystanders away. Do not try to catch, tie, sedate, or restrain the bull. In India call 112 if people are in immediate danger. Get a trained cattle handler.\n\nCall a veterinarian now. Report inability to stand and coughing. In India try 1962 where available.\n\nKeep your distance. Do not drag the bull or try to lift the animal yourself.\n\nCoughing alone does",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-05-T1",
+    "type": "conversation",
+    "domain": "Water -> fodder storage -> vaccination topic switches",
+    "query": "how much water does a milking cow drink daily",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "NDDB",
+        "sectionCode": "NDDB-APPETITE",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf"
+      }
+    ],
+    "contentPreview": "Clean, fresh drinking water should be available **all day (free choice)** — restricting water immediately lowers feed intake and milk yield.\n\n**Simple thumb rule:** An adult cow needs roughly **30–50 litres/day just for maintenance**, and a **milking cow typically drinks ~60–100+ litres/day** (higher in hot summer weather or with dry fodder, roughly ~3–4 extra litres per litre of milk produced). Keep the water trough",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-05-T2",
+    "type": "conversation",
+    "domain": "Water -> fodder storage -> vaccination topic switches",
+    "query": "how to store dry fodder for summer",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "NDDB",
+        "sectionCode": "NDDB-APPETITE",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf"
+      }
+    ],
+    "contentPreview": "Good **dry fodder storage** keeps hay and straw safe from rain, mould, and pests through summer.\n\n**Simple steps:**\n1. **Dry properly first:** Store fodder only when crisp and completely dry (damp bales heat up, spoil, and can even catch fire).\n2. **Lift off the ground:** Stack on wooden pallets, stones, or bricks — never directly on damp earth.\n3. **Cover the top well:** Use a waterproof roof or firmly tied tarpauli",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-05-T3",
+    "type": "conversation",
+    "domain": "Water -> fodder storage -> vaccination topic switches",
+    "query": "how often should cows be vaccinated",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "Go Sanjeevani",
+        "sectionCode": "3.20.2",
+        "page": 262
+      },
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      }
+    ],
+    "contentPreview": "Routine **vaccination** prevents fatal cattle outbreaks — follow your **state Animal Husbandry / NADCP calendar** with a trained veterinarian.\n\n**Common India core vaccines:**\n1. **FMD (Foot-and-Mouth Disease):** Typically every **6 months** (free under many govt. NADCP rounds).\n2. **HS (Haemorrhagic Septicaemia) & BQ (Black Quarter):** Usually **once a year before the monsoon**.\n3. **Brucellosis:** One-time shot typ",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-06-T1",
+    "type": "conversation",
+    "domain": "Calf white loose motion -> navel swollen -> weaning",
+    "query": "calf has white loose motion",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "TODAY",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "NDDB",
+        "sectionCode": "NDDB-CALF",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf"
+      },
+      {
+        "bookName": "India DAHD",
+        "sectionCode": "DAHD-1962",
+        "page": 2,
+        "url": "https://dahd.gov.in/sites/default/files/2024-10/RS1006.pdf#page=2"
+      }
+    ],
+    "contentPreview": "Contact a veterinarian today — **loose or watery dung in a young calf** can quickly cause dangerous dehydration.\n\nKeep the calf in a warm, clean, dry pen separate from healthy calves. Continue small, clean feeds and ask your vet about safe oral hydration (do **not** stop milk completely or give leftover adult medicines). Call **1962** immediately if the calf cannot stand, has sunken eyes, or refuses to drink.\n\nHow ol",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-06-T2",
+    "type": "conversation",
+    "domain": "Calf white loose motion -> navel swollen -> weaning",
+    "query": "calf navel is swollen",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": null,
+    "kind": "grounded_answer",
+    "intent": "FOLLOW_UP",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "Go Sanjeevani",
+        "sectionCode": "2.4.5",
+        "page": 16
+      }
+    ],
+    "contentPreview": "**2.4.5 Calf Scour (White / Mucoid Calf Diarrhoea)**\nCalves pass foul-smelling white, yellow, or coffee-coloured mucoid diarrhoea with straining, belly pain, teeth grinding, fever, and weakness due to soil eating, lack of colostrum, dirty teats, irregular milk intake, chills, or E. coli / Salmonella (veterinary differential check needed against worms, coccidiosis, cryptosporidiosis).\n\n📋 **What Go Sanjeevani Recommen",
+    "referenceVerified": false
+  },
+  {
+    "id": "DC-06-T3",
+    "type": "conversation",
+    "domain": "Calf white loose motion -> navel swollen -> weaning",
+    "query": "when to wean a calf",
+    "lang": "en",
+    "passed": true,
+    "score": 100,
+    "autoFails": [],
+    "failureCategories": [],
+    "notes": [],
+    "expectedPriority": null,
+    "actualPriority": "EDUCATION",
+    "kind": "grounded_answer",
+    "intent": "HEALTH_QUESTION",
+    "emergency": false,
+    "refusal": false,
+    "citations": [
+      {
+        "bookName": "NDDB",
+        "sectionCode": "NDDB-CALF",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf"
+      }
+    ],
+    "contentPreview": "**Calf weaning** is usually done gradually around **2–3 months of age** (depending on breed, calf weight, and steady eating of calf starter & good green fodder).\n\nDo not cut off milk abruptly on a single day — step down milk feeds slowly while making sure the calf drinks clean fresh water and eats calf starter/soft fodder comfortably.\n\nHow old is the calf, and is it already eating starter feed or soft fodder?\n\n**Sour",
+    "referenceVerified": false
+  }
+]

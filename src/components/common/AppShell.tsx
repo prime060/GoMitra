@@ -12,7 +12,8 @@ interface AppShellProps {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
-  const isFullScreenRoute = pathname === '/' || pathname === '/vision';
+  const isFullScreenRoute =
+    pathname === '/' || pathname === '/vision' || pathname === '/gokul' || pathname.startsWith('/gokul/');
 
   if (isFullScreenRoute) {
     return (

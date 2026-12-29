@@ -1,0 +1,55 @@
+{
+  "materials": {
+    "red_earth": {
+      "basecolor": "textures/pbr/red_earth/basecolor.png",
+      "height": "textures/pbr/red_earth/height.png",
+      "normal": "textures/pbr/red_earth/normal.png",
+      "roughness": "textures/pbr/red_earth/roughness.png"
+    },
+    "village_dirt": {
+      "basecolor": "textures/pbr/village_dirt/basecolor.png",
+      "height": "textures/pbr/village_dirt/height.png",
+      "normal": "textures/pbr/village_dirt/normal.png",
+      "roughness": "textures/pbr/village_dirt/roughness.png"
+    },
+    "green_pasture": {
+      "basecolor": "textures/pbr/green_pasture/basecolor.png",
+      "height": "textures/pbr/green_pasture/height.png",
+      "normal": "textures/pbr/green_pasture/normal.png",
+      "roughness": "textures/pbr/green_pasture/roughness.png"
+    },
+    "granite": {
+      "basecolor": "textures/pbr/granite/basecolor.png",
+      "height": "textures/pbr/granite/height.png",
+      "normal": "textures/pbr/granite/normal.png",
+      "roughness": "textures/pbr/granite/roughness.png"
+    },
+    "terracotta": {
+      "basecolor": "textures/pbr/terracotta/basecolor.png",
+      "height": "textures/pbr/terracotta/height.png",
+      "normal": "textures/pbr/terracotta/normal.png",
+      "roughness": "textures/pbr/terracotta/roughness.png"
+    },
+    "lime_plaster": {
+      "basecolor": "textures/pbr/lime_plaster/basecolor.png",
+      "height": "textures/pbr/lime_plaster/height.png",
+      "normal": "textures/pbr/lime_plaster/normal.png",
+      "roughness": "textures/pbr/lime_plaster/roughness.png"
+    },
+    "neem_bark": {
+      "basecolor": "textures/pbr/neem_bark/basecolor.png",
+      "height": "textures/pbr/neem_bark/height.png",
+      "normal": "textures/pbr/neem_bark/normal.png",
+      "roughness": "textures/pbr/neem_bark/roughness.png"
+    },
+    "thatch": {
+      "basecolor": "textures/pbr/thatch/basecolor.png",
+      "height": "textures/pbr/thatch/height.png",
+      "normal": "textures/pbr/thatch/normal.png",
+      "roughness": "textures/pbr/thatch/roughness.png"
+    }
+  },
+  "flowMap": "textures/river_flowmap.png",
+  "waterNormal": "textures/water_normal.png",
+  "flowEncoding": "RG signed UV direction = 2*sample.rg-1; linear data, not sRGB. Base colour sRGB; other maps linear. Height neutral 0.5. Procedural tileable starter maps, shader integration left to renderer."
+}

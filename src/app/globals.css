@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Comic+Relief&family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ultra&family=Slabo+27px&family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -63,7 +63,7 @@ html {
 }
 
 body {
-  font-family: 'Comic Relief', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', cursive, sans-serif;
+  font-family: 'Slabo 27px', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', Georgia, serif;
   color: var(--foreground);
   background-color: #F8E2C2;
   background-image: url('/images/bg.png');
@@ -77,37 +77,87 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Global Typography Pairing: Ultra (Headings) + Slabo 27px Bold (Subheadings) + Slabo 27px (Body) */
+/* Telugu & Hindi keep their dedicated script fonts for crisp multilingual legibility */
+h1, h2 {
+  font-family: 'Ultra', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] .font-serif,
+html[lang="en"] .font-display {
+  font-family: 'Ultra', Georgia, serif;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em;
+}
+
+h3, h4, h5, h6 {
+  font-family: 'Slabo 27px', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', Georgia, serif;
+  font-weight: 700;
+}
+
+html[lang="en"] h3,
+html[lang="en"] h4,
+html[lang="en"] h5,
+html[lang="en"] h6,
+html[lang="en"] h3.font-serif,
+html[lang="en"] h4.font-serif {
+  font-family: 'Slabo 27px', Georgia, serif !important;
+  font-weight: 700 !important;
+}
+
 /* Language-Specific Global Font Bindings & Default Font Size Boost (+3px for Telugu & Hindi, +2px for English) */
-html[lang="te"], :lang(te) {
+/* Scoped to html[lang=...] (not :lang(...) which overrides font inheritance on inner <span> inside h1/h2) */
+html[lang="te"] {
   --lang-font-offset: 3px;
-  font-family: 'Noto Sans Telugu', 'Comic Relief', sans-serif;
+  font-family: 'Noto Sans Telugu', 'Slabo 27px', sans-serif;
 }
 
-html[lang="hi"], :lang(hi) {
-  --lang-font-offset: 3px;
-  font-family: 'Tiro Devanagari Hindi', 'Comic Relief', sans-serif;
+html[lang="te"] h1,
+html[lang="te"] h2,
+html[lang="te"] h3,
+html[lang="te"] h4,
+html[lang="te"] h5,
+html[lang="te"] h6 {
+  font-family: 'Noto Sans Telugu', 'Slabo 27px', sans-serif;
 }
 
-html[lang="en"], :lang(en) {
+html[lang="hi"] {
+  --lang-font-offset: 3px;
+  font-family: 'Tiro Devanagari Hindi', 'Slabo 27px', sans-serif;
+}
+
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] h4,
+html[lang="hi"] h5,
+html[lang="hi"] h6 {
+  font-family: 'Tiro Devanagari Hindi', 'Slabo 27px', sans-serif;
+}
+
+html[lang="en"] {
   --lang-font-offset: 2px;
-  font-family: 'Comic Relief', cursive, sans-serif;
+  font-family: 'Slabo 27px', Georgia, serif;
 }
 
 /* Unicode Telugu, Hindi & English Specific Typography Classes */
 .font-telugu {
-  font-family: 'Noto Sans Telugu', 'Comic Relief', sans-serif;
+  font-family: 'Noto Sans Telugu', 'Slabo 27px', sans-serif;
   font-size: calc(1em + 3px);
   line-height: 1.6;
 }
 
 .font-hindi {
-  font-family: 'Tiro Devanagari Hindi', 'Comic Relief', sans-serif;
+  font-family: 'Tiro Devanagari Hindi', 'Slabo 27px', sans-serif;
   font-size: calc(1em + 3px);
   line-height: 1.6;
 }
 
 .font-english {
-  font-family: 'Comic Relief', cursive, sans-serif;
+  font-family: 'Slabo 27px', Georgia, serif;
   font-size: calc(1em + 2px);
 }
 
@@ -183,3 +233,25 @@ html[lang="en"], :lang(en) {
   border-color: #D76A2E;
   box-shadow: 0 0 0 2px rgba(255, 188, 76, 0.4);
 }
+
+/* Surabhi sanctuary lightweight animations */
+.surabhi-breathe { animation: surabhiBreathe 4.2s ease-in-out infinite; transform-origin: center bottom; }
+.surabhi-blink { animation: surabhiBlink 5.4s ease-in-out infinite; }
+.surabhi-ear-left { animation: surabhiEarLeft 6.5s ease-in-out infinite; }
+.surabhi-ear-right { animation: surabhiEarRight 7.1s ease-in-out infinite; }
+.surabhi-tail { animation: surabhiTail 4.8s ease-in-out infinite; }
+.surabhi-bell { animation: surabhiBell 3.8s ease-in-out infinite; }
+.surabhi-tilt-listen { transform: rotate(-3deg); transition: transform 0.25s ease-out; }
+.surabhi-pollen { animation: surabhiPollen 7s ease-in-out infinite; }
+.surabhi-birds { animation: surabhiBirds 14s ease-in-out infinite; }
+.surabhi-butterfly { animation: surabhiButterfly 8s ease-in-out infinite; }
+@keyframes surabhiBreathe { 0%, 100% { transform: scaleY(1) translateY(0); } 50% { transform: scaleY(1.018) translateY(-1.5px); } }
+@keyframes surabhiBlink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.12); } }
+@keyframes surabhiEarLeft { 0%, 82%, 100% { transform: rotate(0deg); } 88% { transform: rotate(-6deg); } 94% { transform: rotate(2deg); } }
+@keyframes surabhiEarRight { 0%, 74%, 100% { transform: rotate(0deg); } 80% { transform: rotate(6deg); } 86% { transform: rotate(-2deg); } }
+@keyframes surabhiTail { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+@keyframes surabhiBell { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes surabhiPollen { 0%, 100% { transform: translate(0, 0); opacity: 0.35; } 50% { transform: translate(12px, -16px); opacity: 0.85; } }
+@keyframes surabhiBirds { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(32px, -6px); } }
+@keyframes surabhiButterfly { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 25% { transform: translate(10px, -10px) rotate(6deg); } 50% { transform: translate(20px, -4px) rotate(-4deg); } 75% { transform: translate(8px, -14px) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .surabhi-breathe, .surabhi-blink, .surabhi-ear-left, .surabhi-ear-right, .surabhi-tail, .surabhi-bell, .surabhi-pollen, .surabhi-birds, .surabhi-butterfly { animation: none !important; } }

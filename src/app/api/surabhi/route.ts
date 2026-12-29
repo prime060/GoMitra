@@ -90,25 +90,26 @@ export async function POST(req: NextRequest) {
     // Emergency, follow-up questions, unverified/missing OCR blocks, photo screening, and strict refusals
     // are returned deterministically without generative drift.
     if (decision.kind !== 'grounded_answer') {
-      return NextResponse.json({
-        content: decision.content,
-        triageAlert: decision.triageAlert,
-        citations: decision.citations,
-        refusal: decision.refusal,
-        emergency: decision.emergency,
-        followUp: decision.kind === 'follow_up_question' || decision.kind === 'photo_non_diagnostic',
-        kind: decision.kind,
-        intent: decision.intent,
-        responseLanguage: decision.responseLanguage,
-        diagnostics: decision.diagnostics,
-      });
+        return NextResponse.json({
+          content: decision.content,
+          triageAlert: decision.triageAlert,
+          citations: decision.citations,
+          refusal: decision.refusal,
+          emergency: decision.emergency,
+          followUp: decision.kind === 'follow_up_question' || decision.kind === 'photo_non_diagnostic',
+          kind: decision.kind,
+          intent: decision.intent,
+          responseLanguage: decision.responseLanguage,
+          diagnostics: decision.diagnostics,
+        }, { headers: { 'Cache-Control': 'no-store' } });
     }
 
-    // Only invoke Gemini for conversational phrasing when verified chunks exist AND not a deterministic detailed/contextual follow-up
+    // Only invoke Gemini for conversational phrasing when verified chunks exist AND not a deterministic detailed/contextual follow-up or v0.3 structured card
     const allowGeminiPhrasing =
       hasLiveGemini &&
       decision.matchedChunks.length > 0 &&
       decision.mode !== 'detailed' &&
+      !decision.matchedChunks.some(c => c.id.startsWith('v03-')) &&
       (decision.intent === 'HEALTH_QUESTION' || decision.intent === 'BOOK_QUESTION');
 
     if (allowGeminiPhrasing) {
@@ -175,7 +176,7 @@ export async function POST(req: NextRequest) {
       intent: decision.intent,
       responseLanguage: decision.responseLanguage,
       diagnostics: decision.diagnostics,
-    });
+    }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     console.error('Error in /api/surabhi:', error);
     return NextResponse.json(

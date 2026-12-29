@@ -2,12 +2,17 @@ import { BookChunk, SupportedLanguage } from '../types';
 import { SEED_CHUNKS } from '../data/seed-book';
 
 export interface CitationItem {
+  bookId?: string;
   bookName: string;
   chapter: string;
-  page: number;
+  page?: number;
   sectionTitle: string;
   sectionCode?: string;
   knowledgeId?: string;
+  url?: string;
+  locator?: string;
+  publisher?: string;
+  reviewOnly?: boolean;
 }
 
 export interface RagTurn {

@@ -1,0 +1,1296 @@
+{
+  "columns": 8,
+  "image": "gokul_terrain_32.png",
+  "imageheight": 256,
+  "imagewidth": 256,
+  "margin": 0,
+  "name": "gokul_terrain",
+  "spacing": 0,
+  "tilecount": 64,
+  "tileheight": 32,
+  "tilewidth": 32,
+  "tiles": [
+    {
+      "id": 0,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_0"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_1"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_2"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_3"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "earthen_path_0"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "dirt"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "earthen_path_1"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "dirt"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "earthen_path_2"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "dirt"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "earthen_path_3"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "dirt"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tilled_soil_0"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "soil"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tilled_soil_1"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "soil"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tilled_soil_2"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "soil"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tilled_soil_3"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "soil"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_water_0"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "water"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_water_1"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "water"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_water_2"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "water"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_water_3"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "water"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_0"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_1"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_2"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_3"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_4"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_5"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_6"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_7"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_8"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_9"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_10"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_11"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_12"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_13"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_14"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "path_join_mask_15"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_0"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_1"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_2"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_3"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_4"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_5"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_6"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_7"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_8"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_9"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_10"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_11"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_12"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_13"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_14"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pond_join_mask_15"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "stone_courtyard"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "stone"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "gravel"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "gravel"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "dry_earth"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "dry"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "forest_floor"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "darkgrass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_flowers_0"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_flowers_1"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_flowers_2"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "grass_flowers_3"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tilled_bed"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "soil"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "tilled_wet"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "soil"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "soil_row"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "soil"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "pasture"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "grass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "granite_pavers"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "stone"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "old_courtyard"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "gravel"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "forest_flowers"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "darkgrass"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "properties": [
+        {
+          "name": "key",
+          "type": "string",
+          "value": "bare_earth"
+        },
+        {
+          "name": "terrain",
+          "type": "string",
+          "value": "dry"
+        },
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ]
+    }
+  ],
+  "type": "tileset",
+  "version": "1.10"
+}

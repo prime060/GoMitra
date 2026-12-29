@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "base": "game-assets/",
+  "tileSize": 32,
+  "sprites": "sprites/animation_manifest.json",
+  "map": "maps/gokul_level1.json",
+  "tiledMap": "maps/gokul_level1.tmj",
+  "terrain": {
+    "image": "tiles/gokul_terrain_32.png",
+    "tileWidth": 32,
+    "tileHeight": 32,
+    "count": 64
+  },
+  "atlases": {
+    "buildings": {
+      "image": "buildings/buildings_atlas.png",
+      "json": "buildings/buildings_atlas.json",
+      "frames": [
+        "gokul_sabha",
+        "goshala",
+        "mandir",
+        "shilpashala",
+        "gram_haat",
+        "traditional_house",
+        "fodder_store",
+        "village_well",
+        "storage_shed"
+      ]
+    },
+    "props": {
+      "image": "props/props_atlas.png",
+      "json": "props/props_atlas.json",
+      "frames": [
+        "neem_tree",
+        "bamboo_grove",
+        "tulasi_platform",
+        "jasmine_shrub",
+        "feeding_trough",
+        "water_trough",
+        "milk_can",
+        "woven_basket",
+        "bullock_cart",
+        "wooden_plough",
+        "fallen_wood",
+        "dung_cakes",
+        "earthen_pot",
+        "grass_broom",
+        "sickle",
+        "natural_rocks"
+      ]
+    },
+    "crops": {
+      "image": "crops/crops_atlas.png",
+      "json": "crops/crops_atlas.json",
+      "frames": [
+        "napier_young",
+        "napier_mature",
+        "jowar_young",
+        "jowar_mature",
+        "lucerne_young",
+        "lucerne_mature",
+        "palak_young",
+        "palak_mature",
+        "bhindi_young",
+        "bhindi_mature",
+        "brinjal_young",
+        "brinjal_mature",
+        "tomato_young",
+        "tomato_mature",
+        "pumpkin_young",
+        "pumpkin_mature"
+      ]
+    },
+    "deities": {
+      "image": "deities/deities_atlas.png",
+      "json": "deities/deities_atlas.json",
+      "frames": [
+        "subramanya",
+        "ganesha",
+        "shiva",
+        "vishnu"
+      ]
+    },
+    "items": {
+      "image": "items/items_atlas.png",
+      "json": "items/items_atlas.json",
+      "frames": [
+        "panam",
+        "raw_dung",
+        "gomutra",
+        "jaggery",
+        "pulse_flour",
+        "seed_bag",
+        "water",
+        "jeevamrita",
+        "soil",
+        "fodder",
+        "salt",
+        "milk",
+        "broom",
+        "basket",
+        "dung_cake",
+        "wood",
+        "sickle",
+        "bamboo",
+        "clay_pot",
+        "palak",
+        "tomato",
+        "bhindi",
+        "brinjal",
+        "napier"
+      ]
+    }
+  }
+}

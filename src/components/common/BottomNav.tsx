@@ -15,6 +15,7 @@ import {
   LayoutGrid,
   Sun,
   PhoneCall,
+  Gamepad2,
 } from 'lucide-react';
 
 export function BottomNav() {
@@ -54,6 +55,7 @@ export function BottomNav() {
 
   // Review & Audit (/admin) and AI Quality Lab (/quality-lab) hidden from UI menus for now (routes preserved)
   const moreItems = [
+    { href: '/gokul', label: 'GOKUL', icon: Gamepad2 },
     { href: '/vision', label: t.homeScene.visionLabel, icon: Sun },
     { href: '/nutrition', label: t.nav.nutrition, icon: Wheat },
     { href: '/calendar', label: t.nav.calendar, icon: Calendar },
