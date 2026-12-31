@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import {
   Camera,
   Mic,
@@ -17,23 +17,33 @@ import {
   Sparkles,
   Eye,
   EyeOff,
+  PhoneCall,
+  X,
+  ExternalLink,
 } from 'lucide-react';
 import { useApp } from '@/lib/context/AppContext';
 import { ChatMessage, ConversationHistorySession } from '@/lib/types';
 import { SAMPLE_CONVERSATION_HISTORY } from '@/lib/data/sample-conversations';
+import {
+  AuthorizedAnimalContext,
+  loadAuthorizedAnimalContext,
+} from '@/lib/ai/animal-context';
 import { SurabhiAvatar, SurabhiExpression } from './SurabhiAvatar';
 import { SurabhiHero } from './SurabhiHero';
 import { TimeOfDay, detectLocalTimeOfDay } from './EnvironmentalScene';
 import { QuickCareCards } from './QuickCareCards';
-import { AnimalSelector, ActiveAnimalProfile } from './AnimalSelector';
-import { CattleBodyMap } from './CattleBodyMap';
+import { CattleBodyMap, BodyMapAnimalKind } from './CattleBodyMap';
 import { GoVigyanaExplorer } from './GoVigyanaExplorer';
 import { ConsultationHistory, SavedChatSession } from './ConsultationHistory';
 import { EmergencyCarePanel } from './EmergencyCarePanel';
 import { LanguageSelector } from './LanguageSelector';
 import { SurabhiVoiceControls } from './SurabhiVoiceControls';
+import {
+  SurabhiVoiceSessionPanel,
+  VoiceSessionStatus,
+} from './SurabhiVoiceSessionPanel';
 
-const STORAGE_KEY = 'gomitra_surabhi_chats_v1';
+const STORAGE_KEY = 'gomitra_surabhi_chats_v2';
 const REDUCED_MOTION_KEY = 'gomitra_surabhi_reduced_motion';
 
 const CONTEXTUAL_SUGGESTIONS: string[] = [
@@ -122,28 +132,82 @@ function FormattedMessageBody({ text }: { text: string }) {
 export function SurabhiAssistant() {
   const { language, setLanguage, t, activeAudioId, playSpeech, stopSpeech } = useApp();
   const searchParams = useSearchParams();
-  const cowParam = searchParams.get('cow') || '';
+  const router = useRouter();
+  const cowIdParam = searchParams.get('cowId') || '';
 
   const [sessionId, setSessionId] = useState<string>(() => `chat-${Date.now()}`);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [savedSessions, setSavedSessions] = useState<SavedChatSession[]>([]);
   const [inputQuery, setInputQuery] = useState('');
   const [loading, setLoading] = useState(false);
-  const [isListening, setIsListening] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);
   const [showBodyMap, setShowBodyMap] = useState(false);
-  const [selectedAnimal, setSelectedAnimal] = useState<ActiveAnimalProfile | null>(
-    cowParam ? { kind: 'cow', name: cowParam, sex: 'female' } : null
-  );
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>('morning');
   const [reducedMotion, setReducedMotion] = useState(false);
   const [ackPulse, setAckPulse] = useState(false);
 
+  // Connected animal from My Cows (never generic selector cards on /surabhi)
+  const [connectedAnimal, setConnectedAnimal] = useState<AuthorizedAnimalContext | null>(null);
+  const [animalLoadState, setAnimalLoadState] = useState<'idle' | 'loading' | 'loaded' | 'not_found'>('idle');
+
+  // Real voice conversation mode state
+  const [voiceModeOpen, setVoiceModeOpen] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState<VoiceSessionStatus>('idle');
+  const [liveTranscript, setLiveTranscript] = useState('');
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [isVoiceMuted, setIsVoiceMuted] = useState(false);
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const welcomeTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const composerTextareaRef = useRef<HTMLTextAreaElement>(null);
   const requestSeqRef = useRef(0);
-  const isFirstConversation = messages.length === 0;
+  const recognitionRef = useRef<any>(null);
+  const micStreamRef = useRef<MediaStream | null>(null);
+  const pendingVoiceSpeakIdRef = useRef<string | null>(null);
+  const isMountedRef = useRef(true);
+  const stopSpeechRef = useRef(stopSpeech);
+  const playSpeechRef = useRef(playSpeech);
+  stopSpeechRef.current = stopSpeech;
+  playSpeechRef.current = playSpeech;
+
+  const isConversationActive = messages.length > 0 || loading || voiceModeOpen;
+
+  // Release real microphone tracks and abort recognition cleanly
+  const releaseMicResources = useCallback(() => {
+    try {
+      if (recognitionRef.current) {
+        recognitionRef.current.onstart = null;
+        recognitionRef.current.onresult = null;
+        recognitionRef.current.onerror = null;
+        recognitionRef.current.onend = null;
+        recognitionRef.current.abort();
+        recognitionRef.current = null;
+      }
+    } catch {
+      recognitionRef.current = null;
+    }
+
+    if (micStreamRef.current) {
+      micStreamRef.current.getTracks().forEach(track => {
+        try {
+          track.stop();
+        } catch {
+          // ignore
+        }
+      });
+      micStreamRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      releaseMicResources();
+    };
+  }, [releaseMicResources]);
 
   // Detect local time of day + reduced motion preference on client mount
   useEffect(() => {
@@ -159,7 +223,7 @@ export function SurabhiAssistant() {
     }
   }, []);
 
-  // Load saved conversations from localStorage
+  // Load saved conversations from localStorage (migrating gracefully if empty)
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -172,7 +236,55 @@ export function SurabhiAssistant() {
     }
   }, []);
 
-  // Persist active conversation when it contains real user messages
+  // Load authorized animal records from offlineDB whenever ?cowId= changes,
+  // and immediately isolate the conversation so zero data leaks between animals!
+  useEffect(() => {
+    let cancelled = false;
+    // Cancel any in-flight request, audio, and voice session immediately on animal switch
+    requestSeqRef.current += 1;
+    stopSpeechRef.current();
+    releaseMicResources();
+    setVoiceModeOpen(false);
+    setVoiceStatus('idle');
+    setLiveTranscript('');
+    setVoiceError(null);
+    setLoading(false);
+    setMessages([]);
+    setInputQuery('');
+    setSelectedImage(null);
+    setShowBodyMap(false);
+    setSessionId(`chat-${cowIdParam || 'general'}-${Date.now()}`);
+
+    if (!cowIdParam) {
+      setConnectedAnimal(null);
+      setAnimalLoadState('idle');
+      return;
+    }
+
+    setAnimalLoadState('loading');
+    loadAuthorizedAnimalContext(cowIdParam)
+      .then(ctx => {
+        if (cancelled) return;
+        if (ctx) {
+          setConnectedAnimal(ctx);
+          setAnimalLoadState('loaded');
+        } else {
+          setConnectedAnimal(null);
+          setAnimalLoadState('not_found');
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setConnectedAnimal(null);
+        setAnimalLoadState('not_found');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cowIdParam, releaseMicResources]);
+
+  // Persist active conversation scoped strictly to its animalId (or general if none)
   useEffect(() => {
     const userMsgs = messages.filter(m => m.role === 'user');
     if (userMsgs.length === 0) return;
@@ -182,7 +294,9 @@ export function SurabhiAssistant() {
       id: sessionId,
       title: firstPrompt,
       updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      animalKind: selectedAnimal?.kind,
+      animalId: connectedAnimal?.id,
+      animalName: connectedAnimal?.name,
+      animalKind: connectedAnimal?.gender,
       messages,
     };
 
@@ -191,7 +305,7 @@ export function SurabhiAssistant() {
       const next = [
         { ...updatedSession, title: existing?.title || updatedSession.title },
         ...prev.filter(s => s.id !== sessionId),
-      ].slice(0, 20);
+      ].slice(0, 30);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } catch {
@@ -199,7 +313,7 @@ export function SurabhiAssistant() {
       }
       return next;
     });
-  }, [messages, sessionId, selectedAnimal?.kind]);
+  }, [messages, sessionId, connectedAnimal?.id, connectedAnimal?.name, connectedAnimal?.gender]);
 
   // Smooth scroll when new messages arrive
   useEffect(() => {
@@ -207,6 +321,17 @@ export function SurabhiAssistant() {
       messagesEndRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     }
   }, [messages, loading, reducedMotion]);
+
+  // Sync voice status when TTS finishes speaking a reply initiated in voice mode
+  useEffect(() => {
+    if (voiceModeOpen && voiceStatus === 'speaking' && !activeAudioId && pendingVoiceSpeakIdRef.current === null) {
+      setVoiceStatus('ready');
+    }
+    if (activeAudioId && pendingVoiceSpeakIdRef.current === activeAudioId) {
+      pendingVoiceSpeakIdRef.current = null;
+      if (voiceModeOpen) setVoiceStatus('speaking');
+    }
+  }, [activeAudioId, voiceModeOpen, voiceStatus]);
 
   const toggleReducedMotion = () => {
     setReducedMotion(prev => {
@@ -226,31 +351,48 @@ export function SurabhiAssistant() {
   };
 
   const hasActiveEmergency = messages.some(m => m.triageAlert?.isEmergency);
-  const currentExpression: SurabhiExpression = isListening
-    ? 'listening'
-    : loading
-    ? 'thinking'
-    : activeAudioId
-    ? 'speaking'
-    : hasActiveEmergency
-    ? 'concerned'
-    : ackPulse
-    ? 'acknowledged'
-    : isFirstConversation
-    ? 'welcome'
-    : 'idle';
+  const currentExpression: SurabhiExpression =
+    voiceStatus === 'listening'
+      ? 'listening'
+      : loading || voiceStatus === 'understanding'
+      ? 'thinking'
+      : activeAudioId || voiceStatus === 'speaking'
+      ? 'speaking'
+      : hasActiveEmergency || voiceStatus === 'error'
+      ? 'concerned'
+      : ackPulse
+      ? 'acknowledged'
+      : !isConversationActive
+      ? 'welcome'
+      : 'idle';
 
+  // Also check CowManager display of species / breed cleanly
   const handleNewChat = useCallback(() => {
-    stopSpeech();
-    setSessionId(`chat-${Date.now()}`);
+    requestSeqRef.current += 1;
+    stopSpeechRef.current();
+    releaseMicResources();
+    setVoiceModeOpen(false);
+    setVoiceStatus('idle');
+    setLiveTranscript('');
+    setVoiceError(null);
+    setSessionId(`chat-${connectedAnimal?.id || 'general'}-${Date.now()}`);
     setMessages([]);
     setInputQuery('');
     setSelectedImage(null);
     setShowBodyMap(false);
-  }, [stopSpeech]);
+    setLoading(false);
+  }, [releaseMicResources, connectedAnimal?.id]);
+
+  const handleClearAnimalContext = () => {
+    router.push('/surabhi');
+  };
 
   const handleLoadSavedSession = (session: SavedChatSession) => {
+    requestSeqRef.current += 1;
     stopSpeech();
+    releaseMicResources();
+    setVoiceModeOpen(false);
+    setVoiceStatus('idle');
     setSessionId(session.id);
     setMessages(session.messages);
   };
@@ -281,32 +423,6 @@ export function SurabhiAssistant() {
     });
   };
 
-  // Web Speech STT setup
-  const toggleSpeechRecognition = () => {
-    if (isListening) {
-      setIsListening(false);
-      return;
-    }
-    if (typeof window === 'undefined' || !('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-      alert(t.surabhi.voiceUnsupported);
-      return;
-    }
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    const recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.lang = language === 'te' ? 'te-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
-    recognition.onstart = () => setIsListening(true);
-    recognition.onresult = (event: any) => {
-      const transcript = event.results[0][0].transcript;
-      setInputQuery(transcript);
-      setIsListening(false);
-    };
-    recognition.onerror = () => setIsListening(false);
-    recognition.onend = () => setIsListening(false);
-    recognition.start();
-  };
-
   const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -317,110 +433,248 @@ export function SurabhiAssistant() {
     e.target.value = '';
   };
 
-  // Build gentle animal-context prefix only on first message or if user selected a specific animal profile
-  const buildQueryWithAnimalContext = (rawQuery: string): string => {
-    if (!selectedAnimal) return rawQuery;
-    const lower = rawQuery.toLowerCase();
-    const mentionsAnimal = /\b(cow|bull|bullock|ox|calf|heifer|aavu|eddu|gaay|saand|bail|maadu|kaalai)\b/i.test(lower);
-    if (mentionsAnimal || messages.length > 0) return rawQuery;
-    const bits = [
-      selectedAnimal.age,
-      selectedAnimal.breed,
-      selectedAnimal.kind === 'calf' && selectedAnimal.sex === 'male' ? 'bull calf' : selectedAnimal.kind,
-    ].filter(Boolean);
-    return `Regarding my ${bits.join(' ')}: ${rawQuery}`;
-  };
+  const sendToSurabhi = useCallback(
+    async (
+      queryText: string,
+      attachedPhoto: string | null,
+      appendUserBubble: boolean,
+      options?: { speakReply?: boolean }
+    ) => {
+      const cleanQuery = queryText.trim();
+      if (!cleanQuery && !attachedPhoto) return;
 
-  const sendToSurabhi = async (
-    queryText: string,
-    attachedPhoto: string | null,
-    appendUserBubble: boolean
-  ) => {
-    const cleanQuery = queryText.trim();
-    if (!cleanQuery && !attachedPhoto) return;
+      stopSpeech();
+      const mySeq = ++requestSeqRef.current;
 
+      const currentHistory = messages
+        .filter(m => !m.isError && (m.role === 'user' || m.role === 'assistant'))
+        .slice(-8)
+        .map(m => ({
+          role: m.role as 'user' | 'assistant',
+          content: m.content,
+          citations: m.citations,
+        }));
+
+      if (appendUserBubble) {
+        const userMessage: ChatMessage = {
+          id: `usr-${Date.now()}`,
+          role: 'user',
+          content: cleanQuery || t.surabhi.photoObservationEnquiry,
+          photoUrl: attachedPhoto || undefined,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        };
+        setMessages(prev => [...prev, userMessage]);
+      }
+
+      setInputQuery('');
+      setSelectedImage(null);
+      setLoading(true);
+      if (options?.speakReply) setVoiceStatus('understanding');
+
+      try {
+        const res = await fetch('/api/surabhi', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query: cleanQuery,
+            language,
+            history: currentHistory,
+            photoBase64: attachedPhoto || undefined,
+            animalContext: connectedAnimal || undefined,
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        if (mySeq !== requestSeqRef.current || !isMountedRef.current) return;
+
+        const replyContent = data.content || data.reply || t.surabhi.refusalText;
+        const assistantMessage: ChatMessage = {
+          id: `ast-${Date.now() + 1}`,
+          role: 'assistant',
+          content: replyContent,
+          citations: data.citations || [],
+          triageAlert: data.triageAlert,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        };
+
+        setMessages(prev => [...prev.filter(m => !m.isError), assistantMessage]);
+
+        if (data.triageAlert?.isEmergency) {
+          if ('vibrate' in navigator) navigator.vibrate([200, 100, 200]);
+        } else {
+          setAckPulse(true);
+          setTimeout(() => setAckPulse(false), 1800);
+        }
+
+        if (options?.speakReply && !isVoiceMuted) {
+          pendingVoiceSpeakIdRef.current = assistantMessage.id;
+          setVoiceStatus('speaking');
+          playSpeechRef.current(assistantMessage.id, replyContent);
+        } else if (options?.speakReply) {
+          setVoiceStatus('ready');
+        }
+      } catch {
+        if (mySeq !== requestSeqRef.current || !isMountedRef.current) return;
+        const errorMsg: ChatMessage = {
+          id: `err-${Date.now() + 1}`,
+          role: 'assistant',
+          content: t.surabhi.networkError,
+          isError: true,
+          failedQuery: cleanQuery,
+          failedImage: attachedPhoto || undefined,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        };
+        setMessages(prev => [...prev.filter(m => !m.isError), errorMsg]);
+        if (options?.speakReply) {
+          setVoiceError('Could not reach Surabhi right now. Please try again or type your message.');
+          setVoiceStatus('error');
+        }
+      } finally {
+        if (mySeq === requestSeqRef.current && isMountedRef.current) setLoading(false);
+      }
+    },
+    [connectedAnimal, isVoiceMuted, language, messages, stopSpeech, t.surabhi.networkError, t.surabhi.photoObservationEnquiry, t.surabhi.refusalText]
+  );
+
+  // Real microphone activation + live transcript + auto-submit
+  const startVoiceListening = useCallback(async () => {
     stopSpeech();
-    const mySeq = ++requestSeqRef.current;
+    releaseMicResources();
+    setVoiceModeOpen(true);
+    setLiveTranscript('');
+    setVoiceError(null);
 
-    const currentHistory = messages
-      .filter(m => !m.isError && (m.role === 'user' || m.role === 'assistant'))
-      .slice(-8)
-      .map(m => ({
-        role: m.role as 'user' | 'assistant',
-        content: m.content,
-        citations: m.citations,
-      }));
+    if (typeof window === 'undefined') return;
 
-    if (appendUserBubble) {
-      const userMessage: ChatMessage = {
-        id: `usr-${Date.now()}`,
-        role: 'user',
-        content: cleanQuery || t.surabhi.photoObservationEnquiry,
-        photoUrl: attachedPhoto || undefined,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-      setMessages(prev => [...prev, userMessage]);
+    const SpeechRecognitionCtor =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
+    if (!SpeechRecognitionCtor) {
+      setVoiceError(
+        t.surabhi.voiceUnsupported ||
+          'Voice recognition is not supported in this browser. Please use Chrome/Edge or type below.'
+      );
+      setVoiceStatus('error');
+      return;
     }
 
-    setInputQuery('');
-    setSelectedImage(null);
-    setLoading(true);
+    setVoiceStatus('requesting');
 
-    const apiQuery = appendUserBubble ? buildQueryWithAnimalContext(cleanQuery) : cleanQuery;
+    // Explicitly request microphone access so permission denial is caught cleanly & never simulated
+    if (navigator.mediaDevices?.getUserMedia) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!isMountedRef.current) {
+          stream.getTracks().forEach(tr => tr.stop());
+          return;
+        }
+        micStreamRef.current = stream;
+      } catch (err: any) {
+        const errName = err?.name || '';
+        setVoiceError(
+          errName === 'NotAllowedError' || errName === 'PermissionDeniedError'
+            ? 'Microphone permission was denied. Allow microphone access in your browser settings or type your question below.'
+            : errName === 'NotFoundError'
+            ? 'No microphone device was detected. Please connect a microphone or type your question below.'
+            : 'Could not activate your microphone. Please check your device settings or type below.'
+        );
+        setVoiceStatus('error');
+        return;
+      }
+    }
+
+    const recognition = new SpeechRecognitionCtor();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = language === 'te' ? 'te-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
+    recognitionRef.current = recognition;
+
+    let finalTranscript = '';
+
+    recognition.onstart = () => {
+      if (!isMountedRef.current) return;
+      setVoiceStatus('listening');
+    };
+
+    recognition.onresult = (event: any) => {
+      if (!isMountedRef.current) return;
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        if (result.isFinal) finalTranscript += result[0].transcript;
+        else interim += result[0].transcript;
+      }
+      setLiveTranscript((finalTranscript + ' ' + interim).trim());
+    };
+
+    recognition.onerror = (event: any) => {
+      if (!isMountedRef.current) return;
+      releaseMicResources();
+      const code = event?.error;
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        setVoiceError('Microphone access was blocked by the browser. Please allow access or type below.');
+      } else if (code === 'no-speech') {
+        setVoiceError('No speech was detected. Tap to speak again whenever you are ready.');
+      } else if (code === 'aborted') {
+        setVoiceStatus('ready');
+        return;
+      } else {
+        setVoiceError('Voice capture was interrupted. Please tap to speak again or type below.');
+      }
+      setVoiceStatus('error');
+    };
+
+    recognition.onend = () => {
+      releaseMicResources();
+      if (!isMountedRef.current) return;
+      const confirmed = finalTranscript.trim();
+      if (confirmed) {
+        setLiveTranscript(confirmed);
+        sendToSurabhi(confirmed, null, true, { speakReply: true });
+      } else {
+        setVoiceStatus(prev => (prev === 'error' || prev === 'understanding' || prev === 'speaking' ? prev : 'ready'));
+      }
+    };
 
     try {
-      const res = await fetch('/api/surabhi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          query: apiQuery,
-          language,
-          history: currentHistory,
-          photoBase64: attachedPhoto || undefined,
-        }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      const data = await res.json();
-      if (mySeq !== requestSeqRef.current) return;
-
-      const assistantMessage: ChatMessage = {
-        id: `ast-${Date.now() + 1}`,
-        role: 'assistant',
-        content: data.content || data.reply || t.surabhi.refusalText,
-        citations: data.citations || [],
-        triageAlert: data.triageAlert,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-
-      setMessages(prev => [...prev.filter(m => !m.isError), assistantMessage]);
-
-      if (data.triageAlert?.isEmergency) {
-        if ('vibrate' in navigator) navigator.vibrate([200, 100, 200]);
-      } else {
-        setAckPulse(true);
-        setTimeout(() => setAckPulse(false), 1800);
-      }
+      recognition.start();
     } catch {
-      if (mySeq !== requestSeqRef.current) return;
-      const errorMsg: ChatMessage = {
-        id: `err-${Date.now() + 1}`,
-        role: 'assistant',
-        content: t.surabhi.networkError,
-        isError: true,
-        failedQuery: cleanQuery,
-        failedImage: attachedPhoto || undefined,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-      setMessages(prev => [...prev.filter(m => !m.isError), errorMsg]);
-    } finally {
-      if (mySeq === requestSeqRef.current) setLoading(false);
+      releaseMicResources();
+      setVoiceError('Could not start speech recognition. Please try again or type below.');
+      setVoiceStatus('error');
     }
-  };
+  }, [language, releaseMicResources, sendToSurabhi, stopSpeech, t.surabhi.voiceUnsupported]);
+
+  const stopVoiceListening = useCallback(() => {
+    releaseMicResources();
+    setVoiceStatus(prev => (prev === 'listening' || prev === 'requesting' ? 'ready' : prev));
+  }, [releaseMicResources]);
+
+  const handleInterruptSpeech = useCallback(() => {
+    pendingVoiceSpeakIdRef.current = null;
+    stopSpeech();
+    setVoiceStatus('ready');
+  }, [stopSpeech]);
+
+  const handleReturnToTyping = useCallback(() => {
+    pendingVoiceSpeakIdRef.current = null;
+    stopSpeech();
+    releaseMicResources();
+    setVoiceModeOpen(false);
+    setVoiceStatus('idle');
+    setVoiceError(null);
+    setLiveTranscript('');
+    setTimeout(() => {
+      if (messages.length > 0) composerTextareaRef.current?.focus();
+      else welcomeTextareaRef.current?.focus();
+    }, 60);
+  }, [messages.length, releaseMicResources, stopSpeech]);
 
   const handleSendQuery = (queryText?: string) => {
     const q = queryText !== undefined ? queryText : inputQuery;
     const img = queryText !== undefined ? null : selectedImage;
+    if (!q.trim() && !img) return;
     sendToSurabhi(q, img, true);
   };
 
@@ -434,13 +688,13 @@ export function SurabhiAssistant() {
     handleSendQuery(title);
   };
 
-  const activeAnimalLabel = selectedAnimal
-    ? `${selectedAnimal.age ? selectedAnimal.age + ' ' : ''}${selectedAnimal.breed ? selectedAnimal.breed + ' ' : ''}${
-        selectedAnimal.kind === 'calf' && selectedAnimal.sex === 'male' ? 'bull calf' : selectedAnimal.kind
-      }`
-    : 'cow';
+  const activeAnimalPromptLabel = connectedAnimal
+    ? connectedAnimal.name
+    : 'my cow';
 
-  // Localized sanctuary copy (preserving EN / HI / TE smoothly)
+  const bodyMapKind: BodyMapAnimalKind = connectedAnimal?.gender || 'cow';
+
+  // Localized sanctuary copy
   const copy =
     language === 'te'
       ? {
@@ -449,9 +703,8 @@ export function SurabhiAssistant() {
           subheading: 'ఈ రోజు మీ గోమాతకు నేను ఎలా సహాయపడగలను?',
           supporting: 'భారతీయ జ్ఞానంలో మూలం. ప్రేమతో మార్గదర్శనం.',
           talk: 'సురభితో మాట్లాడండి',
-          listening: 'వింటున్నాను...',
-          opening: 'మీ ఆవు, ఎద్దు లేదా దూడ గురించి చెప్పండి. మనం ఒక్కొక్క అడుగు ముందుకు వెళ్దాం.',
-          placeholder: 'మీ పశువుల గురించి ఏదైనా అడగండి...',
+          listening: 'వింటున్నాను…',
+          placeholder: 'మీ ఆవు, ఎద్దు లేదా దూడ గురించి అడగండి…',
           pastChats: 'పాత చాట్లు',
           newChat: 'కొత్త చాట్',
         }
@@ -462,9 +715,8 @@ export function SurabhiAssistant() {
           subheading: 'आज मैं आपकी गाय, बैल या बछड़े की क्या मदद कर सकती हूँ?',
           supporting: 'भारतीय ज्ञान में निहित। देखभाल द्वारा निर्देशित।',
           talk: 'सुरभि से बात करें',
-          listening: 'सुन रही हूँ...',
-          opening: 'अपनी गाय, बैल या बछड़े के बारे में बताएं। हम एक-एक कदम आगे बढ़ेंगे।',
-          placeholder: 'अपने पशुओं के बारे में कुछ भी पूछें...',
+          listening: 'सुन रही हूँ…',
+          placeholder: 'अपनी गाय, बैल या बछड़े के बारे में पूछें…',
           pastChats: 'पिछली बातचीत',
           newChat: 'नई चैट',
         }
@@ -474,32 +726,150 @@ export function SurabhiAssistant() {
           subheading: 'How can I help your cattle today?',
           supporting: 'Rooted in Indian knowledge. Guided by care.',
           talk: 'Talk to Surabhi',
-          listening: 'Listening...',
-          opening: "Tell me about your cow, bull or calf. We'll take it one step at a time.",
-          placeholder: 'Ask me anything about your cattle...',
+          listening: 'Listening…',
+          placeholder: connectedAnimal
+            ? `Ask Surabhi about ${connectedAnimal.name}…`
+            : "Tell me about your cow, bull or calf…",
           pastChats: 'Past chats',
           newChat: 'New chat',
         };
 
+  const handleComposerKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendQuery();
+    }
+  };
+
+  const renderComposer = (variant: 'welcome' | 'pinned') => {
+    const isWelcome = variant === 'welcome';
+    return (
+      <div
+        onClick={() =>
+          isWelcome ? welcomeTextareaRef.current?.focus() : composerTextareaRef.current?.focus()
+        }
+        className={`cursor-text rounded-[26px] bg-[#FFFDF7] border border-[#DFCFAF] focus-within:border-[#244735] focus-within:ring-2 focus-within:ring-[#FFBD38]/45 shadow-[0_6px_22px_-10px_rgba(23,59,41,0.22)] transition flex ${
+          isWelcome
+            ? 'flex-col sm:flex-row sm:items-center gap-2 px-3 py-2.5 sm:py-2'
+            : 'flex-row items-center gap-2 px-2 py-1.5 sm:py-2'
+        }`}
+      >
+        <div className="flex items-center gap-2.5 flex-1 min-w-0">
+          {isWelcome && (
+            <SurabhiAvatar
+              expression={currentExpression}
+              size="md"
+              reducedMotion={reducedMotion}
+            />
+          )}
+
+          <textarea
+            ref={isWelcome ? welcomeTextareaRef : composerTextareaRef}
+            rows={1}
+            value={inputQuery}
+            onChange={e => {
+              setInputQuery(e.target.value);
+              e.target.style.height = 'auto';
+              const nextH = Math.min(e.target.scrollHeight, 120);
+              e.target.style.height = `${nextH}px`;
+              e.target.style.overflowY = e.target.scrollHeight > 120 ? 'auto' : 'hidden';
+            }}
+            onKeyDown={handleComposerKeyDown}
+            placeholder={voiceStatus === 'listening' ? copy.listening : copy.placeholder}
+            aria-label={copy.placeholder}
+            className="flex-1 min-w-0 resize-none bg-transparent px-1 py-2 text-sm sm:text-[15px] text-[#173B29] placeholder-[#5F6E60] focus:outline-none leading-snug max-h-[120px] overflow-hidden"
+          />
+        </div>
+
+        <div
+          className={`flex items-center gap-1.5 flex-shrink-0 ${
+            isWelcome ? 'justify-end sm:justify-start border-t border-[#F0E5CE] sm:border-t-0 pt-2 sm:pt-0' : ''
+          }`}
+        >
+          <button
+            type="button"
+            onClick={e => {
+              e.stopPropagation();
+              fileInputRef.current?.click();
+            }}
+            title={t.actions.uploadPhoto}
+            aria-label={t.actions.uploadPhoto}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFF3DA] hover:bg-[#FFBD38]/45 text-[#B96839] flex items-center justify-center transition"
+          >
+            <Camera className="w-4 h-4 sm:w-5 sm:h-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={e => {
+              e.stopPropagation();
+              if (voiceStatus === 'listening' || voiceStatus === 'requesting') {
+                stopVoiceListening();
+              } else {
+                startVoiceListening();
+              }
+            }}
+            title={voiceStatus === 'listening' ? copy.listening : t.actions.voiceInput}
+            aria-label={t.actions.voiceInput}
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition ${
+              voiceStatus === 'listening'
+                ? 'bg-[#B43D2C] text-white ring-4 ring-red-200 animate-pulse'
+                : 'bg-[#DCE8CF] hover:bg-[#C6DDB1] text-[#173B29]'
+            }`}
+          >
+            {voiceStatus === 'listening' ? (
+              <MicOff className="w-4 h-4 sm:w-5 sm:h-5" />
+            ) : (
+              <Mic className="w-4 h-4 sm:w-5 sm:h-5" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={e => {
+              e.stopPropagation();
+              handleSendQuery();
+            }}
+            disabled={loading || (!inputQuery.trim() && !selectedImage)}
+            title={t.surabhi.sendTooltip}
+            aria-label={t.surabhi.sendTooltip}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#244735] hover:bg-[#173B29] disabled:opacity-40 text-[#FFF8E8] flex items-center justify-center shadow-sm transition active:scale-95"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div className="min-h-[calc(100dvh-4rem)] w-full bg-[#FFF8E8] px-3 sm:px-5 lg:px-6 pt-3 pb-24 md:pb-6">
-      <div className="max-w-[1280px] mx-auto space-y-4">
-        {/* Top Sanctuary Utility Strip matching reference */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
-          <div className="flex items-center gap-3 min-w-0">
+    <div className="min-h-[calc(100dvh-4rem)] w-full bg-[#FFF8E8] px-3 sm:px-5 lg:px-6 pt-2.5 pb-20 md:pb-5">
+      {/* Shared hidden photo file input */}
+      <input
+        type="file"
+        accept="image/*"
+        ref={fileInputRef}
+        onChange={handlePhotoSelect}
+        className="hidden"
+      />
+
+      <div className="max-w-[1280px] mx-auto space-y-3">
+        {/* Top Sanctuary Utility Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
+          <div className="flex items-center gap-2.5 flex-shrink-0">
             <SurabhiAvatar expression={currentExpression} size="sm" reducedMotion={reducedMotion} />
-            <div className="flex items-baseline gap-2.5 min-w-0 flex-wrap">
-              <span className="font-serif text-xl sm:text-2xl text-[#173B29] leading-none">
+            <div className="flex items-baseline gap-2 flex-nowrap">
+              <span className="font-serif text-xl sm:text-2xl text-[#173B29] leading-none whitespace-nowrap">
                 Surabhi
               </span>
-              <span className="hidden sm:inline h-4 w-px bg-[#D7C6A5]" aria-hidden="true" />
-              <span className="text-xs sm:text-sm text-[#4F6152] truncate">
+              <span className="hidden md:inline h-4 w-px bg-[#D7C6A5]" aria-hidden="true" />
+              <span className="hidden md:inline text-sm text-[#4F6152] whitespace-nowrap">
                 {copy.subtitle}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <button
               type="button"
               onClick={toggleReducedMotion}
@@ -515,31 +885,112 @@ export function SurabhiAssistant() {
             <button
               type="button"
               onClick={() => setShowHistoryDrawer(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDF7] hover:bg-[#F5EBD4] border border-[#E2D4B7] text-[#173B29] text-xs font-bold shadow-xs transition"
+              aria-label={copy.pastChats}
+              title={copy.pastChats}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#FFFDF7] hover:bg-[#F5EBD4] border border-[#E2D4B7] text-[#173B29] text-xs font-bold shadow-xs transition"
             >
               <History className="w-3.5 h-3.5 text-[#244735]" />
-              <span>{copy.pastChats}</span>
+              <span className="hidden sm:inline">{copy.pastChats}</span>
             </button>
 
             <button
               type="button"
               onClick={handleNewChat}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFBD38] hover:bg-[#F2AE25] text-[#173B29] text-xs font-bold shadow-sm transition active:scale-95"
+              aria-label={copy.newChat}
+              title={copy.newChat}
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#FFBD38] hover:bg-[#F2AE25] text-[#173B29] text-xs font-bold shadow-sm transition active:scale-95"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
-              <span>{copy.newChat}</span>
+              <span className="hidden sm:inline">{copy.newChat}</span>
             </button>
           </div>
         </div>
 
-        {/* Dynamic Gośālā Hero Section (smoothly compacts once conversation begins) */}
+        {/* Connected Animal Context Bar (only when opened from My Cows via ?cowId=) */}
+        {connectedAnimal && (
+          <div
+            role="status"
+            aria-label="Connected animal context"
+            className="rounded-2xl bg-[#DCE8CF]/75 border border-[#B5CE9B] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              {connectedAnimal.photo_url ? (
+                <img
+                  src={connectedAnimal.photo_url}
+                  alt={connectedAnimal.name}
+                  className="w-9 h-9 rounded-full object-cover border-2 border-[#244735]/30 flex-shrink-0"
+                />
+              ) : (
+                <span className="w-9 h-9 rounded-full bg-[#244735] text-[#FFBD38] text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  {connectedAnimal.name.slice(0, 1).toUpperCase()}
+                </span>
+              )}
+              <div className="min-w-0">
+                <div className="font-subheading text-sm text-[#173B29] leading-tight truncate">
+                  Talking about {connectedAnimal.name} ·{' '}
+                  {connectedAnimal.breed.charAt(0).toUpperCase() + connectedAnimal.breed.slice(1)}
+                </div>
+                <div className="text-[11px] text-[#3B5242] truncate">
+                  {connectedAnimal.recentHealthRecords.length > 0
+                    ? `${connectedAnimal.recentHealthRecords.length} past record(s) loaded`
+                    : 'No past health incidents on file'}
+                  {typeof connectedAnimal.age_years === 'number'
+                    ? ` · ${connectedAnimal.age_years} yrs`
+                    : ''}
+                  {connectedAnimal.tag_number ? ` · ${connectedAnimal.tag_number}` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <Link
+                href="/cows"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FFFDF7] hover:bg-[#FFF8E8] border border-[#B5CE9B] text-[#173B29] text-xs font-bold transition"
+              >
+                <span>View profile</span>
+                <ExternalLink className="w-3 h-3" />
+              </Link>
+              <button
+                type="button"
+                onClick={handleClearAnimalContext}
+                title="Switch to general conversation"
+                aria-label="Clear animal context"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFDF7] hover:bg-[#FCECE9] border border-[#DFCFAF] text-[#5B3B2B] hover:text-[#B43D2C] text-xs font-bold transition"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Clear</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {animalLoadState === 'not_found' && (
+          <div className="rounded-2xl bg-[#FFF3E6] border border-[#E2B4AA] px-3.5 py-2 flex items-center justify-between gap-2 text-xs text-[#6E1F14]">
+            <span>We could not find an authorised profile for that animal. Showing a general Surabhi conversation instead.</span>
+            <button
+              type="button"
+              onClick={handleClearAnimalContext}
+              className="font-bold underline flex-shrink-0"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {/* Dynamic Gośālā Hero Section (smoothly compacts once conversation/voice starts) */}
         <SurabhiHero
           timeOfDay={timeOfDay}
           onCycleTimeOfDay={cycleTimeOfDay}
           expression={currentExpression}
-          isListening={isListening}
-          onTalkToSurabhi={toggleSpeechRecognition}
-          compact={!isFirstConversation}
+          isVoiceActive={voiceStatus === 'listening' || voiceStatus === 'requesting'}
+          onTalkToSurabhi={() => {
+            if (voiceStatus === 'listening' || voiceStatus === 'requesting') {
+              stopVoiceListening();
+            } else {
+              startVoiceListening();
+            }
+          }}
+          compact={isConversationActive}
           isEmergency={hasActiveEmergency}
           reducedMotion={reducedMotion}
           greetingHeading={copy.greeting}
@@ -550,285 +1001,264 @@ export function SurabhiAssistant() {
         />
 
         {/* Main 2-Column Sanctuary Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* LEFT MAIN COLUMN: Conversation + Quick Care Cards + Pinned Composer */}
-          <div className="lg:col-span-8 flex flex-col gap-3.5 min-w-0">
-            {/* Surabhi Opening Speech & Illustrated Quick-Care Cards (shown when conversation hasn't started) */}
-            {isFirstConversation ? (
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <SurabhiAvatar expression={currentExpression} size="md" reducedMotion={reducedMotion} />
-                  <div className="relative flex-1 rounded-3xl rounded-tl-md bg-[#FFFDF7] border border-[#E6D6B8] px-4 sm:px-5 py-3 shadow-[0_6px_18px_-10px_rgba(23,59,41,0.16)]">
-                    <p className="text-sm sm:text-[15px] text-[#173B29] leading-relaxed">
-                      {copy.opening}
-                    </p>
-                  </div>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
+          {/* LEFT MAIN COLUMN: Single Functional Welcome Input + Cards (Landing) OR Spacious Chat + Pinned Composer (Active) */}
+          <div className="lg:col-span-8 flex flex-col gap-3 min-w-0">
+            {!isConversationActive ? (
+              <div className="space-y-3">
+                {/* Single Immediately Typeable Welcome Chat Input (replaces static bubble & duplicate bottom bar) */}
+                {renderComposer('welcome')}
 
+                {/* 4 Upgraded Quick-Action Cards */}
                 <QuickCareCards
                   onSelectCard={prompt => handleSendQuery(prompt)}
-                  animalContextLabel={activeAnimalLabel}
+                  animalContextLabel={activeAnimalPromptLabel}
                 />
 
-                {/* Subtle quick starter pills */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {CONTEXTUAL_SUGGESTIONS.map(s => (
+                {/* Compact Starter Pills */}
+                <div className="flex flex-wrap gap-1.5">
+                  {(connectedAnimal
+                    ? [
+                        `What do you know about ${connectedAnimal.name}?`,
+                        ...CONTEXTUAL_SUGGESTIONS.slice(0, 3),
+                      ]
+                    : CONTEXTUAL_SUGGESTIONS
+                  ).map(s => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => handleSendQuery(s)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#DCE8CF]/55 hover:bg-[#DCE8CF] border border-[#C6D9B2] text-[#173B29] text-xs font-bold transition"
+                      className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#DCE8CF]/55 hover:bg-[#DCE8CF] border border-[#C6D9B2] text-[#173B29] text-xs font-bold transition"
                     >
                       <Sparkles className="w-3 h-3 text-[#244735]" />
                       <span>{s}</span>
                     </button>
                   ))}
                 </div>
+
+                {/* Attached Image Preview on Landing */}
+                {selectedImage && (
+                  <div className="px-4 py-2 rounded-2xl bg-[#FFF3DA] border border-[#E6D6B8] flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <img src={selectedImage} alt="Attached preview" className="w-10 h-10 object-cover rounded-xl border border-[#DFCFAF]" />
+                      <span className="text-xs font-bold text-[#173B29]">{t.surabhi.photoAttached}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedImage(null)}
+                      className="text-xs font-bold text-[#B43D2C] hover:underline"
+                    >
+                      {t.surabhi.removePhoto}
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
-              /* Active Conversation Feed */
-              <div className="rounded-[24px] bg-[#FFFDF7] border border-[#E6D6B8] p-4 sm:p-5 space-y-4 max-h-[58dvh] overflow-y-auto shadow-[0_8px_26px_-14px_rgba(23,59,41,0.18)]">
-                {messages.map(msg => (
-                  <div
-                    key={msg.id}
-                    className={`flex items-start gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    {msg.role === 'assistant' && (
-                      <SurabhiAvatar
-                        expression={
-                          activeAudioId === msg.id
-                            ? 'speaking'
-                            : msg.triageAlert?.isEmergency
-                            ? 'concerned'
-                            : 'idle'
-                        }
-                        size="sm"
-                        reducedMotion={reducedMotion}
-                      />
-                    )}
+              /* Active Conversation View */
+              <>
+                {voiceModeOpen && (
+                  <SurabhiVoiceSessionPanel
+                    status={voiceStatus}
+                    liveTranscript={liveTranscript}
+                    errorMessage={voiceError}
+                    isMuted={isVoiceMuted}
+                    animalName={connectedAnimal?.name}
+                    reducedMotion={reducedMotion}
+                    onStartListening={startVoiceListening}
+                    onStopListening={stopVoiceListening}
+                    onToggleMute={() => setIsVoiceMuted(prev => !prev)}
+                    onInterruptSpeech={handleInterruptSpeech}
+                    onReturnToTyping={handleReturnToTyping}
+                  />
+                )}
 
-                    <div
-                      className={`max-w-[90%] sm:max-w-[82%] rounded-[22px] p-3.5 sm:p-4 text-sm shadow-xs ${
-                        msg.role === 'user'
-                          ? 'bg-[#244735] text-[#FFF8E8] rounded-tr-sm'
-                          : msg.triageAlert?.isEmergency
-                          ? 'bg-[#FFF5F0] border-2 border-[#B96839] text-[#4E2312] rounded-tl-sm'
-                          : msg.isError
-                          ? 'bg-[#FFF3E6] border border-[#B96839] text-[#5C2B12] rounded-tl-sm'
-                          : 'bg-[#FFF8E8] border border-[#E7D8B8] text-[#173B29] rounded-tl-sm'
-                      }`}
-                    >
-                      {msg.photoUrl && (
-                        <div className="mb-2.5 rounded-2xl overflow-hidden border border-[#E2D4B7]">
-                          <img src={msg.photoUrl} alt="Attached cattle symptom photo" className="max-h-52 w-full object-cover" />
-                          <div className="bg-[#FFF3DA] text-[#244735] text-[10px] p-2 flex items-center gap-1.5">
-                            <ShieldCheck className="w-3.5 h-3.5 text-[#B96839] flex-shrink-0" />
-                            <span>{t.surabhi.photoDisclaimer}</span>
-                          </div>
-                        </div>
-                      )}
-
-                      {msg.triageAlert?.isEmergency && (
-                        <div className="mb-3">
-                          <EmergencyCarePanel
-                            title={msg.triageAlert.emergencyTitle[language] || msg.triageAlert.emergencyTitle.en}
-                            hotline={msg.triageAlert.hotline === '112' ? '112' : '1962'}
-                            animalLabel={selectedAnimal?.name || selectedAnimal?.kind}
-                          />
-                        </div>
-                      )}
-
-                      <FormattedMessageBody text={msg.content} />
-
-                      {msg.isError && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setMessages(prev => prev.filter(m => m.id !== msg.id));
-                            sendToSurabhi(msg.failedQuery || '', msg.failedImage || null, false);
-                          }}
-                          className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#B96839] text-white text-xs font-bold"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          <span>{t.surabhi.retry}</span>
-                        </button>
-                      )}
-
-                      {/* Expandable / deduplicated verified source citations */}
-                      {msg.citations && msg.citations.length > 0 && (
-                        <div className="mt-3 pt-2.5 border-t border-[#E6D6B8] flex flex-wrap gap-1.5 items-center">
-                          <span className="text-[11px] font-bold text-[#4F6152] inline-flex items-center gap-1">
-                            <BookOpen className="w-3.5 h-3.5 text-[#B96839]" />
-                            Sources:
-                          </span>
-                          {Array.from(
-                            new Map(
-                              msg.citations.map((c: any) => [
-                                `${c.bookName}|${c.sectionCode || ''}|${c.url || ''}`,
-                                c,
-                              ])
-                            ).values()
-                          ).map((c: any, idx: number) => {
-                            const pagePart =
-                              typeof c.page === 'number' && c.page > 0 && !c.url?.startsWith('http')
-                                ? ` · p. ${c.page}`
-                                : typeof c.page === 'number' && c.page > 0 && c.url && new RegExp(`#page=${c.page}\\b`, 'i').test(c.url)
-                                ? ` · p. ${c.page}`
-                                : '';
-                            const labelText = `${c.bookName}${c.sectionCode ? ` · ${c.sectionCode}` : ''}${pagePart}`;
-                            if (c.url && /^https?:\/\//i.test(c.url)) {
-                              return (
-                                <a
-                                  key={idx}
-                                  href={c.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
-                                >
-                                  {labelText} ↗
-                                </a>
-                              );
+                {messages.length > 0 && (
+                  <div className="rounded-[24px] bg-[#FFFDF7] border border-[#E6D6B8] p-4 sm:p-5 space-y-4 max-h-[56dvh] overflow-y-auto shadow-[0_8px_26px_-14px_rgba(23,59,41,0.18)]">
+                    {messages.map(msg => (
+                      <div
+                        key={msg.id}
+                        className={`flex items-start gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                      >
+                        {msg.role === 'assistant' && (
+                          <SurabhiAvatar
+                            expression={
+                              activeAudioId === msg.id
+                                ? 'speaking'
+                                : msg.triageAlert?.isEmergency
+                                ? 'concerned'
+                                : 'idle'
                             }
-                            return (
-                              <Link
-                                key={idx}
-                                href="/library"
-                                title="Open in Care Guide"
-                                className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
-                              >
-                                {labelText} →
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      <div className="mt-2.5 flex items-center justify-between gap-2 pt-1 text-[11px]">
-                        <span className={msg.role === 'user' ? 'text-[#DCE8CF]' : 'text-[#647366]'}>
-                          {msg.timestamp}
-                        </span>
-                        {msg.role === 'assistant' && !msg.isError && (
-                          <SurabhiVoiceControls
-                            messageId={msg.id}
-                            content={msg.content}
-                            isActive={activeAudioId === msg.id}
-                            onPlayToggle={playSpeech}
-                            listenLabel={t.actions.audioListen}
-                            stopLabel={t.actions.stopAudio}
+                            size="sm"
+                            reducedMotion={reducedMotion}
                           />
                         )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
 
-                {loading && (
-                  <div className="flex items-center gap-2.5">
-                    <SurabhiAvatar expression="thinking" size="sm" reducedMotion={reducedMotion} />
-                    <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF8E8] border border-[#E6D6B8] text-xs font-bold text-[#244735]">
-                      <span className="w-2 h-2 rounded-full bg-[#B96839] animate-bounce" />
-                      <span className="w-2 h-2 rounded-full bg-[#FFBD38] animate-bounce" style={{ animationDelay: '120ms' }} />
-                      <span className="w-2 h-2 rounded-full bg-[#244735] animate-bounce" style={{ animationDelay: '240ms' }} />
-                      <span>Surabhi is checking verified references...</span>
-                    </div>
+                        <div
+                          className={`max-w-[90%] sm:max-w-[82%] rounded-[22px] p-3.5 sm:p-4 text-sm shadow-xs ${
+                            msg.role === 'user'
+                              ? 'bg-[#244735] text-[#FFF8E8] rounded-tr-sm'
+                              : msg.triageAlert?.isEmergency
+                              ? 'bg-[#FFF5F0] border-2 border-[#B96839] text-[#4E2312] rounded-tl-sm'
+                              : msg.isError
+                              ? 'bg-[#FFF3E6] border border-[#B96839] text-[#5C2B12] rounded-tl-sm'
+                              : 'bg-[#FFF8E8] border border-[#E7D8B8] text-[#173B29] rounded-tl-sm'
+                          }`}
+                        >
+                          {msg.photoUrl && (
+                            <div className="mb-2.5 rounded-2xl overflow-hidden border border-[#E2D4B7]">
+                              <img src={msg.photoUrl} alt="Attached cattle symptom photo" className="max-h-52 w-full object-cover" />
+                              <div className="bg-[#FFF3DA] text-[#244735] text-[10px] p-2 flex items-center gap-1.5">
+                                <ShieldCheck className="w-3.5 h-3.5 text-[#B96839] flex-shrink-0" />
+                                <span>{t.surabhi.photoDisclaimer}</span>
+                              </div>
+                            </div>
+                          )}
+
+                          {msg.triageAlert?.isEmergency && (
+                            <div className="mb-3">
+                              <EmergencyCarePanel
+                                title={msg.triageAlert.emergencyTitle[language] || msg.triageAlert.emergencyTitle.en}
+                                hotline={msg.triageAlert.hotline === '112' ? '112' : '1962'}
+                                animalLabel={connectedAnimal?.name}
+                              />
+                            </div>
+                          )}
+
+                          <FormattedMessageBody text={msg.content} />
+
+                          {msg.isError && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setMessages(prev => prev.filter(m => m.id !== msg.id));
+                                sendToSurabhi(msg.failedQuery || '', msg.failedImage || null, false);
+                              }}
+                              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#B96839] text-white text-xs font-bold"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>{t.surabhi.retry}</span>
+                            </button>
+                          )}
+
+                          {msg.citations && msg.citations.length > 0 && (
+                            <div className="mt-3 pt-2.5 border-t border-[#E6D6B8] flex flex-wrap gap-1.5 items-center">
+                              <span className="text-[11px] font-bold text-[#4F6152] inline-flex items-center gap-1">
+                                <BookOpen className="w-3.5 h-3.5 text-[#B96839]" />
+                                Sources:
+                              </span>
+                              {Array.from(
+                                new Map(
+                                  msg.citations.map((c: any) => [
+                                    `${c.bookName}|${c.sectionCode || ''}|${c.url || ''}`,
+                                    c,
+                                  ])
+                                ).values()
+                              ).map((c: any, idx: number) => {
+                                const pagePart =
+                                  typeof c.page === 'number' && c.page > 0 && !c.url?.startsWith('http')
+                                    ? ` · p. ${c.page}`
+                                    : typeof c.page === 'number' && c.page > 0 && c.url && new RegExp(`#page=${c.page}\\b`, 'i').test(c.url)
+                                    ? ` · p. ${c.page}`
+                                    : '';
+                                const labelText = `${c.bookName}${c.sectionCode ? ` · ${c.sectionCode}` : ''}${pagePart}`;
+                                if (c.url && /^https?:\/\//i.test(c.url)) {
+                                  return (
+                                    <a
+                                      key={idx}
+                                      href={c.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
+                                    >
+                                      {labelText} ↗
+                                    </a>
+                                  );
+                                }
+                                return (
+                                  <Link
+                                    key={idx}
+                                    href="/library"
+                                    title="Open in Care Guide"
+                                    className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
+                                  >
+                                    {labelText} →
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          <div className="mt-2.5 flex items-center justify-between gap-2 pt-1 text-[11px]">
+                            <span className={msg.role === 'user' ? 'text-[#DCE8CF]' : 'text-[#647366]'}>
+                              {msg.timestamp}
+                            </span>
+                            {msg.role === 'assistant' && !msg.isError && (
+                              <SurabhiVoiceControls
+                                messageId={msg.id}
+                                content={msg.content}
+                                isActive={activeAudioId === msg.id}
+                                onPlayToggle={playSpeech}
+                                listenLabel={t.actions.audioListen}
+                                stopLabel={t.actions.stopAudio}
+                              />
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+
+                    {loading && (
+                      <div className="flex items-center gap-2.5">
+                        <SurabhiAvatar expression="thinking" size="sm" reducedMotion={reducedMotion} />
+                        <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FFF8E8] border border-[#E6D6B8] text-xs font-bold text-[#244735]">
+                          <span className="w-2 h-2 rounded-full bg-[#B96839] animate-bounce" />
+                          <span className="w-2 h-2 rounded-full bg-[#FFBD38] animate-bounce" style={{ animationDelay: '120ms' }} />
+                          <span className="w-2 h-2 rounded-full bg-[#244735] animate-bounce" style={{ animationDelay: '240ms' }} />
+                          <span>Surabhi is checking verified references…</span>
+                        </div>
+                      </div>
+                    )}
+
+                    <div ref={messagesEndRef} />
                   </div>
                 )}
 
-                <div ref={messagesEndRef} />
-              </div>
+                {selectedImage && (
+                  <div className="px-4 py-2 rounded-2xl bg-[#FFF3DA] border border-[#E6D6B8] flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <img src={selectedImage} alt="Attached preview" className="w-10 h-10 object-cover rounded-xl border border-[#DFCFAF]" />
+                      <span className="text-xs font-bold text-[#173B29]">{t.surabhi.photoAttached}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedImage(null)}
+                      className="text-xs font-bold text-[#B43D2C] hover:underline"
+                    >
+                      {t.surabhi.removePhoto}
+                    </button>
+                  </div>
+                )}
+
+                {/* Active Pinned Chat Composer */}
+                <div className="sticky bottom-2 z-20">{renderComposer('pinned')}</div>
+              </>
             )}
-
-            {/* Attached Image Preview */}
-            {selectedImage && (
-              <div className="px-4 py-2 rounded-2xl bg-[#FFF3DA] border border-[#E6D6B8] flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <img src={selectedImage} alt="Attached preview" className="w-10 h-10 object-cover rounded-xl border border-[#DFCFAF]" />
-                  <span className="text-xs font-bold text-[#173B29]">{t.surabhi.photoAttached}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedImage(null)}
-                  className="text-xs font-bold text-[#B43D2C] hover:underline"
-                >
-                  {t.surabhi.removePhoto}
-                </button>
-              </div>
-            )}
-
-            {/* Sleek Sanctuary Message Composer matching reference */}
-            <div className="rounded-full bg-[#FFFDF7] border border-[#DFCFAF] shadow-[0_6px_22px_-10px_rgba(23,59,41,0.2)] p-1.5 sm:p-2 flex items-center gap-1.5 sm:gap-2">
-              <input
-                type="file"
-                accept="image/*"
-                ref={fileInputRef}
-                onChange={handlePhotoSelect}
-                className="hidden"
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                title={t.actions.uploadPhoto}
-                aria-label={t.actions.uploadPhoto}
-                className="w-10 h-10 rounded-full bg-[#FFF3DA] hover:bg-[#FFBD38]/40 text-[#B96839] flex items-center justify-center flex-shrink-0 transition"
-              >
-                <Camera className="w-5 h-5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleSpeechRecognition}
-                title={isListening ? copy.listening : t.actions.voiceInput}
-                aria-label={t.actions.voiceInput}
-                className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition ${
-                  isListening
-                    ? 'bg-[#C0392B] text-white ring-4 ring-red-200 animate-pulse'
-                    : 'bg-[#DCE8CF] hover:bg-[#C6DDB1] text-[#173B29]'
-                }`}
-              >
-                {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-              </button>
-
-              <span className="h-6 w-px bg-[#E5D8BD] flex-shrink-0" aria-hidden="true" />
-
-              <input
-                type="text"
-                value={inputQuery}
-                onChange={e => setInputQuery(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    handleSendQuery();
-                  }
-                }}
-                placeholder={isListening ? copy.listening : copy.placeholder}
-                className="flex-1 min-w-0 bg-transparent px-2 text-sm text-[#173B29] placeholder-[#6B7A6C] focus:outline-none"
-              />
-
-              <button
-                type="button"
-                onClick={() => handleSendQuery()}
-                disabled={loading || (!inputQuery.trim() && !selectedImage)}
-                title={t.surabhi.sendTooltip}
-                aria-label={t.surabhi.sendTooltip}
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#244735] hover:bg-[#173B29] disabled:opacity-45 text-[#FFF8E8] flex items-center justify-center flex-shrink-0 shadow-sm transition active:scale-95"
-              >
-                <Send className="w-4 h-4 sm:w-5 sm:h-5" />
-              </button>
-            </div>
           </div>
 
-          {/* RIGHT COMPANION COLUMN: Animal Selector + Body Map + Explore Go Vigyāna */}
-          <div className="lg:col-span-4 space-y-3.5 min-w-0">
-            <AnimalSelector
-              selectedAnimal={selectedAnimal}
-              onSelectAnimal={setSelectedAnimal}
-            />
+          {/* RIGHT COMPANION COLUMN: Go Vigyāna + Body Map + Emergency Vet (NO generic Animal Selector!) */}
+          <div className="lg:col-span-4 space-y-3 min-w-0">
+            <GoVigyanaExplorer onExploreTopic={q => handleSendQuery(q)} />
 
-            {/* Interactive Cattle Body Map toggle / panel */}
             {showBodyMap ? (
               <CattleBodyMap
-                animalKind={selectedAnimal?.kind || 'cow'}
-                animalSex={selectedAnimal?.sex}
+                animalKind={bodyMapKind}
+                animalSex={
+                  connectedAnimal?.gender === 'bull'
+                    ? 'male'
+                    : connectedAnimal
+                    ? 'female'
+                    : 'unknown'
+                }
                 onSelectBodyPart={(_, prompt) => {
                   setShowBodyMap(false);
                   handleSendQuery(prompt);
@@ -839,7 +1269,7 @@ export function SurabhiAssistant() {
               <button
                 type="button"
                 onClick={() => setShowBodyMap(true)}
-                className="w-full rounded-[20px] bg-[#DCE8CF]/65 hover:bg-[#DCE8CF] border border-[#BBD4A2] px-4 py-3 flex items-center justify-between gap-2 text-left transition shadow-xs"
+                className="w-full rounded-[20px] bg-[#DCE8CF]/65 hover:bg-[#DCE8CF] border border-[#BBD4A2] px-4 py-2.5 flex items-center justify-between gap-2 text-left transition shadow-xs"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="w-8 h-8 rounded-full bg-[#244735] text-[#FFBD38] flex items-center justify-center flex-shrink-0">
@@ -850,7 +1280,7 @@ export function SurabhiAssistant() {
                       Show Surabhi where it hurts
                     </div>
                     <div className="text-[11px] text-[#4F6152] truncate">
-                      Interactive {selectedAnimal?.kind || 'cow'} body map
+                      Interactive {bodyMapKind} body map
                     </div>
                   </div>
                 </div>
@@ -858,16 +1288,37 @@ export function SurabhiAssistant() {
               </button>
             )}
 
-            <GoVigyanaExplorer onExploreTopic={q => handleSendQuery(q)} />
+            {/* Calm Emergency Vet Access Card */}
+            <a
+              href="tel:1962"
+              className="w-full rounded-[20px] bg-[#FFF4EE] hover:bg-[#FCE8DC] border border-[#E6B8A2] px-4 py-2.5 flex items-center justify-between gap-2 transition shadow-xs"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-full bg-[#B43D2C] text-white flex items-center justify-center flex-shrink-0">
+                  <PhoneCall className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="font-subheading text-sm text-[#6E1F14] leading-tight">
+                    Emergency Vet · 1962
+                  </div>
+                  <div className="text-[11px] text-[#7A3F2E] truncate">
+                    Mobile veterinary helpline (24×7)
+                  </div>
+                </div>
+              </div>
+              <span className="text-xs font-bold text-[#B43D2C] flex-shrink-0">Call →</span>
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Collapsible Consultation History Drawer */}
+      {/* Scoped Consultation History Drawer */}
       <ConsultationHistory
         open={showHistoryDrawer}
         onClose={() => setShowHistoryDrawer(false)}
         activeSessionId={sessionId}
+        activeAnimalId={connectedAnimal?.id}
+        activeAnimalName={connectedAnimal?.name}
         sessions={savedSessions}
         sampleSessions={SAMPLE_CONVERSATION_HISTORY}
         onNewChat={handleNewChat}

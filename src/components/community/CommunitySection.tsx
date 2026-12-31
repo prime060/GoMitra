@@ -5,17 +5,37 @@ import { useApp } from '@/lib/context/AppContext';
 import { SAMPLE_COMMUNITY_CASES } from '@/lib/data/sample-cases';
 import { CommunityCase } from '@/lib/types';
 import {
-  Users, ThumbsUp, AlertTriangle, Plus, X,
-  Clock, ChevronDown, ChevronUp, Camera, Send
+  Plus,
+  X,
+  Camera,
+  Send,
+  Bookmark,
+  Clock,
+  Info,
+  ThumbsUp,
+  ChevronDown,
+  ChevronUp,
+  ArrowRight,
+  MoreHorizontal,
 } from 'lucide-react';
 
 type BreedKey = 'ongole' | 'gir' | 'sahiwal' | 'murrah' | 'desi';
-const COMMUNITY_STORAGE_KEY = 'gomitra_community_cases_v1';
+const COMMUNITY_STORAGE_KEY = 'gomitra_community_cases_v2';
+const SAVED_STORAGE_KEY = 'gomitra_community_saved_v1';
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'GS';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
 
 export function CommunitySection() {
   const { language, t } = useApp();
   const [cases, setCases] = useState<CommunityCase[]>(SAMPLE_COMMUNITY_CASES);
-  const [selectedCaseId, setSelectedCaseId] = useState<string | null>(SAMPLE_COMMUNITY_CASES[0]?.id || null);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [expandedCaseIds, setExpandedCaseIds] = useState<Record<string, boolean>>({});
+  const [timelineOpenIds, setTimelineOpenIds] = useState<Record<string, boolean>>({});
   const [showNewCaseModal, setShowNewCaseModal] = useState(false);
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
 
@@ -25,7 +45,7 @@ export function CommunitySection() {
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newBreedKey, setNewBreedKey] = useState<BreedKey>('ongole');
-  const [newPhotoUrl, setNewPhotoUrl] = useState('/images/logo.png');
+  const [newPhotoUrl, setNewPhotoUrl] = useState('');
 
   useEffect(() => {
     try {
@@ -33,8 +53,23 @@ export function CommunitySection() {
       if (saved) {
         const parsed = JSON.parse(saved) as CommunityCase[];
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setCases(parsed);
+          // Ensure sample cases always use our upgraded authentic photos instead of legacy logo.png
+          const patched = parsed.map(item => {
+            if (item.id === 'case-1' && (!item.photo_url || item.photo_url === '/images/logo.png')) {
+              return { ...item, photo_url: '/images/redesign/community-ongole.jpg' };
+            }
+            if (item.id === 'case-2' && (!item.photo_url || item.photo_url === '/images/logo.png')) {
+              return { ...item, photo_url: '/images/redesign/community-gir.jpg' };
+            }
+            return item;
+          });
+          setCases(patched);
         }
+      }
+      const bookmarks = localStorage.getItem(SAVED_STORAGE_KEY);
+      if (bookmarks) {
+        const parsed = JSON.parse(bookmarks) as string[];
+        if (Array.isArray(parsed)) setSavedIds(parsed);
       }
     } catch {
       // ignore invalid cache
@@ -50,9 +85,22 @@ export function CommunitySection() {
     }
   };
 
+  const toggleSave = (id: string) => {
+    setSavedIds(prev => {
+      const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
+      try {
+        localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
   const handleUpvote = (caseId: string) => {
-    const next = cases.map(c => (c.id === caseId ? { ...c, helpful_votes: c.helpful_votes + 1 } : c));
-    persistCases(next);
+    persistCases(
+      cases.map(c => (c.id === caseId ? { ...c, helpful_votes: c.helpful_votes + 1 } : c))
+    );
   };
 
   const handleAddReply = (caseId: string, e: React.FormEvent) => {
@@ -60,29 +108,30 @@ export function CommunitySection() {
     const text = (replyDrafts[caseId] || '').trim();
     if (!text) return;
 
-    const next = cases.map(c => {
-      if (c.id !== caseId) return c;
-      return {
-        ...c,
-        community_responses: [
-          ...c.community_responses,
-          {
-            author: t.community.farmerCaretakerDefault,
-            role: 'farmer' as const,
-            comment: text,
-            comment_en: text,
-            comment_te: text,
-            comment_hi: text,
-            time_ago: t.community.justNow,
-            time_ago_en: t.community.justNow,
-            time_ago_te: t.community.justNow,
-            time_ago_hi: t.community.justNow,
-            source_language: language,
-          },
-        ],
-      };
-    });
-    persistCases(next);
+    persistCases(
+      cases.map(c => {
+        if (c.id !== caseId) return c;
+        return {
+          ...c,
+          community_responses: [
+            ...c.community_responses,
+            {
+              author: t.community.farmerCaretakerDefault,
+              role: 'farmer' as const,
+              comment: text,
+              comment_en: text,
+              comment_te: text,
+              comment_hi: text,
+              time_ago: t.community.justNow,
+              time_ago_en: t.community.justNow,
+              time_ago_te: t.community.justNow,
+              time_ago_hi: t.community.justNow,
+              source_language: language,
+            },
+          ],
+        };
+      })
+    );
     setReplyDrafts(prev => ({ ...prev, [caseId]: '' }));
   };
 
@@ -100,7 +149,6 @@ export function CommunitySection() {
     if (!newTitle.trim() || !newDescription.trim()) return;
 
     const breedDisplay = t.cows.breeds[newBreedKey];
-
     const newCase: CommunityCase = {
       id: `case-${Date.now()}`,
       farmer_name: newFarmerName.trim() || t.community.farmerCaretakerDefault,
@@ -127,61 +175,91 @@ export function CommunitySection() {
           description_en: newDescription.trim(),
           description_te: newDescription.trim(),
           description_hi: newDescription.trim(),
-          status: 'observed'
-        }
+          status: 'observed',
+        },
       ],
-      community_responses: []
+      community_responses: [],
     };
 
     persistCases([newCase, ...cases]);
-    setSelectedCaseId(newCase.id);
     setShowNewCaseModal(false);
     setNewFarmerName('');
     setNewVillage('');
     setNewTitle('');
     setNewDescription('');
-    setNewPhotoUrl('/images/logo.png');
+    setNewPhotoUrl('');
   };
 
   return (
-    <div className="w-full p-3 sm:p-5 lg:p-6 space-y-5 pb-24 md:pb-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="inline-flex items-center space-x-1 text-[#3B5E1A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
-            <Users className="w-3.5 h-3.5 text-[#3B5E1A]" />
-            <span>{t.sampleDataBadge}</span>
+    <div className="gm-page-enter w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 pb-28 md:pb-10 space-y-5">
+      {/* Compact 145px Panoramic Community Header */}
+      <div className="relative overflow-hidden rounded-[24px] bg-[#F5EFE2] border border-[#E7E0D3] min-h-[145px] flex flex-col sm:flex-row sm:items-center justify-between">
+        <img
+          src="/images/redesign/community-header.jpg"
+          alt="Indian cattle caretakers standing beside indigenous Gir and Ongole cattle"
+          className="hidden sm:block absolute inset-y-0 right-0 h-full w-auto max-w-[66%] object-cover object-right pointer-events-none select-none"
+        />
+        <div
+          className="hidden sm:block absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(90deg, #F5EFE2 0%, #F5EFE2 42%, rgba(245,239,226,0.68) 58%, rgba(245,239,226,0) 76%)',
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 p-6 sm:px-8">
+          <div className="space-y-1 max-w-md">
+            <h1 className="gm-page-title">Gau Sevak Community</h1>
+            <p className="text-[15px] font-medium text-[#70685E]">
+              Stories, experiences and learning from fellow cattle caretakers.
+            </p>
           </div>
-          <h2 className="text-xl font-black text-[#382820] leading-tight mt-1">
-            {t.community.title}
-          </h2>
-          <p className="text-xs text-[#79513A] font-medium">
-            {t.community.subtitle}
-          </p>
+
+          <button
+            type="button"
+            onClick={() => setShowNewCaseModal(true)}
+            className="h-12 px-5 rounded-[14px] bg-[#214D3C] hover:bg-[#173B2E] text-white text-[14px] font-semibold inline-flex items-center gap-2 shadow-sm gm-btn-press flex-shrink-0 w-fit"
+          >
+            <Plus className="w-[20px] h-[20px]" strokeWidth={1.8} />
+            <span>Share a Case Study</span>
+          </button>
         </div>
-        <button
-          onClick={() => setShowNewCaseModal(true)}
-          className="flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-3.5 py-2.5 rounded-2xl text-xs font-black shadow-tactile transition touch-target active:scale-95"
-        >
-          <Plus className="w-4 h-4 text-[#382820]" />
-          <span>{t.community.newPost}</span>
-        </button>
+
+        <div className="sm:hidden h-32 w-full overflow-hidden">
+          <img
+            src="/images/redesign/community-header.jpg"
+            alt="Indian cattle caretakers beside indigenous cattle"
+            className="w-full h-full object-cover object-right"
+          />
+        </div>
       </div>
 
-      {/* Mandatory Safety Notice */}
-      <div className="bg-[#81ae46]/15 border border-[#81ae46]/30 rounded-2xl p-3 flex items-start space-x-2 text-xs text-[#24420A]">
-        <AlertTriangle className="w-4 h-4 text-[#B85A2B] flex-shrink-0 mt-0.5" />
+      {/* Compact Medical Disclaimer Information Bar */}
+      <div className="rounded-[16px] bg-[#FFF0D0]/65 border border-[#E7E0D3] px-4 py-3 flex items-start gap-2.5 text-[14px] text-[#30271F]">
+        <Info className="w-[18px] h-[18px] text-[#B96942] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
         <p className="leading-snug font-medium">
-          {t.community.warningNotice}
+          {t.community.warningNotice}{' '}
+          <span className="text-[#70685E]">
+            Sample photographs are AI-generated illustrative images, not clinical evidence.
+          </span>
         </p>
       </div>
 
-      {/* Case Studies Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+      {/* 2 Equal Columns on Desktop / Single Column on Mobile (max 680px card width) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
         {cases.map(caseItem => {
-          const isExpanded = selectedCaseId === caseItem.id;
-          const title = language === 'te' ? caseItem.title_te : language === 'hi' ? caseItem.title_hi : caseItem.title_en;
-          const description = language === 'te' ? caseItem.description_te : language === 'hi' ? caseItem.description_hi : caseItem.description_en;
+          const isTextExpanded = Boolean(expandedCaseIds[caseItem.id]);
+          const isTimelineOpen = Boolean(timelineOpenIds[caseItem.id]);
+          const isSaved = savedIds.includes(caseItem.id);
+          const title =
+            language === 'te' ? caseItem.title_te : language === 'hi' ? caseItem.title_hi : caseItem.title_en;
+          const description =
+            language === 'te'
+              ? caseItem.description_te
+              : language === 'hi'
+              ? caseItem.description_hi
+              : caseItem.description_en;
           const village =
             language === 'te'
               ? caseItem.village_state_te || caseItem.village_state
@@ -206,260 +284,294 @@ export function CommunitySection() {
               : language === 'hi'
               ? caseItem.created_at_hi || caseItem.created_at
               : caseItem.created_at;
-          const hasOriginalLangNotice =
-            caseItem.source_language && caseItem.source_language !== language;
+          const hasPhoto = Boolean(caseItem.photo_url && caseItem.photo_url !== '/images/logo.png');
 
           return (
-            <div
+            <article
               key={caseItem.id}
-              className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] overflow-hidden shadow-card transition"
+              className="group gm-card gm-card-interactive overflow-hidden w-full max-w-[680px]"
             >
-              {/* Card Header & Photo */}
-              <div className="p-4 space-y-3">
-                {/* Farmer & Watermark Info */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 rounded-xl bg-[#81ae46]/20 border border-[#81ae46]/30 flex items-center justify-center font-bold text-xs text-[#3B5E1A]">
-                      👨‍🌾
-                    </div>
-                    <div>
-                      <h4 className="font-extrabold text-xs text-[#382820] leading-none">
-                        {caseItem.farmer_name}
-                      </h4>
-                      <p className="text-[10px] text-[#79513A] mt-0.5">
-                        {village ? `${village} • ` : ''}{createdAt}
-                      </p>
-                    </div>
+              {/* 1. Farmer Avatar (Initials in sage circle) + Meta */}
+              <div className="p-5 pb-3.5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-full bg-[#E9F0E1] text-[#214D3C] border border-[#D4DFC8] flex items-center justify-center text-[14px] font-bold flex-shrink-0">
+                    {getInitials(caseItem.farmer_name)}
                   </div>
-
-                  <span className="text-[9px] font-bold text-[#D76A2E] bg-[#D76A2E]/15 border border-[#D76A2E]/30 px-2 py-0.5 rounded-full">
-                    ⚠️ {t.actions.unverifiedCommunityBadge}
-                  </span>
-                </div>
-
-                {/* Case Title */}
-                <div className="space-y-1">
-                  <h3 className="font-black text-sm text-[#382820] leading-snug">
-                    {title}
-                  </h3>
-                  {hasOriginalLangNotice && caseItem.source_language && (
-                    <span className="inline-block text-[10px] font-bold text-[#79513A] bg-[#F5E1BA] border border-[#E9D4AE] px-2 py-0.5 rounded-md">
-                      {t.originalLanguageTag}: {t.languageNames[caseItem.source_language]}
-                    </span>
-                  )}
-                </div>
-
-                {/* Photograph Preview */}
-                <div className="w-full h-44 rounded-2xl overflow-hidden bg-[#F5E1BA]/40 relative border border-[#E9D4AE] flex items-center justify-center p-2">
-                  <img
-                    src={caseItem.photo_url}
-                    alt={title}
-                    className="w-full h-full object-contain"
-                  />
-                  <div className="absolute top-2 left-2 bg-[#382820]/80 backdrop-blur text-white text-[9px] px-2 py-0.5 rounded-lg font-bold">
-                    🐄 {breed}
-                  </div>
-                  <div className="absolute bottom-2 right-2 bg-[#FFFAED]/95 backdrop-blur text-[#B85A2B] text-[10px] px-2.5 py-1 rounded-xl font-bold shadow-sm border border-[#E9D4AE]">
-                    {conditionCat}
+                  <div className="min-w-0">
+                    <h4 className="text-[15px] font-bold text-[#30271F] leading-tight truncate">
+                      {caseItem.farmer_name}
+                    </h4>
+                    <p className="text-[13px] font-medium text-[#70685E] truncate mt-0.5">
+                      {village ? `${village} • ` : ''}
+                      {createdAt}
+                    </p>
                   </div>
                 </div>
 
-                {/* Detailed Description */}
-                <p className="text-xs text-[#382820] leading-relaxed bg-[#FFFDF7] p-3 rounded-2xl border border-[#E9D4AE]">
-                  {description}
-                </p>
-
-                {/* Toggle Recovery Updates Timeline */}
                 <button
-                  onClick={() => setSelectedCaseId(isExpanded ? null : caseItem.id)}
-                  className="w-full py-2 px-3 rounded-2xl bg-[#F5E1BA] hover:bg-[#E9D4AE] text-[#382820] font-extrabold text-xs flex items-center justify-between transition border border-[#E9D4AE]"
+                  type="button"
+                  onClick={() => handleUpvote(caseItem.id)}
+                  title="Mark experience helpful"
+                  className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-[#FAF7EF] hover:bg-[#E9F0E1] border border-[#E7E0D3] text-[12px] font-semibold text-[#30271F] gm-btn-press flex-shrink-0"
                 >
-                  <span className="flex items-center space-x-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#B85A2B]" />
-                    <span>{t.community.recoveryTimeline} ({caseItem.recovery_updates.length} {t.community.updatesWord})</span>
-                  </span>
-                  {isExpanded ? <ChevronUp className="w-4 h-4 text-[#79513A]" /> : <ChevronDown className="w-4 h-4 text-[#79513A]" />}
+                  <ThumbsUp className="w-3.5 h-3.5 text-[#64835B]" strokeWidth={1.8} />
+                  <span>{caseItem.helpful_votes}</span>
                 </button>
               </div>
 
-              {/* Expanded Recovery Updates Timeline & Community Responses */}
-              {isExpanded && (
-                <div className="px-4 pb-4 pt-1 bg-[#FFFDF7] border-t border-[#E9D4AE] space-y-4 text-xs">
-                  {/* Recovery Milestones */}
-                  <div className="space-y-2.5">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
-                      {t.community.chronologicalTimeline}
+              {/* 2. Large Actual Cattle Photograph */}
+              {hasPhoto ? (
+                <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#F1F2DF]">
+                  <img
+                    src={caseItem.photo_url}
+                    alt={title}
+                    className="w-full h-full object-cover object-center gm-photo-zoom"
+                  />
+                  {caseItem.is_sample_data && (
+                    <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-[#30271F]/70 text-[#FFFEFA] text-[11px] font-medium">
+                      Illustrative AI-generated image
                     </span>
-                    <div className="space-y-2 border-l-2 border-[#D76A2E] ml-2 pl-3">
+                  )}
+                </div>
+              ) : (
+                <div className="mx-5 rounded-[16px] bg-[#FAF7EF] border border-dashed border-[#D8CEBC] h-28 flex items-center justify-center text-[13px] text-[#70685E] font-medium">
+                  No photograph uploaded for this experience
+                </div>
+              )}
+
+              {/* 3. Breed & Observation Category + Title + 3-line Experience */}
+              <div className="p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E9F0E1] text-[#214D3C] font-semibold">
+                    {breed}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFF0D0] text-[#8E5B08] font-semibold">
+                    {conditionCat}
+                  </span>
+                </div>
+
+                <h3 className="text-[19px] font-bold text-[#30271F] leading-snug">
+                  {title}
+                </h3>
+
+                <p
+                  className={`text-[15px] text-[#70685E] leading-relaxed ${
+                    isTextExpanded ? '' : 'line-clamp-3'
+                  }`}
+                >
+                  {description}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedCaseIds(prev => ({ ...prev, [caseItem.id]: !isTextExpanded }))
+                  }
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#214D3C] hover:text-[#173B2E] gm-btn-press"
+                >
+                  <span>{isTextExpanded ? 'Show less' : 'Read full experience'}</span>
+                  <ArrowRight
+                    className={`w-4 h-4 transition-transform ${isTextExpanded ? 'rotate-90' : ''}`}
+                    strokeWidth={1.8}
+                  />
+                </button>
+
+                {/* Bottom Action Strip: Recovery timeline + Save */}
+                <div className="pt-3 border-t border-[#E7E0D3] flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setTimelineOpenIds(prev => ({ ...prev, [caseItem.id]: !isTimelineOpen }))
+                    }
+                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#30271F] hover:text-[#214D3C] gm-btn-press"
+                  >
+                    <Clock className="w-[18px] h-[18px] text-[#B96942]" strokeWidth={1.8} />
+                    <span>Recovery timeline ({caseItem.recovery_updates.length})</span>
+                    {isTimelineOpen ? (
+                      <ChevronUp className="w-4 h-4 text-[#70685E]" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-[#70685E]" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleSave(caseItem.id)}
+                    aria-label={isSaved ? 'Remove saved post' : 'Save post'}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] border text-[13px] font-semibold gm-btn-press ${
+                      isSaved
+                        ? 'bg-[#E9F0E1] border-[#214D3C] text-[#214D3C]'
+                        : 'bg-[#FAF7EF] border-[#E7E0D3] text-[#70685E] hover:text-[#30271F]'
+                    }`}
+                  >
+                    <Bookmark
+                      className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`}
+                      strokeWidth={1.8}
+                    />
+                    <span>{isSaved ? 'Saved' : 'Save'}</span>
+                  </button>
+                </div>
+
+                {/* Expandable Recovery Timeline & Responses */}
+                <div className="gm-accordion-grid" data-open={isTimelineOpen}>
+                  <div className="gm-accordion-inner space-y-4 pt-3">
+                    <div className="relative pl-6 space-y-3 border-l-2 border-[#CBD6BE] ml-2">
                       {caseItem.recovery_updates.map((update, idx) => {
-                        const milestoneTitle =
+                        const mTitle =
                           language === 'te'
                             ? update.title_te
                             : language === 'hi'
                             ? update.title_hi || update.title_en
                             : update.title_en;
-                        const milestoneDesc =
+                        const mDesc =
                           language === 'te'
                             ? update.description_te
                             : language === 'hi'
                             ? update.description_hi || update.description_en
                             : update.description_en;
-                        const statusLabel = t.community.statusLabels[update.status] || update.status;
 
                         return (
                           <div key={idx} className="relative space-y-0.5">
-                            <div className="w-2.5 h-2.5 rounded-full bg-[#B85A2B] absolute -left-[17px] top-1" />
-                            <div className="flex items-center justify-between">
-                              <span className="font-extrabold text-xs text-[#382820]">
-                                {milestoneTitle}
-                              </span>
-                              <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                                update.status === 'recovered'
-                                  ? 'bg-[#E2F0E6] text-[#2E7D32]'
-                                  : update.status === 'vet_inspected'
-                                  ? 'bg-[#E3F2FD] text-[#1976D2]'
-                                  : 'bg-[#F5E1BA] text-[#79513A]'
-                              }`}>
-                                {statusLabel}
+                            <span
+                              className="w-2.5 h-2.5 rounded-full bg-[#214D3C] absolute -left-[30px] top-1.5 ring-4 ring-[#FFFEFA]"
+                              aria-hidden="true"
+                            />
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[14px] font-bold text-[#30271F]">{mTitle}</span>
+                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#E9F0E1] text-[#214D3C]">
+                                {t.community.statusLabels[update.status] || update.status}
                               </span>
                             </div>
-                            <p className="text-[11px] text-[#5C3A27] leading-relaxed">
-                              {milestoneDesc}
-                            </p>
+                            <p className="text-[13px] text-[#70685E] leading-relaxed">{mDesc}</p>
                           </div>
                         );
                       })}
                     </div>
-                  </div>
 
-                  {/* Community Responses & Add Reply */}
-                  <div className="space-y-2 pt-2 border-t border-[#E9D4AE]">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#79513A] block">
-                      {t.community.responsesTitle}:
-                    </span>
-                    {caseItem.community_responses.map((resp, idx) => {
-                      const roleLabel = t.community.roles[resp.role] || resp.role;
-                      const respComment =
-                        language === 'te'
-                          ? resp.comment_te || resp.comment
-                          : language === 'hi'
-                          ? resp.comment_hi || resp.comment
-                          : resp.comment;
-                      const respTime =
-                        language === 'te'
-                          ? resp.time_ago_te || resp.time_ago
-                          : language === 'hi'
-                          ? resp.time_ago_hi || resp.time_ago
-                          : resp.time_ago;
-
-                      return (
-                        <div key={idx} className="p-2.5 bg-[#FFFAED] rounded-2xl border border-[#E9D4AE] space-y-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-[#382820]">
-                              {resp.author} ({roleLabel})
+                    <div className="pt-3 border-t border-[#E7E0D3] space-y-2.5">
+                      <span className="text-[12px] font-bold uppercase tracking-wider text-[#70685E] block">
+                        Community Responses
+                      </span>
+                      {caseItem.community_responses.map((resp, idx) => (
+                        <div
+                          key={idx}
+                          className="p-3 rounded-[12px] bg-[#FAF7EF] border border-[#E7E0D3] space-y-0.5"
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[13px]">
+                            <strong className="text-[#30271F]">{resp.author}</strong>
+                            <span className="text-[11px] text-[#70685E]">
+                              {language === 'te'
+                                ? resp.time_ago_te || resp.time_ago
+                                : language === 'hi'
+                                ? resp.time_ago_hi || resp.time_ago
+                                : resp.time_ago}
                             </span>
-                            <span className="text-[9px] text-[#79513A]">{respTime}</span>
                           </div>
-                          <p className="text-[11px] text-[#5C3A27]">
-                            {respComment}
+                          <p className="text-[13px] text-[#70685E]">
+                            {language === 'te'
+                              ? resp.comment_te || resp.comment
+                              : language === 'hi'
+                              ? resp.comment_hi || resp.comment
+                              : resp.comment}
                           </p>
                         </div>
-                      );
-                    })}
+                      ))}
 
-                    <form onSubmit={(e) => handleAddReply(caseItem.id, e)} className="flex items-center gap-2 pt-1">
-                      <input
-                        type="text"
-                        value={replyDrafts[caseItem.id] || ''}
-                        onChange={(e) => setReplyDrafts(prev => ({ ...prev, [caseItem.id]: e.target.value }))}
-                        placeholder={t.community.addReplyPlaceholder}
-                        className="flex-1 min-w-0 px-3 py-2 bg-[#FFFAED] border border-[#E9D4AE] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#FFBC4C]"
-                      />
-                      <button
-                        type="submit"
-                        className="px-3 py-2 bg-[#B85A2B] hover:bg-[#9E4920] text-white rounded-xl text-xs font-bold flex items-center space-x-1 flex-shrink-0"
-                        title={t.community.postReplyBtn}
+                      <form
+                        onSubmit={e => handleAddReply(caseItem.id, e)}
+                        className="flex items-center gap-2"
                       >
-                        <Send className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">{t.community.postReplyBtn}</span>
-                      </button>
-                    </form>
+                        <input
+                          type="text"
+                          value={replyDrafts[caseItem.id] || ''}
+                          onChange={e =>
+                            setReplyDrafts(prev => ({ ...prev, [caseItem.id]: e.target.value }))
+                          }
+                          placeholder={t.community.addReplyPlaceholder}
+                          className="flex-1 min-w-0 h-10 px-3 bg-[#FAF7EF] border border-[#E7E0D3] rounded-[12px] text-[13px] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
+                        />
+                        <button
+                          type="submit"
+                          className="h-10 px-3.5 bg-[#214D3C] hover:bg-[#173B2E] text-white rounded-[12px] text-[13px] font-semibold inline-flex items-center gap-1.5 gm-btn-press"
+                        >
+                          <Send className="w-3.5 h-3.5" strokeWidth={1.8} />
+                          <span className="hidden sm:inline">Post</span>
+                        </button>
+                      </form>
+                    </div>
                   </div>
                 </div>
-              )}
-
-              {/* Card Footer: Helpful Upvote & Meta */}
-              <div className="px-4 py-2.5 border-t border-[#E9D4AE] flex items-center justify-between bg-[#FFFAED] text-xs">
-                <button
-                  onClick={() => handleUpvote(caseItem.id)}
-                  className="flex items-center space-x-1.5 text-[#382820] hover:text-[#24420A] font-bold px-3 py-1 rounded-xl bg-[#81ae46]/20 border border-[#81ae46]/30 hover:bg-[#81ae46] hover:text-white transition"
-                >
-                  <ThumbsUp className="w-3.5 h-3.5 text-[#3B5E1A]" />
-                  <span>{caseItem.helpful_votes} {t.community.upvote}</span>
-                </button>
-
-                <span className="text-[10px] text-[#79513A] font-medium">
-                  {t.sampleDataBadge}
-                </span>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
 
-      {/* Share Case Modal */}
+      {/* Share a Case Study Modal */}
       {showNewCaseModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE] max-h-[90vh] overflow-y-auto text-xs">
-            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2.5">
-              <h3 className="font-extrabold text-base text-[#382820]">{t.community.newPost}</h3>
-              <button onClick={() => setShowNewCaseModal(false)} className="text-[#79513A] hover:text-[#382820]">
+        <div className="fixed inset-0 z-50 bg-[#30271F]/45 flex items-center justify-center p-4">
+          <div className="gm-modal-enter bg-[#FFFEFA] rounded-[22px] max-w-md w-full p-6 space-y-4 shadow-2xl border border-[#E7E0D3] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E7E0D3] pb-3">
+              <h3 className="gm-section-title">Share a Case Study</h3>
+              <button
+                type="button"
+                onClick={() => setShowNewCaseModal(false)}
+                className="text-[#70685E] hover:text-[#30271F]"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateCase} className="space-y-3">
+            <form onSubmit={handleCreateCase} className="space-y-3.5 text-[14px]">
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.nameLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.community.modal.nameLabel}
+                </label>
                 <input
                   type="text"
                   required
                   value={newFarmerName}
-                  onChange={(e) => setNewFarmerName(e.target.value)}
+                  onChange={e => setNewFarmerName(e.target.value)}
                   placeholder={t.community.modal.namePlaceholder}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  className="w-full px-3.5 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.villageLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.community.modal.villageLabel}
+                </label>
                 <input
                   type="text"
                   value={newVillage}
-                  onChange={(e) => setNewVillage(e.target.value)}
+                  onChange={e => setNewVillage(e.target.value)}
                   placeholder={t.community.modal.villagePlaceholder}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  className="w-full px-3.5 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.caseTitleLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.community.modal.caseTitleLabel}
+                </label>
                 <input
                   type="text"
                   required
                   value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
+                  onChange={e => setNewTitle(e.target.value)}
                   placeholder={t.community.modal.titlePlaceholder}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  className="w-full px-3.5 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.breedLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.community.modal.breedLabel}
+                </label>
                 <select
                   value={newBreedKey}
-                  onChange={(e) => setNewBreedKey(e.target.value as BreedKey)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  onChange={e => setNewBreedKey(e.target.value as BreedKey)}
+                  className="w-full px-3 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 >
                   <option value="ongole">{t.cows.breeds.ongole}</option>
                   <option value="gir">{t.cows.breeds.gir}</option>
@@ -470,16 +582,18 @@ export function CommunitySection() {
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.cows.modal.cattlePhoto}</label>
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 rounded-2xl overflow-hidden bg-[#F5E1BA] border border-[#E9D4AE] flex items-center justify-center flex-shrink-0 p-1">
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.cows.modal.cattlePhoto}
+                </label>
+                <div className="flex items-center gap-3">
+                  <div className="w-16 h-12 rounded-[12px] overflow-hidden bg-[#FAF7EF] border border-[#E7E0D3] flex items-center justify-center flex-shrink-0">
                     {newPhotoUrl ? (
-                      <img src={newPhotoUrl} alt={t.cows.modal.cattlePhoto} className="w-full h-full object-contain" />
+                      <img src={newPhotoUrl} alt="Upload preview" className="w-full h-full object-cover" />
                     ) : (
-                      <Camera className="w-5 h-5 text-[#79513A]" />
+                      <Camera className="w-5 h-5 text-[#70685E]" />
                     )}
                   </div>
-                  <label className="cursor-pointer bg-[#F5E1BA] hover:bg-[#E9D4AE] text-[#382820] font-bold px-3 py-2 rounded-xl text-xs border border-[#E9D4AE] transition">
+                  <label className="cursor-pointer bg-[#FAF7EF] hover:bg-[#E9F0E1] text-[#214D3C] font-semibold px-4 py-2 rounded-[12px] border border-[#E7E0D3] transition">
                     {t.cows.modal.uploadPhoto}
                     <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
                   </label>
@@ -487,32 +601,35 @@ export function CommunitySection() {
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.community.modal.detailedObsLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.community.modal.detailedObsLabel}
+                </label>
                 <textarea
                   rows={3}
                   required
                   value={newDescription}
-                  onChange={(e) => setNewDescription(e.target.value)}
+                  onChange={e => setNewDescription(e.target.value)}
                   placeholder={t.community.modal.obsPlaceholder}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  className="w-full px-3.5 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 />
               </div>
 
-              <div className="p-2.5 bg-[#81ae46]/20 border border-[#81ae46]/30 rounded-xl text-[10px] text-[#3B5E1A] leading-tight font-medium">
-                ⚠️ {t.community.modal.safetyWarning}
+              <div className="p-3 bg-[#FFF0D0]/65 border border-[#E7E0D3] rounded-[12px] text-[12px] text-[#30271F] flex items-start gap-2">
+                <MoreHorizontal className="w-4 h-4 text-[#B96942] flex-shrink-0 mt-0.5" />
+                <span>{t.community.modal.safetyWarning}</span>
               </div>
 
-              <div className="pt-2 flex space-x-2">
+              <div className="pt-2 flex gap-3">
                 <button
                   type="button"
                   onClick={() => setShowNewCaseModal(false)}
-                  className="flex-1 py-3 bg-[#F5E1BA] text-[#79513A] font-bold rounded-2xl border border-[#E9D4AE]"
+                  className="flex-1 h-11 bg-[#FAF7EF] text-[#70685E] font-semibold rounded-[12px] border border-[#E7E0D3] gm-btn-press"
                 >
                   {t.actions.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-[#B85A2B] hover:bg-[#9E4920] text-white font-bold rounded-2xl shadow-[0_3px_0_0_#79513A] transition active:scale-95"
+                  className="flex-1 h-11 bg-[#214D3C] hover:bg-[#173B2E] text-white font-semibold rounded-[12px] gm-btn-press"
                 >
                   {t.actions.save}
                 </button>

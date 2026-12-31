@@ -5,6 +5,11 @@ import { evaluateRagRequest, RagTurn } from '@/lib/ai/rag';
 import { normalizeInput } from '@/lib/ai/normalizer';
 import { buildConversationMemory } from '@/lib/ai/context';
 import { classifyIntent } from '@/lib/ai/intent';
+import {
+  sanitizeAnimalContext,
+  isAnimalRecordQuestion,
+  buildAnimalRecordSummaryResponse,
+} from '@/lib/ai/animal-context';
 import { BookChunk, SupportedLanguage } from '@/lib/types';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase/client';
 
@@ -20,6 +25,7 @@ export async function POST(req: NextRequest) {
       filterChapter = null,
       filterCategory = null,
       filterSystem = null,
+      animalContext: rawAnimalContext = null,
     } = body as {
       query?: string;
       language?: SupportedLanguage;
@@ -29,9 +35,11 @@ export async function POST(req: NextRequest) {
       filterChapter?: number | null;
       filterCategory?: string | null;
       filterSystem?: string | null;
+      animalContext?: unknown;
     };
 
     const hasPhoto = Boolean(photoBase64 || imageUrl);
+    const animalContext = sanitizeAnimalContext(rawAnimalContext);
 
     if ((!query || query.trim().length === 0) && !hasPhoto) {
       const emptyErrors: Record<SupportedLanguage, string> = {
@@ -40,6 +48,25 @@ export async function POST(req: NextRequest) {
         hi: 'कृपया अपना प्रश्न या लक्षण दर्ज करें',
       };
       return NextResponse.json({ error: emptyErrors[language] || emptyErrors.en }, { status: 400 });
+    }
+
+    // If user is asking specifically about the connected animal's stored profile / history,
+    // answer strictly from the authorized context — honestly distinguishing historical records
+    // from current symptoms and explicitly calling out missing records (never fabricating data).
+    if (animalContext && isAnimalRecordQuestion(query, animalContext.name)) {
+      return NextResponse.json(
+        {
+          content: buildAnimalRecordSummaryResponse(animalContext, language),
+          citations: [],
+          refusal: false,
+          emergency: false,
+          kind: 'animal_record_summary',
+          intent: 'ANIMAL_RECORD_LOOKUP',
+          responseLanguage: language,
+          animalId: animalContext.id,
+        },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
@@ -87,10 +114,27 @@ export async function POST(req: NextRequest) {
       externalVerifiedChunks,
     });
 
+    // Subtle factual context badge line ONLY for non-emergency grounded health replies when an animal is linked
+    const animalNote =
+      animalContext && decision.kind === 'grounded_answer'
+        ? `\n\n*Context on file for **${animalContext.name}** (${animalContext.breed}${
+            typeof animalContext.age_years === 'number' ? `, ${animalContext.age_years} yrs` : ''
+          }): ${
+            animalContext.vaccination_status
+              ? `Vaccination note — ${animalContext.vaccination_status}. `
+              : 'Vaccination status not recorded. '
+          }${
+            animalContext.recentHealthRecords.length > 0
+              ? `Last saved historical incident: ${animalContext.recentHealthRecords[0].incident_date} (${animalContext.recentHealthRecords[0].symptoms.join(', ')}).`
+              : 'No past health incidents recorded yet.'
+          } Historical records do not confirm today's symptoms.*`
+        : '';
+
     // Emergency, follow-up questions, unverified/missing OCR blocks, photo screening, and strict refusals
     // are returned deterministically without generative drift.
     if (decision.kind !== 'grounded_answer') {
-        return NextResponse.json({
+      return NextResponse.json(
+        {
           content: decision.content,
           triageAlert: decision.triageAlert,
           citations: decision.citations,
@@ -101,7 +145,10 @@ export async function POST(req: NextRequest) {
           intent: decision.intent,
           responseLanguage: decision.responseLanguage,
           diagnostics: decision.diagnostics,
-        }, { headers: { 'Cache-Control': 'no-store' } });
+          animalId: animalContext?.id,
+        },
+        { headers: { 'Cache-Control': 'no-store' } }
+      );
     }
 
     // Only invoke Gemini for conversational phrasing when verified chunks exist AND not a deterministic detailed/contextual follow-up or v0.3 structured card
@@ -135,13 +182,14 @@ export async function POST(req: NextRequest) {
             : '';
 
           return NextResponse.json({
-            content: `${photoPrefix}${responseText}`,
+            content: `${photoPrefix}${responseText}${animalNote}`,
             citations: decision.citations,
             refusal: false,
             emergency: false,
             kind: decision.kind,
             intent: decision.intent,
             responseLanguage: decision.responseLanguage,
+            animalId: animalContext?.id,
             diagnostics: decision.diagnostics
               ? { ...decision.diagnostics, executionMode: 'gemini_enabled' as const }
               : undefined,
@@ -167,16 +215,20 @@ export async function POST(req: NextRequest) {
         : '📷 *Note: Photographs cannot serve as a definitive diagnosis — below is Go Sanjeevani guidance based on your symptom description.*\n\n'
       : '';
 
-    return NextResponse.json({
-      content: `${photoPrefix}${decision.content}`,
-      citations: decision.citations,
-      refusal: false,
-      emergency: false,
-      kind: decision.kind,
-      intent: decision.intent,
-      responseLanguage: decision.responseLanguage,
-      diagnostics: decision.diagnostics,
-    }, { headers: { 'Cache-Control': 'no-store' } });
+    return NextResponse.json(
+      {
+        content: `${photoPrefix}${decision.content}${animalNote}`,
+        citations: decision.citations,
+        refusal: false,
+        emergency: false,
+        kind: decision.kind,
+        intent: decision.intent,
+        responseLanguage: decision.responseLanguage,
+        animalId: animalContext?.id,
+        diagnostics: decision.diagnostics,
+      },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
   } catch (error) {
     console.error('Error in /api/surabhi:', error);
     return NextResponse.json(

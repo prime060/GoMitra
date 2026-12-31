@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronRight, ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { ChevronRight, ChevronUp, Info } from 'lucide-react';
 
 interface GoVigyanaExplorerProps {
   onExploreTopic: (query: string) => void;
@@ -17,22 +17,17 @@ const EXPLORE_GROUPS: {
   id: string;
   title: string;
   subtitle: string;
-  art: React.ReactNode;
+  imageUrl?: string;
+  imageAlt?: string;
+  fallbackArt?: React.ReactNode;
   items: WisdomItem[];
 }[] = [
   {
     id: 'texts',
     title: 'Traditional texts',
     subtitle: 'Granthas & śāstras',
-    art: (
-      <svg viewBox="0 0 64 56" className="w-full h-full" aria-hidden="true">
-        <rect width="64" height="56" fill="#FBF1DD" />
-        <rect x="8" y="18" width="48" height="20" rx="4" fill="#D5A65E" stroke="#8F6327" strokeWidth="1.5" />
-        <rect x="10" y="23" width="44" height="3" fill="#E8C688" />
-        <rect x="10" y="30" width="44" height="3" fill="#B9843D" />
-        <path d="M22 17 L22 39 M42 17 L42 39" stroke="#6E441A" strokeWidth="2.5" />
-      </svg>
-    ),
+    imageUrl: '/images/surabhi/explore-texts.jpg',
+    imageAlt: 'Tied bundle of traditional Indian palm-leaf manuscripts',
     items: [
       { title: 'Krishi Parashara', badge: 'Historical', query: 'What does Krishi Parashara record about cattle care?' },
       { title: 'Sahadeva Pashuvaidya Shastramu', badge: 'Historical', query: 'What does Sahadeva Pashuvaidya Shastramu document?' },
@@ -47,7 +42,8 @@ const EXPLORE_GROUPS: {
     id: 'herbs',
     title: 'Herbs & care',
     subtitle: 'Ayurveda, Siddha & Gopalan',
-    art: (
+    // Image generation returned HTTP 503 for explore_herbs; crisp warm fallback kept honestly until regenerated.
+    fallbackArt: (
       <svg viewBox="0 0 64 56" className="w-full h-full" aria-hidden="true">
         <rect width="64" height="56" fill="#F2F6EA" />
         <path d="M16 28 Q32 48 48 28 Z" fill="#A99E8D" stroke="#6F6558" strokeWidth="1.5" />
@@ -77,8 +73,8 @@ export function GoVigyanaExplorer({ onExploreTopic }: GoVigyanaExplorerProps) {
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
 
   return (
-    <div className="rounded-[24px] bg-[#FFFDF7] border border-[#E6D6B8] p-4 shadow-[0_8px_24px_-12px_rgba(23,59,41,0.16)] space-y-2.5">
-      <h3 className="font-subheading text-base text-[#173B29]">
+    <div className="rounded-[22px] bg-[#FFFDF7] border border-[#E6D6B8] p-3.5 shadow-[0_8px_24px_-12px_rgba(23,59,41,0.16)] space-y-2.5">
+      <h3 className="font-subheading text-[15px] text-[#173B29]">
         Explore Go Vigyāna
       </h3>
 
@@ -91,11 +87,20 @@ export function GoVigyanaExplorer({ onExploreTopic }: GoVigyanaExplorerProps) {
                 type="button"
                 onClick={() => setExpandedGroup(isOpen ? null : group.id)}
                 aria-expanded={isOpen}
-                className="w-full p-2.5 flex items-center justify-between gap-2.5 hover:bg-[#F5EBD4] transition text-left"
+                className="w-full p-2 flex items-center justify-between gap-2.5 hover:bg-[#F5EBD4] transition text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-12 h-10 rounded-xl overflow-hidden border border-[#E2D4B7] flex-shrink-0">
-                    {group.art}
+                  <div className="w-12 h-10 rounded-xl overflow-hidden border border-[#E2D4B7] bg-[#FFF8E8] flex-shrink-0">
+                    {group.imageUrl ? (
+                      <img
+                        src={group.imageUrl}
+                        alt={group.imageAlt || group.title}
+                        className="w-full h-full object-cover object-center"
+                        draggable={false}
+                      />
+                    ) : (
+                      group.fallbackArt
+                    )}
                   </div>
                   <div className="min-w-0">
                     <div className="font-subheading text-sm text-[#173B29] leading-tight truncate">
@@ -135,11 +140,11 @@ export function GoVigyanaExplorer({ onExploreTopic }: GoVigyanaExplorerProps) {
         })}
       </div>
 
-      {/* Honest provenance note matching reference */}
+      {/* Honest provenance note */}
       <div className="pt-2 border-t border-[#ECE0C6] flex items-start gap-2 text-[11px] text-[#526052]">
         <Info className="w-3.5 h-3.5 text-[#244735] flex-shrink-0 mt-0.5" />
         <p className="leading-snug">
-          <strong className="text-[#173B29]">Sources &amp; guidance:</strong> Answers are rooted in traditional ethnoveterinary knowledge and safety-checked references. Traditional claims are labelled separately from veterinary evidence.
+          <strong className="text-[#173B29]">Sources &amp; guidance:</strong> Answers are rooted in traditional ethnoveterinary knowledge. Traditional claims are labelled separately from veterinary evidence.
         </p>
       </div>
     </div>

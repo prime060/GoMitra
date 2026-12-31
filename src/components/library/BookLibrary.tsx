@@ -20,19 +20,33 @@ import {
   Leaf,
   Sparkles,
   Droplets,
-  Filter,
+  ChevronRight,
   ChevronDown,
+  ChevronUp,
   Search,
   X,
+  ClipboardList,
+  Scale,
+  Stethoscope,
 } from 'lucide-react';
 import { BookChunk } from '@/lib/types';
 
 type TreatmentCategory = 'all' | 'gow-health' | 'natural-remedies' | 'ayurveda' | 'homeopathy' | 'allopathy';
 
+const CHAPTER_ART_MAP: Record<number, string> = {
+  1: '/images/redesign/chapter-health.jpg',
+  2: '/images/redesign/resting-calf.jpg',
+  3: '/images/surabhi/card-health.jpg',
+  4: '/images/surabhi/card-care.jpg',
+  5: '/images/redesign/nutrition-basket.jpg',
+};
+
 export function BookLibrary() {
   const { language, t, activeAudioId, playSpeech, searchQuery, setSearchQuery } = useApp();
   const [selectedChapterId, setSelectedChapterId] = useState<string>(SEED_CHAPTERS[0].id);
   const [selectedCategory, setSelectedCategory] = useState<TreatmentCategory>('all');
+  const [expandedChunkIds, setExpandedChunkIds] = useState<Record<string, boolean>>({});
+  const [showSectionIndex, setShowSectionIndex] = useState(false);
 
   const categoryOptions: {
     id: TreatmentCategory;
@@ -49,10 +63,8 @@ export function BookLibrary() {
 
   const selectedChapter = SEED_CHAPTERS.find(c => c.id === selectedChapterId) || SEED_CHAPTERS[0];
   const localizedChapter = getLocalizedBookChapter(selectedChapter, language);
-
   const trimmedSearch = searchQuery.trim();
 
-  // Filter verified chunks by active search across ALL chapters OR selected chapter + treatment discipline
   const filteredChunks = useMemo(() => {
     const basePool = trimmedSearch ? findMatchingChunks(trimmedSearch, 20) : SEED_CHUNKS;
 
@@ -95,40 +107,36 @@ export function BookLibrary() {
     playSpeech(chunk.id, contentToRead);
   };
 
-  const activeCategoryLabel = categoryOptions.find(c => c.id === selectedCategory)?.label || t.library.disciplines.all;
+  const toggleExpand = (id: string) => {
+    setExpandedChunkIds(prev => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
-    <div className="w-full p-3 sm:p-5 lg:p-6 space-y-5 pb-24 md:pb-8">
-      {/* Header + Inline Library Search */}
-      <div className="bg-[#FFFAED] rounded-3xl p-5 border border-[#E9D4AE] shadow-card space-y-3">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <div className="inline-flex items-center space-x-1.5 text-[#3B5E1A] text-xs font-bold uppercase tracking-wider mb-1 bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
-              <BookOpen className="w-3.5 h-3.5 text-[#3B5E1A]" />
-              <span>{t.library.title}</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#382820] leading-tight">
-              {t.library.codexTitle}
-            </h2>
-            <p className="text-xs text-[#79513A] mt-1 leading-relaxed font-medium">
-              {t.library.subtitle}
+    <div className="gm-page-enter w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 pb-28 md:pb-10 space-y-5">
+      {/* 165px Warm Parchment Header */}
+      <div className="relative overflow-hidden rounded-[24px] bg-[#F5EFE2] border border-[#E7E0D3] min-h-[165px] flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:px-8">
+        <div className="relative z-10 flex-1 max-w-2xl space-y-3">
+          <div className="space-y-1">
+            <h1 className="gm-page-title">Care Guide</h1>
+            <p className="text-[15px] font-medium text-[#70685E]">
+              Explore traditional knowledge of cattle care.
             </p>
           </div>
 
-          {/* Search input synced with global searchQuery */}
-          <div className="relative w-full md:w-80 flex items-center">
-            <Search className="w-4 h-4 text-[#79513A] absolute left-3.5 pointer-events-none" />
+          <div className="relative w-full max-w-xl flex items-center">
+            <Search className="w-[19px] h-[19px] text-[#70685E] absolute left-4 pointer-events-none" strokeWidth={1.8} />
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={e => setSearchQuery(e.target.value)}
               placeholder={t.actions.searchPlaceholder}
-              className="w-full pl-9 pr-8 py-2.5 bg-[#FFFDF7] text-[#382820] text-xs rounded-2xl border border-[#E9D4AE] focus:outline-none focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E]"
+              className="w-full h-11 pl-11 pr-9 bg-[#FFFEFA] text-[#30271F] text-[15px] rounded-[14px] border border-[#E7E0D3] focus:outline-none focus:border-[#214D3C] placeholder-[#70685E]"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 p-1 text-[#79513A] hover:text-[#382820]"
+                className="absolute right-3 p-1 text-[#70685E] hover:text-[#30271F]"
                 aria-label={t.library.clearSearch}
               >
                 <X className="w-4 h-4" />
@@ -137,44 +145,92 @@ export function BookLibrary() {
           </div>
         </div>
 
-        {trimmedSearch && (
-          <div className="flex items-center justify-between bg-[#F5E1BA]/60 px-3.5 py-2 rounded-2xl text-xs">
-            <span className="font-bold text-[#382820]">
-              {t.library.searchActivePrefix} &quot;{trimmedSearch}&quot; ({filteredChunks.length})
-            </span>
-            <button
-              onClick={() => setSearchQuery('')}
-              className="font-extrabold text-[#B85A2B] hover:underline"
-            >
-              {t.library.clearSearch}
-            </button>
-          </div>
-        )}
+        <div className="relative z-10 hidden md:block w-[270px] h-[150px] flex-shrink-0 overflow-hidden rounded-[18px]">
+          <img
+            src="/images/redesign/care-guide-books.jpg"
+            alt="Traditional Indian reference books and botanical ingredients"
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
       </div>
 
-      {/* Desktop 2-Column Workspace: Filters/Chapters Left + Cards Right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-[80px]">
-          {/* Discipline Filter */}
-          <div className="bg-[#FFFAED] rounded-3xl p-4 border border-[#E9D4AE] shadow-card space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center space-x-2">
-                <Filter className="w-4 h-4 text-[#B85A2B]" />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#382820]">
-                  {t.library.treatmentDisciplines}
-                </h3>
-              </div>
-              <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 border border-[#81ae46]/30 px-2 py-0.5 rounded-full truncate">
-                {activeCategoryLabel}
+      {/* 300px Chapter Directory / Reading Area */}
+      <div className="grid grid-cols-1 lg:grid-cols-[300px_minmax(0,1fr)] gap-5 items-start">
+        {/* Chapter Directory (300px) */}
+        <aside className="space-y-4 lg:sticky lg:top-[92px]">
+          <div className="gm-card p-3 space-y-1.5">
+            <div className="px-2.5 pt-1 pb-2 flex items-center justify-between border-b border-[#E7E0D3]">
+              <h2 className="text-[13px] font-bold uppercase tracking-wider text-[#70685E]">
+                Chapters
+              </h2>
+              <span className="text-[12px] font-semibold text-[#64835B]">
+                {SEED_CHAPTERS.length} total
               </span>
             </div>
 
+            {SEED_CHAPTERS.map(ch => {
+              const isSelected = !trimmedSearch && ch.id === selectedChapterId;
+              const localizedCh = getLocalizedBookChapter(ch, language);
+              const artSrc = CHAPTER_ART_MAP[ch.chapter_number] || '/images/redesign/chapter-health.jpg';
+
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => {
+                    if (trimmedSearch) setSearchQuery('');
+                    setSelectedChapterId(ch.id);
+                  }}
+                  className={`w-full p-2 rounded-[16px] flex items-center gap-3 text-left transition gm-btn-press ${
+                    isSelected
+                      ? 'bg-[#E9F0E1] text-[#214D3C]'
+                      : 'bg-transparent hover:bg-[#FAF7EF] text-[#30271F]'
+                  }`}
+                >
+                  <div className="w-[58px] h-[58px] rounded-[14px] overflow-hidden bg-[#FFFEFA] border border-[#E7E0D3] flex-shrink-0">
+                    <img
+                      src={artSrc}
+                      alt={localizedCh.title}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className={`text-[14px] font-bold leading-snug line-clamp-2 ${
+                        isSelected ? 'text-[#214D3C]' : 'text-[#30271F]'
+                      }`}
+                    >
+                      {localizedCh.title}
+                    </div>
+                    <div className="text-[12px] font-medium text-[#70685E] mt-0.5">
+                      pp. {ch.page_start}–{ch.page_end}
+                    </div>
+                  </div>
+                  <ChevronRight
+                    className={`w-[18px] h-[18px] flex-shrink-0 ${
+                      isSelected ? 'text-[#214D3C]' : 'text-[#70685E]'
+                    }`}
+                    strokeWidth={1.8}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Discipline Filter */}
+          <div className="gm-card p-4 space-y-2.5">
+            <label
+              htmlFor="discipline-select"
+              className="text-[13px] font-bold uppercase tracking-wider text-[#70685E] block"
+            >
+              {t.library.treatmentDisciplines}
+            </label>
             <div className="relative">
               <select
+                id="discipline-select"
                 value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value as TreatmentCategory)}
-                aria-label={t.library.selectDisciplineAria}
-                className="w-full appearance-none bg-[#FFFDF7] text-[#382820] text-xs font-bold py-2.5 pl-3.5 pr-9 rounded-2xl border border-[#E9D4AE] focus:outline-none focus:ring-2 focus:ring-[#FFBC4C] cursor-pointer"
+                onChange={e => setSelectedCategory(e.target.value as TreatmentCategory)}
+                className="w-full appearance-none bg-[#FAF7EF] text-[#30271F] text-[14px] font-semibold h-11 pl-3.5 pr-9 rounded-[12px] border border-[#E7E0D3] focus:outline-none focus:border-[#214D3C] cursor-pointer"
               >
                 {categoryOptions.map(cat => (
                   <option key={cat.id} value={cat.id}>
@@ -182,226 +238,270 @@ export function BookLibrary() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 text-[#79513A] absolute right-3 top-3 pointer-events-none" />
+              <ChevronDown className="w-4 h-4 text-[#70685E] absolute right-3 top-3.5 pointer-events-none" />
             </div>
           </div>
+        </aside>
 
-          {/* Chapters Selector */}
-          {!trimmedSearch && (
-            <div className="flex lg:flex-col space-x-2 lg:space-x-0 lg:space-y-2 overflow-x-auto lg:overflow-visible pb-1 no-scrollbar">
-              {SEED_CHAPTERS.map(ch => {
-                const isSelected = ch.id === selectedChapterId;
-                const localizedCh = getLocalizedBookChapter(ch, language);
-                return (
-                  <button
-                    key={ch.id}
-                    onClick={() => setSelectedChapterId(ch.id)}
-                    className={`flex-shrink-0 lg:w-full px-4 py-3 rounded-2xl text-xs font-bold transition text-left border ${
-                      isSelected
-                        ? 'bg-[#FFBC4C] text-[#382820] border-[#D89B42] shadow-tactile font-black'
-                        : 'bg-[#FFFAED] text-[#79513A] border-[#E9D4AE] hover:bg-[#81ae46]/15 hover:border-[#81ae46]'
-                    }`}
-                  >
-                    <div className="text-[9px] opacity-80 uppercase tracking-wider text-[#79513A]">
-                      {t.library.chapter} {ch.chapter_number} • {t.library.page} {ch.page_start}–{ch.page_end}
-                    </div>
-                    <div className="max-w-[160px] lg:max-w-none truncate mt-0.5">{localizedCh.title}</div>
-                  </button>
-                );
-              })}
+        {/* Main Clear Reading Layout */}
+        <div className="space-y-4 min-w-0">
+          {trimmedSearch ? (
+            <div className="gm-card px-5 py-3.5 flex items-center justify-between gap-2">
+              <span className="text-[15px] font-semibold text-[#30271F]">
+                {t.library.searchActivePrefix} &quot;{trimmedSearch}&quot; ({filteredChunks.length})
+              </span>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="text-[14px] font-semibold text-[#B96942] hover:underline"
+              >
+                {t.library.clearSearch}
+              </button>
             </div>
-          )}
-        </div>
-
-        {/* Main Knowledge Cards Column */}
-        <div className="lg:col-span-8 space-y-4">
-          {!trimmedSearch && (
-            <div className="bg-[#81ae46]/20 border border-[#81ae46]/30 rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs">
-              <div className="min-w-0">
-                <span className="font-extrabold text-[#382820] block truncate">{localizedChapter.title}</span>
-                <p className="text-[11px] text-[#3B5E1A] font-medium">
-                  {t.library.page} {selectedChapter.page_start} - {selectedChapter.page_end}
-                </p>
+          ) : (
+            <div className="px-1 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span className="text-[12px] font-semibold uppercase tracking-wider text-[#B96942]">
+                  Chapter {selectedChapter.chapter_number} • Pages {selectedChapter.page_start}–{selectedChapter.page_end}
+                </span>
+                <h2 className="gm-section-title mt-0.5">{localizedChapter.title}</h2>
               </div>
-              <span className="bg-[#B85A2B] text-white text-[10px] font-bold px-2.5 py-1 rounded-xl flex items-center space-x-1 shadow-sm flex-shrink-0">
-                <ShieldCheck className="w-3 h-3 text-[#EAF3DF]" />
-                <span>{t.actions.verifiedBadge}</span>
+              <span className="text-[13px] font-medium text-[#70685E]">
+                {filteredChunks.length} reading entries
               </span>
             </div>
           )}
 
           {filteredChunks.length === 0 ? (
-            <div className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-6 text-center space-y-2">
-              <p className="text-xs text-[#79513A] font-medium">{t.library.noEntriesInDiscipline}</p>
-              <div className="flex items-center justify-center gap-4">
-                <button
-                  onClick={() => setSelectedCategory('all')}
-                  className="text-xs font-bold text-[#B85A2B] underline"
-                >
-                  {t.library.viewAllEntries}
-                </button>
-                {trimmedSearch && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="text-xs font-bold text-[#3B5E1A] underline"
-                  >
-                    {t.library.clearSearch}
-                  </button>
-                )}
-              </div>
+            <div className="gm-card p-8 text-center space-y-3">
+              <p className="text-[15px] font-medium text-[#70685E]">
+                {t.library.noEntriesInDiscipline}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSearchQuery('');
+                }}
+                className="px-4 py-2 rounded-[12px] bg-[#E9F0E1] text-[#214D3C] text-[14px] font-semibold gm-btn-press"
+              >
+                {t.library.viewAllEntries}
+              </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <div className="space-y-4">
               {filteredChunks.map(chunk => {
                 const isPlaying = activeAudioId === chunk.id;
+                const isExpanded = Boolean(expandedChunkIds[chunk.id]);
                 const localized = getLocalizedBookChunk(chunk, language);
+                const isGenuinelyVerified =
+                  chunk.is_verified &&
+                  (chunk.verification_status === 'Published' || chunk.verification_status === 'Verified');
 
                 return (
-                  <div
-                    key={chunk.id}
-                    className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-4 sm:p-5 shadow-card space-y-3 flex flex-col justify-between"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#3B5E1A] bg-[#81ae46]/20 px-2.5 py-0.5 rounded-lg mb-1 border border-[#81ae46]/30">
-                            📖 {t.library.page} {chunk.page_number}
-                          </span>
-                          <h3 className="font-black text-sm text-[#382820] leading-snug">
-                            {localized.sectionTitle}
-                          </h3>
+                  <article key={chunk.id} className="gm-card p-6 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="min-w-0 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#70685E]">
+                          {chunk.section_code && (
+                            <span className="font-semibold text-[#B96942]">
+                              Section {chunk.section_code}
+                            </span>
+                          )}
+                          <span>Go Sanjeevani • Page {chunk.page_number}</span>
+                          {isGenuinelyVerified && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E9F0E1] text-[#214D3C] text-[12px] font-semibold">
+                              <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.8} />
+                              <span>{t.actions.verifiedBadge}</span>
+                            </span>
+                          )}
                         </div>
-
-                        <button
-                          onClick={() => speakRemedy(chunk)}
-                          className={`p-2.5 rounded-2xl border transition flex-shrink-0 touch-target ${
-                            isPlaying
-                              ? 'bg-[#FDEDEC] border-[#F5B7B1] text-[#C0392B] animate-pulse'
-                              : 'bg-[#F5E1BA] border-[#E9D4AE] text-[#79513A] hover:bg-[#81ae46] hover:text-white'
-                          }`}
-                          title={t.actions.audioListen}
-                        >
-                          {isPlaying ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5 text-[#B85A2B]" />}
-                        </button>
+                        <h3 className="text-[19px] font-bold text-[#30271F] leading-snug">
+                          {localized.sectionTitle}
+                        </h3>
                       </div>
 
-                      <p className="text-xs text-[#382820] leading-relaxed bg-[#FFFDF7] p-3.5 rounded-2xl border border-[#E9D4AE]">
-                        {localized.content}
-                      </p>
-
-                      {localized.ingredients.length > 0 && (
-                        <div className="space-y-1.5">
-                          <h4 className="text-xs font-bold text-[#B85A2B] uppercase tracking-wider flex items-center">
-                            <span className="mr-1.5">🌿</span>
-                            {t.library.ingredients}
-                          </h4>
-                          <div className="flex flex-wrap gap-1.5">
-                            {localized.ingredients.map((ing, idx) => (
-                              <span
-                                key={idx}
-                                className="text-xs bg-[#F5E1BA] text-[#382820] border border-[#E9D4AE] px-2.5 py-1 rounded-xl font-medium"
-                              >
-                                {ing}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {localized.preparationSteps.length > 0 && (
-                        <div className="space-y-1">
-                          <h4 className="text-xs font-bold text-[#79513A] uppercase tracking-wider flex items-center">
-                            <span className="mr-1.5">🥣</span>
-                            {t.library.steps}
-                          </h4>
-                          <ol className="list-decimal list-inside text-xs text-[#5C3A27] space-y-1 bg-[#FFFDF7] p-3 rounded-2xl border border-[#E9D4AE]">
-                            {localized.preparationSteps.map((st, idx) => (
-                              <li key={idx} className="leading-relaxed">
-                                {st}
-                              </li>
-                            ))}
-                          </ol>
-                        </div>
-                      )}
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => speakRemedy(chunk)}
+                          className={`h-10 px-3.5 rounded-[12px] border text-[13px] font-semibold inline-flex items-center gap-1.5 gm-btn-press ${
+                            isPlaying
+                              ? 'bg-[#FDF1EF] border-[#ECC6C1] text-[#B84035]'
+                              : 'bg-[#FAF7EF] border-[#E7E0D3] text-[#30271F] hover:bg-[#E9F0E1] hover:text-[#214D3C]'
+                          }`}
+                        >
+                          {isPlaying ? (
+                            <VolumeX className="w-4 h-4" strokeWidth={1.8} />
+                          ) : (
+                            <Volume2 className="w-4 h-4" strokeWidth={1.8} />
+                          )}
+                          <span>{isPlaying ? 'Stop' : 'Listen'}</span>
+                        </button>
+                      </div>
                     </div>
 
-                    <div className="space-y-2.5 pt-1">
-                      {localized.dosage && (
-                        <div className="text-xs text-[#382820] bg-[#81ae46]/15 p-3 rounded-2xl border border-[#81ae46]/30">
-                          <strong className="text-[#3B5E1A] block mb-0.5">{t.library.dosage}:</strong>
-                          {localized.dosage}
-                        </div>
-                      )}
+                    {/* First 3 lines preview when collapsed; full comfortable width when expanded */}
+                    <p
+                      className={`text-[16px] leading-[1.65] text-[#30271F] max-w-[76ch] ${
+                        isExpanded ? '' : 'line-clamp-3'
+                      }`}
+                    >
+                      {localized.content}
+                    </p>
 
-                      {localized.contraindications && (
-                        <div className="text-xs bg-[#FDEDEC] text-[#78281F] p-3 rounded-2xl border border-[#F5B7B1] flex items-start space-x-2">
-                          <AlertCircle className="w-4 h-4 text-[#C0392B] flex-shrink-0 mt-0.5" />
-                          <div>
-                            <strong className="block font-bold">{t.library.contraindications}:</strong>
-                            <span>{localized.contraindications}</span>
+                    {/* Expandable full article details */}
+                    <div className="gm-accordion-grid" data-open={isExpanded}>
+                      <div className="gm-accordion-inner space-y-4 pt-1 max-w-[76ch]">
+                        {localized.ingredients.length > 0 && (
+                          <div className="rounded-[16px] bg-[#FAF7EF] border border-[#E7E0D3] p-4 space-y-2">
+                            <div className="flex items-center gap-2 text-[14px] font-bold text-[#214D3C]">
+                              <Leaf className="w-[18px] h-[18px]" strokeWidth={1.8} />
+                              <span>{t.library.ingredients}</span>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              {localized.ingredients.map((ing, idx) => (
+                                <span
+                                  key={idx}
+                                  className="px-3 py-1 rounded-full bg-[#FFFEFA] border border-[#E7E0D3] text-[14px] text-[#30271F] font-medium"
+                                >
+                                  {ing}
+                                </span>
+                              ))}
+                            </div>
                           </div>
+                        )}
+
+                        {localized.preparationSteps.length > 0 && (
+                          <div className="rounded-[16px] bg-[#FAF7EF] border border-[#E7E0D3] p-4 space-y-2">
+                            <div className="flex items-center gap-2 text-[14px] font-bold text-[#B96942]">
+                              <ClipboardList className="w-[18px] h-[18px]" strokeWidth={1.8} />
+                              <span>{t.library.steps}</span>
+                            </div>
+                            <ol className="list-decimal list-inside space-y-1.5 text-[15px] text-[#30271F] leading-relaxed">
+                              {localized.preparationSteps.map((st, idx) => (
+                                <li key={idx}>{st}</li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
+
+                        {localized.dosage && (
+                          <div className="rounded-[16px] bg-[#E9F0E1] p-4 flex items-start gap-2.5 text-[15px] text-[#214D3C]">
+                            <Scale className="w-[19px] h-[19px] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
+                            <div>
+                              <strong className="font-bold block">{t.library.dosage}</strong>
+                              <span className="text-[#30271F]">{localized.dosage}</span>
+                            </div>
+                          </div>
+                        )}
+
+                        {localized.contraindications && (
+                          <div className="rounded-[16px] bg-[#FDF1EF] border border-[#ECC6C1] p-4 flex items-start gap-2.5 text-[15px] text-[#7A2A22]">
+                            <AlertCircle className="w-[19px] h-[19px] text-[#B84035] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
+                            <div>
+                              <strong className="font-bold block">{t.library.contraindications}</strong>
+                              <span>{localized.contraindications}</span>
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="rounded-[16px] bg-[#FAF7EF] border border-[#E7E0D3] p-4 flex items-start gap-2.5 text-[14px] text-[#70685E]">
+                          <Stethoscope className="w-[18px] h-[18px] text-[#64835B] flex-shrink-0 mt-0.5" strokeWidth={1.8} />
+                          <span>
+                            Consult a qualified veterinarian if symptoms persist, worsen, or involve fever or breathing difficulty.
+                          </span>
                         </div>
-                      )}
+                      </div>
                     </div>
-                  </div>
+
+                    <div className="pt-1 border-t border-[#E7E0D3] flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={() => toggleExpand(chunk.id)}
+                        className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#214D3C] hover:text-[#173B2E] py-1 gm-btn-press"
+                      >
+                        <span>{isExpanded ? 'Show less' : 'Read full article'}</span>
+                        {isExpanded ? (
+                          <ChevronUp className="w-4 h-4" strokeWidth={2} />
+                        ) : (
+                          <ChevronDown className="w-4 h-4" strokeWidth={2} />
+                        )}
+                      </button>
+                    </div>
+                  </article>
                 );
               })}
             </div>
           )}
 
-          {/* Chapter Section Index (strict language purity: Telugu topics shown only in Telugu mode) */}
-          <div className="bg-[#FFFAED] rounded-3xl border border-[#E9D4AE] p-4 shadow-card space-y-2.5">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <h3 className="text-xs font-black uppercase tracking-wider text-[#382820]">
-                {t.library.chapter} {selectedChapter.chapter_number} • {chapterCatalogEntries.length} Sections
-              </h3>
-              <span className="text-[10px] font-bold text-[#79513A]">
-                {chapterCatalogEntries.filter(e => e.verification_status === 'Published').length} {t.admin.verifiedActive}
-              </span>
-            </div>
-            <div className="max-h-64 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-1.5 pr-1">
-              {chapterCatalogEntries.map(entry => {
-                const matchingChunk = SEED_CHUNKS.find(c => c.section_code === entry.section_code);
-                const localizedEntryTitle =
-                  language === 'te'
-                    ? entry.topic_te
-                    : language === 'hi'
-                    ? matchingChunk
-                      ? getLocalizedBookChunk(matchingChunk, 'hi').sectionTitle
-                      : entry.category
-                    : matchingChunk
-                    ? getLocalizedBookChunk(matchingChunk, 'en').sectionTitle
-                    : entry.category;
+          {/* Collapsible Section Index */}
+          <div className="gm-card overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowSectionIndex(v => !v)}
+              className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#FAF7EF] transition"
+            >
+              <div>
+                <h3 className="text-[16px] font-bold text-[#30271F]">
+                  Chapter {selectedChapter.chapter_number} Section Index ({chapterCatalogEntries.length} sections)
+                </h3>
+                <p className="text-[13px] font-medium text-[#70685E]">
+                  {chapterCatalogEntries.filter(e => e.verification_status === 'Published').length} published references
+                </p>
+              </div>
+              {showSectionIndex ? (
+                <ChevronUp className="w-5 h-5 text-[#70685E]" />
+              ) : (
+                <ChevronDown className="w-5 h-5 text-[#70685E]" />
+              )}
+            </button>
 
-                return (
-                  <div
-                    key={entry.knowledge_id}
-                    className="flex items-center justify-between gap-2 bg-[#FFFDF7] px-3 py-2 rounded-xl border border-[#E9D4AE] text-xs"
-                  >
-                    <div className="min-w-0">
-                      <span className="font-mono text-[10px] font-bold text-[#B85A2B] mr-1.5">
-                        {entry.section_code}
-                      </span>
-                      <span className="font-semibold text-[#382820] truncate">{localizedEntryTitle}</span>
-                      <span className="block text-[10px] text-[#79513A]">
-                        {t.library.page} {entry.book_page_start}
-                        {entry.book_page_end !== entry.book_page_start ? `–${entry.book_page_end}` : ''}
-                      </span>
-                    </div>
-                    <span
-                      className={`flex-shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        entry.verification_status === 'Published'
-                          ? 'bg-[#E2F0E6] text-[#2E7D32]'
-                          : entry.verification_status === 'Needs Review'
-                          ? 'bg-[#FDEDEC] text-[#C0392B]'
-                          : 'bg-[#F5E1BA] text-[#79513A]'
-                      }`}
-                    >
-                      {entry.verification_status}
-                    </span>
-                  </div>
-                );
-              })}
+            <div className="gm-accordion-grid" data-open={showSectionIndex}>
+              <div className="gm-accordion-inner">
+                <div className="px-6 pb-5 pt-2 border-t border-[#E7E0D3] max-h-72 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {chapterCatalogEntries.map(entry => {
+                    const matchingChunk = SEED_CHUNKS.find(c => c.section_code === entry.section_code);
+                    const localizedEntryTitle =
+                      language === 'te'
+                        ? entry.topic_te
+                        : language === 'hi'
+                        ? matchingChunk
+                          ? getLocalizedBookChunk(matchingChunk, 'hi').sectionTitle
+                          : entry.category
+                        : matchingChunk
+                        ? getLocalizedBookChunk(matchingChunk, 'en').sectionTitle
+                        : entry.category;
+
+                    return (
+                      <div
+                        key={entry.knowledge_id}
+                        className="flex items-center justify-between gap-2 bg-[#FAF7EF] px-3.5 py-2.5 rounded-[12px] border border-[#E7E0D3] text-[13px]"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-semibold text-[#B96942] mr-1.5">{entry.section_code}</span>
+                          <span className="font-semibold text-[#30271F]">{localizedEntryTitle}</span>
+                          <span className="block text-[12px] text-[#70685E]">
+                            pp. {entry.book_page_start}
+                            {entry.book_page_end !== entry.book_page_start ? `–${entry.book_page_end}` : ''}
+                          </span>
+                        </div>
+                        <span
+                          className={`flex-shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                            entry.verification_status === 'Published'
+                              ? 'bg-[#E9F0E1] text-[#214D3C]'
+                              : entry.verification_status === 'Needs Review'
+                              ? 'bg-[#FDF1EF] text-[#B84035]'
+                              : 'bg-[#FFF0D0] text-[#70685E]'
+                          }`}
+                        >
+                          {entry.verification_status}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>

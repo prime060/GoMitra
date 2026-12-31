@@ -18,11 +18,13 @@ import {
   Sun,
   Gamepad2,
 } from 'lucide-react';
+import { isEditorialPathname } from './AppShell';
 
 export function SidebarNav() {
   const pathname = usePathname();
   const { t, isOnline } = useApp();
   const [collapsed, setCollapsed] = useState(false);
+  const isEditorial = isEditorialPathname(pathname);
 
   // Review & Audit (/admin) and AI Quality Lab (/quality-lab) hidden from sidebar UI for now (routes preserved)
   const navItems = [
@@ -30,7 +32,7 @@ export function SidebarNav() {
     { href: '/vision', label: t.homeScene.visionLabel, icon: Sun },
     { href: '/gokul', label: 'GOKUL', icon: Gamepad2 },
     { href: '/cows', label: t.nav.cows, icon: HeartPulse },
-    { href: '/surabhi', label: t.nav.surabhi, icon: Sparkles, highlight: true },
+    { href: '/surabhi', label: t.nav.surabhi, icon: Sparkles, isSurabhi: true },
     { href: '/library', label: t.nav.library, icon: BookOpen },
     { href: '/nutrition', label: t.nav.nutrition, icon: Wheat },
     { href: '/calendar', label: t.nav.calendar, icon: Calendar },
@@ -39,19 +41,29 @@ export function SidebarNav() {
 
   return (
     <aside
-      className={`hidden md:flex flex-col flex-shrink-0 bg-[#FFFAED]/95 backdrop-blur-md border-r border-[#E9D4AE] sticky top-16 h-[calc(100dvh-4rem)] transition-all duration-200 z-30 ${
-        collapsed ? 'w-20' : 'w-20 lg:w-60'
+      className={`hidden md:flex flex-col flex-shrink-0 sticky transition-all duration-200 z-30 ${
+        isEditorial
+          ? `top-[72px] h-[calc(100dvh-72px)] bg-[#FFFEFA] border-r border-[#E7E0D3] ${
+              collapsed ? 'w-[76px]' : 'w-[76px] lg:w-[235px]'
+            }`
+          : `top-16 h-[calc(100dvh-4rem)] bg-[#FFFAED]/95 backdrop-blur-md border-r border-[#E9D4AE] ${
+              collapsed ? 'w-20' : 'w-20 lg:w-60'
+            }`
       }`}
     >
       {/* Collapse Toggle */}
-      <div className="hidden lg:flex items-center justify-end px-3 pt-2.5">
+      <div className="hidden lg:flex items-center justify-end px-3 pt-3">
         <button
           type="button"
           onClick={() => setCollapsed(v => !v)}
-          className="p-1.5 rounded-xl bg-[#F5E1BA]/60 hover:bg-[#FFBC4C] text-[#614337] border border-[#E9D4AE] transition"
+          className={`p-1.5 rounded-xl border transition gm-btn-press ${
+            isEditorial
+              ? 'bg-[#FAF7EF] hover:bg-[#E9F0E1] text-[#214D3C] border-[#E7E0D3]'
+              : 'bg-[#F5E1BA]/60 hover:bg-[#FFBC4C] text-[#614337] border-[#E9D4AE]'
+          }`}
           aria-label="Toggle Sidebar"
         >
-          {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          {collapsed ? <ChevronRight className="w-4 h-4" strokeWidth={1.8} /> : <ChevronLeft className="w-4 h-4" strokeWidth={1.8} />}
         </button>
       </div>
 
@@ -62,59 +74,97 @@ export function SidebarNav() {
           const IconComp = item.icon;
           const showLabel = !collapsed;
 
+          const itemClass = isEditorial
+            ? isActive
+              ? 'bg-[#E9F0E1] text-[#214D3C] font-bold border-l-[3px] border-l-[#214D3C] border-y border-r border-y-transparent border-r-transparent'
+              : 'bg-transparent text-[#30271F] hover:bg-[#FAF7EF] hover:text-[#214D3C] font-medium border-l-[3px] border-l-transparent border-y border-r border-transparent'
+            : item.isSurabhi
+            ? isActive
+              ? 'bg-gradient-to-r from-[#FFBC4C] to-[#D76A2E] text-[#382820] border border-[#B85A2B] font-black shadow-tactile'
+              : 'bg-[#614337] text-white border border-[#4E352B] hover:bg-[#4E352B] font-bold shadow-sm'
+            : isActive
+            ? 'bg-[#81ae46]/20 text-[#24420A] border border-[#81ae46]/40 font-extrabold shadow-xs'
+            : 'bg-transparent border border-transparent text-[#614337] hover:bg-[#F5E1BA]/60 hover:border-[#E9D4AE] font-semibold';
+
           return (
             <Link
               key={item.href}
               href={item.href}
               title={item.label}
               className={`flex items-center ${
-                showLabel ? 'justify-center lg:justify-start lg:space-x-3 lg:px-3.5' : 'justify-center'
-              } py-2.5 rounded-2xl transition-all border ${
-                item.highlight
-                  ? isActive
-                    ? 'bg-gradient-to-r from-[#FFBC4C] to-[#D76A2E] text-[#382820] border-[#B85A2B] font-black shadow-tactile'
-                    : 'bg-[#614337] text-white border-[#4E352B] hover:bg-[#4E352B] font-bold shadow-sm'
-                  : isActive
-                  ? 'bg-[#81ae46]/20 text-[#24420A] border-[#81ae46]/40 font-extrabold shadow-xs'
-                  : 'bg-transparent border-transparent text-[#614337] hover:bg-[#F5E1BA]/60 hover:border-[#E9D4AE] font-semibold'
-              }`}
+                showLabel ? 'justify-center lg:justify-start lg:gap-3 lg:px-3.5' : 'justify-center'
+              } ${isEditorial ? 'py-2.5 rounded-xl text-[14px]' : 'py-2.5 rounded-2xl text-sm'} transition-all gm-btn-press ${itemClass}`}
             >
               <IconComp
-                className={`w-5 h-5 flex-shrink-0 ${
-                  item.highlight && !isActive ? 'text-[#FFBC4C]' : ''
+                className={`w-[21px] h-[21px] flex-shrink-0 ${
+                  isEditorial
+                    ? item.isSurabhi
+                      ? 'text-[#F3B747]'
+                      : isActive
+                      ? 'text-[#214D3C]'
+                      : 'text-[#70685E]'
+                    : item.isSurabhi && !isActive
+                    ? 'text-[#FFBC4C]'
+                    : ''
                 }`}
+                strokeWidth={1.8}
               />
               {showLabel && (
-                <span className="hidden lg:inline text-sm truncate">{item.label}</span>
+                <span className="hidden lg:inline truncate">{item.label}</span>
               )}
             </Link>
           );
         })}
       </nav>
 
-      {/* Quiet Bottom Emergency & Status Footer */}
-      <div className="p-3 border-t border-[#E9D4AE] space-y-2">
+      {/* Bottom Emergency & Status Footer */}
+      <div
+        className={`p-3 border-t space-y-2 ${
+          isEditorial ? 'border-[#E7E0D3]' : 'border-[#E9D4AE]'
+        }`}
+      >
         <a
           href="tel:1962"
           className={`flex items-center justify-center ${
-            collapsed ? '' : 'lg:justify-between lg:px-3'
-          } py-2.5 bg-[#FDEDEC] hover:bg-[#FADBD8] text-[#78281F] border border-[#F5B7B1] rounded-2xl text-xs font-black transition`}
+            collapsed ? '' : 'lg:justify-center lg:gap-2 lg:px-3'
+          } py-2.5 rounded-xl text-[13px] font-bold transition gm-btn-press ${
+            isEditorial
+              ? 'bg-[#FDF1EF] hover:bg-[#FAE1DD] text-[#B84035] border border-[#ECC6C1]'
+              : 'bg-[#FDEDEC] hover:bg-[#FADBD8] text-[#78281F] border border-[#F5B7B1] rounded-2xl text-xs font-black'
+          }`}
           title={t.emergencyHotline}
         >
-          <PhoneCall className="w-4 h-4 text-[#C0392B] flex-shrink-0" />
-          {!collapsed && <span className="hidden lg:inline truncate ml-2">{t.callVet}</span>}
+          <PhoneCall
+            className={`w-[18px] h-[18px] flex-shrink-0 ${
+              isEditorial ? 'text-[#B84035]' : 'text-[#C0392B]'
+            }`}
+            strokeWidth={1.8}
+          />
+          {!collapsed && <span className="hidden lg:inline truncate">{t.callVet}</span>}
         </a>
 
         <div
           className={`hidden ${
             collapsed ? '' : 'lg:flex'
-          } items-center justify-center space-x-1.5 text-[10px] font-bold py-0.5 ${
-            isOnline ? 'text-[#3B5E1A]' : 'text-[#D76A2E]'
+          } items-center justify-center gap-1.5 text-[11px] font-medium py-0.5 ${
+            isEditorial
+              ? isOnline
+                ? 'text-[#64835B]'
+                : 'text-[#B96942]'
+              : isOnline
+              ? 'text-[#3B5E1A] font-bold text-[10px]'
+              : 'text-[#D76A2E] font-bold text-[10px]'
           }`}
         >
           <span
             className={`w-2 h-2 rounded-full ${
-              isOnline ? 'bg-[#81ae46]' : 'bg-[#D76A2E] animate-pulse'
+              isEditorial
+                ? isOnline
+                  ? 'bg-[#64835B]'
+                  : 'bg-[#B96942]'
+                : isOnline
+                ? 'bg-[#81ae46]'
+                : 'bg-[#D76A2E] animate-pulse'
             }`}
           />
           <span>{isOnline ? t.actions.onlineMode : t.actions.offlineMode}</span>

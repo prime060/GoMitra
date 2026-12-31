@@ -1,99 +1,132 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '@/lib/context/AppContext';
-import { Reminder, SupportedLanguage } from '@/lib/types';
+import { Cow, Reminder, SupportedLanguage } from '@/lib/types';
 import { offlineDB } from '@/lib/offline/db';
 import {
-  Calendar as CalendarIcon, CheckCircle2, Plus, X, Trash2, Filter
+  Plus,
+  X,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  MoreVertical,
+  ShieldCheck,
+  Pill,
+  CalendarHeart,
+  Stethoscope,
+  HeartHandshake,
+  Trash2,
+  Edit3,
 } from 'lucide-react';
-import { DropdownMenu } from '@/components/common/DropdownMenu';
 
-const SEED_REMINDERS_LOCALIZED: Record<string, {
-  cow_name: Record<SupportedLanguage, string>;
-  title: Record<SupportedLanguage, string>;
-  description: Record<SupportedLanguage, string>;
-}> = {
+const SEED_REMINDERS_LOCALIZED: Record<
+  string,
+  {
+    cow_name: Record<SupportedLanguage, string>;
+    title: Record<SupportedLanguage, string>;
+    description: Record<SupportedLanguage, string>;
+  }
+> = {
   'rem-1': {
     cow_name: { en: 'Gauri', te: 'గౌరి', hi: 'गौरी' },
     title: {
       en: 'Estrus / Heat Observation Cycle (21 Days)',
       te: 'ఎద కాలం పరిశీలన (21 రోజుల చక్రం)',
-      hi: 'मद चक्र अवलोकन (21 दिन का चक्र)'
+      hi: 'मद चक्र अवलोकन (21 दिन का चक्र)',
     },
     description: {
       en: 'Examine for clear discharge, standing heat, and restlessness.',
       te: 'స్పష్టమైన స్రావం, నిలబడి ఉండటం మరియు అసౌకర్య లక్షణాలను గమనించండి.',
-      hi: 'साफ स्राव, खड़े रहने और बेचैनी के लक्षणों की जांच करें।'
-    }
+      hi: 'साफ स्राव, खड़े रहने और बेचैनी के लक्षणों की जांच करें।',
+    },
   },
   'rem-2': {
     cow_name: { en: 'Kamadhenu', te: 'కామధేను', hi: 'कामधेनु' },
     title: {
       en: 'Quarterly Deworming Rotation',
       te: 'త్రైమాసిక నట్టల నివారణ చక్రం',
-      hi: 'त्रैमासिक कृमिनाशक चक्र'
+      hi: 'त्रैमासिक कृमिनाशक चक्र',
     },
     description: {
       en: 'Routine internal parasite deworming treatment schedule.',
       te: 'సాధారణ అంతర్గత పరాన్నజీవుల నివారణ చికిత్స సమయం.',
-      hi: 'आंतरिक परजीवियों के लिए नियमित कृमिनाशक उपचार।'
-    }
+      hi: 'आंतरिक परजीवियों के लिए नियमित कृमिनाशक उपचार।',
+    },
   },
   'rem-3': {
     cow_name: { en: 'Gauri', te: 'గౌరి', hi: 'गौरी' },
     title: {
       en: 'Foot-and-Mouth Disease (FMD) Bi-annual Booster',
       te: 'గాలికుంటు వ్యాధి (FMD) అర్ధవార్షిక బూస్టర్ టీకా',
-      hi: 'खुरपका-मुंहपका (FMD) अर्धवार्षिक बूस्टर टीका'
+      hi: 'खुरपका-मुंहपका (FMD) अर्धवार्षिक बूस्टर टीका',
     },
     description: {
       en: 'National bi-annual vaccination camp with local dispensary.',
       te: 'స్థానిక పశు వైద్యశాలలో జాతీయ టీకా కార్యక్రమం.',
-      hi: 'स्थानीय पशु चिकित्सालय में राष्ट्रीय अर्धवार्षिक टीकाकरण शिविर।'
-    }
-  }
+      hi: 'स्थानीय पशु चिकित्सालय में राष्ट्रीय अर्धवार्षिक टीकाकरण शिविर।',
+    },
+  },
 };
+
+function toDateKey(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getCategoryStyle(type: Reminder['reminder_type']) {
+  if (type === 'vaccination') {
+    return { bg: '#DDECF9', fg: '#23598A', dot: '#3E7EB8', Icon: ShieldCheck, label: 'Vaccination' };
+  }
+  if (type === 'deworming') {
+    return { bg: '#E3EFD8', fg: '#214D3C', dot: '#64835B', Icon: Pill, label: 'Deworming' };
+  }
+  if (type === 'heat_check') {
+    return { bg: '#EEE3FA', fg: '#5E3A8B', dot: '#845EC2', Icon: CalendarHeart, label: 'Heat observation' };
+  }
+  if (type === 'medication') {
+    return { bg: '#F9E0D5', fg: '#9E4826', dot: '#B96942', Icon: Stethoscope, label: 'Veterinary visit' };
+  }
+  return { bg: '#FCEBC7', fg: '#80570D', dot: '#D99B26', Icon: HeartHandshake, label: 'General care' };
+}
+
+const WEEKDAY_HEADERS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 export function ReminderCalendar() {
   const { language, t } = useApp();
+  const todayStr = useMemo(() => toDateKey(new Date()), []);
   const [reminders, setReminders] = useState<Reminder[]>([]);
-  const [filter, setFilter] = useState<'all' | 'pending' | 'completed'>('all');
-  const [showAddModal, setShowAddModal] = useState(false);
+  const [cows, setCows] = useState<Cow[]>([]);
+  const [currentMonth, setCurrentMonth] = useState<Date>(() => {
+    const n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), 1);
+  });
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
-  // New Reminder form state
+  // Modal state (Add / Edit)
+  const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [newTitle, setNewTitle] = useState('');
   const [newCowName, setNewCowName] = useState('');
-  const [newDate, setNewDate] = useState('2026-12-13');
+  const [newDate, setNewDate] = useState(todayStr);
   const [newType, setNewType] = useState<Reminder['reminder_type']>('vaccination');
   const [newDesc, setNewDesc] = useState('');
 
-  // Calendar strip covering Nov 20 – Dec 19, 2026 with real event dots
-  const baseDates = [
-    '2026-11-20', '2026-11-28', '2026-12-01',
-    '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13',
-    '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19',
-  ];
-  const weekKeys: (keyof typeof t.calendar.weekDays)[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const calendarDays = baseDates.map(dateStr => {
-    const d = new Date(`${dateStr}T00:00:00`);
-    return {
-      day: d.getDate(),
-      date: dateStr,
-      labelKey: weekKeys[d.getDay()],
-      hasEvent: reminders.some(r => r.due_date === dateStr && !r.is_completed),
-    };
-  });
-
   useEffect(() => {
-    async function loadReminders() {
+    async function loadData() {
       try {
-        const stored = await offlineDB.reminders.toArray();
-        if (stored.length > 0) {
-          setReminders(stored);
+        const [storedRem, storedCows] = await Promise.all([
+          offlineDB.reminders.toArray(),
+          offlineDB.cows.toArray(),
+        ]);
+        setCows(storedCows);
+
+        if (storedRem.length > 0) {
+          setReminders(storedRem);
         } else {
-          // Pre-populate national cattle health calendar
           const initialReminders: Reminder[] = [
             {
               id: 'rem-1',
@@ -103,7 +136,7 @@ export function ReminderCalendar() {
               description: SEED_REMINDERS_LOCALIZED['rem-1'].description.en,
               reminder_type: 'heat_check',
               due_date: '2026-11-20',
-              is_completed: false
+              is_completed: false,
             },
             {
               id: 'rem-2',
@@ -113,7 +146,7 @@ export function ReminderCalendar() {
               description: SEED_REMINDERS_LOCALIZED['rem-2'].description.en,
               reminder_type: 'deworming',
               due_date: '2026-11-28',
-              is_completed: false
+              is_completed: false,
             },
             {
               id: 'rem-3',
@@ -123,18 +156,25 @@ export function ReminderCalendar() {
               description: SEED_REMINDERS_LOCALIZED['rem-3'].description.en,
               reminder_type: 'vaccination',
               due_date: '2026-12-01',
-              is_completed: false
-            }
+              is_completed: false,
+            },
           ];
           await offlineDB.reminders.bulkAdd(initialReminders);
           setReminders(initialReminders);
         }
       } catch (err) {
-        console.error("Error reading reminders:", err);
+        console.error('Error reading reminders:', err);
       }
     }
-    loadReminders();
+    loadData();
   }, []);
+
+  useEffect(() => {
+    if (!openMenuId) return;
+    const close = () => setOpenMenuId(null);
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [openMenuId]);
 
   const getReminderDisplay = (rem: Reminder) => {
     const seeded = SEED_REMINDERS_LOCALIZED[rem.id];
@@ -142,10 +182,9 @@ export function ReminderCalendar() {
       return {
         cowName: seeded.cow_name[language],
         title: seeded.title[language],
-        description: seeded.description[language]
+        description: seeded.description[language],
       };
     }
-
     return {
       cowName:
         language === 'te'
@@ -164,355 +203,517 @@ export function ReminderCalendar() {
           ? rem.description_te || rem.description
           : language === 'hi'
           ? rem.description_hi || rem.description
-          : rem.description_en || rem.description
+          : rem.description_en || rem.description,
     };
   };
 
+  const getCowPhoto = (cowName?: string): string | null => {
+    if (!cowName) return null;
+    const lower = cowName.toLowerCase();
+    const match = cows.find(
+      c =>
+        c.name.toLowerCase() === lower ||
+        (c.name_en && c.name_en.toLowerCase() === lower) ||
+        (c.name_te && c.name_te === cowName) ||
+        (c.name_hi && c.name_hi === cowName)
+    );
+    if (match?.photo_url && match.photo_url !== '/images/logo.png') return match.photo_url;
+    if (lower.includes('gauri') || cowName === 'గౌరి' || cowName === 'गौरी') return '/images/cows/gauri.jpg';
+    if (lower.includes('kamadhenu') || cowName === 'కామధేను' || cowName === 'कामधेनु') return '/images/cows/kamadhenu.jpg';
+    return null;
+  };
+
+  // Proper 7-column Monday-first month grid
+  const calendarCells = useMemo(() => {
+    const year = currentMonth.getFullYear();
+    const month = currentMonth.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const startWeekday = (firstDay.getDay() + 6) % 7; // Mon=0 .. Sun=6
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const cells: { dateStr: string; dayNum: number; inMonth: boolean }[] = [];
+
+    const prevMonthLast = new Date(year, month, 0).getDate();
+    for (let i = startWeekday - 1; i >= 0; i--) {
+      const d = new Date(year, month - 1, prevMonthLast - i);
+      cells.push({ dateStr: toDateKey(d), dayNum: d.getDate(), inMonth: false });
+    }
+    for (let dNum = 1; dNum <= daysInMonth; dNum++) {
+      const d = new Date(year, month, dNum);
+      cells.push({ dateStr: toDateKey(d), dayNum: dNum, inMonth: true });
+    }
+    while (cells.length % 7 !== 0) {
+      const nextIndex = cells.length - (startWeekday + daysInMonth) + 1;
+      const d = new Date(year, month + 1, nextIndex);
+      cells.push({ dateStr: toDateKey(d), dayNum: d.getDate(), inMonth: false });
+    }
+    return cells;
+  }, [currentMonth]);
+
+  const monthLabel = currentMonth.toLocaleDateString('en-IN', {
+    month: 'long',
+    year: 'numeric',
+  });
+
   const handleToggleComplete = async (id: string, current: boolean) => {
     await offlineDB.reminders.update(id, { is_completed: !current });
-    setReminders(prev =>
-      prev.map(r => (r.id === id ? { ...r, is_completed: !current } : r))
-    );
+    setReminders(prev => prev.map(r => (r.id === id ? { ...r, is_completed: !current } : r)));
   };
 
   const handleDeleteReminder = async (id: string) => {
     await offlineDB.reminders.delete(id);
     setReminders(prev => prev.filter(r => r.id !== id));
+    setOpenMenuId(null);
   };
 
-  const handleAddReminder = async (e: React.FormEvent) => {
+  const openCreateModal = () => {
+    setEditingId(null);
+    setNewTitle('');
+    setNewCowName('');
+    setNewDate(selectedDate || todayStr);
+    setNewType('vaccination');
+    setNewDesc('');
+    setShowModal(true);
+  };
+
+  const openEditModal = (rem: Reminder) => {
+    setEditingId(rem.id);
+    setNewTitle(rem.title);
+    setNewCowName(rem.cow_name || '');
+    setNewDate(rem.due_date);
+    setNewType(rem.reminder_type);
+    setNewDesc(rem.description || '');
+    setOpenMenuId(null);
+    setShowModal(true);
+  };
+
+  const handleSaveReminder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !newDate) return;
 
-    const newRem: Reminder = {
-      id: `rem-${Date.now()}`,
-      user_id: 'user-demo',
-      cow_name: newCowName.trim() || (language === 'te' ? 'గౌరి' : language === 'hi' ? 'गौरी' : 'Gauri'),
-      title: newTitle.trim(),
-      description: newDesc.trim(),
-      reminder_type: newType,
-      due_date: newDate,
-      is_completed: false,
-      source_language: language
-    };
-
-    await offlineDB.reminders.add(newRem);
-    setReminders([newRem, ...reminders]);
-    setShowAddModal(false);
-    setNewTitle('');
-    setNewCowName('');
-    setNewDesc('');
+    if (editingId) {
+      const updates: Partial<Reminder> = {
+        cow_name: newCowName.trim() || 'Gauri',
+        title: newTitle.trim(),
+        description: newDesc.trim(),
+        reminder_type: newType,
+        due_date: newDate,
+      };
+      await offlineDB.reminders.update(editingId, updates);
+      setReminders(prev => prev.map(r => (r.id === editingId ? { ...r, ...updates } : r)));
+    } else {
+      const newRem: Reminder = {
+        id: `rem-${Date.now()}`,
+        user_id: 'user-demo',
+        cow_name: newCowName.trim() || 'Gauri',
+        title: newTitle.trim(),
+        description: newDesc.trim(),
+        reminder_type: newType,
+        due_date: newDate,
+        is_completed: false,
+        source_language: language,
+      };
+      await offlineDB.reminders.add(newRem);
+      setReminders(prev => [newRem, ...prev]);
+    }
+    setShowModal(false);
   };
 
-  const filteredReminders = reminders.filter(r => {
-    if (selectedDate && r.due_date !== selectedDate) return false;
-    if (filter === 'pending') return !r.is_completed;
-    if (filter === 'completed') return r.is_completed;
-    return true;
-  });
+  const visibleReminders = selectedDate
+    ? reminders.filter(r => r.due_date === selectedDate)
+    : reminders;
+
+  const grouped = useMemo(() => {
+    const overdue: Reminder[] = [];
+    const today: Reminder[] = [];
+    const upcoming: Reminder[] = [];
+    const completed: Reminder[] = [];
+
+    for (const r of visibleReminders) {
+      if (r.is_completed) completed.push(r);
+      else if (r.due_date < todayStr) overdue.push(r);
+      else if (r.due_date === todayStr) today.push(r);
+      else upcoming.push(r);
+    }
+
+    const byDateAsc = (a: Reminder, b: Reminder) => a.due_date.localeCompare(b.due_date);
+    overdue.sort(byDateAsc);
+    today.sort(byDateAsc);
+    upcoming.sort(byDateAsc);
+    completed.sort((a, b) => b.due_date.localeCompare(a.due_date));
+
+    return [
+      { key: 'overdue', title: 'Overdue', items: overdue, tone: 'text-[#B84035]' },
+      { key: 'today', title: 'Today', items: today, tone: 'text-[#214D3C]' },
+      { key: 'upcoming', title: 'Upcoming', items: upcoming, tone: 'text-[#30271F]' },
+      { key: 'completed', title: 'Completed', items: completed, tone: 'text-[#70685E]' },
+    ].filter(g => g.items.length > 0);
+  }, [visibleReminders, todayStr]);
 
   return (
-    <div className="w-full p-3 sm:p-5 lg:p-6 space-y-5 pb-24 md:pb-8">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div>
-          <div className="inline-flex items-center space-x-1.5 text-[#3B5E1A] text-[11px] font-bold uppercase tracking-wider mb-0.5 bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
-            <CalendarIcon className="w-3.5 h-3.5 text-[#3B5E1A]" />
-            <span>{t.sampleDataBadge}</span>
+    <div className="gm-page-enter w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 pb-28 md:pb-10 space-y-5">
+      {/* Compact Header with 110px calendar calf spot illustration (no large hero banner) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+        <div className="flex items-center gap-4">
+          <img
+            src="/images/redesign/calendar-calf.jpg"
+            alt="Small calf looking toward a wooden calendar"
+            className="w-[88px] sm:w-[110px] h-[88px] sm:h-[110px] object-contain flex-shrink-0 mix-blend-multiply"
+          />
+          <div className="space-y-1">
+            <h1 className="gm-page-title">Care Calendar</h1>
+            <p className="text-[15px] font-medium text-[#70685E]">
+              Your cattle&apos;s upcoming care and activities.
+            </p>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#382820] leading-tight mt-1">
-            {t.calendar.title}
-          </h2>
-          <p className="text-xs text-[#79513A] font-medium">
-            {t.calendar.upcoming}
-          </p>
         </div>
+
         <button
-          onClick={() => {
-            if (selectedDate) setNewDate(selectedDate);
-            setShowAddModal(true);
-          }}
-          className="flex items-center space-x-1.5 bg-[#FFBC4C] hover:bg-[#FFB033] text-[#382820] px-4 py-2.5 rounded-2xl text-xs font-black shadow-tactile transition touch-target active:scale-95"
+          type="button"
+          onClick={openCreateModal}
+          className="h-12 px-5 rounded-[14px] bg-[#214D3C] hover:bg-[#173B2E] text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 shadow-sm gm-btn-press w-fit flex-shrink-0"
         >
-          <Plus className="w-4 h-4 text-[#382820]" />
-          <span>{t.calendar.addReminder}</span>
+          <Plus className="w-[21px] h-[21px]" strokeWidth={1.8} />
+          <span>Create Reminder</span>
         </button>
       </div>
 
-      {/* Desktop 2-Column Split: Calendar Strip Left + Reminders List Right */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      {/* Calendar Strip Header */}
-      <div className="lg:col-span-5 bg-[#FFFAED] rounded-3xl p-4 sm:p-5 border border-[#E9D4AE] shadow-card space-y-3 lg:sticky lg:top-[80px]">
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="font-extrabold text-sm text-[#382820]">
-            {t.calendar.monthHeader}
-          </span>
-          {selectedDate ? (
-            <button
-              onClick={() => setSelectedDate(null)}
-              className="text-[10px] font-bold text-[#B85A2B] bg-[#F5E1BA] px-2.5 py-0.5 rounded-full border border-[#E9D4AE] hover:bg-[#FFBC4C]"
-            >
-              {t.calendar.showDateFilterLabel}: {selectedDate} ✕
-            </button>
-          ) : (
-            <span className="text-[10px] font-bold text-[#3B5E1A] bg-[#81ae46]/20 px-2.5 py-0.5 rounded-full border border-[#81ae46]/30">
-              {t.calendar.showAllDatesLabel}
-            </span>
+      {/* 40% Monthly Calendar / 60% Upcoming Activities */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,40%)_minmax(0,60%)] gap-5 items-start">
+        {/* Monthly 7-column Calendar (40%) */}
+        <div className="gm-card p-6 space-y-4 lg:sticky lg:top-[92px]">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="gm-section-title">{monthLabel}</h2>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  const n = new Date();
+                  setCurrentMonth(new Date(n.getFullYear(), n.getMonth(), 1));
+                  setSelectedDate(todayStr);
+                }}
+                className="px-2.5 h-8 rounded-[10px] bg-[#E9F0E1] text-[#214D3C] text-[12px] font-semibold gm-btn-press"
+              >
+                Today
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))}
+                aria-label="Previous month"
+                className="w-8 h-8 rounded-[10px] border border-[#E7E0D3] flex items-center justify-center text-[#30271F] hover:bg-[#FAF7EF] gm-btn-press"
+              >
+                <ChevronLeft className="w-4 h-4" strokeWidth={1.8} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))}
+                aria-label="Next month"
+                className="w-8 h-8 rounded-[10px] border border-[#E7E0D3] flex items-center justify-center text-[#30271F] hover:bg-[#FAF7EF] gm-btn-press"
+              >
+                <ChevronRight className="w-4 h-4" strokeWidth={1.8} />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-7 gap-1 text-center">
+            {WEEKDAY_HEADERS.map(day => (
+              <div
+                key={day}
+                className="text-[12px] font-semibold text-[#70685E] py-1"
+              >
+                {day}
+              </div>
+            ))}
+
+            {calendarCells.map(cell => {
+              const isToday = cell.dateStr === todayStr;
+              const isSelected = selectedDate === cell.dateStr;
+              const dayEvents = reminders.filter(r => r.due_date === cell.dateStr);
+
+              return (
+                <button
+                  key={cell.dateStr}
+                  type="button"
+                  onClick={() => setSelectedDate(isSelected ? null : cell.dateStr)}
+                  className={`h-11 rounded-[12px] flex flex-col items-center justify-center gap-0.5 text-[14px] transition gm-btn-press ${
+                    isSelected
+                      ? 'bg-[#E9F0E1] text-[#214D3C] font-bold'
+                      : cell.inMonth
+                      ? 'text-[#30271F] hover:bg-[#FAF7EF] font-medium'
+                      : 'text-[#B5ADA1] font-normal'
+                  }`}
+                >
+                  <span
+                    className={`w-7 h-7 flex items-center justify-center rounded-full leading-none ${
+                      isToday ? 'bg-[#214D3C] text-white font-bold' : ''
+                    }`}
+                  >
+                    {cell.dayNum}
+                  </span>
+                  <div className="flex items-center justify-center gap-1 h-1.5">
+                    {dayEvents.slice(0, 3).map(ev => (
+                      <span
+                        key={ev.id}
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{
+                          backgroundColor: ev.is_completed ? '#B9C9A8' : getCategoryStyle(ev.reminder_type).dot,
+                        }}
+                      />
+                    ))}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {selectedDate && (
+            <div className="pt-2 border-t border-[#E7E0D3] flex items-center justify-between text-[13px]">
+              <span className="font-medium text-[#70685E]">
+                Showing: <strong className="text-[#30271F]">{selectedDate}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedDate(null)}
+                className="font-semibold text-[#214D3C] hover:underline"
+              >
+                Show all dates
+              </button>
+            </div>
           )}
         </div>
 
-        {/* Date Picker Grid/Carousel */}
-        <div className="flex lg:grid lg:grid-cols-5 gap-2 overflow-x-auto lg:overflow-visible pb-1 no-scrollbar">
-          {calendarDays.map(item => {
-            const isSelected = selectedDate === item.date;
-            return (
-              <button
-                key={item.date}
-                onClick={() => setSelectedDate(isSelected ? null : item.date)}
-                className={`flex-shrink-0 w-14 lg:w-full py-2 px-2 rounded-2xl border text-center transition ${
-                  isSelected
-                    ? 'bg-[#FFBC4C] text-[#382820] border-[#D89B42] shadow-sm font-black'
-                    : 'bg-[#FFFDF7] text-[#79513A] border-[#E9D4AE] hover:bg-[#81ae46]/15 hover:border-[#81ae46]'
-                }`}
-              >
-                <div className="text-[9px] uppercase font-bold opacity-80">{t.calendar.weekDays[item.labelKey]}</div>
-                <div className="text-sm font-black my-0.5">{item.day}</div>
-                <div className="flex justify-center h-2">
-                  {item.hasEvent && (
-                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#382820]' : 'bg-[#D76A2E]'}`} />
-                  )}
+        {/* Grouped Upcoming Activities (60%) */}
+        <div className="space-y-5">
+          {grouped.length === 0 ? (
+            <div className="gm-card p-8 flex flex-col sm:flex-row items-center justify-center gap-5 text-center sm:text-left">
+              <img
+                src="/images/redesign/resting-calf.jpg"
+                alt="Resting Indian calf"
+                className="w-[105px] h-[105px] object-contain mix-blend-multiply flex-shrink-0"
+              />
+              <div className="space-y-1">
+                <p className="text-[17px] font-semibold text-[#30271F]">
+                  Nothing scheduled for this day.
+                </p>
+                <p className="text-[14px] text-[#70685E]">
+                  {selectedDate ? 'Pick another date or create a new reminder.' : 'Use Create Reminder to schedule vaccinations or care.'}
+                </p>
+              </div>
+            </div>
+          ) : (
+            grouped.map(section => (
+              <section key={section.key} className="space-y-3">
+                <div className="flex items-center justify-between px-1">
+                  <h3 className={`gm-section-title ${section.tone}`}>{section.title}</h3>
+                  <span className="text-[13px] font-semibold text-[#70685E]">
+                    {section.items.length}
+                  </span>
                 </div>
-              </button>
-            );
-          })}
+
+                <div className="space-y-3">
+                  {section.items.map(rem => {
+                    const display = getReminderDisplay(rem);
+                    const cat = getCategoryStyle(rem.reminder_type);
+                    const CatIcon = cat.Icon;
+                    const photo = getCowPhoto(rem.cow_name);
+                    const isDone = rem.is_completed;
+
+                    return (
+                      <div
+                        key={rem.id}
+                        className={`gm-card gm-card-interactive p-4 flex items-center gap-4 ${
+                          isDone ? 'opacity-70' : ''
+                        }`}
+                      >
+                        {/* 56px Circular Cattle Photo */}
+                        <div className="relative w-14 h-14 flex-shrink-0">
+                          {photo ? (
+                            <img
+                              src={photo}
+                              alt={display.cowName || 'Cow'}
+                              className="w-14 h-14 rounded-full object-cover border border-[#E7E0D3]"
+                            />
+                          ) : (
+                            <div
+                              className="w-14 h-14 rounded-full flex items-center justify-center border border-[#E7E0D3]"
+                              style={{ backgroundColor: cat.bg, color: cat.fg }}
+                            >
+                              <CatIcon className="w-[22px] h-[22px]" strokeWidth={1.8} />
+                            </div>
+                          )}
+                          <span
+                            className="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full flex items-center justify-center border-2 border-[#FFFEFA]"
+                            style={{ backgroundColor: cat.bg, color: cat.fg }}
+                            title={cat.label}
+                          >
+                            <CatIcon className="w-3 h-3" strokeWidth={2} />
+                          </span>
+                        </div>
+
+                        {/* Center Details */}
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <h4
+                            className={`text-[16px] font-bold leading-snug ${
+                              isDone ? 'line-through text-[#70685E]' : 'text-[#30271F]'
+                            }`}
+                          >
+                            {display.title}
+                          </h4>
+                          <p className="text-[14px] font-medium text-[#70685E]">
+                            {display.cowName ? `${display.cowName} • ` : ''}
+                            {rem.due_date}
+                          </p>
+                        </div>
+
+                        {/* Right Actions: Mark Complete + 3-dot Menu */}
+                        <div className="relative flex items-center gap-1.5 flex-shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleComplete(rem.id, rem.is_completed)}
+                            aria-label={isDone ? 'Mark pending' : 'Mark complete'}
+                            title={isDone ? 'Mark pending' : 'Mark complete'}
+                            className={`w-10 h-10 rounded-full border flex items-center justify-center gm-btn-press ${
+                              isDone
+                                ? 'bg-[#214D3C] border-[#214D3C] text-white'
+                                : 'bg-[#FFFEFA] border-[#D8CEBC] text-[#70685E] hover:border-[#214D3C] hover:text-[#214D3C]'
+                            }`}
+                          >
+                            <Check
+                              className={`w-5 h-5 ${isDone ? 'gm-check-pop' : ''}`}
+                              strokeWidth={2.2}
+                            />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={e => {
+                              e.stopPropagation();
+                              setOpenMenuId(openMenuId === rem.id ? null : rem.id);
+                            }}
+                            aria-label="Reminder options"
+                            className="w-9 h-9 rounded-full hover:bg-[#FAF7EF] text-[#70685E] flex items-center justify-center"
+                          >
+                            <MoreVertical className="w-[19px] h-[19px]" strokeWidth={1.8} />
+                          </button>
+
+                          {openMenuId === rem.id && (
+                            <div
+                              onClick={e => e.stopPropagation()}
+                              className="absolute right-0 top-11 z-30 w-40 rounded-[14px] bg-[#FFFEFA] border border-[#E7E0D3] shadow-lg p-1.5 space-y-0.5"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(rem)}
+                                className="w-full px-3 py-2 rounded-[10px] text-[13px] font-semibold text-[#30271F] hover:bg-[#FAF7EF] flex items-center gap-2"
+                              >
+                                <Edit3 className="w-4 h-4 text-[#64835B]" />
+                                <span>Edit</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteReminder(rem.id)}
+                                className="w-full px-3 py-2 rounded-[10px] text-[13px] font-semibold text-[#B84035] hover:bg-[#FDF1EF] flex items-center gap-2"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                                <span>Delete</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            ))
+          )}
         </div>
       </div>
 
-      {/* Right Column: Filters + Reminders */}
-      <div className="lg:col-span-7 space-y-4">
-      {/* Clean Filter Dropdown */}
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <DropdownMenu
-          prefix="Filter:"
-          label={
-            filter === 'all'
-              ? t.calendar.filterAll
-              : filter === 'pending'
-              ? t.calendar.filterPending
-              : t.calendar.filterCompleted
-          }
-          triggerBadge={
-            filter === 'all'
-              ? reminders.length
-              : filter === 'pending'
-              ? reminders.filter(r => !r.is_completed).length
-              : reminders.filter(r => r.is_completed).length
-          }
-          icon={Filter}
-          align="left"
-          menuWidthClass="w-56"
-          items={[
-            {
-              id: 'all',
-              label: t.calendar.filterAll,
-              badge: reminders.length,
-              active: filter === 'all',
-              onSelect: () => setFilter('all'),
-            },
-            {
-              id: 'pending',
-              label: t.calendar.filterPending,
-              badge: reminders.filter(r => !r.is_completed).length,
-              active: filter === 'pending',
-              onSelect: () => setFilter('pending'),
-            },
-            {
-              id: 'completed',
-              label: t.calendar.filterCompleted,
-              badge: reminders.filter(r => r.is_completed).length,
-              active: filter === 'completed',
-              onSelect: () => setFilter('completed'),
-            },
-          ]}
-        />
-        <span className="text-[11px] font-bold text-[#79513A]">
-          {filteredReminders.length} {t.homeScene.cowsCountSuffix}
-        </span>
-      </div>
-
-      {/* Reminders List */}
-      <div className="space-y-3">
-        {filteredReminders.length === 0 ? (
-          <div className="bg-[#FFFAED] border border-dashed border-[#E9D4AE] rounded-3xl p-6 text-center text-xs text-[#79513A] space-y-2">
-            <p>{t.calendar.noRemindersOnDate}</p>
-            {selectedDate && (
+      {/* Add / Edit Reminder Modal */}
+      {showModal && (
+        <div className="fixed inset-0 z-50 bg-[#30271F]/45 flex items-center justify-center p-4">
+          <div className="gm-modal-enter bg-[#FFFEFA] rounded-[22px] max-w-md w-full p-6 space-y-4 shadow-2xl border border-[#E7E0D3]">
+            <div className="flex items-center justify-between border-b border-[#E7E0D3] pb-3">
+              <h3 className="gm-section-title">{editingId ? 'Edit Reminder' : 'Create Reminder'}</h3>
               <button
-                onClick={() => setSelectedDate(null)}
-                className="text-xs font-bold text-[#B85A2B] underline"
+                type="button"
+                onClick={() => setShowModal(false)}
+                className="text-[#70685E] hover:text-[#30271F]"
               >
-                {t.calendar.showAllDatesLabel}
-              </button>
-            )}
-          </div>
-        ) : (
-        filteredReminders.map(rem => {
-          const isDone = rem.is_completed;
-          const display = getReminderDisplay(rem);
-          const typeLabel = t.calendar.types[rem.reminder_type] || rem.reminder_type;
-
-          return (
-            <div
-              key={rem.id}
-              className={`p-4 rounded-3xl border transition shadow-card flex items-start justify-between ${
-                isDone
-                  ? 'bg-[#FFFAED]/60 border-[#E9D4AE] opacity-60'
-                  : 'bg-[#FFFAED] border-[#E9D4AE] hover:border-[#D76A2E]'
-              }`}
-            >
-              <div className="space-y-1.5 pr-3">
-                <div className="flex items-center space-x-2 flex-wrap gap-y-1">
-                  <span
-                    className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-md ${
-                      rem.reminder_type === 'vaccination'
-                        ? 'bg-[#E3F2FD] text-[#0D47A1] border border-[#BBDEFB]'
-                        : rem.reminder_type === 'deworming'
-                        ? 'bg-[#81ae46]/20 text-[#3B5E1A] border border-[#81ae46]/30'
-                        : rem.reminder_type === 'heat_check'
-                        ? 'bg-[#F3E5F5] text-[#4A148C] border border-[#E1BEE7]'
-                        : 'bg-[#F5E1BA] text-[#79513A] border border-[#E9D4AE]'
-                    }`}
-                  >
-                    {typeLabel}
-                  </span>
-                  {display.cowName && (
-                    <span className="text-xs font-bold text-[#382820]">
-                      {display.cowName}
-                    </span>
-                  )}
-                  {rem.source_language && rem.source_language !== language && (
-                    <span className="text-[9px] font-bold text-[#79513A] bg-[#F5E1BA] border border-[#E9D4AE] px-1.5 py-0.5 rounded-md">
-                      {t.originalLanguageTag}: {t.languageNames[rem.source_language]}
-                    </span>
-                  )}
-                </div>
-
-                <h3 className={`font-black text-sm leading-snug ${isDone ? 'line-through text-[#9E8268]' : 'text-[#382820]'}`}>
-                  {display.title}
-                </h3>
-
-                {display.description && (
-                  <p className="text-xs text-[#79513A] leading-relaxed font-medium">{display.description}</p>
-                )}
-
-                <div className="flex items-center space-x-1.5 text-xs text-[#B85A2B] font-bold pt-1">
-                  <CalendarIcon className="w-3.5 h-3.5 text-[#B85A2B]" />
-                  <span>{t.calendar.scheduledPrefix} {rem.due_date}</span>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-1 flex-shrink-0">
-                <button
-                  onClick={() => handleToggleComplete(rem.id, rem.is_completed)}
-                  className={`p-2.5 rounded-2xl transition touch-target ${
-                    isDone
-                      ? 'text-[#2E7D32] bg-[#E2F0E6]'
-                      : 'text-[#9E8268] hover:text-[#3B5E1A] hover:bg-[#81ae46]/20'
-                  }`}
-                  title={t.calendar.toggleCompletionTooltip}
-                >
-                  <CheckCircle2 className="w-6 h-6" />
-                </button>
-                <button
-                  onClick={() => handleDeleteReminder(rem.id)}
-                  className="p-2 rounded-2xl text-[#9E8268] hover:text-[#C0392B] hover:bg-[#FDEDEC] transition"
-                  title={t.calendar.deleteReminderTooltip}
-                  aria-label={t.calendar.deleteReminderTooltip}
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          );
-        })
-        )}
-      </div>
-      </div>
-      </div>
-
-      {/* Add Reminder Modal */}
-      {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#FFFAED] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-elevated border border-[#E9D4AE] text-xs">
-            <div className="flex items-center justify-between border-b border-[#E9D4AE] pb-2.5">
-              <h3 className="font-extrabold text-base text-[#382820]">{t.calendar.addReminder}</h3>
-              <button onClick={() => setShowAddModal(false)} className="text-[#79513A] hover:text-[#382820]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleAddReminder} className="space-y-3">
+            <form onSubmit={handleSaveReminder} className="space-y-3.5 text-[14px]">
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.cattleLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.calendar.modal.cattleLabel}
+                </label>
                 <input
                   type="text"
                   required
                   value={newCowName}
-                  onChange={(e) => setNewCowName(e.target.value)}
+                  onChange={e => setNewCowName(e.target.value)}
                   placeholder={t.calendar.modal.cattlePlaceholder}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  className="w-full px-3.5 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.titleLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.calendar.modal.titleLabel}
+                </label>
                 <input
                   type="text"
                   required
                   value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
+                  onChange={e => setNewTitle(e.target.value)}
                   placeholder={t.calendar.modal.titlePlaceholder}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  className="w-full px-3.5 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.categoryLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.calendar.modal.categoryLabel}
+                </label>
                 <select
                   value={newType}
-                  onChange={(e) => setNewType(e.target.value as any)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] text-[#382820]"
+                  onChange={e => setNewType(e.target.value as Reminder['reminder_type'])}
+                  className="w-full px-3 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 >
-                  <option value="vaccination">{t.calendar.types.vaccination}</option>
-                  <option value="deworming">{t.calendar.types.deworming}</option>
-                  <option value="heat_check">{t.calendar.types.heat_check}</option>
-                  <option value="calving_due">{t.calendar.types.calving_due}</option>
-                  <option value="medication">{t.calendar.types.medication}</option>
-                  <option value="custom">{t.calendar.types.custom}</option>
+                  <option value="vaccination">Vaccination</option>
+                  <option value="deworming">Deworming</option>
+                  <option value="heat_check">Heat observation</option>
+                  <option value="medication">Veterinary visit</option>
+                  <option value="custom">General care</option>
                 </select>
               </div>
 
               <div>
-                <label className="font-bold text-[#382820] block mb-1">{t.calendar.modal.dateLabel}</label>
+                <label className="font-semibold text-[#30271F] block mb-1">
+                  {t.calendar.modal.dateLabel}
+                </label>
                 <input
                   type="date"
                   required
                   value={newDate}
-                  onChange={(e) => setNewDate(e.target.value)}
-                  className="w-full px-3 py-2.5 border rounded-2xl outline-none bg-[#FFFDF7] border-[#E9D4AE] focus:ring-2 focus:ring-[#FFBC4C] focus:border-[#D76A2E] font-mono text-[#382820]"
+                  onChange={e => setNewDate(e.target.value)}
+                  className="w-full px-3.5 py-2.5 border border-[#E7E0D3] rounded-[12px] bg-[#FAF7EF] text-[#30271F] focus:outline-none focus:border-[#214D3C]"
                 />
               </div>
 
-              <div className="pt-2 flex space-x-2">
+              <div className="pt-2 flex gap-3">
                 <button
                   type="button"
-                  onClick={() => setShowAddModal(false)}
-                  className="flex-1 py-3 bg-[#F5E1BA] text-[#79513A] font-bold rounded-2xl border border-[#E9D4AE]"
+                  onClick={() => setShowModal(false)}
+                  className="flex-1 h-11 bg-[#FAF7EF] text-[#70685E] font-semibold rounded-[12px] border border-[#E7E0D3] gm-btn-press"
                 >
                   {t.actions.cancel}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 bg-[#B85A2B] hover:bg-[#9E4920] text-white font-bold rounded-2xl shadow-[0_3px_0_0_#79513A] transition active:scale-95"
+                  className="flex-1 h-11 bg-[#214D3C] hover:bg-[#173B2E] text-white font-semibold rounded-[12px] gm-btn-press"
                 >
                   {t.actions.save}
                 </button>

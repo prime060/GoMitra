@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import { X, Crosshair } from 'lucide-react';
-import { SelectedAnimalKind } from './AnimalSelector';
+
+export type BodyMapAnimalKind = 'cow' | 'bull' | 'bullock' | 'calf' | 'heifer';
 
 interface CattleBodyMapProps {
-  animalKind: SelectedAnimalKind;
+  animalKind: BodyMapAnimalKind;
   animalSex?: 'male' | 'female' | 'unknown';
   onSelectBodyPart: (partLabel: string, prompt: string) => void;
   onClose?: () => void;

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Ultra&family=Slabo+27px&family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=Ultra&family=Slabo+27px&family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -255,3 +255,208 @@ html[lang="en"] {
 @keyframes surabhiBirds { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(32px, -6px); } }
 @keyframes surabhiButterfly { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 25% { transform: translate(10px, -10px) rotate(6deg); } 50% { transform: translate(20px, -4px) rotate(-4deg); } 75% { transform: translate(8px, -14px) rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .surabhi-breathe, .surabhi-blink, .surabhi-ear-left, .surabhi-ear-right, .surabhi-tail, .surabhi-bell, .surabhi-pollen, .surabhi-birds, .surabhi-butterfly { animation: none !important; } }
+
+/* =====================================================================
+   SCOPED EDITORIAL DESIGN SYSTEM
+   Applies ONLY to: /cows, /library, /nutrition, /calendar, /community
+   Preserves Ultra + Slabo 27px on Homepage, Surabhi, Vision, and GOKUL.
+   ===================================================================== */
+.gm-editorial {
+  --gm-bg: #FAF7EF;
+  --gm-card: #FFFEFA;
+  --gm-green: #214D3C;
+  --gm-green-hover: #173B2E;
+  --gm-green-2: #64835B;
+  --gm-sage: #E9F0E1;
+  --gm-saffron: #F3B747;
+  --gm-saffron-light: #FFF0D0;
+  --gm-terracotta: #B96942;
+  --gm-text: #30271F;
+  --gm-text-2: #70685E;
+  --gm-border: #E7E0D3;
+  --gm-red: #B84035;
+
+  color: var(--gm-text);
+  font-family: 'Manrope', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', system-ui, sans-serif;
+  font-weight: 450;
+}
+
+.gm-editorial h1,
+.gm-editorial h2,
+.gm-editorial .gm-heading,
+html[lang="en"] .gm-editorial h1,
+html[lang="en"] .gm-editorial h2,
+html[lang="en"] .gm-editorial .gm-heading {
+  font-family: 'Fraunces', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', Georgia, serif !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em;
+  color: var(--gm-text);
+}
+
+.gm-editorial h3,
+.gm-editorial h4,
+.gm-editorial h5,
+.gm-editorial h6,
+.gm-editorial .gm-card-title,
+html[lang="en"] .gm-editorial h3,
+html[lang="en"] .gm-editorial h4,
+html[lang="en"] .gm-editorial h5,
+html[lang="en"] .gm-editorial h6 {
+  font-family: 'Manrope', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', system-ui, sans-serif !important;
+  color: var(--gm-text);
+}
+
+.gm-editorial .gm-section-title,
+html[lang="en"] .gm-editorial .gm-section-title {
+  font-family: 'Fraunces', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', Georgia, serif !important;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650 !important;
+  color: var(--gm-text);
+}
+
+.gm-editorial .gm-page-title,
+html[lang="en"] .gm-editorial .gm-page-title {
+  font-family: 'Fraunces', 'Noto Sans Telugu', 'Tiro Devanagari Hindi', Georgia, serif !important;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+  font-weight: 650 !important;
+  color: var(--gm-text);
+}
+
+.gm-editorial-bg {
+  background-color: #FAF7EF;
+  background-image:
+    radial-gradient(
+      ellipse at 95% 0%,
+      rgba(240, 195, 114, 0.16) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(143, 177, 120, 0.12) 0%,
+      transparent 45%
+    );
+}
+
+.gm-card {
+  background-color: #FFFEFA;
+  border: 1px solid #E7E0D3;
+  border-radius: 22px;
+  box-shadow: 0 4px 18px rgba(61, 49, 30, 0.045);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1), border-color 180ms ease;
+}
+
+.gm-card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 26px rgba(61, 49, 30, 0.09);
+}
+
+.gm-btn-press {
+  transition: transform 100ms ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.gm-btn-press:active {
+  transform: scale(0.97);
+}
+
+.gm-photo-zoom {
+  transition: transform 350ms cubic-bezier(.22, 1, .36, 1);
+}
+.group:hover .gm-photo-zoom {
+  transform: scale(1.035);
+}
+
+.gm-page-enter {
+  animation: gmPageEnter 280ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.gm-modal-enter {
+  animation: gmModalEnter 220ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.gm-crossfade {
+  animation: gmCrossfade 180ms ease both;
+}
+
+.gm-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 250ms cubic-bezier(.22, 1, .36, 1), opacity 250ms ease;
+}
+.gm-accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.gm-accordion-inner {
+  overflow: hidden;
+}
+
+.gm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+.gm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #214D3C;
+  border: 3px solid #FFFEFA;
+  box-shadow: 0 2px 6px rgba(33, 77, 60, 0.35);
+  cursor: pointer;
+}
+.gm-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #214D3C;
+  border: 3px solid #FFFEFA;
+  box-shadow: 0 2px 6px rgba(33, 77, 60, 0.35);
+  cursor: pointer;
+}
+
+@keyframes gmPageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gmModalEnter {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gmCrossfade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gmCheckPop {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+.gm-check-pop {
+  animation: gmCheckPop 250ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-page-enter,
+  .gm-modal-enter,
+  .gm-crossfade,
+  .gm-check-pop {
+    animation: none !important;
+  }
+  .gm-card,
+  .gm-card-interactive:hover,
+  .gm-photo-zoom,
+  .group:hover .gm-photo-zoom,
+  .gm-btn-press,
+  .gm-accordion-grid {
+    transition: none !important;
+    transform: none !important;
+  }
+}

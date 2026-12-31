@@ -17,10 +17,12 @@ import {
   PhoneCall,
   Gamepad2,
 } from 'lucide-react';
+import { isEditorialPathname } from './AppShell';
 
 export function BottomNav() {
   const pathname = usePathname();
   const { t } = useApp();
+  const isEditorial = isEditorialPathname(pathname);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
 
@@ -65,7 +67,13 @@ export function BottomNav() {
   const isMoreActive = moreItems.some(i => i.href === pathname);
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#FFFAED]/95 backdrop-blur-md border-t border-[#E9D4AE] shadow-elevated pb-safe">
+    <nav
+      className={`md:hidden fixed bottom-0 left-0 right-0 z-50 border-t pb-safe ${
+        isEditorial
+          ? 'bg-[#FFFEFA] border-[#E7E0D3]'
+          : 'bg-[#FFFAED]/95 backdrop-blur-md border-[#E9D4AE] shadow-elevated'
+      }`}
+    >
       <div className="w-full flex items-center justify-around px-1.5 py-1.5">
         {primaryTabs.map(item => {
           const isActive = pathname === item.href;
@@ -75,7 +83,11 @@ export function BottomNav() {
               key={item.href}
               href={item.href}
               className={`flex flex-col items-center justify-center flex-1 min-w-0 py-1 px-1 rounded-xl transition-all ${
-                item.highlight
+                isEditorial
+                  ? isActive
+                    ? 'text-[#214D3C] font-bold'
+                    : 'text-[#70685E] hover:text-[#214D3C] font-medium'
+                  : item.highlight
                   ? isActive
                     ? 'text-[#B85A2B] font-extrabold'
                     : 'text-[#D76A2E] font-bold'
@@ -86,18 +98,30 @@ export function BottomNav() {
             >
               <div
                 className={`p-1.5 rounded-xl transition ${
-                  item.highlight
+                  isEditorial
+                    ? isActive
+                      ? 'bg-[#E9F0E1] text-[#214D3C]'
+                      : item.highlight
+                      ? 'text-[#F3B747]'
+                      : ''
+                    : item.highlight
                     ? 'bg-gradient-to-tr from-[#FFBC4C] to-[#D76A2E] text-[#382820] shadow-[0_3px_10px_rgba(215,106,46,0.3)] ring-2 ring-[#FFBC4C]/40'
                     : isActive
                     ? 'bg-[#81ae46]/20 text-[#24420A] border border-[#81ae46]/40'
                     : ''
                 }`}
               >
-                <IconComp className="w-5 h-5" />
+                <IconComp className="w-[21px] h-[21px]" strokeWidth={1.8} />
               </div>
               <span
                 className={`text-[10px] mt-0.5 tracking-tight truncate max-w-full text-center ${
-                  isActive ? 'font-bold text-[#B85A2B]' : 'text-[#79513A]'
+                  isEditorial
+                    ? isActive
+                      ? 'font-bold text-[#214D3C]'
+                      : 'text-[#70685E]'
+                    : isActive
+                    ? 'font-bold text-[#B85A2B]'
+                    : 'text-[#79513A]'
                 }`}
               >
                 {item.label}
