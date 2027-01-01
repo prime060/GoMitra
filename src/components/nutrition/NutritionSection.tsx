@@ -15,7 +15,11 @@ import {
 } from 'lucide-react';
 import { NutritionIngredient, Cow } from '@/lib/types';
 
-export function NutritionSection() {
+interface NutritionSectionProps {
+  embedded?: boolean;
+}
+
+export function NutritionSection({ embedded = false }: NutritionSectionProps) {
   const { language, t } = useApp();
   const [weight, setWeight] = useState<number>(380);
   const [milkYield, setMilkYield] = useState<number>(8);
@@ -50,22 +54,30 @@ export function NutritionSection() {
   };
 
   return (
-    <div className="gm-page-enter w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 pb-28 md:pb-10 space-y-5">
-      {/* Clean Header (no large hero banner) with 180px fodder basket illustration on right */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
-        <div className="space-y-1">
-          <h1 className="gm-page-title">Nutrition &amp; Feeding</h1>
-          <p className="text-[15px] font-medium text-[#70685E]">
-            Plan daily nourishment for your cattle.
-          </p>
-        </div>
+    <div
+      className={
+        embedded
+          ? 'w-full space-y-5'
+          : 'gm-page-enter w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 pb-28 md:pb-10 space-y-5'
+      }
+    >
+      {/* Clean Header (only when standalone, omitted when embedded inside Gau Vigyana tab) */}
+      {!embedded && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+          <div className="space-y-1">
+            <h1 className="gm-page-title">Nutrition &amp; Feeding</h1>
+            <p className="text-[15px] font-medium text-[#70685E]">
+              Plan daily nourishment for your cattle.
+            </p>
+          </div>
 
-        <img
-          src="/images/redesign/nutrition-basket.jpg"
-          alt="Traditional woven bamboo basket with fresh green Napier fodder and grains"
-          className="w-[150px] sm:w-[180px] h-[115px] sm:h-[135px] object-contain flex-shrink-0 mix-blend-multiply"
-        />
-      </div>
+          <img
+            src="/images/redesign/nutrition-basket.jpg"
+            alt="Traditional woven bamboo basket with fresh green Napier fodder and grains"
+            className="w-[150px] sm:w-[180px] h-[115px] sm:h-[135px] object-contain flex-shrink-0 mix-blend-multiply"
+          />
+        </div>
+      )}
 
       {/* Desktop 42% Calculator / 58% Ingredient Library */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,42%)_minmax(0,58%)] gap-5 items-start">
@@ -357,7 +369,7 @@ export function NutritionSection() {
                           {categoryLabel}
                         </span>
                         <span className="text-[12px] font-medium text-[#70685E]">
-                          Go Sanjeevani • p. {item.book_reference.page_number}
+                          Care Reference • p. {item.book_reference.page_number}
                         </span>
                       </div>
 

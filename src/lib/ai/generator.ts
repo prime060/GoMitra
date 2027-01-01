@@ -13,7 +13,7 @@ export const STRICT_FALLBACK_MESSAGE: Record<SupportedLanguage, string> = {
 };
 
 function getBookTitle(lang: SupportedLanguage): string {
-  return lang === 'te' ? 'గో-సంజీవని' : lang === 'hi' ? 'गो-संजीवनी' : 'Go Sanjeevani';
+  return lang === 'te' ? 'సంరక్షణ మార్గదర్శిని' : lang === 'hi' ? 'देखभाल संदर्भ' : 'Care Reference';
 }
 
 export function buildCitations(chunks: BookChunk[], lang: SupportedLanguage): CitationItem[] {
@@ -55,30 +55,30 @@ export function generateCasualReply(subType: CasualSubType, lang: SupportedLangu
   }
   if (subType === 'about_gomitra') {
     if (lang === 'te') {
-      return 'గోమిత్ర అనేది భారతీయ రైతులు మరియు గోసంరక్షకుల కోసం రూపొందించిన గోమాత ఆరోగ్య సహాయక యాప్. దీనిలో మీరు మీ గోవుల ఆరోగ్య రికార్డులు భద్రపరచవచ్చు, మేత దాణా లెక్కించవచ్చు, రిమైండర్లు పెట్టుకోవచ్చు మరియు గో-సంజీవని గ్రంథ సమాచారం కోసం నన్ను అడగవచ్చు.';
+      return 'గోమిత్ర అనేది భారతీయ రైతులు మరియు గోసంరక్షకుల కోసం రూపొందించిన గోమాత ఆరోగ్య సహాయక యాప్. దీనిలో మీరు మీ గోవుల ఆరోగ్య రికార్డులు భద్రపరచవచ్చు, మేత దాణా లెక్కించవచ్చు, రిమైండర్లు పెట్టుకోవచ్చు మరియు సంరక్షణ మార్గదర్శిని గ్రంథ సమాచారం కోసం నన్ను అడగవచ్చు.';
     }
     if (lang === 'hi') {
-      return 'गोमित्र भारतीय किसानों और गौपालकों के लिए बनाया गया एक गौमाता देखभाल ऐप है। इसमें आप अपनी गायों का स्वास्थ्य रिकॉर्ड रख सकते हैं, संतुलित चारा-दाना की गणना कर सकते हैं, देखभाल रिमाइंडर सेट कर सकते हैं और गो-संजीवनी से जुड़ा मार्गदर्शन मुझसे पूछ सकते हैं।';
+      return 'गोमित्र भारतीय किसानों और गौपालकों के लिए बनाया गया एक गौमाता देखभाल ऐप है। इसमें आप अपनी गायों का स्वास्थ्य रिकॉर्ड रख सकते हैं, संतुलित चारा-दाना की गणना कर सकते हैं, देखभाल रिमाइंडर सेट कर सकते हैं और देखभाल संदर्भ से जुड़ा मार्गदर्शन मुझसे पूछ सकते हैं।';
     }
-    return "GoMitra is a Gowmata healthcare companion built for Indian farmers and caretakers. You can track cattle health records, calculate balanced rations, set care reminders, explore community experiences, and ask me grounded Go Sanjeevani questions anytime.";
+    return "GoMitra is a Gowmata healthcare companion built for Indian farmers and caretakers. You can track cattle health records, calculate balanced rations, set care reminders, explore community experiences, and ask me grounded Care Reference questions anytime.";
   }
   if (subType === 'creator') {
     if (lang === 'te') {
-      return 'నన్ను గోమిత్ర వేదికలో భాగంగా రూపొందించారు, తద్వారా డా॥ ములగలేటి శివరామ్ గారి గో-సంజీవని గ్రంథంలోని ధృవీకరించబడిన పశుసంరక్షణ జ్ఞానాన్ని రైతులకు సులభంగా అందించగలం.';
+      return 'నన్ను గోమిత్ర వేదికలో భాగంగా రూపొందించారు, తద్వారా ధృవీకరించబడిన సాంప్రదాయ పశుసంరక్షణ మార్గదర్శకాలలోని ధృవీకరించబడిన పశుసంరక్షణ జ్ఞానాన్ని రైతులకు సులభంగా అందించగలం.';
     }
     if (lang === 'hi') {
-      return 'मुझे गोमित्र प्लेटफॉर्म के हिस्से के रूप में तैयार किया गया है, ताकि डॉ. मुलगलेटी शिवराम जी की गो-संजीवनी पुस्तक के सत्यापित ज्ञान को किसानों तक सरल भाषा में पहुंचाया जा सके।';
+      return 'मुझे गोमित्र प्लेटफॉर्म के हिस्से के रूप में तैयार किया गया है, ताकि सत्यापित पारंपरिक पशु देखभाल संदर्भों के सत्यापित ज्ञान को किसानों तक सरल भाषा में पहुंचाया जा सके।';
     }
-    return "I was created as part of the GoMitra platform to help farmers easily access verified cattle-care knowledge from Dr. Mulagaleti Sivaram's book, Go Sanjeevani.";
+    return "I was created as part of the GoMitra platform to help farmers easily access verified cattle-care knowledge from verified traditional cattle-care references.";
   }
   // about_surabhi
   if (lang === 'te') {
-    return 'నేను సురభి, మీ గోమిత్ర సహాయకురాలిని. గోమాత సంరక్షణ, పోషణ మరియు గో-సంజీవని గ్రంథంలోని ధృవీకరించబడిన ఆరోగ్య వివరాలను సులభంగా తెలుసుకోవడంలో నేను మీకు సహాయపడతాను. ఈ రోజు మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?';
+    return 'నేను సురభి, మీ గోమిత్ర సహాయకురాలిని. గోమాత సంరక్షణ, పోషణ మరియు సంరక్షణ మార్గదర్శిని గ్రంథంలోని ధృవీకరించబడిన ఆరోగ్య వివరాలను సులభంగా తెలుసుకోవడంలో నేను మీకు సహాయపడతాను. ఈ రోజు మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?';
   }
   if (lang === 'hi') {
-    return 'मैं सुरभि हूं, आपकी गोमित्र साथी। मैं गौमाता की देखभाल, चारे-पोषण और गो-संजीवनी पुस्तक के सत्यापित ज्ञान को सरल भाषा में समझने में आपकी मदद करती हूं। आज आप क्या जानना चाहेंगे?';
+    return 'मैं सुरभि हूं, आपकी गोमित्र साथी। मैं गौमाता की देखभाल, चारे-पोषण और देखभाल संदर्भ पुस्तक के सत्यापित ज्ञान को सरल भाषा में समझने में आपकी मदद करती हूं। आज आप क्या जानना चाहेंगे?';
   }
-  return "I'm Surabhi, your GoMitra companion. I can help you understand Gowmata care, explore verified Go Sanjeevani knowledge, and talk through everyday health questions. What would you like to know?";
+  return "I'm Surabhi, your GoMitra companion. I can help you understand Gowmata care, explore verified Care Reference knowledge, and talk through everyday health questions. What would you like to know?";
 }
 
 export function generateClarificationReply(
@@ -126,13 +126,13 @@ export function generateClarificationReply(
   }
 
   if (subType === 'mosquito_goshala') {
-    // Grounded gently in Go Sanjeevani 3.8.11 (pp. 171-173) + asks clarifying question
+    // Grounded gently in Care Reference 3.8.11 (pp. 171-173) + asks clarifying question
     const content =
       lang === 'te'
-        ? 'గోశాలలో దోమల (దోమలు/ఈగలు) బెడద పశువులకు బలహీనత మరియు వ్యాధులను తెస్తుంది. గో-సంజీవని (అధ్యాయం 3, విభాగం 3.8.11, పేజీలు 171–173) లో కొట్టంలో వేపాకులు + పసుపు లేదా గుగ్గిలం + ఇంగువ + ఆవాలు కలిపి పొగ వేయడం సూచించబడింది. రాత్రిపూట కొట్టంలో దోమల నివారణ గురించి కావాలా, లేక ఏదైనా ఆవుకు కాటు వల్ల వాపు/జ్వరం ఉందా?'
+        ? 'గోశాలలో దోమల (దోమలు/ఈగలు) బెడద పశువులకు బలహీనత మరియు వ్యాధులను తెస్తుంది. సంరక్షణ మార్గదర్శిని (అధ్యాయం 3, విభాగం 3.8.11, పేజీలు 171–173) లో కొట్టంలో వేపాకులు + పసుపు లేదా గుగ్గిలం + ఇంగువ + ఆవాలు కలిపి పొగ వేయడం సూచించబడింది. రాత్రిపూట కొట్టంలో దోమల నివారణ గురించి కావాలా, లేక ఏదైనా ఆవుకు కాటు వల్ల వాపు/జ్వరం ఉందా?'
         : lang === 'hi'
-        ? 'गौशाला में मच्छरों की समस्या से गायों को कमजोरी और संक्रमण का खतरा रहता है। गो-संजीवनी (अध्याय 3, अनुभाग 3.8.11, पृष्ठ 171–173) में गौशाला के भीतर नीम की पत्ती + हल्दी या गुग्गुल-हींग-सरसों की धूनी देने की बात लिखी है। क्या आपको मुख्य रूप से रात में मच्छर भगाने के उपाय चाहिए, या किसी गाय को काटने से दाने या बुखार भी है?'
-        : 'Mosquitoes in a Goshala disturb cows and can drain their strength or spread infections. Go Sanjeevani (Ch. 3, Sec 3.8.11, pp. 171–173) notes fumigating the shed with neem leaves and turmeric (or guggul, hing, and mustard smoke) safely while keeping cows clear of open smoke. Is the issue mainly mosquitoes in the shed at night, or are your cows showing skin sores or fever?';
+        ? 'गौशाला में मच्छरों की समस्या से गायों को कमजोरी और संक्रमण का खतरा रहता है। देखभाल संदर्भ (अध्याय 3, अनुभाग 3.8.11, पृष्ठ 171–173) में गौशाला के भीतर नीम की पत्ती + हल्दी या गुग्गुल-हींग-सरसों की धूनी देने की बात लिखी है। क्या आपको मुख्य रूप से रात में मच्छर भगाने के उपाय चाहिए, या किसी गाय को काटने से दाने या बुखार भी है?'
+        : 'Mosquitoes in a Goshala disturb cows and can drain their strength or spread infections. Care Reference (Ch. 3, Sec 3.8.11, pp. 171–173) notes fumigating the shed with neem leaves and turmeric (or guggul, hing, and mustard smoke) safely while keeping cows clear of open smoke. Is the issue mainly mosquitoes in the shed at night, or are your cows showing skin sores or fever?';
     return { content, attachedChunks: [] };
   }
 
@@ -177,7 +177,7 @@ export function generateConciseGroundedReply(
 
     if (lang === 'te') {
       return [
-        `🌿 **గో-సంజీవని గ్రంథంలో ఈ దినుసు ఉపయోగాలు**`,
+        `🌿 **సంరక్షణ మార్గదర్శిని గ్రంథంలో ఈ దినుసు ఉపయోగాలు**`,
         bulletItems.join('\n'),
         `⚠️ **గమనిక:** పేజీ 65 (విభాగం 3.1.10) లో నీళ్ళ విరేచనాల సమయంలో పసుపు ఇవ్వరాదని ప్రత్యేకంగా హెచ్చరించారు.`,
         `వీటిలో ఏ విభాగం గురించి పూర్తి వివరాలు కావాలి?`,
@@ -185,14 +185,14 @@ export function generateConciseGroundedReply(
     }
     if (lang === 'hi') {
       return [
-        `🌿 **गो-संजीवनी में इसके उपयोग**`,
+        `🌿 **देखभाल संदर्भ में इसके उपयोग**`,
         bulletItems.join('\n'),
         `⚠️ **सावधानी:** पृष्ठ 65 (अनुभाग 3.1.10) में पतले दस्त के दौरान हल्दी न देने की चेतावनी भी लिखी है।`,
         `आप इनमें से किस उपयोग के बारे में अधिक जानना चाहेंगे?`,
       ].join('\n\n');
     }
     return [
-      `🌿 **Verified Uses in Go Sanjeevani**`,
+      `🌿 **Verified Uses in Care Reference**`,
       bulletItems.join('\n'),
       `⚠️ **Book Precaution:** Page 65 (Sec 3.1.10) explicitly warns against feeding turmeric during watery diarrhoea.`,
       `Which of these uses would you like me to explain in detail?`,
@@ -264,10 +264,10 @@ export function generateFollowUpReply(params: {
 
     const askClarification =
       lang === 'te'
-        ? 'మీరు ముందు ఏ సమస్య లేదా మందు గురించి అడుగుతున్నారో ఒకసారి చెప్తారా? దానికి సంబంధించిన గో-సంజీవని భాగాన్ని చూసి చెబుతాను.'
+        ? 'మీరు ముందు ఏ సమస్య లేదా మందు గురించి అడుగుతున్నారో ఒకసారి చెప్తారా? దానికి సంబంధించిన సంరక్షణ మార్గదర్శిని భాగాన్ని చూసి చెబుతాను.'
         : lang === 'hi'
-        ? 'आप किस पिछली बीमारी या उपाय के संदर्भ में यह पूछ रहे हैं? कृपया थोड़ा स्पष्ट करें ताकि मैं सही गो-संजीवनी संदर्भ देख सकूं।'
-        : 'Which earlier suggestion or condition are you referring to? Once you tell me, I can check the exact Go Sanjeevani passage for it.';
+        ? 'आप किस पिछली बीमारी या उपाय के संदर्भ में यह पूछ रहे हैं? कृपया थोड़ा स्पष्ट करें ताकि मैं सही देखभाल संदर्भ संदर्भ देख सकूं।'
+        : 'Which earlier suggestion or condition are you referring to? Once you tell me, I can check the exact Care Reference passage for it.';
     return { content: askClarification, chunks: [] };
   }
 
@@ -302,7 +302,7 @@ export function generateFollowUpReply(params: {
         ? `${loc.sectionTitle} (${secCode}, పేజీ ${pages}) ప్రకారం ముఖ్యమైన భద్రతా సూచన: ${safety}`
         : lang === 'hi'
         ? `${loc.sectionTitle} (${secCode}, पृष्ठ ${pages}) की मुख्य सावधानी: ${safety}`
-        : `For **${loc.sectionTitle}** (${secCode}, pp. ${pages}), Go Sanjeevani notes this safety precaution: ${safety}`;
+        : `For **${loc.sectionTitle}** (${secCode}, pp. ${pages}), Care Reference notes this safety precaution: ${safety}`;
     return { content, chunks: [targetChunk] };
   }
 
@@ -337,7 +337,7 @@ export function generateFollowUpReply(params: {
 
     if (lang === 'te') {
       const note = isExternalMastitis
-        ? 'ఇది పొదుగు వాపు మరియు నొప్పిని తగ్గించడానికి బాహ్య పైపూతగా మాత్రమే ఉపయోగించమని గో-సంజీవని (4.13.6, పేజీలు 344–346) చెబుతుంది.'
+        ? 'ఇది పొదుగు వాపు మరియు నొప్పిని తగ్గించడానికి బాహ్య పైపూతగా మాత్రమే ఉపయోగించమని సంరక్షణ మార్గదర్శిని (4.13.6, పేజీలు 344–346) చెబుతుంది.'
         : isEctoparasite
         ? 'గోమార్లు, పేలు మరియు దోమలను తరిమివేయడానికి వేపతో కలిపి బాహ్య లేపనంగా లేదా పొగ కోసం ఇది ఉపయోగించబడింది (3.8.11, పేజీలు 171–173).'
         : `${loc.sectionTitle} (${bookTitle}, అధ్యాయం ${chNum}, పేజీ ${pages}) లో ఇది ఇలా ఉపయోగించబడింది: ${relevantIng}. ${relevantStep}`;
@@ -349,9 +349,9 @@ export function generateFollowUpReply(params: {
 
     if (lang === 'hi') {
       const note = isExternalMastitis
-        ? 'गो-संजीवनी (अध्याय 4, अनुभाग 4.13.6, पृष्ठ 344–346) में इसे थन की सूजन और तकलीफ कम करने के लिए केवल बाहरी लेप के रूप में वर्णित किया गया है।'
+        ? 'देखभाल संदर्भ (अध्याय 4, अनुभाग 4.13.6, पृष्ठ 344–346) में इसे थन की सूजन और तकलीफ कम करने के लिए केवल बाहरी लेप के रूप में वर्णित किया गया है।'
         : isEctoparasite
-        ? 'गो-संजीवनी (अध्याय 3, अनुभाग 3.8.11, पृष्ठ 171–173) में चीचड़, जूं और मच्छर भगाने के लिए नीम के साथ बाहरी लेप या धूनी हेतु इसका उल्लेख है।'
+        ? 'देखभाल संदर्भ (अध्याय 3, अनुभाग 3.8.11, पृष्ठ 171–173) में चीचड़, जूं और मच्छर भगाने के लिए नीम के साथ बाहरी लेप या धूनी हेतु इसका उल्लेख है।'
         : `${loc.sectionTitle} (${bookTitle}, अध्याय ${chNum}, पृष्ठ ${pages}) में इसे इस प्रकार लिखा गया है: ${relevantIng}। ${relevantStep}`;
       return {
         content: `${note} ${loc.contraindications ? `सावधानी: ${loc.contraindications}` : ''}`.trim(),
@@ -360,7 +360,7 @@ export function generateFollowUpReply(params: {
     }
 
     const note = isExternalMastitis
-      ? `In the Go Sanjeevani mastitis passage just cited (Ch. 4, Sec 4.13.6, pp. 344–346), it is documented strictly as a soothing external paste on the outside skin of the swollen udder—never inside the teat opening.`
+      ? `In the Care Reference mastitis passage just cited (Ch. 4, Sec 4.13.6, pp. 344–346), it is documented strictly as a soothing external paste on the outside skin of the swollen udder—never inside the teat opening.`
       : isEctoparasite
       ? `In that ectoparasite passage (Ch. 3, Sec 3.8.11, pp. 171–173), it is paired with neem either as an external coat application or shed smoke to control ticks, lice, and mosquitoes.`
       : `In **${loc.sectionTitle}** (${bookTitle}, Ch. ${chNum}, pp. ${pages}), it appears as part of the documented option (${relevantIng || 'care method'}). ${relevantStep}`;
@@ -379,10 +379,10 @@ export function generateFollowUpReply(params: {
 
 export function generateLactationAloeNoMatchReply(lang: SupportedLanguage): string {
   if (lang === 'te') {
-    return 'ధన్యవాదాలు — గో-సంజీవని గ్రంథంలోని పాల వృద్ధి విభాగాలు (4.12.6, పట్టిక 36) పాల ఉత్పత్తి పెంచడానికి కలబంద (Aloe vera) ను ధృవీకరించలేదు. శతావరి లేదా నువ్వులు-బెల్లం వంటి వేరే సహజ విధానాలు మాత్రమే గ్రంథంలో ఉన్నాయి కాబట్టి, పాల కోసం కలబంద ఇవ్వడం నేను సూచించలేను; మరింత సమాచారం కోసం పశువైద్యుడిని సంప్రదించండి.';
+    return 'ధన్యవాదాలు — సంరక్షణ మార్గదర్శిని గ్రంథంలోని పాల వృద్ధి విభాగాలు (4.12.6, పట్టిక 36) పాల ఉత్పత్తి పెంచడానికి కలబంద (Aloe vera) ను ధృవీకరించలేదు. శతావరి లేదా నువ్వులు-బెల్లం వంటి వేరే సహజ విధానాలు మాత్రమే గ్రంథంలో ఉన్నాయి కాబట్టి, పాల కోసం కలబంద ఇవ్వడం నేను సూచించలేను; మరింత సమాచారం కోసం పశువైద్యుడిని సంప్రదించండి.';
   }
   if (lang === 'hi') {
-    return 'स्पष्ट करने के लिए धन्यवाद — गो-संजीवनी के दूध बढ़ाने वाले अनुभागों (4.12.6, तालिका 36) में दूध उत्पादन बढ़ाने के लिए एलोवेरा (Aloe vera) का कोई सत्यापित उल्लेख नहीं है। पुस्तक में शतावरी या तिल-गुड़ जैसे अन्य उपाय दिए गए हैं, इसलिए मैं दूध बढ़ाने के लिए एलोवेरा की सलाह नहीं दे सकती; कृपया पशु चिकित्सक से परामर्श लें।';
+    return 'स्पष्ट करने के लिए धन्यवाद — देखभाल संदर्भ के दूध बढ़ाने वाले अनुभागों (4.12.6, तालिका 36) में दूध उत्पादन बढ़ाने के लिए एलोवेरा (Aloe vera) का कोई सत्यापित उल्लेख नहीं है। पुस्तक में शतावरी या तिल-गुड़ जैसे अन्य उपाय दिए गए हैं, इसलिए मैं दूध बढ़ाने के लिए एलोवेरा की सलाह नहीं दे सकती; कृपया पशु चिकित्सक से परामर्श लें।';
   }
-  return 'Thank you for clarifying. Go Sanjeevani does not provide a verified recommendation for using aloe vera to increase milk production—its documented lactation sections (Ch. 4, Sec 4.12.6 & Table 36) instead list options like Shatavari or sesame-jaggery, so I cannot recommend aloe vera for increasing milk.';
+  return 'Thank you for clarifying. Care Reference does not provide a verified recommendation for using aloe vera to increase milk production—its documented lactation sections (Ch. 4, Sec 4.12.6 & Table 36) instead list options like Shatavari or sesame-jaggery, so I cannot recommend aloe vera for increasing milk.';
 }

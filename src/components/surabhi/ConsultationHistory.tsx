@@ -230,7 +230,7 @@ export function ConsultationHistory({
                   <div className="font-bold text-[#173B29] truncate">{title}</div>
                   {session.resolved_book_page && (
                     <div className="text-[10px] text-[#B96839] font-semibold mt-0.5">
-                      Go Sanjeevani · p. {session.resolved_book_page}
+                      Care Reference · p. {session.resolved_book_page}
                     </div>
                   )}
                 </button>

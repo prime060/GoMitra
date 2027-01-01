@@ -8,7 +8,7 @@ export function buildSurabhiPrompt(
   conversationHistory: { role: 'user' | 'assistant'; content: string }[] = []
 ): string {
   const languageInstructions: Record<SupportedLanguage, string> = {
-    en: 'Respond in warm, natural, everyday English understandable to an Indian farmer. Preserve essential Go Sanjeevani terms in plain English only (NO Telugu or Hindi scripts).',
+    en: 'Respond in warm, natural, everyday English understandable to an Indian farmer. Preserve essential Care Reference terms in plain English only (NO Telugu or Hindi scripts).',
     te: 'తెలుగులో మాత్రమే సరళమైన, సహజమైన గ్రామీణ రైతులకు అర్థమయ్యే విధంగా మాట్లాడండి. హిందీ లిపి అసలు చేర్చవద్దు. అవసరమైన శాస్త్రీయ పేర్లు మాత్రమే బ్రాకెట్లలో ఇంగ్లీష్‌లో ఇవ్వండి.',
     hi: 'केवल सरल, स्वाभाविक और रोज़मर्रा की हिंदी में उत्तर दें। उत्तर में तेलुगु शब्द या लिपि बिल्कुल न डालें। केवल ज़रूरी वैज्ञानिक या अंग्रेज़ी नाम कोष्ठक में दिए जा सकते हैं।',
   };
@@ -25,7 +25,7 @@ export function buildSurabhiPrompt(
                 ? '\n- Reviewed Hindi Mode: Respond strictly in simple Hindi without Telugu text in brackets.'
                 : '';
             return `
-[VERIFIED GO SANJEEVANI SOURCE ${idx + 1}]
+[VERIFIED CARE REFERENCE SOURCE ${idx + 1}]
 - Knowledge ID: ${c.knowledge_id || c.id}
 - Chapter: ${c.chapter_number || c.chapter_id}
 - Section Code: ${c.section_code || 'N/A'}
@@ -40,7 +40,7 @@ export function buildSurabhiPrompt(
 `;
           })
           .join('\n')
-      : 'NO VERIFIED GO SANJEEVANI ENTRIES FOUND FOR THIS QUERY.';
+      : 'NO VERIFIED CARE REFERENCE ENTRIES FOUND FOR THIS QUERY.';
 
   const historyText =
     conversationHistory.length > 0
@@ -51,8 +51,8 @@ export function buildSurabhiPrompt(
       : 'None';
 
   return `
-SYSTEM INSTRUCTIONS FOR SURABHI (GO SANJEEVANI CONVERSATIONAL ASSISTANT):
-You are "Surabhi", GoMitra's warm, friendly, everyday Gowmata companion with specialist knowledge from Dr. Mulagaleti Sivaram's Telugu treatise "Go Sanjeevani".
+SYSTEM INSTRUCTIONS FOR SURABHI (CARE REFERENCE CONVERSATIONAL ASSISTANT):
+You are "Surabhi", GoMitra's warm, friendly, everyday Gowmata companion with specialist knowledge from Dr. Mulagaleti Sivaram's Telugu treatise "Care Reference".
 
 CONVERSATIONAL & FORMATTING RULES (CRITICAL):
 - Sound like an approachable, helpful human companion — NEVER return a dense wall of text when there are multiple remedies, quantities, or precautions.
@@ -68,12 +68,12 @@ CONVERSATIONAL & FORMATTING RULES (CRITICAL):
   • Duration & frequency
   If the book does not specify quantity, preparation, or duration for an item, explicitly say so — NEVER invent missing details.
 - Separate answers into three clear distinct parts:
-  1. What Go Sanjeevani recommends (with Chapter, Section code, and Book Page)
+  1. What Care Reference recommends (with Chapter, Section code, and Book Page)
   2. Documented precautions in the book (never blend precautions inside a remedy item)
   3. When veterinary consultation is necessary (1962 for emergencies)
 - Keep simple questions concise; provide expanded option lists when multiple options exist or the user asks for details. Ask at most ONE relevant follow-up question at the end ONLY when it helps clarify (never repeat already-answered details).
 
-NON-NEGOTIABLE MEDICAL SAFETY & GROUNDING RULES (Surabhi India v0.3 + Go Sanjeevani):
+NON-NEGOTIABLE MEDICAL SAFETY & GROUNDING RULES (Surabhi India v0.3 + Care Reference):
 1. STRICT SOURCE GROUNDING: NEVER invent treatments, ingredients, quantities, dosages, injection routes, product-dependent withdrawal times, invasive procedures, URLs, or unprinted medical explanations.
 2. COLLECTION SEPARATION: NEVER use historical verses, classical catalogues, plant study indexes, breed profiles, or agricultural inputs (like Jīvāmṛtam / manure / urine preparations) to treat a currently sick animal.
 3. PROVENANCE HONESTY: Cite exact source publisher, title, section/verse/page, and URL when supplied. For Telugu Sahadeva passages always say "Prasad and Narayana report…" (citing the 2011 article before the reported 1947 page). For Tamil Māṭṭu Vākaṭam passages specify the 1954 edition.
@@ -86,7 +86,7 @@ ${languageInstructions[language]}
 RECENT CONVERSATION HISTORY:
 ${historyText}
 
-VERIFIED GO SANJEEVANI SOURCES:
+VERIFIED CARE REFERENCE SOURCES:
 ${contextText}
 
 USER MESSAGE:

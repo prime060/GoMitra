@@ -121,7 +121,7 @@ export function isExtendedOcrChunk(chunk: BookChunk): boolean {
 }
 
 /**
- * Loads all non-blocked extracted knowledge across Go Sanjeevani (excluding the 10 Needs Review
+ * Loads all non-blocked extracted knowledge across Care Reference (excluding the 10 Needs Review
  * damaged/missing/flagged items) plus the staged ASCI Dairy Farmer Compendium and Gaushala
  * Management Manual pages. Cached in memory on the server; zero client-bundle impact.
  */
@@ -140,7 +140,7 @@ export function getExtendedKnowledgeChunks(): BookChunk[] {
     if (c.section_code) curatedCodes.add(c.section_code.toLowerCase());
   }
 
-  // 1. Go Sanjeevani extracted sections (STRICTLY excluding all 'Needs Review' items!)
+  // 1. Care Reference extracted sections (STRICTLY excluding all 'Needs Review' items!)
   const gsSectionsPath = path.join(root, 'data', 'go_sanjeevani', 'all_sections_extracted.json');
   const gsSections = readJsonArraySafe<RawExtractedSection>(gsSectionsPath);
 
@@ -190,7 +190,7 @@ export function getExtendedKnowledgeChunks(): BookChunk[] {
       translation_reviewed: false,
       is_verified: true,
       book_id: 'book-go-sanjeevani',
-      book_title: 'Go Sanjeevani',
+      book_title: 'Care Reference',
       source_collection: 'go_sanjeevani',
       original_language: 'te',
     });

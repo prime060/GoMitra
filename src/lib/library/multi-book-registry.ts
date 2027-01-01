@@ -49,10 +49,10 @@ export function buildBaselineGoSanjeevaniState(): MultiBookRegistryState {
 
   const book: SourceBookRecord = {
     book_id: goSanjeevaniBookId,
-    title: sourceManifest.book_title_en,
-    title_en: sourceManifest.book_title_en,
-    title_te: sourceManifest.book_title_te,
-    title_hi: 'गो - संजीवनी',
+    title: 'Care Reference',
+    title_en: 'Care Reference',
+    title_te: 'సంరక్షణ మార్గదర్శిని',
+    title_hi: 'देखभाल संदर्भ',
     author: sourceManifest.author_en,
     author_en: sourceManifest.author_en,
     author_te: sourceManifest.author_te,
@@ -81,7 +81,7 @@ export function buildBaselineGoSanjeevaniState(): MultiBookRegistryState {
     version: 1,
     verified_passage_count: verifiedCount,
     needs_review_passage_count: unverifiedCatalogEntries.length,
-    notes: 'Preserved baseline Go Sanjeevani verified & unverified status without auto-approving flagged items.',
+    notes: 'Preserved baseline Care Reference verified & unverified status without auto-approving flagged items.',
   };
 
   const chapters: MultiBookChapterRecord[] = SEED_CHAPTERS.map(ch => ({
@@ -103,7 +103,7 @@ export function buildBaselineGoSanjeevaniState(): MultiBookRegistryState {
     return {
       passage_uid: `${goSanjeevaniBookId}::${chunk.knowledge_id || chunk.id}`,
       book_id: goSanjeevaniBookId,
-      book_title: sourceManifest.book_title_en,
+      book_title: 'Care Reference',
       source_collection: 'go_sanjeevani',
       chapter_uid: `${goSanjeevaniBookId}::ch-${chunk.chapter_number || 1}`,
       chapter_number: chunk.chapter_number ?? null,
@@ -145,7 +145,7 @@ export function buildBaselineGoSanjeevaniState(): MultiBookRegistryState {
   const unverifiedPassages: KnowledgePassageRecord[] = unverifiedCatalogEntries.map(entry => ({
     passage_uid: `${goSanjeevaniBookId}::${entry.knowledge_id}`,
     book_id: goSanjeevaniBookId,
-    book_title: sourceManifest.book_title_en,
+    book_title: 'Care Reference',
     source_collection: 'go_sanjeevani',
     chapter_uid: `${goSanjeevaniBookId}::ch-${entry.chapter_number}`,
     chapter_number: entry.chapter_number,

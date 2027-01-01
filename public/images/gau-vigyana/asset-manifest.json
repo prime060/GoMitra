@@ -1,0 +1,35 @@
+{
+  "updatedDate": "2027-01-01",
+  "generator": "Nano Banana",
+  "nativeResolution": "1344x756 (16:9)",
+  "formatNote": "Saved as native high-resolution JPEG (.jpg); local cwebp/sharp/PIL/ffmpeg were unavailable to transcode to WebP.",
+  "completedBreeds": [
+    "gir.jpg",
+    "ongole.jpg",
+    "kangayam.jpg",
+    "punganur.jpg",
+    "deoni.jpg",
+    "kankrej.jpg",
+    "hallikar.jpg",
+    "rathi.jpg",
+    "vechur.jpg",
+    "hariana.jpg",
+    "malnad-gidda.jpg",
+    "nagori.jpg",
+    "amritmahal.jpg",
+    "red-kandhari.jpg",
+    "bargur.jpg",
+    "umblachery.jpg",
+    "bachaur.jpg",
+    "binjharpuri.jpg"
+  ],
+  "pendingBreeds": [],
+  "completedProducts": [
+    "dhoop-sticks.jpg",
+    "dish-wash.jpg",
+    "cloth-wash.jpg",
+    "jeevamrutha.jpg",
+    "cow-dung-bricks.jpg",
+    "cow-dung-logs.jpg"
+  ]
+}

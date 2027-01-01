@@ -242,12 +242,12 @@ function getFieldLabels(lang: SupportedLanguage) {
       missingQty: 'ఈ భాగంలో ప్రత్యేక పరిమాణం పేర్కొనబడలేదు',
       missingPrep: 'ప్రత్యేక తయారీ విధానం పుస్తకంలో ఇవ్వబడలేదు',
       missingDur: 'వ్యవధి & పునరుక్తి పుస్తకంలో ఇవ్వబడలేదు',
-      recommendsHeader: '📋 **గో-సంజీవని గ్రంథ సూచనలు**',
+      recommendsHeader: '📋 **సాంప్రదాయ సంరక్షణ సూచనలు**',
       precautionsHeader: '⚠️ **గ్రంథంలో పేర్కొన్న జాగ్రత్తలు**',
       vetHeader: '🩺 **పశువైద్యుడిని ఎప్పుడు సంప్రదించాలి**',
       vetDefault: 'లక్షణాలు తగ్గకపోతే, తీవ్రమైన నొప్పి, జ్వరం లేదా త్రాగలేని స్థితి ఉంటే వెంటనే అర్హత కలిగిన పశువైద్యుడిని (అత్యవసరమైతే 1962) సంప్రదించండి.',
       citationLine: (title: string, ch: string | number, sec: string, pg: string) =>
-        `📖 *మూలం: గో-సంజీవని, అధ్యాయం ${ch} (${sec}), పేజీ ${pg}*`,
+        `📖 *మూలం: సంరక్షణ మార్గదర్శిని, అధ్యాయం ${ch} (${sec}), పేజీ ${pg}*`,
     };
   }
   if (lang === 'hi') {
@@ -258,12 +258,12 @@ function getFieldLabels(lang: SupportedLanguage) {
       missingQty: 'पुस्तक के इस भाग में सटीक मात्रा निर्दिष्ट नहीं है',
       missingPrep: 'पुस्तक में अलग से बनाने की विधि नहीं दी गई है',
       missingDur: 'पुस्तक में अवधि व बारंबारता निर्दिष्ट नहीं है',
-      recommendsHeader: '📋 **गो-संजीवनी में वर्णित विकल्प**',
+      recommendsHeader: '📋 **वर्णित पारंपरिक विकल्प**',
       precautionsHeader: '⚠️ **पुस्तक में दर्ज सावधानियां**',
       vetHeader: '🩺 **पशु चिकित्सक से कब संपर्क करें**',
       vetDefault: 'यदि आराम न मिले, तेज बुखार, अत्यधिक दर्द या गंभीर लक्षण दिखें तो तुरंत योग्य पशु चिकित्सक (आपातकाल में 1962) से संपर्क करें।',
       citationLine: (title: string, ch: string | number, sec: string, pg: string) =>
-        `📖 *स्रोत: गो-संजीवनी, अध्याय ${ch} (${sec}), पृष्ठ ${pg}*`,
+        `📖 *स्रोत: देखभाल संदर्भ, अध्याय ${ch} (${sec}), पृष्ठ ${pg}*`,
     };
   }
   return {
@@ -273,12 +273,12 @@ function getFieldLabels(lang: SupportedLanguage) {
     missingQty: 'Book does not specify an exact quantity here',
     missingPrep: 'Book does not specify separate preparation steps here',
     missingDur: 'Book does not specify exact duration/frequency here',
-    recommendsHeader: '📋 **What Go Sanjeevani Recommends**',
+    recommendsHeader: '📋 **Documented Traditional Options**',
     precautionsHeader: '⚠️ **Documented Precautions in the Book**',
     vetHeader: '🩺 **When Veterinary Consultation Is Necessary**',
     vetDefault: 'Consult a qualified veterinarian promptly (or call 1962 in an emergency) if symptoms worsen, fever develops, or there is no steady improvement.',
     citationLine: (title: string, ch: string | number, sec: string, pg: string) =>
-      `📖 *Source: Go Sanjeevani, Chapter ${ch} (${sec}), Book p. ${pg}*`,
+      `📖 *Source: Care Reference, Chapter ${ch} (${sec}), Book p. ${pg}*`,
   };
 }
 

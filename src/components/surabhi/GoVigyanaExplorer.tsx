@@ -34,7 +34,7 @@ const EXPLORE_GROUPS: {
       { title: 'Mattu Vakatam (1954 Tamil edition)', badge: 'Historical', query: 'Tell me about Mattu Vakatam classical cattle text' },
       { title: 'Agni Purana (Ch. 292)', badge: 'Historical', query: 'What is in Agni Purana Chapter 292 on cattle?' },
       { title: 'Kautilya Arthashastra (Book 2, Ch. 29)', badge: 'Historical', query: 'Explain Kautilya Arthashastra Book 2 Chapter 29 cattle rules' },
-      { title: 'Go Sanjeevani (Verified Sections)', badge: 'Reference', query: 'What does Go Sanjeevani cover?' },
+      { title: 'Verified Care Reference', badge: 'Reference', query: 'What does Care Reference cover?' },
       { title: 'NDDB Ethnoveterinary Resources', badge: 'Reference', query: 'How does NDDB document ethnoveterinary care?' },
     ],
   },
@@ -53,7 +53,7 @@ const EXPLORE_GROUPS: {
       </svg>
     ),
     items: [
-      { title: 'Turmeric & Neem uses', badge: 'Traditional', query: 'Tell me about turmeric in Go Sanjeevani' },
+      { title: 'Turmeric & Neem uses', badge: 'Traditional', query: 'Tell me about turmeric in cattle care' },
       { title: 'Indigenous Cattle Breeds', badge: 'Reference', query: 'Tell me about Gir cattle breed origin' },
       { title: 'Cow-based Natural Farming (Jīvāmṛtam)', badge: 'Traditional', query: 'What is Jivamritam?' },
       { title: 'Panchagavya & Sustainable Gośālā', badge: 'Pending Vet Review', query: 'Overview of Panchagavya natural farming' },

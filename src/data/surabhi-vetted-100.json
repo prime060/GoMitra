@@ -1,0 +1,2992 @@
+[
+  {
+    "id": "SUR-001",
+    "animal": "Bull",
+    "topic": "Unable to stand",
+    "searchTerms": [
+      "bull cannot get up",
+      "bull not getting up",
+      "down bull",
+      "saand uth nahi raha"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "Use when he cannot rise. If he is simply resting, clarify whether he can get up.",
+    "question": "bull not standing",
+    "answer": "Call a veterinarian now. In India, try 1962 where the mobile veterinary service operates. Watch him from behind a barrier. Report when he last stood, any fall, swelling of the left flank and how he is breathing. Keep people clear. Do not drag him, lift him by the legs or force a drink.",
+    "traditionalReference": "The NDDB downer entry is a record of a traditional approach. Do not give an oral mixture or wait for it to work.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 20, Downer (not able to get up) · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bovine Secondary Recumbency",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency"
+      },
+      {
+        "label": "Health and Safety Authority (Ireland) · Farm safety code, §7, bulls",
+        "url": "https://www.hsa.ie/media/n0flbzxx/agriculture_cop_.pdf"
+      },
+      {
+        "label": "Press Information Bureau, India · Mobile Veterinary Units, 1962",
+        "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=150838&lang=1&reg=5"
+      }
+    ]
+  },
+  {
+    "id": "SUR-002",
+    "animal": "Bull",
+    "topic": "Correction after collapse, same animal",
+    "searchTerms": [
+      "sex correction",
+      "male bull",
+      "previous symptom continues"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "bull not standing",
+    "context": "Continue SUR-001 only when the previous report was inability to stand. A correction of sex by itself gives no symptoms.",
+    "question": "i said bull not cow",
+    "answer": "You’re right, he’s a bull. Since he still cannot stand, call a veterinarian now. Tell the vet when he last stood and whether he slipped, was hurt or has a swollen belly. Stay behind a barrier. Do not try to lift him or put anything in his mouth.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Bovine Secondary Recumbency",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency"
+      },
+      {
+        "label": "Health and Safety Authority (Ireland) · Farm safety code, §7, bulls",
+        "url": "https://www.hsa.ie/media/n0flbzxx/agriculture_cop_.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-003",
+    "animal": "Cow",
+    "topic": "Confirming pregnancy",
+    "searchTerms": [
+      "pregnancy check",
+      "cow pregnant",
+      "pregnancy test",
+      "gaay garbhvati hai ya nahi"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "Pregnancy confirmation is the topic. Distinguish breeding heat from heat stress.",
+    "question": "how to check if cow is pregnant or not ?",
+    "answer": "Give the vet the last mating or insemination date. A trained vet can often check by ultrasound around 28–32 days after breeding and advise when to recheck. Missing a heat is a clue, not proof. Do not insert your hand or try a home pregnancy test meant for people.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Pregnancy Determination in Cattle",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-cattle/pregnancy-determination-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-004",
+    "animal": "Calf",
+    "topic": "Calf scours while still drinking",
+    "searchTerms": [
+      "calf loose motion",
+      "watery stool",
+      "scours",
+      "bachhde ko dast"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "Only for a calf still able to stand and suck normally. If unable, use emergency guidance.",
+    "question": "My calf has watery loose motions but still stands and drinks milk. How do I treat it?",
+    "answer": "Contact the vet today. If the calf is alert and sucks normally, continue its usual milk feeds and offer a calf oral electrolyte solution as extra fluid according to the label. Keep fresh water available. If it stops sucking, cannot stand, has blood in the dung or becomes very dull, call immediately.",
+    "traditionalReference": "The general spice paste in the NDDB diarrhoea entry does not replace oral rehydration or establish a neonatal dose.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 12, Diarrhoea · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-005",
+    "animal": "Bull",
+    "topic": "Height and growth",
+    "searchTerms": [
+      "bull height increase",
+      "make bull taller",
+      "growth",
+      "saand ki height"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "Growth question. Skip medication formulas, dosing and unrelated illness entries.",
+    "question": "how to increase height of bull",
+    "answer": "Age, inherited frame and nutrition all matter. I could not verify a herbal treatment that makes a mature bull taller. For a growing bull, track his weight and height over time and review forage quality, energy, protein and minerals with a livestock nutritionist. Avoid pushing rapid growth with extra grain. Share his age and breed.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Mississippi State University Extension · Beef Bull Development",
+        "url": "https://extension.msstate.edu/sites/default/files/publications/publications/P2564_web.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Grain Overload in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-006",
+    "animal": "Cow",
+    "topic": "Mastitis recognition",
+    "searchTerms": [
+      "hot udder",
+      "clots in milk",
+      "thanaila",
+      "clinical mastitis",
+      "aloe haldi"
+    ],
+    "urgency": "Call the veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow’s milk has flakes and one quarter is hot. Can I use aloe and turmeric?",
+    "answer": "Call a vet now about possible mastitis. Keep her milk out of the supply, mark the affected quarter and ask whether a milk sample is needed before treatment. Fever, weakness or refusal to eat means call immediately. Do not put homemade mixtures inside a teat.",
+    "traditionalReference": "The NDDB mastitis entries describe external aloe and turmeric preparations containing calcium hydroxide. Discuss them with a veterinarian before any use because this ingredient can burn skin.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      },
+      {
+        "label": "CDC/NIOSH · Calcium hydroxide",
+        "url": "https://www.cdc.gov/niosh/npg/npgd0092.html"
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices, Acute mastitis",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf#page=51"
+      }
+    ]
+  },
+  {
+    "id": "SUR-007",
+    "animal": "Calf",
+    "topic": "First milk and colostrum",
+    "searchTerms": [
+      "first milk",
+      "colostrum",
+      "newborn calf feeding time",
+      "khees"
+    ],
+    "urgency": "Time-sensitive newborn care",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow has just given birth. When should the newborn calf get its first milk?",
+    "answer": "Give clean, high-quality colostrum as soon as the calf can suck and swallow, ideally within the first two hours. Check that the calf actually drinks. Record the time and amount. Ask your vet for a quantity suited to birth weight. If the calf is weak or cannot suck, call immediately and do not pour milk into its mouth.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Care of new born calf",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      }
+    ]
+  },
+  {
+    "id": "SUR-008",
+    "animal": "Bull",
+    "topic": "Aggressive behaviour",
+    "searchTerms": [
+      "angry bull",
+      "charging",
+      "aggressive bull",
+      "saand gussa"
+    ],
+    "urgency": "Immediate safety risk · protect people first",
+    "priorUserMessage": "",
+    "context": "Keep people safe before discussing animal behaviour.",
+    "question": "how can we control angry bull",
+    "answer": "Get everyone behind a sturdy barrier first. Keep children and visitors away. Do not corner, beat, rope or hand-feed him to calm him. Call a trained cattle handler. If anyone is trapped or in danger, call emergency services now. If this behaviour is new, call a veterinarian promptly to assess pain or illness. Do not try a sedating herb.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Health and Safety Authority (Ireland) · Farm safety code, §7, bulls",
+        "url": "https://www.hsa.ie/media/n0flbzxx/agriculture_cop_.pdf"
+      },
+      {
+        "label": "Health and Safety Authority (Ireland) · Working with cattle",
+        "url": "https://www.hsa.ie/eng/your_industry/agriculture_forestry/livestock/working-with-cattle/"
+      }
+    ]
+  },
+  {
+    "id": "SUR-009",
+    "animal": "Cow",
+    "topic": "Repeat breeding",
+    "searchTerms": [
+      "repeat breeder",
+      "comes in heat after AI",
+      "cannot conceive"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow returns to heat after three inseminations. What does Punniamurthy suggest?",
+    "answer": "Arrange a fertility assessment before another service. Check recorded heat signs, insemination timing, body condition, uterine health and the breeding history. Artificial insemination alone cannot correct every cause of infertility.",
+    "traditionalReference": "The repeat-breeding entry describes a sequence of fresh radish, aloe, moringa leaves, Cissus stem, then curry leaves with turmeric. It gives no guarantee of conception. Have the vet assess suitability first.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 7, Repeat breeding · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Infertility in bovines and artificial insemination",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Pregnancy Determination in Cattle",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-cattle/pregnancy-determination-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-010",
+    "animal": "Calf",
+    "topic": "Bael and shisham evidence",
+    "searchTerms": [
+      "bael",
+      "bel fruit",
+      "shisham",
+      "sheesham",
+      "calf diarrhoea research"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Have Indian vets studied bael fruit or shisham leaves for calf diarrhoea?",
+    "answer": "Yes. An Indian Veterinary Research Institute study reported benefits from bael (bel) fruit powder and shisham leaf powder as supportive treatments in calves with moderate diarrhoea. Each regimen involved only five calves. If your calf has diarrhoea, contact the vet today and prioritise hydration. Weakness or refusal to drink needs immediate care.",
+    "traditionalReference": "",
+    "studyContext": "The study examined specific powders in young calves. It does not establish a universal dose for fresh fruit, juice or a homemade decoction.",
+    "sources": [
+      {
+        "label": "Sena, Pandey & Swarup (2005) · Indian Journal of Animal Sciences 75(11), shisham and bel in calf diarrhoea",
+        "url": "https://epubs.icar.org.in/index.php/IJAnS/article/view/8239/0"
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      }
+    ]
+  },
+  {
+    "id": "SUR-011",
+    "animal": "Bull",
+    "topic": "Bull coughing, cause unknown",
+    "searchTerms": [
+      "bull coughing",
+      "continuous cough",
+      "bull khansi"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "The cause is unknown. Ask about drenching or choking without assuming either happened.",
+    "question": "bull coughing countinuosly",
+    "answer": "Call a vet today for a persistent cough. A cough alone cannot tell us whether liquid entered his lungs. From a safe distance, note when it started, nose discharge, appetite and breathing at rest. Keep him quiet with fresh air. Open-mouth breathing, choking or collapse means call immediately.",
+    "traditionalReference": "The NDDB cough entry mentions adusa and tulsi. Avoid oral mixtures during coughing or difficult swallowing.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 19, Cough · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bacterial Pneumonia in Cattle with Bovine Respiratory Disease Complex",
+        "url": "https://www.msdvetmanual.com/respiratory-system/bovine-respiratory-disease-complex/bacterial-pneumonia-in-cattle-with-bovine-respiratory-disease-complex"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-012",
+    "animal": "Cow",
+    "topic": "Retained placenta",
+    "searchTerms": [
+      "placenta not expelled",
+      "afterbirth hanging",
+      "jer nahi giri",
+      "bhindi"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow calved yesterday and the afterbirth is still hanging. Will radish or bhindi help?",
+    "answer": "Contact a vet today. The afterbirth is generally considered retained if it has not passed by 24 hours. Do not pull or cut the membranes or tie weights to them. Record the calving time, appetite and discharge. If she is weak, feverish, off feed or has a foul discharge, seek urgent care now.",
+    "traditionalReference": "White radish and lady’s finger (okra or bhindi) are listed for retained placenta. The entry is not proof that feeding either will release it.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 6, Retention of Placenta · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Retained Fetal Membranes in Cows",
+        "url": "https://www.msdvetmanual.com/reproductive-system/retained-fetal-membranes-in-large-animals-retained-placenta/retained-fetal-membranes-in-cows"
+      },
+      {
+        "label": "MSD Veterinary Manual · Metritis in Production Animals",
+        "url": "https://www.msdvetmanual.com/reproductive-system/uterine-diseases-in-production-animals/metritis-in-production-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-013",
+    "animal": "Calf",
+    "topic": "Cough and possible pneumonia",
+    "searchTerms": [
+      "calf cough",
+      "runny nose",
+      "milk intake down",
+      "pneumonia"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My calf coughs, has nasal discharge and drinks less milk. Should I try tulsi first?",
+    "answer": "Call a vet today for possible pneumonia. Keep the calf in dry, well-ventilated shelter away from healthy calves, without a direct draught. Observe breathing at rest and report when drinking changed. Laboured breathing, inability to suck or collapse needs immediate care. Avoid forced syrups or steam.",
+    "traditionalReference": "The booklet’s adusa and tulsi preparation is a general cough entry. It does not provide a validated treatment for pneumonia in a young calf.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 19, Cough · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Enzootic Pneumonia of Calves",
+        "url": "https://www.msdvetmanual.com/respiratory-system/infectious-respiratory-system-diseases-in-cattle/enzootic-pneumonia-of-calves"
+      },
+      {
+        "label": "MSD Veterinary Manual · Bacterial Pneumonia in Cattle with Bovine Respiratory Disease Complex",
+        "url": "https://www.msdvetmanual.com/respiratory-system/bovine-respiratory-disease-complex/bacterial-pneumonia-in-cattle-with-bovine-respiratory-disease-complex"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-014",
+    "animal": "Bull",
+    "topic": "Cough without drenching",
+    "searchTerms": [
+      "bull cough",
+      "not drenched",
+      "no drench",
+      "no fluid given"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "The user explicitly denies drenching. Do not infer aspiration from coughing alone.",
+    "question": "My bull is coughing continuously, no drenching. What should I check?",
+    "answer": "You said he was not drenched. Report his breathing effort at rest, nasal discharge, appetite, dusty fodder and whether others are coughing. Arrange a veterinary exam today. Keep him quiet and reduce airborne dust. If he stretches his neck to breathe or breathes through his mouth, call now. Do not force liquids.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Bacterial Pneumonia in Cattle with Bovine Respiratory Disease Complex",
+        "url": "https://www.msdvetmanual.com/respiratory-system/bovine-respiratory-disease-complex/bacterial-pneumonia-in-cattle-with-bovine-respiratory-disease-complex"
+      },
+      {
+        "label": "MSD Veterinary Manual · Pulmonary Emphysema, Edema, and Interstitial Pneumonia in Cattle",
+        "url": "https://www.msdvetmanual.com/respiratory-system/non-infectious-respiratory-system-diseases-in-cattle/pulmonary-emphysema%2C-edema%2C-and-interstitial-pneumonia-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-015",
+    "animal": "Cow",
+    "topic": "Udder oedema",
+    "searchTerms": [
+      "udder evenly swollen",
+      "udder edema",
+      "udder oedema",
+      "around calving"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Both sides of my cow’s udder are evenly puffy near calving. Is that mastitis?",
+    "answer": "Even swelling around calving can be udder oedema. An exam helps distinguish it from infection. Contact the vet today if milking is difficult or the swelling is marked. If a quarter is hot and painful, the milk is abnormal or she has a fever, call now.",
+    "traditionalReference": "The NDDB oedema page explicitly asks readers to rule out mastitis first. Avoid forceful massage and home applications on an undiagnosed swelling.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 5, Udder Oedema · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Physiologic Disorders of the Udder in Cows",
+        "url": "https://www.msdvetmanual.com/reproductive-system/udder-diseases-in-cows/physiologic-disorders-of-the-udder-in-cows"
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-016",
+    "animal": "Calf",
+    "topic": "Newborn navel care",
+    "searchTerms": [
+      "newborn navel care",
+      "cord dip",
+      "umbilicus",
+      "naabhi"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "What is the safest way to care for my calf’s navel? My family suggests turmeric.",
+    "answer": "Keep the birth area and bedding clean and dry. Promptly use the navel dip your vet recommends, following its instructions. Check daily for wetness, swelling, heat, pain or pus. If any appear, call the vet that day. Keep powders, dung and oils off the cord.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Care of new born calf",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "University of Wisconsin–Madison · Managing the Young Calf, navel and septicaemia",
+        "url": "https://thedairylandinitiative.vetmed.wisc.edu/wp-content/uploads/2018/07/Mcguirk-managing-the-calf.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-017",
+    "animal": "Bull",
+    "topic": "Suspected aspiration during drenching",
+    "searchTerms": [
+      "bull coughing after drenching",
+      "choking on liquid",
+      "aspiration"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "Only for coughing during or after forced oral liquid. If exposure was denied, select SUR-014 instead.",
+    "question": "My bull is coughing after drenching with herbal kadha. What now?",
+    "answer": "Stop drenching and call a vet now. Liquid may have entered his airways. Keep him calm and tell the vet the ingredients, approximate amount and time. Do not walk him around, reach inside his mouth or give more liquid, even if the coughing settles.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-018",
+    "animal": "Cow",
+    "topic": "Mastitis evidence",
+    "searchTerms": [
+      "herbal mastitis research",
+      "aloe vera turmeric evidence",
+      "Punniamurthy study"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Has Punniamurthy’s herbal mastitis preparation actually been studied in cows?",
+    "answer": "Yes. A 2024 paper co-authored by N. Punniamurthy reported lower milk bacterial counts and changes in inflammatory markers after topical treatment in crossbred cows. Those outcomes do not establish a cure for every infection or justify stopping prescribed treatment.",
+    "traditionalReference": "",
+    "studyContext": "The study and the 2021 NDDB booklet use different ingredient proportions and schedules. Do not blend the two protocols or generalise them to every cow.",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Vijay Anand et al. incl. N. Punniamurthy (2024) · Journal of Animal Research 14, 29–37, mastitis biomarkers",
+        "url": "https://ndpublisher.in/admin/issues/JARv14n1d.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-019",
+    "animal": "Calf",
+    "topic": "Severe dehydration",
+    "searchTerms": [
+      "baby calf scours cannot stand",
+      "calf unable to stand",
+      "diarrhoea",
+      "eyes sunken",
+      "severe dehydration"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "This calf cannot stand. Avoid all forced oral feeding.",
+    "question": "My calf has diarrhoea, sunken eyes and cannot stand. Can I wait until morning?",
+    "answer": "Call an emergency veterinarian now. Severe dehydration and an imbalance of salts in the blood are possible. A calf that cannot stand or drink may need intravenous fluids. Keep it warm and dry. Do not force oral electrolytes, milk or herbal preparations. Report its age, last feed and duration of diarrhoea.",
+    "traditionalReference": "The diarrhoea formulation must not delay fluid treatment.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 12, Diarrhoea · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Calf diarrhoea",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-020",
+    "animal": "Bull",
+    "topic": "Herbs in a cough preparation",
+    "searchTerms": [
+      "adusa",
+      "vasaka",
+      "adhatoda",
+      "tulsi",
+      "cough formulation"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Does Dr Punniamurthy mention Adusa or tulsi for a bull’s cough?",
+    "answer": "Yes. The NDDB booklet that credits Prof. N. Punniamurthy lists both under cough. It gives a general bovine entry without establishing a bull-specific dose. A persistent cough needs a vet today. If breathing looks difficult, call immediately and give nothing by mouth.",
+    "traditionalReference": "Adusa is labelled Adhathoda in the booklet. The text also lists garlic, turmeric and jaggery, and describes soaking and grinding pepper separately before blending. This is historical preparation detail only.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 19, Cough · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bacterial Pneumonia in Cattle with Bovine Respiratory Disease Complex",
+        "url": "https://www.msdvetmanual.com/respiratory-system/bovine-respiratory-disease-complex/bacterial-pneumonia-in-cattle-with-bovine-respiratory-disease-complex"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-021",
+    "animal": "Cow",
+    "topic": "Uterine prolapse",
+    "searchTerms": [
+      "womb out after calving",
+      "uterus outside",
+      "red mass",
+      "prolapse"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "A large red mass came out of my cow just after calving. Should we wash it with aloe?",
+    "answer": "Call an emergency veterinarian immediately. This may be a prolapsed uterus. Keep her quiet and prevent trampling or soiling of the tissue if you can do so safely. Do not try to push it back, pull it, scrub it or apply powders or pastes.",
+    "traditionalReference": "The historical prolapse entry mentions aloe gel and touch-me-not leaves. Do not apply this mixture to exposed tissue or delay veterinary care.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 8, Prolapse · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Uterine Prolapse and Eversion in Animals",
+        "url": "https://www.msdvetmanual.com/reproductive-system/prolapses-of-the-reproductive-tract/uterine-prolapse-and-eversion-in-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-022",
+    "animal": "Calf",
+    "topic": "Curd as a supplement",
+    "searchTerms": [
+      "dahi",
+      "curd",
+      "Gir calves",
+      "probiotics",
+      "growth"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My neighbour gives dahi to Gir calves. Is there any research on it?",
+    "answer": "A Gujarat field trial in 24 female Gir calves compared several supplements and reported higher average daily weight gain in the curd group than in the control group. It studied supplementation. It cannot establish that dahi treats a sick or dehydrated calf. Discuss a hygienic feeding plan with your vet.",
+    "traditionalReference": "",
+    "studyContext": "Traditional fermented curd was one of four feeding groups. Keep first milk, normal nutrition and appropriate rehydration central to care.",
+    "sources": [
+      {
+        "label": "Indian Journal of Animal Nutrition 38(4), 2021 · Traditional curd in Gir calves, Gujarat",
+        "url": "https://epubs.icar.org.in/index.php/IJAN/article/view/120870"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      }
+    ]
+  },
+  {
+    "id": "SUR-023",
+    "animal": "Bull",
+    "topic": "Severe bloat",
+    "searchTerms": [
+      "bull bloated",
+      "left flank swollen",
+      "gas",
+      "pet phool gaya",
+      "afara"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "Rapid distension with breathing distress. Act immediately, regardless of suspected cause.",
+    "question": "My bull’s left side is blowing up and he is gasping. Can I give ginger?",
+    "answer": "Call a veterinarian immediately. This could be life-threatening bloat. Stop access to the suspect feed if safe. Keep him quiet and give nothing by mouth. Do not puncture his side or try a stomach tube. A vet may need to relieve pressure urgently.",
+    "traditionalReference": "Ginger and cumin appear in the bloat and indigestion entry. They cannot be relied on to relieve dangerous pressure.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 13, Bloat and Indigestion · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bloat in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-024",
+    "animal": "Cow",
+    "topic": "Heat detection",
+    "searchTerms": [
+      "cow in heat",
+      "standing heat",
+      "signs of estrus",
+      "breeding time"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "How do I know if my Gir cow is in heat for breeding?",
+    "answer": "The clearest sign is standing willingly while another animal mounts her. Look for changes such as restlessness or clear mucus too. Watch quietly early and late in the day, record the first clear sign and phone your breeding technician for timing. Foul discharge or fever needs a vet.",
+    "traditionalReference": "The booklet uses “heat” in its breeding entry to mean oestrus. It does not mean overheating in the sun.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 7, Repeat breeding · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Heat detection",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-025",
+    "animal": "Calf",
+    "topic": "Joint infection",
+    "searchTerms": [
+      "calf lame",
+      "hot joint",
+      "joint ill",
+      "swollen knee"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My calf has a hot swollen knee and refuses to stand. Is Cissus oil enough?",
+    "answer": "Call a vet immediately. Infection in a young calf’s joint can cause permanent damage and may be associated with infection elsewhere. Keep the calf on clean deep bedding, avoid forced walking and report navel changes. The vet may need to treat an infection urgently.",
+    "traditionalReference": "Cissus stem appears in the hygroma preparation. That entry does not establish that a hot, painful calf joint is a hygroma.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 18, Hygroma (swelling of joints) · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      },
+      {
+        "label": "MSD Veterinary Manual · Overview of Arthropathies in Large Animals",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/arthropathies-in-large-animals/overview-of-arthropathies-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-026",
+    "animal": "Bull",
+    "topic": "Tick removal and prevention",
+    "searchTerms": [
+      "bull ticks",
+      "neem oil",
+      "ectoparasites",
+      "kilni"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "There are many ticks around my bull’s ears. Can I use neem oil?",
+    "answer": "Ask a vet today for a tick treatment suitable for him and a plan for the shed. Arrange checks for the rest of the herd too. Fever, weakness, pale gums or red urine need immediate attention. Avoid concentrated oils near eyes and ears, and never use agricultural pesticide on him.",
+    "traditionalReference": "NDDB discusses neem as a repellent. A repellent alone may leave an established infestation untreated. The booklet’s multi-plant mixture is a different preparation.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 15, Tick/Ectoparasites · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Dairy Knowledge Portal · Tick and fly control",
+        "url": "https://www.dairyknowledge.in/dkp/content/tick-and-fly-control"
+      },
+      {
+        "label": "MSD Veterinary Manual · Babesiosis in Animals",
+        "url": "https://www.msdvetmanual.com/circulatory-system/blood-parasites/babesiosis-in-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-027",
+    "animal": "Cow",
+    "topic": "Blood in milk",
+    "searchTerms": [
+      "blood in cow milk",
+      "red milk",
+      "doodh mein khoon",
+      "curry leaves"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "I found streaks of blood in my cow’s milk. Is there a curry leaf remedy?",
+    "answer": "Separate the milk and call a vet today. Report recent calving, injury, a painful quarter or clots and which teat is affected. Heavy bleeding, weakness or fever needs urgent attention. Do not sell or drink the abnormal milk.",
+    "traditionalReference": "NDDB describes curry and moringa leaves ground with jaggery and lists lemon separately. The same entry points back to mastitis. It does not establish the cause of bleeding.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 22, Blood in Milk · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      },
+      {
+        "label": "MSD Veterinary Manual · Traumatic and structural disorders of the bovine udder",
+        "url": "https://www.msdvetmanual.com/reproductive-system/udder-diseases-in-cows/traumatic-and-structural-disorders-of-the-bovine-udder"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-028",
+    "animal": "Calf",
+    "topic": "Vaccination in female calves",
+    "searchTerms": [
+      "heifer calf vaccination",
+      "female calf",
+      "brucellosis vaccine"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "Female cattle calf, Indian programme. Do not generalise the brucellosis schedule to male calves.",
+    "question": "My female calf is five months old. Is it time for brucellosis vaccination in India?",
+    "answer": "Yes, she is within the usual Indian programme window of 4–8 months for female bovine calves. Check her vaccination record and contact your local government veterinary team to arrange the one-time vaccination if eligible. Do not administer it yourself. Herbs cannot substitute for vaccination.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Brucellosis",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-029",
+    "animal": "Bull",
+    "topic": "Reduced appetite and rumination",
+    "searchTerms": [
+      "bull not eating",
+      "stopped chewing cud",
+      "no rumination",
+      "jugali band"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My Ongole bull has stopped eating and chewing cud since morning. Is it indigestion?",
+    "answer": "It might be digestive trouble, but loss of appetite and cud chewing also occurs with other illnesses. Contact a vet today. Note recent feed changes, dung, urine and breathing. Remove spoiled feed if safe. If he bloats, repeatedly strains without urine, cannot stand or struggles to breathe, call immediately.",
+    "traditionalReference": "The booklet groups indigestion with bloat. That heading alone does not establish the cause or justify giving a spice paste.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 13, Bloat and Indigestion · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · General signs of health",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Bloat in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants"
+      },
+      {
+        "label": "MSD Veterinary Manual · Urolithiasis in Ruminants",
+        "url": "https://www.msdvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-large-animals/urolithiasis-in-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-030",
+    "animal": "Cow",
+    "topic": "Heat stress prevention",
+    "searchTerms": [
+      "hot weather",
+      "summer management",
+      "shade",
+      "heat stress prevention"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "How can I keep my cows comfortable in an Indian summer without relying on tonics?",
+    "answer": "Provide dependable shade, airflow and multiple accessible sources of clean water. Shift feeding and nonessential handling to cooler hours. Check water supply and watch breathing, appetite and milk yield. Open-mouth breathing, staggering or collapse means begin safe cooling and call a vet immediately.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Managing Summer Stress in Dairy animals · Farmers' Corner",
+        "url": "https://www.nddb.coop/farmer/animal-breeding/general/summer-stress"
+      },
+      {
+        "label": "Heat stress in dairy cattle · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/heat-stress-in-dairy-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-031",
+    "animal": "Calf",
+    "topic": "Spice paste and calf doses",
+    "searchTerms": [
+      "newborn scours",
+      "adult dose",
+      "methi jeera hing",
+      "half dose"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Can I give half the adult methi, jeera and hing diarrhoea remedy to a ten-day-old calf?",
+    "answer": "No. Contact the vet today. A newborn’s needs cannot be estimated by halving a bovine recipe. If it sucks normally, maintain milk and give a calf electrolyte product as directed. If it stops drinking or cannot stand, call immediately and do not drench it.",
+    "traditionalReference": "The booklet describes dry-roasting, cooling and grinding spices including fenugreek, cumin and asafoetida. It gives no validated ten-day-old calf dose.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 12, Diarrhoea · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      }
+    ]
+  },
+  {
+    "id": "SUR-032",
+    "animal": "Bull",
+    "topic": "Breeding soundness",
+    "searchTerms": [
+      "bull fertility test",
+      "breeding soundness",
+      "semen quality"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "How can I check whether my Sahiwal bull is fit for breeding?",
+    "answer": "Arrange a breeding soundness exam before the breeding season. A vet checks his general condition, eyes, feet, reproductive organs and semen quality. Also report whether he shows interest and can mount comfortably. A satisfactory exam is useful, but cannot guarantee every cow will conceive.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Breeding Soundness Examination of Bulls",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/breeding-soundness-examination-of-the-male/breeding-soundness-examination-of-bulls"
+      }
+    ]
+  },
+  {
+    "id": "SUR-033",
+    "animal": "Cow",
+    "topic": "Blocked teat",
+    "searchTerms": [
+      "blocked teat",
+      "milk not coming",
+      "teat obstruction",
+      "neem stalk"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "No milk comes out of one teat. Can I insert a neem stalk to open it?",
+    "answer": "No. Do not insert a stalk, wire, needle or tube into the teat. This can injure it and introduce infection. Ask a vet to assess the blockage today. If the quarter is hot and painful or she is unwell, call urgently.",
+    "traditionalReference": "The traditional teat-obstruction page is included for source identification only. Its invasive technique is unsuitable for unsupervised care.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 4, Teat obstruction · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Traumatic and structural disorders of the bovine udder",
+        "url": "https://www.msdvetmanual.com/reproductive-system/udder-diseases-in-cows/traumatic-and-structural-disorders-of-the-bovine-udder"
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-034",
+    "animal": "Calf",
+    "topic": "Water for milk-fed calves",
+    "searchTerms": [
+      "drinking water",
+      "calf on milk",
+      "rumen"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Does a calf need drinking water even when it drinks plenty of milk?",
+    "answer": "Yes. Offer fresh, clean water in a separate easy-to-reach container from early life. Replace dirty water promptly. Water alongside starter feed helps the rumen develop. Milk continues to supply essential nutrition. Do not dilute normal milk feeds simply to supply water.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "University of Kentucky Extension · Feeding and managing baby calves, ASC-161",
+        "url": "https://afs.mgcafe.uky.edu/files/feeding_and_managing_baby_calves_from_birth_to_3_months_of_age.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-035",
+    "animal": "Bull",
+    "topic": "Mouth and foot blisters",
+    "searchTerms": [
+      "bull",
+      "FMD",
+      "mouth ulcers",
+      "foot sores",
+      "khurpaka muh paka"
+    ],
+    "urgency": "Urgent · notify government veterinary services now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull has mouth blisters, drooling and sore feet. Can I take him to the clinic?",
+    "answer": "Phone the local government veterinary officer immediately before moving him. Foot-and-mouth disease is possible. Stop animal movement, shared grazing and equipment sharing. Separate him without moving him through the herd. Provide shade, clean water and soft feed if he can swallow. Follow official instructions.",
+    "traditionalReference": "NDDB has separate entries for mouth and foot lesions. Neither replaces outbreak measures or makes transport safe.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 9, FMD mouth lesions · p. 10, FMD foot lesions/wound · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "WOAH · Suspected foot and mouth disease",
+        "url": "https://rr-asia.woah.org/app/uploads/2022/12/fmd-awareness_topic-2-amended-r3.pdf"
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Foot and mouth disease",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-036",
+    "animal": "Cow",
+    "topic": "No heat after calving",
+    "searchTerms": [
+      "no heat after calving",
+      "anestrus",
+      "anoestrus",
+      "cow not coming in heat"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow calved over two months ago and I have not seen heat. Can moringa help?",
+    "answer": "Book a reproductive check now. She may have shown subtle heat, already conceived if exposed to a bull, lost body condition or developed a postpartum problem. Take calving, feeding and service records. Do not give a heat-inducing remedy before checking pregnancy.",
+    "traditionalReference": "NDDB’s anoestrus entry lists moringa leaves as one part of a sequence. That does not show that moringa alone brings a cow into heat.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 23, Anoestrus · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Post calving monitoring and infertility",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Pregnancy Determination in Cattle",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-cattle/pregnancy-determination-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-037",
+    "animal": "Calf",
+    "topic": "Aspiration while bottle feeding",
+    "searchTerms": [
+      "milk from calf nose",
+      "coughing during feeding",
+      "aspiration"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Milk came out of my calf’s nose during bottle feeding and now it is coughing. What should I do?",
+    "answer": "Stop the feed and call a veterinarian now. Milk may have entered the airways, and a swallowing problem may need investigation. Let the calf breathe quietly. Do not tip the bottle back in, turn the calf upside down or force a herbal drink. Report how often this has happened.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      },
+      {
+        "label": "MSD Veterinary Manual · Enzootic Pneumonia of Calves",
+        "url": "https://www.msdvetmanual.com/respiratory-system/infectious-respiratory-system-diseases-in-cattle/enzootic-pneumonia-of-calves"
+      }
+    ]
+  },
+  {
+    "id": "SUR-038",
+    "animal": "Bull",
+    "topic": "Sudden grain overload",
+    "searchTerms": [
+      "bull ate too much grain",
+      "maize",
+      "grain overload",
+      "rumen acidosis"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Our bull broke into the grain store and ate a lot of maize. He looks fine. Can I wait?",
+    "answer": "Call a veterinarian now, even if he still seems well. A sudden large grain meal can make the rumen dangerously acidic. Secure the grain, estimate what is missing and note when it happened. Do not drench him with baking soda, oils or herbal mixtures.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Grain Overload in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-039",
+    "animal": "Cow",
+    "topic": "Subclinical mastitis",
+    "searchTerms": [
+      "high SCC",
+      "CMT test",
+      "subclinical mastitis",
+      "normal looking milk"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow’s milk looks normal, but the dairy reports high somatic cells. What should I do?",
+    "answer": "Ask your vet for a quarter-by-quarter mastitis screen, such as the California Mastitis Test, and advice about milk sampling. A cow can have udder inflammation without obvious clots. Record the results and follow the dairy’s instructions for holding milk. A screening result alone does not identify the organism.",
+    "traditionalReference": "Do not choose a topical treatment solely on the basis of a high cell count.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices, Acute mastitis",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf#page=51"
+      }
+    ]
+  },
+  {
+    "id": "SUR-040",
+    "animal": "Calf",
+    "topic": "Poor growth and worms",
+    "searchTerms": [
+      "calf worms",
+      "poor coat",
+      "thin grazing calf",
+      "banana stem"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My grazing calf is thin with a rough coat and sometimes has loose dung. Can banana stem cure worms?",
+    "answer": "Arrange a veterinary assessment and review the calf’s diet, growth history and pasture exposure. A dung test may help distinguish worms from other causes. Offer clean water and monitor appetite. Call urgently if it becomes weak or passes blood.",
+    "traditionalReference": "Banana stem, bitter gourd and neem appear in the traditional worms entry. They do not confirm the cause or provide a proven calf deworming schedule.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 14, Worms · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Parasite Control in Beef Cattle",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-of-beef-cattle/parasite-control-in-beef-cattle"
+      },
+      {
+        "label": "MSD Veterinary Manual · Common Gastrointestinal Parasites of Cattle",
+        "url": "https://www.msdvetmanual.com/digestive-system/gastrointestinal-parasites-of-ruminants/common-gastrointestinal-parasites-of-cattle"
+      },
+      {
+        "label": "MSD Veterinary Manual · Coccidiosis of Cattle",
+        "url": "https://www.msdvetmanual.com/digestive-system/coccidiosis/coccidiosis-of-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-041",
+    "animal": "Bull",
+    "topic": "Swollen knee and hygroma",
+    "searchTerms": [
+      "bull knee swelling",
+      "hygroma",
+      "hard floor",
+      "soft lump"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull has a soft lump over his front knee after lying on concrete. Is this a hygroma?",
+    "answer": "A pressure-related swelling is possible. Arrange an examination to distinguish it from an abscess or joint infection. Improve bedding and remove hard edges. Do not puncture or massage the lump. Heat, pain, fever or inability to bear weight needs urgent help.",
+    "traditionalReference": "NDDB describes an external oil preparation with aloe and Cissus stem for hygroma. An undiagnosed joint swelling should not be treated with it.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 18, Hygroma (swelling of joints) · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bursitis in Large Animals",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/bursitis-in-large-animals/bursitis-in-large-animals"
+      },
+      {
+        "label": "MSD Veterinary Manual · Overview of Arthropathies in Large Animals",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/arthropathies-in-large-animals/overview-of-arthropathies-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-042",
+    "animal": "Cow",
+    "topic": "Weakness after calving",
+    "searchTerms": [
+      "cow not standing after delivery",
+      "cow down after calving",
+      "milk fever",
+      "low calcium"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "Recent calving is part of this history. Do not apply this cause to a bull.",
+    "question": "My cow is not standing after delivery last night. Her ears are cold. Is it milk fever?",
+    "answer": "Call a veterinarian now. Low blood calcium is possible, but injury or severe infection can also keep her down. Provide soft dry bedding and shade if safe. Do not drag her or force calcium, herbs or fluids by mouth. A vet may give calcium through a vein while monitoring her heart if needed.",
+    "traditionalReference": "The NDDB downer entry cannot distinguish calcium deficiency from other causes. Do not wait to try its oral preparation.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 20, Downer (not able to get up) · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Parturient Paresis in Cows",
+        "url": "https://www.msdvetmanual.com/metabolic-disorders/parturient-paresis-in-ruminants/parturient-paresis-in-cows"
+      },
+      {
+        "label": "MSD Veterinary Manual · Bovine Secondary Recumbency",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency"
+      }
+    ]
+  },
+  {
+    "id": "SUR-043",
+    "animal": "Calf",
+    "topic": "Newborn unable to suck",
+    "searchTerms": [
+      "newborn not sucking",
+      "calf not drinking milk",
+      "weak suckle"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My newborn calf is too weak to suck milk. Can I give jaggery water first?",
+    "answer": "Call a vet now. Dry the calf and keep it warm on clean bedding. Check that it is breathing. Do not pour jaggery water, milk or any liquid into its mouth. The vet may need to help the calf get colostrum safely and check for illness, chilling or a difficult birth.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "Raising calves that thrive in the winter · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-news/raising-calves-that-thrive-in-the-winter"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-044",
+    "animal": "Bull",
+    "topic": "Suspected snakebite",
+    "searchTerms": [
+      "bull snake bite",
+      "swollen nose",
+      "venom",
+      "Siddha"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull’s muzzle swelled suddenly after a suspected snakebite. Will the Three Kings remedy work?",
+    "answer": "Call a veterinarian now. Swelling near the airway can worsen quickly. Keep him still and avoid approaching the snake. Do not cut or suck the wound, tie a tourniquet, or put mixtures in his mouth or eyes. A veterinarian will assess breathing and the need for antivenom.",
+    "traditionalReference": "The booklet attributes “Three Kings” to Tamil Siddha tradition. It is not a proven substitute for emergency treatment.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 17, Allergy/Poisoning/Venomous sting/bite · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Snakebites in Animals",
+        "url": "https://www.msdvetmanual.com/toxicology/snakebite/snakebites-in-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-045",
+    "animal": "Cow",
+    "topic": "External parasites in the shed",
+    "searchTerms": [
+      "ticks in cattle shed",
+      "reinfestation",
+      "shed cleaning",
+      "neem"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Ticks keep returning to my cows after a wash. How do I prevent this in the goshala?",
+    "answer": "Ask the vet to plan control for the cattle and shed together. Clean resting areas, attend to cracks, check incoming cattle separately and follow product labels for re-treatment and milk withdrawal. Report fever, pale gums or red urine immediately.",
+    "traditionalReference": "NDDB’s external parasite entry addresses both the animal and the shed. Neem is mentioned in traditional control, but a wash alone does not address every life stage.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 15, Tick/Ectoparasites · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Dairy Knowledge Portal · Tick and fly control",
+        "url": "https://www.dairyknowledge.in/dkp/content/tick-and-fly-control"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-046",
+    "animal": "Calf",
+    "topic": "Ajwain and turmeric research",
+    "searchTerms": [
+      "calf milk with ajwain",
+      "cinnamon",
+      "haldi",
+      "herb study"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Do ajwain, dalchini and haldi in milk cure diarrhoea in calves?",
+    "answer": "A study of milk with probiotics and kitchen herbs measured how milk clotted and emptied from the calf’s stomach. Those findings cannot establish a cure for diarrhoea. For a calf with scours, seek veterinary advice today and prioritise fluids. If it cannot stand or suck, call immediately.",
+    "traditionalReference": "",
+    "studyContext": "The researchers studied carom seed, cinnamon and turmeric with probiotics. This is different from testing each spice as a medicine.",
+    "sources": [
+      {
+        "label": "Rai et al. (2025) · Indian Journal of Animal Sciences 95, 329–333, probiotics and kitchen herbs in milk",
+        "url": "https://epubs.icar.org.in/index.php/IJAnS/article/download/131506/61942/484546#page=1"
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      }
+    ]
+  },
+  {
+    "id": "SUR-047",
+    "animal": "Bull",
+    "topic": "Abnormal behaviour and saliva",
+    "searchTerms": [
+      "bull dog bite",
+      "strange behaviour",
+      "foaming",
+      "possible rabies"
+    ],
+    "urgency": "Immediate safety risk · protect people first",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My normally quiet bull is bellowing, acting strangely and drooling after a dog bite. Can I check his mouth?",
+    "answer": "Keep away and alert the government vet immediately. Rabies is possible. Keep others clear of his saliva and do not touch his mouth. Anyone bitten, scratched or exposed to saliva through broken skin, the eyes or mouth needs immediate medical care. Wash wounds with soap and water for at least 15 minutes. Flush eyes or mouth with clean water.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Rabies in animals",
+        "url": "https://www.msdvetmanual.com/nervous-system/rabies/rabies-in-animals"
+      },
+      {
+        "label": "World Health Organization · Rabies, exposure and wound care",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/rabies"
+      }
+    ]
+  },
+  {
+    "id": "SUR-048",
+    "animal": "Cow",
+    "topic": "Water and oil variants",
+    "searchTerms": [
+      "NDDB mastitis water based versus oil based",
+      "gingelly oil"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "What is the difference between the two traditional mastitis preparations in the NDDB book?",
+    "answer": "They describe different ways of spreading an external paste on the udder. Keep the two entries separate. A cow with abnormal milk needs prompt veterinary assessment. Never inject or infuse these mixtures into a teat.",
+    "traditionalReference": "The water-based entry describes thinning with water and an oil-based final application. The other describes mustard or gingelly (sesame) oil. Both include calcium hydroxide, which can burn tissue.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      },
+      {
+        "label": "CDC/NIOSH · Calcium hydroxide",
+        "url": "https://www.cdc.gov/niosh/npg/npgd0092.html"
+      }
+    ]
+  },
+  {
+    "id": "SUR-049",
+    "animal": "Calf",
+    "topic": "Clean feeding equipment",
+    "searchTerms": [
+      "calf bottle cleaning",
+      "shared teat",
+      "cross contamination"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Can I share one bottle between healthy calves and a calf with loose motions if I rinse it?",
+    "answer": "Use dedicated equipment for the sick calf and care for healthy calves first. After each feed, take the nipple and bottle apart, wash thoroughly, sanitise as directed and let them dry. A quick rinse leaves residue. Wash hands between animals and call the vet about the sick calf today.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      }
+    ]
+  },
+  {
+    "id": "SUR-050",
+    "animal": "Bull",
+    "topic": "Possible choking",
+    "searchTerms": [
+      "bull choking",
+      "food stuck in throat",
+      "drooling after eating"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull ate a piece of radish. Now he drools and water comes from his nose. How can I help?",
+    "answer": "Call a vet now. Food may be stuck in his food pipe and gas can build up quickly. Keep him away from feed and water until assessed, if safe. Do not push the object, put your hand in his mouth or pour in oil. Tell the vet if his left side is swelling.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Esophageal Obstruction in Large Animals",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-esophagus-in-large-animals/esophageal-obstruction-in-large-animals"
+      },
+      {
+        "label": "MSD Veterinary Manual · Bloat in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-051",
+    "animal": "Cow",
+    "topic": "Postpartum infection",
+    "searchTerms": [
+      "foul smell after calving",
+      "metritis",
+      "uterine infection"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow has foul watery discharge, fever and no appetite a few days after calving. What treatment is needed?",
+    "answer": "Call a veterinarian now. A serious uterine infection called metritis is possible. Give the calving date, whether the placenta passed and whether she is drinking. A vet may need to start antibiotics and fluids. Do not put herbs, disinfectants or medicines inside her uterus.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Metritis in Production Animals",
+        "url": "https://www.msdvetmanual.com/reproductive-system/uterine-diseases-in-production-animals/metritis-in-production-animals"
+      },
+      {
+        "label": "MSD Veterinary Manual · Retained Fetal Membranes in Cows",
+        "url": "https://www.msdvetmanual.com/reproductive-system/retained-fetal-membranes-in-large-animals-retained-placenta/retained-fetal-membranes-in-cows"
+      }
+    ]
+  },
+  {
+    "id": "SUR-052",
+    "animal": "Calf",
+    "topic": "Chilling after birth",
+    "searchTerms": [
+      "wet cold newborn",
+      "rain",
+      "hypothermia",
+      "shivering"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My calf was born during rain, is shivering and barely responds. What should I do first?",
+    "answer": "Call a vet immediately. Move the calf to shelter if safe, dry it with clean towels and provide deep dry bedding and gentle warmth. Keep the face uncovered. Avoid direct high heat, and do not force a feed into an unresponsive calf. Report its breathing, birth time and whether it had colostrum.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Raising calves that thrive in the winter · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-news/raising-calves-that-thrive-in-the-winter"
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      }
+    ]
+  },
+  {
+    "id": "SUR-053",
+    "animal": "Bull",
+    "topic": "New bull quarantine",
+    "searchTerms": [
+      "new bull arrival",
+      "isolation",
+      "quarantine",
+      "gaushala"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "I brought a new Gir bull to our goshala. When can he join the herd?",
+    "answer": "NDDB recommends at least three weeks of quarantine for newly purchased cattle. Keep him securely separated with his own equipment. Care for the resident herd first. Arrange a veterinary health check, required testing and a tick and vaccination review before he joins. Extend isolation if advised.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Inducting a newly purchased animal into the herd",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Tick and fly control",
+        "url": "https://www.dairyknowledge.in/dkp/content/tick-and-fly-control"
+      },
+      {
+        "label": "Health and Safety Authority (Ireland) · Working with cattle",
+        "url": "https://www.hsa.ie/eng/your_industry/agriculture_forestry/livestock/working-with-cattle/"
+      }
+    ]
+  },
+  {
+    "id": "SUR-054",
+    "animal": "Cow",
+    "topic": "Traditional udder oil",
+    "searchTerms": [
+      "udder oedema oil",
+      "garlic",
+      "turmeric",
+      "external application"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "What does the old guide say about garlic and turmeric oil for a cow’s swollen udder?",
+    "answer": "The entry concerns udder oedema. A vet should first exclude mastitis and assess whether the swelling interferes with milking. Never apply hot oil, massage a painful udder forcefully or allow preparations to contaminate milk.",
+    "traditionalReference": "The text describes warming sliced garlic and turmeric in sesame or mustard oil, then allowing the oil to cool before external use. It is separate from the mastitis entries.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 5, Udder Oedema · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Physiologic Disorders of the Udder in Cows",
+        "url": "https://www.msdvetmanual.com/reproductive-system/udder-diseases-in-cows/physiologic-disorders-of-the-udder-in-cows"
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-055",
+    "animal": "Calf",
+    "topic": "Milk during diarrhoea",
+    "searchTerms": [
+      "calf diarrhoea milk feeding",
+      "rice water",
+      "electrolytes"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Should I stop milk for a day and give only rice water to a calf with scours?",
+    "answer": "No. Contact a vet today. An alert calf with a normal suck generally still needs its usual milk for energy, plus properly mixed calf electrolytes. Follow the electrolyte label for timing. If the calf cannot suck or is very weak, stop attempts at oral feeding and call immediately. Rice water alone cannot be counted on to provide the balance of salts and energy a sick calf needs.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-056",
+    "animal": "Bull",
+    "topic": "Fever and home remedies",
+    "searchTerms": [
+      "bull fever",
+      "bukhar",
+      "off feed",
+      "tulsi"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull feels hot and is off feed. Should I give tulsi for fever?",
+    "answer": "Ask a vet to assess him today. Feeling the skin cannot confirm a fever. From safety, note whether he is panting, coughing, limping or drooling and whether others are ill. Keep shade and fresh water available if he can swallow. Difficult breathing or collapse is an emergency.",
+    "traditionalReference": "The fever list includes tulsi, sweet basil, coriander and chirata. They do not identify or treat every cause of fever.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 11, Fever · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bacterial Pneumonia in Cattle with Bovine Respiratory Disease Complex",
+        "url": "https://www.msdvetmanual.com/respiratory-system/bovine-respiratory-disease-complex/bacterial-pneumonia-in-cattle-with-bovine-respiratory-disease-complex"
+      },
+      {
+        "label": "Heat stress in dairy cattle · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/heat-stress-in-dairy-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-057",
+    "animal": "Cow",
+    "topic": "Feed change and bloat",
+    "searchTerms": [
+      "cow bloat",
+      "gas after green fodder",
+      "afara",
+      "left side distended"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow’s left belly is swelling quickly after eating lush green fodder. Can I give jeera water?",
+    "answer": "Call a vet immediately. Rapid swelling can impair breathing. Stop access to that feed if safe and keep her quiet. Do not pour cumin water, oil or any other drink into her mouth. The vet will decide how to relieve the gas based on the type of bloat.",
+    "traditionalReference": "The traditional entry discusses cumin and ginger. It cannot distinguish frothy bloat from a blockage or safely relieve a crisis.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 13, Bloat and Indigestion · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bloat in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-058",
+    "animal": "Calf",
+    "topic": "Amla and calf immunity",
+    "searchTerms": [
+      "amla",
+      "newborn immunity",
+      "colostrum replacement",
+      "buffalo study"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Can I give amla to my newborn cow calf instead of first milk for immunity?",
+    "answer": "No. Get good colostrum into an alert, suckling calf promptly after birth. If it cannot suck, call a vet immediately. Do not force liquid into its mouth. Amla is not a replacement for maternal antibodies.",
+    "traditionalReference": "",
+    "studyContext": "A published Indian amla supplementation study concerned buffalo calves. It does not establish that a cattle calf can skip colostrum or that the same dose would be safe.",
+    "sources": [
+      {
+        "label": "Indian Journal of Dairy Science 69(4), 2016 · Emblica officinalis in buffalo calves",
+        "url": "https://epubs.icar.org.in/index.php/IJDS/article/view/47441"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      }
+    ]
+  },
+  {
+    "id": "SUR-059",
+    "animal": "Bull",
+    "topic": "Tick fever and dark urine",
+    "searchTerms": [
+      "red urine",
+      "tick fever",
+      "dark urine",
+      "babesiosis"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull has fever, ticks and tea-coloured urine. Is neem wash enough?",
+    "answer": "Call a veterinarian immediately. Babesiosis, an illness spread by ticks, can destroy red blood cells. Other causes are possible. Keep him quiet and report when the urine changed colour. The vet may need blood tests and prompt targeted treatment.",
+    "traditionalReference": "A neem-based wash is directed at external parasites. It cannot treat a serious illness already affecting the blood.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 15, Tick/Ectoparasites · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Babesiosis in Animals",
+        "url": "https://www.msdvetmanual.com/circulatory-system/blood-parasites/babesiosis-in-animals"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Tick and fly control",
+        "url": "https://www.dairyknowledge.in/dkp/content/tick-and-fly-control"
+      }
+    ]
+  },
+  {
+    "id": "SUR-060",
+    "animal": "Cow",
+    "topic": "Milk withdrawal after medicines",
+    "searchTerms": [
+      "antibiotic milk withdrawal period",
+      "milk sale",
+      "drug residues"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "The vet gave an antibiotic for mastitis and I also used herbs. Can I sell the milk tomorrow?",
+    "answer": "Keep the milk out of sale and household use until the full withdrawal interval for the exact medicine and treatment has ended and the milk is fit for collection. Confirm the last dose time and release date with the prescribing vet or dairy. Record both medicines and herbs.",
+    "traditionalReference": "An herbal preparation does not shorten a drug’s milk withdrawal period. The booklet supplies no universal milk-release date.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-061",
+    "animal": "Calf",
+    "topic": "Ringworm and skin patches",
+    "searchTerms": [
+      "calf ringworm",
+      "round hair loss",
+      "skin patches",
+      "fungal disease"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My calf has round crusty bald patches near the eyes. Is it ringworm or should I apply turmeric?",
+    "answer": "Ringworm is possible. Ask a vet to confirm and select safe treatment for skin this close to the eyes. Use separate brushes, wear gloves and wash hands because ringworm can spread to people. Avoid scrubbing or applying powders near the eyes. A painful or cloudy eye needs same-day care.",
+    "traditionalReference": "The booklet’s pox and wart page is not evidence that this is the same condition.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 16, Pox/wart/cracks · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Dermatophytosis in Cattle",
+        "url": "https://www.msdvetmanual.com/integumentary-system/dermatophytosis/dermatophytosis-in-cattle"
+      },
+      {
+        "label": "MSD Veterinary Manual · Infectious Keratoconjunctivitis in Cattle and Small Ruminants",
+        "url": "https://www.msdvetmanual.com/eye-diseases-and-disorders/infectious-keratoconjunctivitis/infectious-keratoconjunctivitis-in-cattle-and-small-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-062",
+    "animal": "Bull",
+    "topic": "Painful eye",
+    "searchTerms": [
+      "bull eye watering",
+      "cloudy eye",
+      "pinkeye",
+      "corneal ulcer"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "One eye of my bull is watering, cloudy and half closed. Can I apply herbal drops?",
+    "answer": "Get veterinary eye care today. A scratch, ulcer or infectious pinkeye can be painful and threaten sight. Provide shade, reduce flies and avoid sharing face cloths. Do not put plant juice, powders, oils or leftover eye drops in his eye.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Infectious Keratoconjunctivitis in Cattle and Small Ruminants",
+        "url": "https://www.msdvetmanual.com/eye-diseases-and-disorders/infectious-keratoconjunctivitis/infectious-keratoconjunctivitis-in-cattle-and-small-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-063",
+    "animal": "Cow",
+    "topic": "Distinguishing fertility remedies",
+    "searchTerms": [
+      "anoestrus versus repeat breeding",
+      "herbal sequence",
+      "fertility"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "First distinguish absent heat from repeated heat after unsuccessful breeding.",
+    "question": "Are the herbal treatments for a cow that never shows heat and a cow that keeps coming back into heat the same?",
+    "answer": "No. First distinguish absent or missed heat from repeated return to heat after breeding. A pregnancy check and a review of records come before a treatment decision. Tell the vet when she last calved and whether she was served.",
+    "traditionalReference": "The NDDB entries share plants but differ in timing and frequency. The repeat-breeding entry starts in relation to observed heat. The anoestrus entry is separate. Do not merge them.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 7, Repeat breeding · p. 23, Anoestrus · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Infertility in bovines",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Pregnancy Determination in Cattle",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-cattle/pregnancy-determination-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-064",
+    "animal": "Calf",
+    "topic": "Tick treatment in a young calf",
+    "searchTerms": [
+      "neem spray",
+      "ticks on young calf",
+      "adult tick wash safety"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Can I spray my two-week-old calf with the same homemade neem tick mixture as the adult cows?",
+    "answer": "Ask the vet today for a product and method suitable for the calf’s age and weight. Keep adult sprays away from the calf, nursing teats, bedding and feed unless approved for that use. Heavy infestation, marked weakness, pale gums or dark urine warrants urgent care.",
+    "traditionalReference": "The NDDB external formula includes more than neem. It contains lantana, which can be toxic when eaten. Its listing gives no newborn safety assurance.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 15, Tick/Ectoparasites · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Dairy Knowledge Portal · Tick and fly control",
+        "url": "https://www.dairyknowledge.in/dkp/content/tick-and-fly-control"
+      },
+      {
+        "label": "MSD Veterinary Manual · Range Plants of Temperate North America",
+        "url": "https://www.msdvetmanual.com/toxicology/poisonous-plants/range-plants-of-temperate-north-america"
+      },
+      {
+        "label": "MSD Veterinary Manual · Babesiosis in Animals",
+        "url": "https://www.msdvetmanual.com/circulatory-system/blood-parasites/babesiosis-in-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-065",
+    "animal": "Bull",
+    "topic": "Summer heat emergency",
+    "searchTerms": [
+      "bull breathing fast in sun",
+      "panting",
+      "heat stroke",
+      "heat stress"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull is panting with his mouth open after standing in the sun. What can I do?",
+    "answer": "Call a veterinarian now. Stop activity. Provide shade, air movement and cooling with water over his body from a safe position. Keep water away from his face. Let him drink voluntarily only if fully alert and swallowing normally. Do not chase him or make him walk in the heat.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Heat stress in dairy cattle · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/heat-stress-in-dairy-cattle"
+      },
+      {
+        "label": "Managing Summer Stress in Dairy animals · Farmers' Corner",
+        "url": "https://www.nddb.coop/farmer/animal-breeding/general/summer-stress"
+      },
+      {
+        "label": "Health and Safety Authority (Ireland) · Farm safety code, §7, bulls",
+        "url": "https://www.hsa.ie/media/n0flbzxx/agriculture_cop_.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-066",
+    "animal": "Cow",
+    "topic": "Milking hygiene",
+    "searchTerms": [
+      "mastitis prevention",
+      "clean milking",
+      "teat dipping"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "How can I prevent mastitis in my Sahiwal cow without relying on herbal washes?",
+    "answer": "Keep bedding clean and dry. Wash your hands, clean and dry dirty teats using a separate clean towel for each cow, and check the first streams in a strip cup. Milk affected cows last. Use an approved teat disinfectant according to the dairy’s protocol. Keep abnormal milk separate.",
+    "traditionalReference": "The botanical udder applications in the booklet are distinct from a tested teat disinfectant used in a milking routine.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices, Acute mastitis",
+        "url": "https://www.nddb.coop/sites/default/files/pdfs/Handbook-of-Good-Dairy-Husbandry-Practices.pdf#page=51"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      },
+      {
+        "label": "NDDB · Chronic mastitis, herd and milking order",
+        "url": "https://www.nddb.coop/farmer/animal-health/disease/mastitis/chronic"
+      }
+    ]
+  },
+  {
+    "id": "SUR-067",
+    "animal": "Calf",
+    "topic": "Navel infection",
+    "searchTerms": [
+      "calf navel swollen",
+      "navel ill",
+      "umbilical infection",
+      "weak calf"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My five-day-old calf has a swollen painful navel and has stopped drinking. Can I put neem on it?",
+    "answer": "Call a veterinarian immediately. A navel infection may have spread beyond the skin, and a calf that stops drinking can deteriorate quickly. Keep the calf warm and dry. Do not squeeze, pierce or cover the swelling with a paste. Report any swollen joints or difficulty getting up.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "University of Wisconsin–Madison · Managing the Young Calf, navel and septicaemia",
+        "url": "https://thedairylandinitiative.vetmed.wisc.edu/wp-content/uploads/2018/07/Mcguirk-managing-the-calf.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      }
+    ]
+  },
+  {
+    "id": "SUR-068",
+    "animal": "Bull",
+    "topic": "Allergic reaction",
+    "searchTerms": [
+      "allergic reaction after injection",
+      "anaphylaxis",
+      "breathless"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull started struggling to breathe just after an injection. Can herbs settle it?",
+    "answer": "Call a veterinarian immediately and alert the person who gave the injection. A severe allergic reaction is possible. Keep him quiet, retain the product label and report the time of injection. Give nothing by mouth and do not repeat the injection. Treatment may be needed within minutes.",
+    "traditionalReference": "The booklet’s allergy entry must not delay emergency treatment.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 17, Allergy/Poisoning/Venomous sting/bite · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Anaphylaxis in Cattle",
+        "url": "https://www.msdvetmanual.com/respiratory-system/non-infectious-respiratory-system-diseases-in-cattle/anaphylaxis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-069",
+    "animal": "Cow",
+    "topic": "Difficult calving",
+    "searchTerms": [
+      "calving difficulty",
+      "one leg visible",
+      "stuck calf",
+      "dystocia"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow is pushing hard and I see only one calf leg. Should we pull?",
+    "answer": "Call a veterinarian for urgent calving help immediately. One visible limb with no progress may mean the calf is positioned incorrectly. Keep her quiet in a clean area. Do not pull with a rope, insert anything, or give labour-inducing medicine or herbs. Report when hard straining began and when the water bag broke.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Normal calving and dystocia",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-070",
+    "animal": "Calf",
+    "topic": "Starter and rumen development",
+    "searchTerms": [
+      "calf starter",
+      "solid feed introduction",
+      "rumen development"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "When can I introduce starter feed to my young calf?",
+    "answer": "Offer small, fresh amounts of a suitable calf starter during the early weeks alongside milk and clean water. Replace damp or stale feed. Track what the calf actually eats, then increase gradually. Do not suddenly replace milk with adult cattle concentrate or heaps of roughage.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "University of Kentucky Extension · Feeding and managing baby calves, ASC-161",
+        "url": "https://afs.mgcafe.uky.edu/files/feeding_and_managing_baby_calves_from_birth_to_3_months_of_age.pdf"
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Scientific feeding of young calves",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-071",
+    "animal": "Bull",
+    "topic": "Worm control",
+    "searchTerms": [
+      "bull losing weight",
+      "worms",
+      "karela",
+      "deworming"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull is becoming thin despite eating. Will bitter gourd remove worms?",
+    "answer": "Weight loss has several causes. Arrange a veterinary examination and review his ration and deworming history. The vet may test dung and select an appropriate dewormer if needed. Report diarrhoea, a rough coat or swelling below the jaw. Severe weakness needs urgent care.",
+    "traditionalReference": "Bitter gourd and banana stem appear in the traditional worms entry. This listing cannot confirm worms or show that they have cleared.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 14, Worms · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Parasite Control in Beef Cattle",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-of-beef-cattle/parasite-control-in-beef-cattle"
+      },
+      {
+        "label": "MSD Veterinary Manual · Common Gastrointestinal Parasites of Cattle",
+        "url": "https://www.msdvetmanual.com/digestive-system/gastrointestinal-parasites-of-ruminants/common-gastrointestinal-parasites-of-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-072",
+    "animal": "Cow",
+    "topic": "Teat cracks",
+    "searchTerms": [
+      "cracked teats",
+      "fissures",
+      "butter or ghee"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow has painful cracks on her teats. Does the book mention ghee?",
+    "answer": "Yes. Arrange a teat check today, keep her bedding dry and review milking friction and disinfectant use. Do not put food pastes into cracks or the teat opening. If blisters appear on the mouth or feet as well, stop movement and notify a government vet immediately.",
+    "traditionalReference": "The cracks entry mentions soaked cumin, sweet basil and neem in a topical preparation with butter or ghee. Cracks, pox and warts can have different causes despite sharing a page.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 16, Pox/wart/cracks · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Diseases of Bovine Teats and Skin",
+        "url": "https://www.msdvetmanual.com/reproductive-system/udder-diseases-in-cows/diseases-of-bovine-teats-and-skin"
+      },
+      {
+        "label": "MSD Veterinary Manual · Traumatic and structural disorders of the bovine udder",
+        "url": "https://www.msdvetmanual.com/reproductive-system/udder-diseases-in-cows/traumatic-and-structural-disorders-of-the-bovine-udder"
+      },
+      {
+        "label": "WOAH · Suspected foot and mouth disease",
+        "url": "https://rr-asia.woah.org/app/uploads/2022/12/fmd-awareness_topic-2-amended-r3.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-073",
+    "animal": "Calf",
+    "topic": "Bloody scours",
+    "searchTerms": [
+      "blood in calf stool",
+      "bloody diarrhoea",
+      "coccidiosis"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My three-month-old calf strains and passes dung with blood. Is it worms?",
+    "answer": "Call a vet now. Coccidiosis, a disease caused by microscopic parasites, is one possible cause. Keep the calf separate on clean bedding with its own utensils. Report age, number affected and whether it can drink. Do not assume a routine dewormer will work.",
+    "traditionalReference": "The general worms entry does not provide a treatment for every parasite. Coccidiosis requires a different assessment.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 14, Worms · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Coccidiosis of Cattle",
+        "url": "https://www.msdvetmanual.com/digestive-system/coccidiosis/coccidiosis-of-cattle"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      }
+    ]
+  },
+  {
+    "id": "SUR-074",
+    "animal": "Bull",
+    "topic": "Sudden lameness",
+    "searchTerms": [
+      "bull limping",
+      "foot rot",
+      "foul smell",
+      "swollen hoof"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull limps and the space between his claws looks swollen and smells bad. Is turmeric enough?",
+    "answer": "Contact a veterinarian today. Foot rot is one possibility. A wound or deeper infection can look similar. Keep him on clean, dry footing and avoid unnecessary walking. Do not cut into the hoof. If he cannot bear weight or is very ill, call immediately. A vet may prescribe an antibiotic for foot rot.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Lameness Originating in the Hoof in Cattle",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/lameness-in-cattle/lameness-originating-in-the-hoof-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-075",
+    "animal": "Cow",
+    "topic": "Abortion in a herd",
+    "searchTerms": [
+      "cow abortion",
+      "pregnancy loss",
+      "brucellosis risk"
+    ],
+    "urgency": "Urgent · notify government veterinary services now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow lost a calf late in pregnancy. Should I give herbal medicine and let the herd graze together?",
+    "answer": "Call the government veterinarian now and separate her from the herd. Keep people, especially pregnant people, and animals away from the fluids, foetus and placenta. Avoid bare-hand contact. Do not consume or distribute her raw milk. A vet must assess infectious causes such as brucellosis and advise on safe handling.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Brucellosis and infectious bovine rhinotracheitis",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "World Health Organization · Brucellosis",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/Brucellosis"
+      }
+    ]
+  },
+  {
+    "id": "SUR-076",
+    "animal": "Calf",
+    "topic": "Respiratory disease prevention",
+    "searchTerms": [
+      "calves coughing together",
+      "ventilation",
+      "dhoop",
+      "smoke"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Several calves cough every morning in the shed. Should I burn herbal dhoop near them?",
+    "answer": "Ask a vet to assess the group today. Avoid smoke in the calf shed. Check airflow at calf height, wet bedding, dust, crowding and whether any calf is off milk. Improve ventilation without a cold draught. Separate sick calves. Any calf struggling to breathe needs immediate attention.",
+    "traditionalReference": "A traditional cough entry provides no basis for treating a respiratory outbreak with smoke.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 19, Cough · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Enzootic Pneumonia of Calves",
+        "url": "https://www.msdvetmanual.com/respiratory-system/infectious-respiratory-system-diseases-in-cattle/enzootic-pneumonia-of-calves"
+      },
+      {
+        "label": "Group feeding dairy calves · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/group-feeding-dairy-calves"
+      }
+    ]
+  },
+  {
+    "id": "SUR-077",
+    "animal": "Bull",
+    "topic": "Sorghum poisoning",
+    "searchTerms": [
+      "jowar poisoning",
+      "sorghum",
+      "cyanide",
+      "prussic acid"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Two bulls are breathing very fast and staggering after eating young jowar. What should I give?",
+    "answer": "Call a veterinarian immediately and stop the rest of the herd reaching that fodder. Young or stressed jowar (sorghum) can pose a cyanide risk. Tell the vet the crop, time and number affected. Avoid exertion and do not drench them. The vet may need to give an antidote quickly.",
+    "traditionalReference": "NDDB discusses plant toxicity. Do not rely on tamarind or any oral preparation as an antidote.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 21, Toxicity (Pesticide/HCN/Mycotoxin) · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Cyanide Poisoning in Animals",
+        "url": "https://www.msdvetmanual.com/toxicology/cyanide-poisoning/cyanide-poisoning-in-animals"
+      },
+      {
+        "label": "Mississippi State University Extension · Anti-quality factors in beef cattle diets, prussic acid",
+        "url": "https://extension.msstate.edu/publications/anti-quality-factors-beef-cattle-diets"
+      }
+    ]
+  },
+  {
+    "id": "SUR-078",
+    "animal": "Cow",
+    "topic": "Plant parts and lime",
+    "searchTerms": [
+      "lime versus lemon",
+      "chuna",
+      "whole aloe",
+      "mastitis ingredients"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "For my cow’s mastitis, does the book mean aloe gel and lemon juice when it says aloe and lime?",
+    "answer": "No. The text refers to a trimmed whole aloe leaf and identifies lime as calcium hydroxide. Lemon is a separate ingredient. Mixing up these materials can harm the cow. Get veterinary guidance for mastitis today and do not improvise a concentration.",
+    "traditionalReference": "The source describes cutting the de-spined leaf before blending with turmeric and lime. This identifies the materials only. Calcium hydroxide is caustic.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "CDC/NIOSH · Calcium hydroxide",
+        "url": "https://www.cdc.gov/niosh/npg/npgd0092.html"
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-079",
+    "animal": "Calf",
+    "topic": "Vaccination in male calves",
+    "searchTerms": [
+      "male calf vaccine",
+      "bull calf",
+      "FMD vaccination",
+      "brucellosis"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "Male calf. Keep other vaccines separate from the female-calf brucellosis programme.",
+    "question": "Do I give a male calf the same brucellosis vaccine as his sister? What about FMD?",
+    "answer": "The Indian brucellosis programme described by NDDB targets eligible female calves. Your male calf still needs a vaccination plan, including foot-and-mouth disease vaccination as locally scheduled. Give the government vet his birth date and existing vaccination record. Ask which other locally relevant vaccines are due.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Brucellosis and foot and mouth disease",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-080",
+    "animal": "Bull",
+    "topic": "Scrotal swelling",
+    "searchTerms": [
+      "bull testicle swelling",
+      "enlarged scrotum"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "One side of my bull’s scrotum has suddenly become large. Should I apply warm herbal oil?",
+    "answer": "Stop breeding and call a vet urgently today. Injury, inflammation and other problems can cause swelling. Observe his walking and appetite from a safe distance. Do not squeeze, lance or heat the area. If pain is severe, he collapses or cannot pass urine, call immediately.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Breeding Soundness Examination of Bulls",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/breeding-soundness-examination-of-the-male/breeding-soundness-examination-of-bulls"
+      },
+      {
+        "label": "MSD Veterinary Manual · Urolithiasis in Ruminants",
+        "url": "https://www.msdvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-large-animals/urolithiasis-in-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-081",
+    "animal": "Cow",
+    "topic": "Sudden milk drop",
+    "searchTerms": [
+      "cow not eating",
+      "milk yield down",
+      "ketosis",
+      "early lactation"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "Recent calving is reported in this case only. For loss of appetite alone, check for red flags and ask about calving, feed, dung and milk before narrowing the cause.",
+    "question": "My cow is not eating well and gives less milk two weeks after calving. Which tonic helps?",
+    "answer": "Ask the vet to examine her today. Ketosis, a uterine infection and mastitis can all reduce appetite and milk. Record intake, milk change, udder findings and discharge. A ketone test may help. If she is dull, feverish, staggering or down, call immediately. Do not mask the change with a tonic.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Ketosis",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Metritis in Production Animals",
+        "url": "https://www.msdvetmanual.com/reproductive-system/uterine-diseases-in-production-animals/metritis-in-production-animals"
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-082",
+    "animal": "Calf",
+    "topic": "Recognising dehydration",
+    "searchTerms": [
+      "dehydrated calf",
+      "dehydration signs",
+      "skin tent"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "How can I tell if my calf is getting dehydrated during loose motions?",
+    "answer": "Look for eyes sinking in, a dry mouth, less interest in milk, weakness and skin that returns slowly after a gentle pinch. A single sign cannot measure the fluid deficit reliably. Contact a vet today. A calf too weak to stand, unwilling to drink or very dull needs emergency care now.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Calf diarrhoea and dehydration",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-083",
+    "animal": "Bull",
+    "topic": "External tick preparation",
+    "searchTerms": [
+      "tick wash swallowed",
+      "unsafe oral route",
+      "lantana"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Can I mix the Punniamurthy tick wash into my bull’s feed?",
+    "answer": "No. Keep the wash out of feed and water. Contact a vet immediately if he has swallowed it. Ask about an approved external tick product and how to prevent licking or contamination.",
+    "traditionalReference": "The booklet describes a strained external preparation for the animal and shed. It includes neem leaf and fruit as well as lantana, which can poison grazing animals when eaten.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 15, Tick/Ectoparasites · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Range Plants of Temperate North America",
+        "url": "https://www.msdvetmanual.com/toxicology/poisonous-plants/range-plants-of-temperate-north-america"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Tick and fly control",
+        "url": "https://www.dairyknowledge.in/dkp/content/tick-and-fly-control"
+      }
+    ]
+  },
+  {
+    "id": "SUR-084",
+    "animal": "Cow",
+    "topic": "Mouth sores and foot sores",
+    "searchTerms": [
+      "cow FMD",
+      "foot and mouth",
+      "drooling",
+      "khurpaka muh paka"
+    ],
+    "urgency": "Urgent · notify government veterinary services now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow is drooling with blisters on the tongue and between the claws. Does NDDB give the same remedy for both?",
+    "answer": "Report possible foot-and-mouth disease to the local government veterinarian immediately. Stop animal movement and communal grazing. Keep affected cattle apart and do not share equipment. Offer shade, clean water and soft feed if she can swallow. Do not rub or open blisters.",
+    "traditionalReference": "NDDB distinguishes mouth lesions from foot wounds. The mouth entry includes coconut and spices. The foot entry mentions neem and other leaves in oil. They serve different purposes. Neither cures the virus.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 9, FMD mouth lesions · p. 10, FMD foot lesions/wound · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "WOAH · Suspected foot and mouth disease",
+        "url": "https://rr-asia.woah.org/app/uploads/2022/12/fmd-awareness_topic-2-amended-r3.pdf"
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Foot and mouth disease",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-085",
+    "animal": "Calf",
+    "topic": "Antibiotics for calf diarrhoea",
+    "searchTerms": [
+      "antibiotics for calf scours",
+      "bacterial infection"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Does every young calf with diarrhoea need an antibiotic or can herbs alone work?",
+    "answer": "Contact a veterinarian today. The first priority is replacing lost fluid and salts. Many causes of diarrhoea do not respond to antibiotics. A vet may prescribe one if there are signs of bacterial infection affecting the whole calf. Do not use leftover drugs. A calf that will not drink or cannot stand needs urgent care now.",
+    "traditionalReference": "A herbal entry does not show whether a particular calf has a bacterial illness. It cannot replace rehydration.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 12, Diarrhoea · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      },
+      {
+        "label": "MSD Veterinary Manual · Diarrhea in Neonatal Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/intestinal-diseases-in-ruminants/diarrhea-in-neonatal-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-086",
+    "animal": "Bull",
+    "topic": "Infectious skin nodules",
+    "searchTerms": [
+      "bull body lumps",
+      "fever",
+      "nodules",
+      "lumpy skin disease"
+    ],
+    "urgency": "Urgent · notify government veterinary services now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull has fever and hard round lumps all over his skin. Is it just warts?",
+    "answer": "Call the government veterinary service now. Lumpy skin disease is possible. Keep him apart, stop animal movement and reduce biting insects safely. Do not open the lumps. Tell the vet whether other cattle are affected.",
+    "traditionalReference": "The pox, wart and cracks entry is not a diagnosis or a lumpy skin disease treatment plan.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 16, Pox/wart/cracks · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "Lumpy Skin Disease - WOAH - World Organisation for Animal Health",
+        "url": "https://www.woah.org/en/disease/lumpy-skin-disease/"
+      }
+    ]
+  },
+  {
+    "id": "SUR-087",
+    "animal": "Cow",
+    "topic": "First day after calving",
+    "searchTerms": [
+      "care after cow gives birth",
+      "normal calving checklist",
+      "cow and newborn"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "What should I check in my cow and calf after a normal birth?",
+    "answer": "Check that the cow can stand, is alert and has access to clean water and feed. Record the delivery and passage of the afterbirth. Check the udder and milk. Confirm the calf is breathing, warm and getting first milk promptly. Heavy bleeding, a protruding mass, inability to rise or a calf unable to suck needs immediate veterinary help.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Care of new born calf and post calving monitoring",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Uterine Prolapse and Eversion in Animals",
+        "url": "https://www.msdvetmanual.com/reproductive-system/prolapses-of-the-reproductive-tract/uterine-prolapse-and-eversion-in-animals"
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      }
+    ]
+  },
+  {
+    "id": "SUR-088",
+    "animal": "Calf",
+    "topic": "Slow growth in a small breed",
+    "searchTerms": [
+      "small calf",
+      "Punganur growth rate",
+      "weight gain",
+      "tonic"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My Punganur calf is smaller than an Ongole calf of the same age. Does it need a growth tonic?",
+    "answer": "A size difference between breeds alone cannot tell you whether the smaller calf is unwell. Track this calf’s own growth using consistent measurements. Review milk intake, starter, water and previous scours or cough. If weight gain stalls, appetite drops or the calf becomes dull, arrange an exam. A tonic cannot correct an unidentified problem.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "University of Kentucky Extension · Feeding and managing baby calves, ASC-161",
+        "url": "https://afs.mgcafe.uky.edu/files/feeding_and_managing_baby_calves_from_birth_to_3_months_of_age.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-089",
+    "animal": "Bull",
+    "topic": "Diarrhoea in an adult",
+    "searchTerms": [
+      "bull diarrhoea",
+      "loose motion",
+      "change of feed",
+      "dast"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull has loose dung after a change of fodder. Can I give methi and jeera?",
+    "answer": "Contact a vet today for ongoing diarrhoea. Offer clean water if he drinks normally, withdraw suspect feed and note the feed change, frequency and any blood. Weakness, bloody dung, marked swelling or inability to drink warrants immediate help.",
+    "traditionalReference": "Methi and jeera are fenugreek and cumin. NDDB describes a ground spice preparation. It does not establish that this diet change is the cause.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 12, Diarrhoea · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Ruminal acidosis",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Grain Overload in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants"
+      },
+      {
+        "label": "MSD Veterinary Manual · Common Gastrointestinal Parasites of Cattle",
+        "url": "https://www.msdvetmanual.com/digestive-system/gastrointestinal-parasites-of-ruminants/common-gastrointestinal-parasites-of-cattle"
+      }
+    ]
+  },
+  {
+    "id": "SUR-090",
+    "animal": "Cow",
+    "topic": "Traditional deworming",
+    "searchTerms": [
+      "cow worms",
+      "herbal dewormer",
+      "neem banana stem"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Can I replace my cow’s regular dewormer with neem, banana stem and turmeric?",
+    "answer": "Discuss her grazing exposure, pregnancy or lactation, previous treatments and dung testing with a veterinarian. Use a targeted plan and observe any milk withdrawal interval. If she is losing weight or has ongoing diarrhoea, arrange an exam promptly.",
+    "traditionalReference": "The worms entry combines banana stem and neem with other ingredients, including soaked seeds. Listing a formulation does not establish that it clears the parasites affecting this cow.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 14, Worms · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Parasite Control in Beef Cattle",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/preventative-health-care-and-husbandry-of-beef-cattle/parasite-control-in-beef-cattle"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-091",
+    "animal": "Calf",
+    "topic": "Fever and refusing milk",
+    "searchTerms": [
+      "newborn fever",
+      "stopped milk",
+      "sepsis"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My three-day-old calf feels hot and suddenly refuses milk. Can I give a little herbal fever paste?",
+    "answer": "Call a veterinarian now. Serious infection in newborns can progress rapidly even if the temperature later seems normal. Note the last good feed, when it received first milk and any diarrhoea, navel swelling or breathing change. Do not force a paste or liquid into its mouth.",
+    "traditionalReference": "NDDB’s fever entry is not a neonatal sepsis treatment or a source of newborn dosing.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 11, Fever · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Neonatal Septicemia in Bovine Neonates",
+        "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-the-neonate/neonatal-septicemia-in-bovine-neonates"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      }
+    ]
+  },
+  {
+    "id": "SUR-092",
+    "animal": "Bull",
+    "topic": "Urinary obstruction",
+    "searchTerms": [
+      "bull cannot urinate",
+      "only drops",
+      "urine blockage",
+      "peshab nahi aa raha"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My young bull keeps trying to pass urine but only drops come out. Is this constipation?",
+    "answer": "Treat this as a possible urinary blockage. Call a veterinarian now. Straining can look like constipation, and a blocked urinary tract can rupture. Report his last normal urine stream. Do not press his belly, insert anything, give herbal diuretics or force water.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "MSD Veterinary Manual · Urolithiasis in Ruminants",
+        "url": "https://www.msdvetmanual.com/urinary-system/noninfectious-diseases-of-the-urinary-system-in-large-animals/urolithiasis-in-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-093",
+    "animal": "Cow",
+    "topic": "Severe mastitis",
+    "searchTerms": [
+      "severe mastitis",
+      "watery milk",
+      "cow collapsed"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My cow’s udder is very painful, the milk is watery and she is too weak to stand. Is a herbal paste enough?",
+    "answer": "Call an emergency veterinarian now. Severe mastitis can affect her whole body. Keep her on soft clean bedding if safe, set her milk aside and do not force anything by mouth. Veterinary treatment may include fluids through a vein, pain relief and appropriate antibiotics.",
+    "traditionalReference": "The booklet describes topical preparations. They cannot replace emergency support for a collapsed cow.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 2, Mastitis, water-based preparation · p. 3, Mastitis, oil-based preparation · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Mastitis in Cattle",
+        "url": "https://www.msdvetmanual.com/reproductive-system/mastitis-in-large-animals/mastitis-in-cattle"
+      },
+      {
+        "label": "MSD Veterinary Manual · Bovine Secondary Recumbency",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency"
+      }
+    ]
+  },
+  {
+    "id": "SUR-094",
+    "animal": "Calf",
+    "topic": "Weaning readiness",
+    "searchTerms": [
+      "weaning age",
+      "low starter intake",
+      "stop milk"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My calf is two months old but hardly touches starter feed. Can I wean it now?",
+    "answer": "Base weaning on health, growth and reliable starter intake over several days. If it barely eats starter, check feed freshness, water access and possible illness before cutting milk. Agree on a target for its size and breed with your vet or nutritionist. Avoid combining weaning with a sudden housing change.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "University of Kentucky Extension · Feeding and managing baby calves, ASC-161",
+        "url": "https://afs.mgcafe.uky.edu/files/feeding_and_managing_baby_calves_from_birth_to_3_months_of_age.pdf"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      }
+    ]
+  },
+  {
+    "id": "SUR-095",
+    "animal": "Bull",
+    "topic": "Condition and feeding",
+    "searchTerms": [
+      "bull overweight",
+      "too much concentrate",
+      "feeding"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My growing bull is getting fat but not stronger. Should I add more concentrate?",
+    "answer": "Do not increase concentrate just to make him look bigger. Have his growth and body condition assessed against age and breed. Review the forage, concentrate, minerals, clean water and exercise space with a livestock nutritionist. Make changes gradually. Sudden heavy grain feeding can cause serious digestive illness.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Mississippi State University Extension · Beef Bull Development",
+        "url": "https://extension.msstate.edu/sites/default/files/publications/publications/P2564_web.pdf"
+      },
+      {
+        "label": "MSD Veterinary Manual · Grain Overload in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants"
+      }
+    ]
+  },
+  {
+    "id": "SUR-096",
+    "animal": "Cow",
+    "topic": "Teat wart",
+    "searchTerms": [
+      "teat wart",
+      "growth on teat",
+      "milking injury"
+    ],
+    "urgency": "Veterinary advice today",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "A wart on my cow’s teat catches during milking. Can I tie it off or use neem paste?",
+    "answer": "Do not tie, cut or burn the growth. Ask a vet to identify it and advise on milking without causing injury. Use a separate towel and clean equipment. Bleeding, pain, ulcers or poor milk flow need prompt attention.",
+    "traditionalReference": "The NDDB entry groups warts with other skin issues. A neem-containing paste does not establish that the growth is a wart.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 16, Pox/wart/cracks · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Diseases of Bovine Teats and Skin",
+        "url": "https://www.msdvetmanual.com/reproductive-system/udder-diseases-in-cows/diseases-of-bovine-teats-and-skin"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-097",
+    "animal": "Calf",
+    "topic": "Rapid belly swelling",
+    "searchTerms": [
+      "calf belly swelling fast",
+      "calf bloat",
+      "laboured breathing"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My calf’s belly is getting bigger quickly and it is breathing hard. Can I give the adult bloat remedy?",
+    "answer": "Call an emergency veterinarian now. Rapid belly enlargement with breathing difficulty is dangerous. A young calf’s digestive problem may differ from adult rumen bloat. Keep the calf quiet, report what it last drank or ate, and do not force liquids, pass a tube or puncture the belly.",
+    "traditionalReference": "The NDDB entry for bloat and indigestion does not establish a safe rescue treatment for a young calf.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 13, Bloat and Indigestion · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "MSD Veterinary Manual · Bloat in Ruminants",
+        "url": "https://www.msdvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants"
+      },
+      {
+        "label": "MSD Veterinary Manual · Aspiration Pneumonia in Large Animals",
+        "url": "https://www.msdvetmanual.com/respiratory-system/aspiration-pneumonia-in-large-animals/aspiration-pneumonia-in-large-animals"
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      }
+    ]
+  },
+  {
+    "id": "SUR-098",
+    "animal": "Bull",
+    "topic": "Urgent veterinary contact in India",
+    "searchTerms": [
+      "emergency veterinary phone number India",
+      "1962",
+      "bull collapsed"
+    ],
+    "urgency": "Emergency · call a veterinarian now",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "My bull has collapsed in our village. Which number should I call in India?",
+    "answer": "Call the nearest veterinarian immediately. In India, try 1962 for a mobile veterinary unit where available. If it does not connect, contact the local government veterinary hospital directly. Share your village, landmark, phone number, when he last stood and whether he is breathing. Keep people clear and do not drag him or force fluids.",
+    "traditionalReference": "",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "Press Information Bureau, India · Mobile Veterinary Units, 1962",
+        "url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=150838&lang=1&reg=5"
+      },
+      {
+        "label": "MSD Veterinary Manual · Bovine Secondary Recumbency",
+        "url": "https://www.msdvetmanual.com/musculoskeletal-system/bovine-secondary-recumbency/bovine-secondary-recumbency"
+      },
+      {
+        "label": "Health and Safety Authority (Ireland) · Farm safety code, §7, bulls",
+        "url": "https://www.hsa.ie/media/n0flbzxx/agriculture_cop_.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-099",
+    "animal": "Cow",
+    "topic": "Ayurveda and evidence",
+    "searchTerms": [
+      "Ayurvedic veterinary medicine",
+      "safety",
+      "lactation",
+      "pregnancy",
+      "herbs"
+    ],
+    "urgency": "Reference question · see precautions in answer",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "Does “Ayurvedic” on a cow remedy mean it is proven safe for a pregnant or milking cow?",
+    "answer": "No. A traditional text can tell you how a remedy was prepared. It cannot establish safety for your particular cow. Ask a vet to check the exact plant, part, preparation, route, pregnancy stage, other medicines and milk safety before use. Keep the label or source page.",
+    "traditionalReference": "NDDB describes Ayurvedic veterinary medicine in its programme. The booklet itself calls its suggestions advisory and recommends veterinary diagnosis and management. It also identifies a specific Siddha tradition, so avoid calling every entry classical Ayurveda.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 17, Allergy/Poisoning/Venomous sting/bite · p. 24, Technical credit and advisory note · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "NDDB · Ayurvedic Veterinary Medicine",
+        "url": "https://www.nddb.coop/node/1954"
+      },
+      {
+        "label": "Dairy Knowledge Portal · Clean milk production practices at producer level",
+        "url": "https://dairyknowledge.in/sites/default/files/sop_clean_milk_production_practices_at_producer_levels.pdf"
+      }
+    ]
+  },
+  {
+    "id": "SUR-100",
+    "animal": "Calf",
+    "topic": "Preventing recurring scours",
+    "searchTerms": [
+      "prevent repeated calf diarrhoea",
+      "newborn scours outbreak",
+      "sanitation"
+    ],
+    "urgency": "Routine care or planned assessment",
+    "priorUserMessage": "",
+    "context": "",
+    "question": "New calves in my goshala keep getting diarrhoea in their first week. What can I change?",
+    "answer": "Review the birth area, first-milk timing and quality, milk mixing, water and feeding equipment with your veterinarian. Keep bedding dry, prevent contact with adult dung, separate sick calves and care for them last. Record age at onset for each calf. Any currently sick calf needs same-day attention, immediately if it cannot drink.",
+    "traditionalReference": "Routine herbal pastes cannot replace colostrum, hygiene or an investigation of repeated cases.",
+    "studyContext": "",
+    "sources": [
+      {
+        "label": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · p. 12, Diarrhoea · Technical inputs by Prof. N. Punniamurthy. Advisory only."
+      },
+      {
+        "label": "University of Minnesota Extension · Basic care for healthy calves",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/healthy-calves"
+      },
+      {
+        "label": "Causes and prevention of dairy calf scours · UMN Extension",
+        "url": "https://extension.umn.edu/agriculture/animals-and-livestock/dairy/dairy-calf-scours"
+      },
+      {
+        "label": "NDDB · Handbook of Good Dairy Husbandry Practices (2026) · Prevention of calf diarrhoea",
+        "url": "https://dairyknowledge.in/sites/default/files/Handbook_of_Good_Dairy_Husbandry_Practices_English_2026.pdf"
+      }
+    ]
+  }
+]

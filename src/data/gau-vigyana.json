@@ -1,0 +1,437 @@
+{
+  "section": "Gau Vigyana",
+  "primaryPath": "/nutrition",
+  "tabs": [
+    "Indian Breeds",
+    "Nutrition",
+    "Gau Products",
+    "Medicine"
+  ],
+  "breedRegister": {
+    "label": "Department of Animal Husbandry and Dairying · Registered Breeds of Cattle, Annexure I (NGRA 2026)",
+    "url": "https://www.dahd.gov.in/static/uploads/2026/08/e0b560709d3c74a42e3b98a897fc11f2.pdf#page=9",
+    "note": "registerRow is the serial number in this annexure only. It is not an accession number or ranking."
+  },
+  "breeds": [
+    {
+      "slug": "gir",
+      "name": "Gir",
+      "origin": "Gir forest and Saurashtra, Gujarat",
+      "howTheyHelp": "Gir cows nourish families with milk for everyday meals, curd and ghee.",
+      "howToIdentify": "Look for long, folded ears, a rounded forehead and horns that curve back and then up. The coat is often red or speckled.",
+      "searchTerms": ["Kathiawari", "Gyr", "Saurashtra", "Junagadh"],
+      "registerRow": 7,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Gir",
+          "url": "https://www.dairyknowledge.in/dkp/article/gir"
+        },
+        {
+          "label": "Indian Journal of Animal Sciences · Gir breed description",
+          "url": "https://epubs.icar.org.in/index.php/IJAnS/article/download/58491/24334/145813#page=1"
+        }
+      ],
+      "asset": "gir.webp",
+      "imageBrief": "A red and white speckled Gir cow and a deeper red bull. Show the folded ears and horn curves against a dry Saurashtra grove."
+    },
+    {
+      "slug": "ongole",
+      "name": "Ongole",
+      "origin": "Ongole, coastal Andhra Pradesh",
+      "howTheyHelp": "Ongole bullocks help farmers prepare the fields, and cows provide milk for the household.",
+      "howToIdentify": "Look for a white coat, a broad fold of skin under the neck and a prominent hump. Bulls often have short horns and grey shading.",
+      "searchTerms": ["Nellore", "Prakasam"],
+      "registerRow": 20,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Ongole",
+          "url": "https://www.dairyknowledge.in/dkp/article/ongole"
+        }
+      ],
+      "asset": "ongole.webp",
+      "imageBrief": "A glossy white cow and a muscular white bull with grey on the neck, short stout horns and a broad dewlap. Coastal farmland."
+    },
+    {
+      "slug": "kangayam",
+      "name": "Kangayam",
+      "origin": "Kangayam, Tiruppur district, Tamil Nadu",
+      "howTheyHelp": "Kangayam bullocks help families plough their fields and bring the harvest home.",
+      "howToIdentify": "Look for dark rings around the eyes and long horns sweeping up and inward. Adult bulls often have darker shoulders.",
+      "searchTerms": ["Kongu", "Kanganad", "Kangeyam", "Tiruppur"],
+      "registerRow": 10,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Kangayam",
+          "url": "https://www.dairyknowledge.in/dkp/article/kangayam"
+        },
+        {
+          "label": "TANUVAS · Kangayam Cattle Research Station",
+          "url": "https://www.tanuvas.ac.in/kcrs.php"
+        }
+      ],
+      "asset": "kangayam.webp",
+      "imageBrief": "A grey-white cow and grey bull, dark eye rings, rising crescent horns and darker bull shoulders. Dry Kongu pasture."
+    },
+    {
+      "slug": "punganur",
+      "name": "Punganur",
+      "origin": "Punganur, Chittoor district, Andhra Pradesh",
+      "howTheyHelp": "Punganur cows give milk, and bullocks have traditionally helped farmers till light soils.",
+      "howToIdentify": "Adults are unusually small, with a broad forehead and short, crescent-shaped horns. Colours vary.",
+      "searchTerms": ["Punganoor", "Palamaner", "Chittoor"],
+      "registerRow": 22,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Punganur",
+          "url": "https://www.dairyknowledge.in/dkp/article/punganur"
+        }
+      ],
+      "asset": "punganur.webp",
+      "imageBrief": "Two compact adults, one cream and one light brown, beside a stone trough for scale. Short legs and short crescent horns. Both must look mature."
+    },
+    {
+      "slug": "deoni",
+      "name": "Deoni",
+      "origin": "Deoni, Latur, Maharashtra and adjoining Karnataka",
+      "howTheyHelp": "Deoni cows nourish families with milk, while bullocks help farmers cultivate the land.",
+      "howToIdentify": "Look for drooping ears, a broad forehead and short horns. Some are all white, others have black facial markings or patches.",
+      "searchTerms": ["Latur", "Marathwada", "Karnataka", "Deccan"],
+      "registerRow": 5,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Deoni",
+          "url": "https://www.dairyknowledge.in/dkp/article/deoni"
+        }
+      ],
+      "asset": "deoni.webp",
+      "imageBrief": "A white cow with a partly black face and a black-and-white spotted zebu bull. Show pendulous ears and small blunt horns in the Deccan."
+    },
+    {
+      "slug": "kankrej",
+      "name": "Kankrej",
+      "origin": "Kankrej, north Gujarat, extending into western Rajasthan",
+      "howTheyHelp": "Kankrej bullocks help with ploughing and cart journeys. Cows also provide milk.",
+      "howToIdentify": "Look for large hanging ears, a broad forehead and sweeping lyre-shaped horns. Coats range from silver to dark grey.",
+      "searchTerms": ["Kutch", "Banaskantha", "Rajasthan", "Guzerat"],
+      "registerRow": 11,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Kankrej",
+          "url": "https://www.dairyknowledge.in/dkp/article/kankrej"
+        }
+      ],
+      "asset": "kankrej.webp",
+      "imageBrief": "A silver cow and a steel-grey bull with wide lyre horns, hanging ears and a broad forehead. Open pasture near the Rann of Kutch."
+    },
+    {
+      "slug": "hallikar",
+      "name": "Hallikar",
+      "origin": "Mysuru and Mandya region, Karnataka",
+      "howTheyHelp": "In southern Karnataka, Hallikar bullocks help farming families cultivate their land.",
+      "howToIdentify": "The horns start close together, sweep up and back, then turn slightly inward. The coat is usually white or pale grey.",
+      "searchTerms": ["Mysore", "Mandya", "Mysuru", "Hassan", "Karnataka"],
+      "registerRow": 8,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Hallikar",
+          "url": "https://www.dairyknowledge.in/dkp/article/hallikar"
+        }
+      ],
+      "asset": "hallikar.webp",
+      "imageBrief": "White to pale grey cattle with tall close-set horns sweeping back and slightly inward, darker bull shoulders. Mandya field edge."
+    },
+    {
+      "slug": "rathi",
+      "name": "Rathi",
+      "origin": "Bikaner region, Rajasthan",
+      "howTheyHelp": "Rathi cows help sustain pastoral families with milk in the dry Thar region.",
+      "howToIdentify": "The coat is often brown with white patches. Some are solid brown or black with white markings. Colour alone is inconclusive.",
+      "searchTerms": ["Thar", "Loonkaransar", "Ganganagar", "Jaisalmer"],
+      "registerRow": 23,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Rathi",
+          "url": "https://dairyknowledge.in/dkp/article/rathi"
+        }
+      ],
+      "asset": "rathi.webp",
+      "imageBrief": "Brown-and-white adult zebu cattle on sandy land with sparse shrubs in the Thar. Preserve naturally irregular patches."
+    },
+    {
+      "slug": "vechur",
+      "name": "Vechur",
+      "origin": "Vechur, Kottayam district, Kerala",
+      "howTheyHelp": "Vechur cows give families milk, and their dung helps replenish the soil as manure.",
+      "howToIdentify": "Look for a very small adult frame and thin, short horns, often curving forward and down. Coats vary from fawn to black.",
+      "searchTerms": ["Vaikom", "Vembanad", "Kottayam", "Kerala"],
+      "registerRow": 30,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Vechur",
+          "url": "https://www.dairyknowledge.in/dkp/article/vechur"
+        }
+      ],
+      "asset": "vechur.webp",
+      "imageBrief": "Very small mature cattle, fawn cow and darker bull with small fine horns. A traditional Kerala homestead provides scale."
+    },
+    {
+      "slug": "hariana",
+      "name": "Hariana",
+      "origin": "Hisar and Rohtak region, Haryana",
+      "howTheyHelp": "Hariana bullocks help with farm work, and cows give milk to farming households.",
+      "howToIdentify": "Look for a long narrow face, small horns and a raised ridge between them. Adult bulls may have darker grey shading.",
+      "searchTerms": ["Haryana", "Hisar", "Hansi", "Rohtak", "Jind", "Uttar Pradesh", "Rajasthan"],
+      "registerRow": 9,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Hariana",
+          "url": "https://www.dairyknowledge.in/dkp/article/hariana"
+        }
+      ],
+      "asset": "hariana.webp",
+      "imageBrief": "White and pale grey pair with long faces, small horns and a prominent ridge between the horn bases. Haryana fields."
+    },
+    {
+      "slug": "malnad-gidda",
+      "name": "Malnad Gidda",
+      "origin": "Malnad region of the Western Ghats, Karnataka",
+      "howTheyHelp": "These small cattle provide milk and manure for farms in the rainy Western Ghats.",
+      "howToIdentify": "Adults are short and compact, often black with pale brown shading near the shoulders and thighs. The horns are small.",
+      "searchTerms": ["Malenadu", "Gidda", "Kodagu", "Shivamogga", "Karnataka"],
+      "registerRow": 37,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Malnad Gidda",
+          "url": "https://www.dairyknowledge.in/article/malnad-gidda"
+        }
+      ],
+      "asset": "malnad-gidda.webp",
+      "imageBrief": "Two short, compact black adults with subtle fawn shading, small horns and black tail switches. Damp green hillside with a stone wall for scale."
+    },
+    {
+      "slug": "nagori",
+      "name": "Nagori",
+      "origin": "Nagaur and adjoining districts, Rajasthan",
+      "howTheyHelp": "Nagori bullocks are known for a quick, steady pace on traditional cart journeys.",
+      "howToIdentify": "Look for a tall white or grey frame, a long narrow face, drooping ears and horns that turn in at the tips.",
+      "searchTerms": ["Nagaur", "Jodhpur", "Bikaner"],
+      "registerRow": 18,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Nagori",
+          "url": "https://www.dairyknowledge.in/dkp/article/nagori"
+        }
+      ],
+      "asset": "nagori.webp",
+      "imageBrief": "Tall white pair with long narrow faces, level backs, pendulous ears and medium inward-tipped horns on a quiet Nagaur track."
+    },
+    {
+      "slug": "amritmahal",
+      "name": "Amritmahal",
+      "origin": "Historic Mysore region, Karnataka",
+      "howTheyHelp": "Amritmahal bullocks have long helped people carry goods across the countryside.",
+      "howToIdentify": "The face narrows towards the muzzle. Long horns rise close together, sweep back and turn inward at dark tips.",
+      "searchTerms": ["Amrit Mahal", "Chitradurga", "Hassan", "Karnataka"],
+      "registerRow": 1,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Amritmahal",
+          "url": "https://www.dairyknowledge.in/dkp/article/amritmahal"
+        }
+      ],
+      "asset": "amritmahal.webp",
+      "imageBrief": "Grey cattle with tapering faces, dark neck shading and long close-set horns pointing back and up to black tips. Open Karnataka grassland."
+    },
+    {
+      "slug": "red-kandhari",
+      "name": "Red Kandhari",
+      "origin": "Kandhar, Nanded district, Maharashtra",
+      "howTheyHelp": "Red Kandhari bullocks help plough fields and take crops to market by cart.",
+      "howToIdentify": "The coat is usually an even red to reddish brown. The horns are medium-sized and smoothly curved. Bulls are often darker.",
+      "searchTerms": ["Kandhari", "Nanded", "Marathwada"],
+      "registerRow": 24,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Red Kandhari",
+          "url": "https://www.dairyknowledge.in/dkp/article/red-kandhari"
+        }
+      ],
+      "asset": "red-kandhari.webp",
+      "imageBrief": "Uniformly red cow and a slightly deeper red bull, even medium curved horns. Marathwada earth tones."
+    },
+    {
+      "slug": "bargur",
+      "name": "Bargur",
+      "origin": "Bargur Hills, Erode district, Tamil Nadu",
+      "howTheyHelp": "Bargur bullocks help farming families cultivate uneven ground in the hills.",
+      "howToIdentify": "Look for a brown coat with white markings. The light brown horns sweep back and up, then turn forward at the tips.",
+      "searchTerms": ["Bhavani", "Erode", "Tamil Nadu"],
+      "registerRow": 3,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Bargur",
+          "url": "https://www.dairyknowledge.in/dkp/article/bargur"
+        }
+      ],
+      "asset": "bargur.webp",
+      "imageBrief": "Brown cattle with white markings and pale horns pointing back and up with forward tips. A gently sloping woodland clearing in the Bargur Hills."
+    },
+    {
+      "slug": "umblachery",
+      "name": "Umblachery",
+      "origin": "Cauvery delta, Tamil Nadu",
+      "howTheyHelp": "Umblachery bullocks help plough and level wet paddy fields in the delta.",
+      "howToIdentify": "Adults are typically grey with white markings on the face and lower legs, often like white socks.",
+      "searchTerms": ["Umbalachery", "Tanjore", "Nagapattinam", "Thiruvarur", "Cauvery", "Kaveri"],
+      "registerRow": 29,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Umblachery",
+          "url": "https://www.dairyknowledge.in/dkp/article/umblachery"
+        }
+      ],
+      "asset": "umblachery.webp",
+      "imageBrief": "Grey pair with white facial markings and white lower legs, darker male, on a dry bund beside a delta rice field. Preserve natural horn variation."
+    },
+    {
+      "slug": "bachaur",
+      "name": "Bachaur",
+      "origin": "Sitamarhi region, north Bihar",
+      "howTheyHelp": "Bachaur bullocks help families prepare their fields for planting in north Bihar.",
+      "howToIdentify": "Look for a compact grey-white body, straight back and broad forehead. Stout horns often curve out, up and down.",
+      "searchTerms": ["Bhutia", "Sitamarhi", "Madhubani", "Darbhanga"],
+      "registerRow": 2,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Bachaur",
+          "url": "https://www.dairyknowledge.in/dkp/article/bachaur"
+        }
+      ],
+      "asset": "bachaur.webp",
+      "imageBrief": "Compact grey-white cattle with straight backs, broad foreheads and stout curved horns on a grassy Bihar field margin."
+    },
+    {
+      "slug": "binjharpuri",
+      "name": "Binjharpuri",
+      "origin": "Jajpur, Kendrapara and Bhadrak, Odisha",
+      "howTheyHelp": "Families receive milk and manure from these cattle, and bullocks help in the fields.",
+      "howToIdentify": "Often white, with horns curving up and inward. Bulls commonly have dark shading on the hump and neck.",
+      "searchTerms": ["Binjharpur", "Jajpur", "Kendrapara", "Bhadrak", "Odisha", "Orissa"],
+      "registerRow": 33,
+      "sources": [
+        {
+          "label": "NDDB Dairy Knowledge Portal · Binjharpuri",
+          "url": "https://www.dairyknowledge.in/dkp/article/binjharpuri"
+        }
+      ],
+      "asset": "binjharpuri.webp",
+      "imageBrief": "A medium white cow and a white bull with dark neck and hump, upward inward horns. Rice fields of coastal Odisha."
+    }
+  ],
+  "products": [
+    {
+      "slug": "dhoop-sticks",
+      "name": "Dhoop Sticks",
+      "category": "Puja",
+      "summary": "A fragrant offering for daily puja.",
+      "detail": "Some makers blend finely powdered, dried cow dung with aromatic resins and herbs such as guggul and tulsi.",
+      "sources": [
+        {
+          "label": "RK University · School of Pharmacy, HerbaStick project",
+          "url": "https://www.sop.rku.ac.in/viewnews.php?slug=15cac478e8",
+          "evidence": "University project example"
+        }
+      ],
+      "asset": "dhoop-sticks.webp",
+      "imageBrief": "A neat bundle of short, thick, coreless brown dhoop sticks, unlit, beside a brass holder and one marigold on stone. No smoke or bamboo cores.",
+      "searchTerms": ["Dhup", "Dhoop batti"]
+    },
+    {
+      "slug": "dish-wash",
+      "name": "Dish Wash",
+      "category": "Home care",
+      "summary": "A dishwashing liquid for cleaning everyday utensils.",
+      "detail": "One documented formula combines cow dung ash extract, soapnut and lemon with other cleaning ingredients. Formulas vary by maker.",
+      "sources": [
+        {
+          "label": "Hetha Organics · Dish wash ingredient list",
+          "url": "https://hetha.in/products/panchagavya-dish-wash-liquid-soap",
+          "evidence": "Maker’s ingredient declaration, one example"
+        }
+      ],
+      "asset": "dish-wash.webp",
+      "imageBrief": "A single unbranded amber pump bottle beside a stainless steel thali, a coir scrubber, soapnuts and half a lemon. No raw dung.",
+      "searchTerms": ["Dishwash", "Utensil cleaner"]
+    },
+    {
+      "slug": "cloth-wash",
+      "name": "Cloth Wash Liquid (Bio-Enzyme)",
+      "category": "Home care",
+      "summary": "A laundry liquid for washing clothes.",
+      "detail": "One example combines soapnuts, lime juice, citrus bio-enzyme and jaggery. A cow-derived ingredient has not been confirmed for this cloth wash.",
+      "sources": [
+        {
+          "label": "Rangamalai Organic Farms · Soapnut Bio-Enzyme Liquid",
+          "url": "https://goodfoodtoall.com/natural-home-care/",
+          "evidence": "Plant-based example only. Do not claim a cow-derived ingredient."
+        }
+      ],
+      "asset": "cloth-wash.webp",
+      "imageBrief": "A translucent, unbranded laundry bottle with handle and measuring cap beside folded cotton fabric, reetha shells and a small piece of citrus peel. No image of cattle or dairy ingredients.",
+      "searchTerms": ["Laundry", "Bioenzyme", "Bio-enzyme"],
+      "badge": "Cow-derived ingredient unconfirmed"
+    },
+    {
+      "slug": "jeevamrutha",
+      "name": "Jeevamrutha",
+      "category": "Natural farming",
+      "summary": "A fermented liquid that farmers apply to soil to support microbial activity.",
+      "detail": "Common ingredients include cow dung, cow urine, jaggery, pulse flour and water. Some preparations also include local soil. This is a farm input.",
+      "sources": [
+        {
+          "label": "NITI Aayog · Natural Farming Training Manual, §6.2.2, Table 6.3",
+          "url": "https://www.niti.gov.in/sites/default/files/2026-03/Training-Manual-English.pdf#page=82",
+          "evidence": "Natural farming manual"
+        }
+      ],
+      "asset": "jeevamrutha.webp",
+      "imageBrief": "A wide farm mixing drum with a dark, earthy liquid and wooden stirring pole near cultivated soil and vegetable crops. No serving cups, bottles or animals drinking.",
+      "searchTerms": ["Jeevamrit", "Jeevamrut", "Jivamrita", "Jīvāmṛta", "Jeevamrutham"]
+    },
+    {
+      "slug": "cow-dung-bricks",
+      "name": "Cow Dung Bricks",
+      "category": "Building materials",
+      "summary": "Moulded blocks made with cow dung and other materials.",
+      "detail": "Researchers have tested mixes containing cow dung, clay, fly ash and fibre. Strength and water absorption depend on the mix. A photo cannot establish structural suitability.",
+      "sources": [
+        {
+          "label": "JNTUH · NCWES 2016 proceedings, Cow Dung Composite Bricks, Table 2",
+          "url": "https://ist.jntuh.ac.in/web/bulletins/96_proceedings_of_3rd_national_conference_on_water_environment_and_society_NCWES2016.pdf#page=96",
+          "evidence": "Experimental material study"
+        }
+      ],
+      "asset": "cow-dung-bricks.webp",
+      "imageBrief": "A small stack of matte tan rectangular composite bricks with fine plant fibres along their edges, drying on a workbench. No completed building, red fired bricks or fuel logs.",
+      "searchTerms": ["Cow bricks", "Gobar bricks"]
+    },
+    {
+      "slug": "cow-dung-logs",
+      "name": "Cow Dung Logs",
+      "category": "Fuel",
+      "summary": "Also called Go Kasht, these are dried fuel logs made from cow dung.",
+      "detail": "Some gaushalas shape a mixture of cow dung and dry crop residues into long logs, then dry them for fuel.",
+      "sources": [
+        {
+          "label": "DAHD via PIB · Go Kasht machine, 6 May 2022",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1823174&lang=2&reg=48",
+          "evidence": "Government description of a log-making process"
+        }
+      ],
+      "asset": "cow-dung-logs.webp",
+      "imageBrief": "Several long, cylindrical, compressed brown dung logs drying on a rack in an open gaushala courtyard. Show fibrous cut ends. No wood grain, discs, flames or indoor fires.",
+      "searchTerms": ["Go Kasht", "Gau Kasht", "Gokasht"]
+    }
+  ],
+  "medicine": []
+}

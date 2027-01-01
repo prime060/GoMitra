@@ -32,3 +32,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private unreviewed source documents (never ship in git or public/)
+/private-sources/

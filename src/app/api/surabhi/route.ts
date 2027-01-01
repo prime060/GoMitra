@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
           })) as BookChunk[];
         }
       } catch (vectorErr) {
-        console.warn('Vector RPC lookup unavailable, using verified Go Sanjeevani index:', vectorErr);
+        console.warn('Vector RPC lookup unavailable, using verified Care Reference index:', vectorErr);
       }
     }
 
@@ -175,10 +175,10 @@ export async function POST(req: NextRequest) {
         if (responseText) {
           const photoPrefix = hasPhoto
             ? language === 'te'
-              ? '📷 *గమనిక: ఫోటో ద్వారా లోపలి వ్యాధులను ఖచ్చితంగా నిర్ధారించలేము — మీ వివరణ ఆధారంగా గో-సంజీవని సమాచారం క్రింద ఉంది.*\n\n'
+              ? '📷 *గమనిక: ఫోటో ద్వారా లోపలి వ్యాధులను ఖచ్చితంగా నిర్ధారించలేము — మీ వివరణ ఆధారంగా సంరక్షణ మార్గదర్శిని సమాచారం క్రింద ఉంది.*\n\n'
               : language === 'hi'
-              ? '📷 *नोट: फोटो से आंतरिक रोग की अंतिम पुष्टि नहीं होती — आपके विवरण के आधार पर गो-संजीवनी का मार्गदर्शन नीचे दिया गया है।*\n\n'
-              : '📷 *Note: Photographs cannot serve as a definitive diagnosis — below is Go Sanjeevani guidance based on your symptom description.*\n\n'
+              ? '📷 *नोट: फोटो से आंतरिक रोग की अंतिम पुष्टि नहीं होती — आपके विवरण के आधार पर देखभाल संदर्भ का मार्गदर्शन नीचे दिया गया है।*\n\n'
+              : '📷 *Note: Photographs cannot serve as a definitive diagnosis — below is Care Reference guidance based on your symptom description.*\n\n'
             : '';
 
           return NextResponse.json({
@@ -209,10 +209,10 @@ export async function POST(req: NextRequest) {
 
     const photoPrefix = hasPhoto
       ? language === 'te'
-        ? '📷 *గమనిక: ఫోటో ద్వారా లోపలి వ్యాధులను ఖచ్చితంగా నిర్ధారించలేము — మీ వివరణ ఆధారంగా గో-సంజీవని సమాచారం క్రింద ఉంది.*\n\n'
+        ? '📷 *గమనిక: ఫోటో ద్వారా లోపలి వ్యాధులను ఖచ్చితంగా నిర్ధారించలేము — మీ వివరణ ఆధారంగా సంరక్షణ మార్గదర్శిని సమాచారం క్రింద ఉంది.*\n\n'
         : language === 'hi'
-        ? '📷 *नोट: फोटो से आंतरिक रोग की अंतिम पुष्टि नहीं होती — आपके विवरण के आधार पर गो-संजीवनी का मार्गदर्शन नीचे दिया गया है।*\n\n'
-        : '📷 *Note: Photographs cannot serve as a definitive diagnosis — below is Go Sanjeevani guidance based on your symptom description.*\n\n'
+        ? '📷 *नोट: फोटो से आंतरिक रोग की अंतिम पुष्टि नहीं होती — आपके विवरण के आधार पर देखभाल संदर्भ का मार्गदर्शन नीचे दिया गया है।*\n\n'
+        : '📷 *Note: Photographs cannot serve as a definitive diagnosis — below is Care Reference guidance based on your symptom description.*\n\n'
       : '';
 
     return NextResponse.json(

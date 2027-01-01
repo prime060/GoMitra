@@ -228,7 +228,7 @@ function formatAgeLabel(months: number | null): string | null {
  * corrections, multi-animal switching, cough vs aspiration, bull height/growth,
  * bull nutrition, newborn calf rejection, sudden milk drop, bloat, and off-feed states.
  *
- * Returns `handled: false` for general herbal/Go Sanjeevani/breed/heritage/book queries
+ * Returns `handled: false` for general herbal/Care Reference/breed/heritage/book queries
  * so the existing verified RAG & v0.3 reference pipelines continue to handle them.
  */
 export function evaluateStructuredCaseRoute(params: {
@@ -362,7 +362,7 @@ export function evaluateStructuredCaseRoute(params: {
     (c.breed !== null || c.age_months !== null || c.location !== null) &&
     asksNutrition;
 
-  // Guard: If the query is clearly an explicit Go Sanjeevani study/historical/breed profile query with no active emergency
+  // Guard: If the query is clearly an explicit Care Reference study/historical/breed profile query with no active emergency
   const hasActiveClinicalState =
     isThreat || isDown || isBreathing || isExposure || isBloat || isPoisoning || isCough ||
     isOffFeed || isMilkDrop || isWeak || isNotDrinking || isRejected ||
@@ -760,12 +760,12 @@ export function evaluateStructuredCaseRoute(params: {
       '1. **Best & safest way — Vet check (2–3 months after mating):** Call a trained veterinarian about **60–90 days** after breeding. **Do not put your own hand inside** — it can injure the cow or cause loss of the calf.\n' +
       '2. **Early check (by a vet or lab):** A vet can test a small milk sample around **18–19 days**, or do a scan (ultrasound) after **about 24 days**.\n' +
       '3. **Simple sign to watch at home:** Cows normally come into heat again about every **21 days**. If she does not show heat again, she *may* be pregnant — but watching alone is not 100% proof.\n' +
-      '4. **Traditional seed test (Punyakoti, Go Sanjeevani 4.6.1):** Mix **1 cup cow urine with 4 cups clean water** (Days 20–24 after mating). Sprinkle a little morning and evening for 2–3 days on paddy, green gram, or wheat seeds in a pot. Traditional texts say darkening/no sprouting after 6 days suggests pregnancy — **this is a traditional test only and is NOT proven accurate**, so always confirm with a veterinarian.'
+      '4. **Traditional seed test (Punyakoti, Care Reference 4.6.1):** Mix **1 cup cow urine with 4 cups clean water** (Days 20–24 after mating). Sprinkle a little morning and evening for 2–3 days on paddy, green gram, or wheat seeds in a pot. Traditional texts say darkening/no sprouting after 6 days suggests pregnancy — **this is a traditional test only and is NOT proven accurate**, so always confirm with a veterinarian.'
     );
     messages.push('When was your cow last bred or inseminated, and has she come back into heat since then?');
     const gs461: CitationItem = {
       bookId: 'book-go-sanjeevani',
-      bookName: 'Go Sanjeevani',
+      bookName: 'Care Reference',
       chapter: 'Chapter 4 • Pregnancy Diagnosis',
       page: 292,
       locator: 'Sec 4.6.1, pp. 292–293',
@@ -879,7 +879,7 @@ export function evaluateStructuredCaseRoute(params: {
       }
       const gs433: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 4 • Heat Signs & Breeding Window',
         page: 275,
         locator: 'Sec 4.3.3, pp. 275–278',
@@ -985,7 +985,7 @@ export function evaluateStructuredCaseRoute(params: {
     if (asksVaccination) {
       const gs3202: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 3 • Herd Vaccination Schedule',
         page: 262,
         locator: 'Sec 3.20.2, pp. 262–263',
@@ -1014,7 +1014,7 @@ export function evaluateStructuredCaseRoute(params: {
     if (asksConstipation) {
       const gs3106: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 3 • Constipation',
         page: 53,
         locator: 'Sec 3.1.06, pp. 53–55',
@@ -1042,7 +1042,7 @@ export function evaluateStructuredCaseRoute(params: {
     if (asksAdultDiarrhoea) {
       const gs3110: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 3 • Watery Diarrhoea',
         page: 65,
         locator: 'Sec 3.1.10',
@@ -1058,7 +1058,7 @@ export function evaluateStructuredCaseRoute(params: {
         refusal: false,
         content: [
           `Contact a veterinarian **today** for **watery / loose dung (diarrhoea)** in a ${label} — ongoing fluid loss quickly causes weakness and dehydration.`,
-          '**Simple safe care:** Keep plenty of **clean fresh drinking water** available, separate spoiled/mouldy feed, and avoid **turmeric during watery diarrhoea** (*Go Sanjeevani* 3.1.10 warning). Call **1962 immediately** if there is **blood in dung, fever, inability to stand, or sunken eyes**.',
+          '**Simple safe care:** Keep plenty of **clean fresh drinking water** available, separate spoiled/mouldy feed, and avoid **turmeric during watery diarrhoea** (*Care Reference* 3.1.10 warning). Call **1962 immediately** if there is **blood in dung, fever, inability to stand, or sunken eyes**.',
           'When did the loose dung start, is there any blood or bad smell, and is the animal still eating and drinking?',
           langNote(language, query),
         ].filter(Boolean).join('\n\n'),
@@ -1070,7 +1070,7 @@ export function evaluateStructuredCaseRoute(params: {
     if (asksMaggottedWound) {
       const gs3411: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 3 • Maggot-Infested Wounds',
         page: 117,
         locator: 'Sec 3.4.11, pp. 117–118',
@@ -1155,7 +1155,7 @@ export function evaluateStructuredCaseRoute(params: {
     if (asksTicksFlies) {
       const gs3811: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 3 • External Parasites (Ticks, Lice, Flies)',
         page: 171,
         locator: 'Sec 3.8.11, pp. 171–173',
@@ -1171,7 +1171,7 @@ export function evaluateStructuredCaseRoute(params: {
         refusal: false,
         content: [
           '**Ticks, lice, and flies** weaken cattle and can spread serious blood fevers — keep the shed dry, clear manure daily, and brush/inspect ears, neck, and groin folds regularly.',
-          'Traditional shed care documented in *Go Sanjeevani* (3.8.11) uses neem-leaf wash/paste externally or gentle shed smoke with neem leaves & turmeric while keeping cattle safely clear of open smoke. Do **not** apply strong farm pesticides directly on skin — ask a vet for safe tick control, and call today if you see **fever, pale/yellow eyes, or dark urine**.',
+          'Traditional shed care documented in *Care Reference* (3.8.11) uses neem-leaf wash/paste externally or gentle shed smoke with neem leaves & turmeric while keeping cattle safely clear of open smoke. Do **not** apply strong farm pesticides directly on skin — ask a vet for safe tick control, and call today if you see **fever, pale/yellow eyes, or dark urine**.',
           'Is the animal eating normally, and do you see any fever or pale eyes?',
           langNote(language, query),
         ].filter(Boolean).join('\n\n'),
@@ -1183,7 +1183,7 @@ export function evaluateStructuredCaseRoute(params: {
     if (asksEyeRed) {
       const gs3303: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 3 • Eye Injury & Conjunctivitis',
         page: 88,
         locator: 'Sec 3.3.03, pp. 88–89',
@@ -1327,7 +1327,7 @@ export function evaluateStructuredCaseRoute(params: {
     if (asksSkinItch) {
       const gs3401: CitationItem = {
         bookId: 'book-go-sanjeevani',
-        bookName: 'Go Sanjeevani',
+        bookName: 'Care Reference',
         chapter: 'Chapter 3 • Skin Itching & Allergy',
         page: 100,
         locator: 'Sec 3.4.01, pp. 100–102',

@@ -20,6 +20,7 @@ import {
   PhoneCall,
   X,
   ExternalLink,
+  Info,
 } from 'lucide-react';
 import { useApp } from '@/lib/context/AppContext';
 import { ChatMessage, ConversationHistorySession } from '@/lib/types';
@@ -129,6 +130,28 @@ function FormattedMessageBody({ text }: { text: string }) {
   );
 }
 
+/**
+ * Splits any trailing inline `📖 Source: ...` lines out of the visible reply body
+ * so references stay tucked neatly behind the clickable `ⓘ` icon until requested.
+ */
+function splitInlineSources(text: string): { body: string; inlineSources: string[] } {
+  const inlineSources: string[] = [];
+  const lines = text.split('\n');
+  const kept: string[] = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^(?:📖\s*)?(?:\*\*)?Source(?:s)?\s*:/i.test(trimmed)) {
+      inlineSources.push(trimmed.replace(/^📖\s*/, '').replace(/^\*\*|\*\*$/g, '').trim());
+    } else {
+      kept.push(line);
+    }
+  }
+  return {
+    body: kept.join('\n').replace(/\n{3,}/g, '\n\n').trim(),
+    inlineSources,
+  };
+}
+
 export function SurabhiAssistant() {
   const { language, setLanguage, t, activeAudioId, playSpeech, stopSpeech } = useApp();
   const searchParams = useSearchParams();
@@ -143,6 +166,7 @@ export function SurabhiAssistant() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [showHistoryDrawer, setShowHistoryDrawer] = useState(false);
   const [showBodyMap, setShowBodyMap] = useState(false);
+  const [openSourcesMsgId, setOpenSourcesMsgId] = useState<string | null>(null);
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>('morning');
   const [reducedMotion, setReducedMotion] = useState(false);
   const [ackPulse, setAckPulse] = useState(false);
@@ -159,6 +183,9 @@ export function SurabhiAssistant() {
   const [isVoiceMuted, setIsVoiceMuted] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
+  const messageNodeRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const lastScrolledKeyRef = useRef<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const welcomeTextareaRef = useRef<HTMLTextAreaElement>(null);
   const composerTextareaRef = useRef<HTMLTextAreaElement>(null);
@@ -315,10 +342,65 @@ export function SurabhiAssistant() {
     });
   }, [messages, sessionId, connectedAnimal?.id, connectedAnimal?.name, connectedAnimal?.gender]);
 
-  // Smooth scroll when new messages arrive
+  // Scroll to the TOP of Surabhi's new reply (rather than jumping to the bottom) so users
+  // can read from the very beginning without manually scrolling up.
   useEffect(() => {
-    if (messages.length > 0 || loading) {
-      messagesEndRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    const behavior: ScrollBehavior = reducedMotion ? 'auto' : 'smooth';
+    if (loading) {
+      const key = `loading-${messages.length}`;
+      if (lastScrolledKeyRef.current !== key) {
+        lastScrolledKeyRef.current = key;
+        if (chatScrollRef.current) {
+          chatScrollRef.current.scrollTo({
+            top: chatScrollRef.current.scrollHeight,
+            behavior,
+          });
+        }
+      }
+      return;
+    }
+
+    if (messages.length === 0) {
+      lastScrolledKeyRef.current = '';
+      return;
+    }
+
+    const latest = messages[messages.length - 1];
+    if (lastScrolledKeyRef.current === latest.id) return;
+    lastScrolledKeyRef.current = latest.id;
+
+    if (latest.role === 'assistant') {
+      const raf = requestAnimationFrame(() => {
+        const container = chatScrollRef.current;
+        const msgEl = messageNodeRefs.current.get(latest.id);
+        if (!msgEl) return;
+
+        // 1. Align the top of the new reply inside the scrollable chat container
+        if (container) {
+          const containerRect = container.getBoundingClientRect();
+          const msgRect = msgEl.getBoundingClientRect();
+          const targetTop = Math.max(0, container.scrollTop + (msgRect.top - containerRect.top) - 12);
+          container.scrollTo({ top: targetTop, behavior });
+
+          // 2. If the outer page viewport is scrolled so the top of the reply isn't comfortably visible,
+          // bring the top of the message into the upper portion of the viewport without overshooting.
+          const outerTop = containerRect.top;
+          if (outerTop < 80 || outerTop > window.innerHeight * 0.55) {
+            msgEl.scrollIntoView({ behavior, block: 'start' });
+          }
+        } else {
+          msgEl.scrollIntoView({ behavior, block: 'start' });
+        }
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
+    // For a newly sent user message, show the bottom gently so the user sees it sent.
+    if (chatScrollRef.current) {
+      chatScrollRef.current.scrollTo({
+        top: chatScrollRef.current.scrollHeight,
+        behavior,
+      });
     }
   }, [messages, loading, reducedMotion]);
 
@@ -1073,11 +1155,22 @@ export function SurabhiAssistant() {
                 )}
 
                 {messages.length > 0 && (
-                  <div className="rounded-[24px] bg-[#FFFDF7] border border-[#E6D6B8] p-4 sm:p-5 space-y-4 max-h-[56dvh] overflow-y-auto shadow-[0_8px_26px_-14px_rgba(23,59,41,0.18)]">
+                  <div
+                    ref={chatScrollRef}
+                    className="rounded-[24px] bg-[#FFFDF7] border border-[#E6D6B8] p-4 sm:p-5 space-y-4 max-h-[62dvh] overflow-y-auto scroll-smooth shadow-[0_8px_26px_-14px_rgba(23,59,41,0.18)]"
+                  >
                     {messages.map(msg => (
                       <div
                         key={msg.id}
-                        className={`flex items-start gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                        ref={el => {
+                          if (el) messageNodeRefs.current.set(msg.id, el);
+                          else messageNodeRefs.current.delete(msg.id);
+                        }}
+                        className={`flex items-start gap-2.5 scroll-mt-24 ${
+                          msg.role === 'user' ? 'justify-end' : 'justify-start'
+                        } ${
+                          msg.role === 'assistant' && !reducedMotion ? 'surabhi-reply-enter' : ''
+                        }`}
                       >
                         {msg.role === 'assistant' && (
                           <SurabhiAvatar
@@ -1124,85 +1217,159 @@ export function SurabhiAssistant() {
                             </div>
                           )}
 
-                          <FormattedMessageBody text={msg.content} />
+                          {(() => {
+                            const { body, inlineSources } =
+                              msg.role === 'assistant'
+                                ? splitInlineSources(msg.content)
+                                : { body: msg.content, inlineSources: [] };
+                            const dedupCitations =
+                              msg.citations && msg.citations.length > 0
+                                ? Array.from(
+                                    new Map(
+                                      msg.citations.map((c: any) => [
+                                        `${c.bookName}|${c.sectionCode || ''}|${c.url || ''}`,
+                                        c,
+                                      ])
+                                    ).values()
+                                  )
+                                : [];
+                            const hasRefs =
+                              msg.role === 'assistant' &&
+                              !msg.isError &&
+                              (dedupCitations.length > 0 || inlineSources.length > 0);
+                            const isSourcesOpen = openSourcesMsgId === msg.id;
 
-                          {msg.isError && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setMessages(prev => prev.filter(m => m.id !== msg.id));
-                                sendToSurabhi(msg.failedQuery || '', msg.failedImage || null, false);
-                              }}
-                              className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#B96839] text-white text-xs font-bold"
-                            >
-                              <RotateCcw className="w-3.5 h-3.5" />
-                              <span>{t.surabhi.retry}</span>
-                            </button>
-                          )}
+                            return (
+                              <>
+                                <FormattedMessageBody text={body} />
 
-                          {msg.citations && msg.citations.length > 0 && (
-                            <div className="mt-3 pt-2.5 border-t border-[#E6D6B8] flex flex-wrap gap-1.5 items-center">
-                              <span className="text-[11px] font-bold text-[#4F6152] inline-flex items-center gap-1">
-                                <BookOpen className="w-3.5 h-3.5 text-[#B96839]" />
-                                Sources:
-                              </span>
-                              {Array.from(
-                                new Map(
-                                  msg.citations.map((c: any) => [
-                                    `${c.bookName}|${c.sectionCode || ''}|${c.url || ''}`,
-                                    c,
-                                  ])
-                                ).values()
-                              ).map((c: any, idx: number) => {
-                                const pagePart =
-                                  typeof c.page === 'number' && c.page > 0 && !c.url?.startsWith('http')
-                                    ? ` · p. ${c.page}`
-                                    : typeof c.page === 'number' && c.page > 0 && c.url && new RegExp(`#page=${c.page}\\b`, 'i').test(c.url)
-                                    ? ` · p. ${c.page}`
-                                    : '';
-                                const labelText = `${c.bookName}${c.sectionCode ? ` · ${c.sectionCode}` : ''}${pagePart}`;
-                                if (c.url && /^https?:\/\//i.test(c.url)) {
-                                  return (
-                                    <a
-                                      key={idx}
-                                      href={c.url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
-                                    >
-                                      {labelText} ↗
-                                    </a>
-                                  );
-                                }
-                                return (
-                                  <Link
-                                    key={idx}
-                                    href="/library"
-                                    title="Open in Care Guide"
-                                    className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
+                                {msg.isError && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setMessages(prev => prev.filter(m => m.id !== msg.id));
+                                      sendToSurabhi(msg.failedQuery || '', msg.failedImage || null, false);
+                                    }}
+                                    className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#B96839] text-white text-xs font-bold"
                                   >
-                                    {labelText} →
-                                  </Link>
-                                );
-                              })}
-                            </div>
-                          )}
+                                    <RotateCcw className="w-3.5 h-3.5" />
+                                    <span>{t.surabhi.retry}</span>
+                                  </button>
+                                )}
 
-                          <div className="mt-2.5 flex items-center justify-between gap-2 pt-1 text-[11px]">
-                            <span className={msg.role === 'user' ? 'text-[#DCE8CF]' : 'text-[#647366]'}>
-                              {msg.timestamp}
-                            </span>
-                            {msg.role === 'assistant' && !msg.isError && (
-                              <SurabhiVoiceControls
-                                messageId={msg.id}
-                                content={msg.content}
-                                isActive={activeAudioId === msg.id}
-                                onPlayToggle={playSpeech}
-                                listenLabel={t.actions.audioListen}
-                                stopLabel={t.actions.stopAudio}
-                              />
-                            )}
-                          </div>
+                                {hasRefs && isSourcesOpen && (
+                                  <div
+                                    id={`sources-panel-${msg.id}`}
+                                    role="region"
+                                    aria-label="Sources and references"
+                                    className="mt-3 pt-2.5 border-t border-[#E6D6B8] rounded-xl bg-[#FAF4E4]/75 p-2.5 space-y-2 surabhi-reply-enter"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="text-[11px] font-bold text-[#244735] inline-flex items-center gap-1">
+                                        <BookOpen className="w-3.5 h-3.5 text-[#B96839]" />
+                                        Sources &amp; references
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setOpenSourcesMsgId(null)}
+                                        aria-label="Close sources"
+                                        className="p-0.5 rounded-full text-[#647366] hover:text-[#173B29] hover:bg-[#DCE8CF]/60"
+                                      >
+                                        <X className="w-3.5 h-3.5" />
+                                      </button>
+                                    </div>
+
+                                    {inlineSources.length > 0 && (
+                                      <div className="space-y-1 text-[11px] text-[#4F6152]">
+                                        {inlineSources.map((srcLine, sIdx) => (
+                                          <p key={sIdx} className="leading-snug">
+                                            {srcLine}
+                                          </p>
+                                        ))}
+                                      </div>
+                                    )}
+
+                                    {dedupCitations.length > 0 && (
+                                      <div className="flex flex-wrap gap-1.5 items-center">
+                                        {dedupCitations.map((c: any, idx: number) => {
+                                          const pagePart =
+                                            typeof c.page === 'number' && c.page > 0 && !c.url?.startsWith('http')
+                                              ? ` · p. ${c.page}`
+                                              : typeof c.page === 'number' &&
+                                                c.page > 0 &&
+                                                c.url &&
+                                                new RegExp(`#page=${c.page}\\b`, 'i').test(c.url)
+                                              ? ` · p. ${c.page}`
+                                              : '';
+                                          const labelText = `${c.bookName}${c.sectionCode ? ` · ${c.sectionCode}` : ''}${pagePart}`;
+                                          if (c.url && /^https?:\/\//i.test(c.url)) {
+                                            return (
+                                              <a
+                                                key={idx}
+                                                href={c.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
+                                              >
+                                                {labelText} ↗
+                                              </a>
+                                            );
+                                          }
+                                          return (
+                                            <Link
+                                              key={idx}
+                                              href="/library"
+                                              title="Open in Care Guide"
+                                              className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#DCE8CF] hover:bg-[#CBE0B6] text-[#173B29] text-[11px] font-bold border border-[#BBD4A2]"
+                                            >
+                                              {labelText} →
+                                            </Link>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+                                  </div>
+                                )}
+
+                                <div className="mt-2.5 flex items-center justify-between gap-2 pt-1 text-[11px]">
+                                  <span className={msg.role === 'user' ? 'text-[#DCE8CF]' : 'text-[#647366]'}>
+                                    {msg.timestamp}
+                                  </span>
+                                  {msg.role === 'assistant' && !msg.isError && (
+                                    <div className="inline-flex items-center gap-1.5">
+                                      <SurabhiVoiceControls
+                                        messageId={msg.id}
+                                        content={body}
+                                        isActive={activeAudioId === msg.id}
+                                        onPlayToggle={playSpeech}
+                                        listenLabel={t.actions.audioListen}
+                                        stopLabel={t.actions.stopAudio}
+                                      />
+                                      {hasRefs && (
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            setOpenSourcesMsgId(prev => (prev === msg.id ? null : msg.id))
+                                          }
+                                          aria-expanded={isSourcesOpen}
+                                          aria-controls={`sources-panel-${msg.id}`}
+                                          aria-label={isSourcesOpen ? 'Hide sources' : 'View sources'}
+                                          title={isSourcesOpen ? 'Hide sources' : 'View sources & references'}
+                                          className={`w-7 h-7 rounded-full inline-flex items-center justify-center border transition ${
+                                            isSourcesOpen
+                                              ? 'bg-[#244735] text-[#FFF8E8] border-[#244735]'
+                                              : 'bg-[#FFF3DA]/80 hover:bg-[#DCE8CF] text-[#244735] border-[#DFCFAF]'
+                                          }`}
+                                        >
+                                          <Info className="w-3.5 h-3.5" strokeWidth={2} />
+                                        </button>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              </>
+                            );
+                          })()}
                         </div>
                       </div>
                     ))}

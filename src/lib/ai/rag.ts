@@ -13,6 +13,17 @@ import {
   v03CardToBookChunk,
 } from './surabhi-v03';
 import {
+  matchSurabhiVetted,
+  formatVettedEntryResponse,
+  resolveVettedCitations,
+} from './surabhi-vetted';
+import {
+  findNddbBrochureEntry,
+  getNddbBrochureById,
+  formatNddbBrochureReply,
+  buildNddbBrochureCitation,
+} from './nddb-evm-rag';
+import {
   STRICT_FALLBACK_MESSAGE,
   buildCitations,
   generateGreetingReply,
@@ -134,6 +145,110 @@ export function evaluateRagRequest(params: {
   }
 
   // Photo-only handled inside decide(), now proceed with STAGE 4 routing
+  // STAGE 4-VETTED: Curated 100-entry clinical & traditional reference set (SUR-001..SUR-100)
+  // Handles exact farmer questions, multi-turn sex corrections (SUR-001 -> SUR-002),
+  // and explicit denial branching (SUR-014 vs SUR-017) with verified citations.
+  const isNonClinicalIntent =
+    classified.intent === 'GREETING' ||
+    classified.intent === 'CASUAL_CONVERSATION' ||
+    classified.intent === 'LANGUAGE_CHANGE';
+  if (!isNonClinicalIntent) {
+    // Direct lookup for Mastitis / acute mastitis / 4.13.6 / explicit NDDB brochure quantities
+    // so Surabhi provides exact documented NDDB July 2021 quantities (with vet safety first!)
+    // instead of returning Care Reference 4.13.6's "quantity not specified" stub.
+    const isEvidenceOrSafetyCheck =
+      /\b(studied|research|paper|trial|evidence|study|can i mix|replace|instead of|difference between|water based versus|versus|mean aloe gel|curd|dahi|ajwain|amla|bael|shisham)\b/i.test(
+        trimmed
+      );
+    const asksBrochureOrQuantity =
+      !isEvidenceOrSafetyCheck &&
+      /\b(mastitis|acute mastitis|4\.13\.6|nddb|brochure|broucher|punniamurthy|punyamurthy|quantity|quantities|how much|exact amount|ingredients|preparation|recipe|formulation)\b/i.test(
+        trimmed
+      );
+    if (asksBrochureOrQuantity) {
+      const brochureEntry = findNddbBrochureEntry(trimmed);
+      if (brochureEntry) {
+        const isMastitisEmergency =
+          brochureEntry.id === 'nddb-mastitis' &&
+          /\b(fever|collapsed|too weak|cannot stand|blood|pus)\b/i.test(trimmed);
+        return {
+          kind: isMastitisEmergency ? 'emergency' : 'grounded_answer',
+          intent: isMastitisEmergency ? 'EMERGENCY' : 'HEALTH_QUESTION',
+          responseLanguage: language,
+          content: formatNddbBrochureReply(brochureEntry, language),
+          matchedChunks: [],
+          triageAlert: isMastitisEmergency
+            ? {
+                isEmergency: true,
+                urgencyLevel: 'emergency' as const,
+                matchedKeywords: [brochureEntry.id, brochureEntry.title],
+                emergencyTitle: {
+                  en: `Urgent veterinary care — ${brochureEntry.title}`,
+                  te: `తక్షణ పశువైద్య సహాయం — ${brochureEntry.title}`,
+                  hi: `तुरंत पशु चिकित्सा — ${brochureEntry.title}`,
+                },
+                recommendedAction: {
+                  en: brochureEntry.urgentWarning,
+                  te: brochureEntry.urgentWarning,
+                  hi: brochureEntry.urgentWarning,
+                },
+                hotline: '1962' as const,
+              }
+            : undefined,
+          citations: [buildNddbBrochureCitation(brochureEntry)],
+          refusal: false,
+          emergency: isMastitisEmergency,
+        };
+      }
+    }
+
+    const vettedMatch = matchSurabhiVetted(trimmed, history);
+    if (vettedMatch) {
+      const { entry, isUrgent, isHumanSafety } = vettedMatch;
+      let content = formatVettedEntryResponse(entry, language);
+      const citations = resolveVettedCitations(entry);
+
+      // Attach exact NDDB July 2021 mastitis quantities whenever SUR-006/048/093 is matched
+      if (entry.id === 'SUR-006' || entry.id === 'SUR-048') {
+        const mastitisRef = getNddbBrochureById('nddb-mastitis');
+        if (mastitisRef) {
+          content = `${content}\n\n${formatNddbBrochureReply(mastitisRef, language)}`;
+          citations.push(buildNddbBrochureCitation(mastitisRef));
+        }
+      }
+
+      const triageAlert = isUrgent
+        ? {
+            isEmergency: true,
+            urgencyLevel: 'emergency' as const,
+            matchedKeywords: [entry.id, entry.topic],
+            emergencyTitle: {
+              en: `${entry.urgency} — ${entry.topic}`,
+              te: `${entry.urgency} — ${entry.topic}`,
+              hi: `${entry.urgency} — ${entry.topic}`,
+            },
+            recommendedAction: {
+              en: entry.answer,
+              te: entry.answer,
+              hi: entry.answer,
+            },
+            hotline: isHumanSafety ? ('112' as const) : ('1962' as const),
+          }
+        : undefined;
+      return {
+        kind: isUrgent ? 'emergency' : 'grounded_answer',
+        intent: isUrgent ? 'EMERGENCY' : 'HEALTH_QUESTION',
+        responseLanguage: language,
+        content,
+        matchedChunks: [],
+        triageAlert,
+        citations,
+        refusal: false,
+        emergency: isUrgent,
+      };
+    }
+  }
+
   // STAGE 4-PRE: Structured Multi-Animal Case Memory & Safety-First Router
   const structuredDecision = evaluateStructuredCaseRoute({
     memory: multiMemory,
@@ -179,7 +294,7 @@ export function evaluateRagRequest(params: {
   }
 
   // STAGE 4: Intent Routing
-  // 4A. Emergency Triage (Go Sanjeevani patterns + breathing/collapse)
+  // 4A. Emergency Triage (Care Reference patterns + breathing/collapse)
   if (classified.intent === 'EMERGENCY') {
     const triage = evaluateTriage(trimmed);
     return {
@@ -524,7 +639,7 @@ export function evaluateRagRequest(params: {
     }
   }
 
-  // 4G. Book Questions ("Tell me about turmeric", "Explain section 3.8.11", "Give me a remedy not in Go Sanjeevani")
+  // 4G. Book Questions ("Tell me about turmeric", "Explain section 3.8.11", "Give me a remedy not in Care Reference")
   if (classified.intent === 'BOOK_QUESTION') {
     const isIngredientOnly = Boolean(classified.targetIngredient && !normalized.explicitSectionCode);
     const retrieval = retrieveVerifiedBookKnowledge({
@@ -572,9 +687,9 @@ export function evaluateRagRequest(params: {
     if (retrieval.status === 'unverified_or_missing' && retrieval.unverifiedEntry) {
       const entry = retrieval.unverifiedEntry;
       const msgs: Record<SupportedLanguage, string> = {
-        en: `Go Sanjeevani lists Section "${entry.section_code}" (Book pp. ${entry.book_page_start}–${entry.book_page_end}), but those pages are damaged or unverified ("${entry.verification_status}"). I cannot generate treatment guidance from unverified pages—please consult a qualified veterinarian.`,
-        te: `గో-సంజీవనిలో విభాగం "${entry.section_code}" (పేజీలు ${entry.book_page_start}–${entry.book_page_end}) సూచికలో ఉన్నప్పటికీ, ఆ పేజీలు దెబ్బతిన్న లేదా ధృవీకరించని ("${entry.verification_status}") స్థితిలో ఉన్నాయి. దయచేసి పశువైద్యుడిని సంప్రదించండి.`,
-        hi: `गो-संजीवनी में अनुभाग "${entry.section_code}" (पृष्ठ ${entry.book_page_start}–${entry.book_page_end}) सूचीबद्ध है, लेकिन इसके पृष्ठ क्षतिग्रस्त या असत्यापित ("${entry.verification_status}") हैं। कृपया योग्य पशु चिकित्सक से परामर्श लें।`,
+        en: `The care reference lists Section "${entry.section_code}" (Book pp. ${entry.book_page_start}–${entry.book_page_end}), but those pages are damaged or unverified ("${entry.verification_status}"). I cannot generate treatment guidance from unverified pages—please consult a qualified veterinarian.`,
+        te: `సంరక్షణ మార్గదర్శినిలో విభాగం "${entry.section_code}" (పేజీలు ${entry.book_page_start}–${entry.book_page_end}) సూచికలో ఉన్నప్పటికీ, ఆ పేజీలు దెబ్బతిన్న లేదా ధృవీకరించని ("${entry.verification_status}") స్థితిలో ఉన్నాయి. దయచేసి పశువైద్యుడిని సంప్రదించండి.`,
+        hi: `देखभाल संदर्भ में अनुभाग "${entry.section_code}" (पृष्ठ ${entry.book_page_start}–${entry.book_page_end}) सूचीबद्ध है, लेकिन इसके पृष्ठ क्षतिग्रस्त या असत्यापित ("${entry.verification_status}") हैं। कृपया योग्य पशु चिकित्सक से परामर्श लें।`,
       };
       return {
         kind: 'unverified_or_missing',
@@ -670,9 +785,9 @@ export function evaluateRagRequest(params: {
   if (healthRetrieval.status === 'unverified_or_missing' && healthRetrieval.unverifiedEntry) {
     const entry = healthRetrieval.unverifiedEntry;
     const msgs: Record<SupportedLanguage, string> = {
-      en: `Go Sanjeevani lists Section "${entry.section_code}" (Book pp. ${entry.book_page_start}–${entry.book_page_end}), but those pages are damaged or unverified ("${entry.verification_status}"). Unverified pages are never used for treatment advice—please consult a qualified veterinarian.`,
-      te: `గో-సంజీవనిలో విభాగం "${entry.section_code}" (పేజీలు ${entry.book_page_start}–${entry.book_page_end}) దెబ్బతిన్న లేదా ధృవీకరించని ("${entry.verification_status}") స్థితిలో ఉంది. దయచేసి పశువైద్యుడిని సంప్రదించండి.`,
-      hi: `गो-संजीवनी में अनुभाग "${entry.section_code}" (पृष्ठ ${entry.book_page_start}–${entry.book_page_end}) क्षतिग्रस्त या असत्यापित ("${entry.verification_status}") स्थिति में है। कृपया योग्य पशु चिकित्सक से सलाह लें।`,
+      en: `The care reference lists Section "${entry.section_code}" (Book pp. ${entry.book_page_start}–${entry.book_page_end}), but those pages are damaged or unverified ("${entry.verification_status}"). Unverified pages are never used for treatment advice—please consult a qualified veterinarian.`,
+      te: `సంరక్షణ మార్గదర్శినిలో విభాగం "${entry.section_code}" (పేజీలు ${entry.book_page_start}–${entry.book_page_end}) దెబ్బతిన్న లేదా ధృవీకరించని ("${entry.verification_status}") స్థితిలో ఉంది. దయచేసి పశువైద్యుడిని సంప్రదించండి.`,
+      hi: `देखभाल संदर्भ में अनुभाग "${entry.section_code}" (पृष्ठ ${entry.book_page_start}–${entry.book_page_end}) क्षतिग्रस्त या असत्यापित ("${entry.verification_status}") स्थिति में है। कृपया योग्य पशु चिकित्सक से सलाह लें।`,
     };
     return {
       kind: 'unverified_or_missing',

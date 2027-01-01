@@ -34,7 +34,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   },
   {
     name: 'Faulty Drenching / Aspiration Choking',
-    sectionRef: 'Go Sanjeevani Sec 3.2.01, p. 75',
+    sectionRef: 'Care Reference Sec 3.2.01, p. 75',
     regex: /(పొలమార|కొరబోవ|ద్రవం.*ఊపిరితిత్తు|पिलाते.*फेफड़|गलत.*पिलाने|faulty\s*drench|choking.*drench|liquid\s*entered\s*lungs|aspiration)/i,
     title: {
       en: 'CRITICAL: Faulty Drenching / Aspiration Emergency (Sec 3.2.01, p. 75)',
@@ -49,7 +49,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   },
   {
     name: 'Acute Bloat / Asphyxiation Risk',
-    sectionRef: 'Go Sanjeevani Sec 3.1.09, pp. 60–62',
+    sectionRef: 'Care Reference Sec 3.1.09, pp. 60–62',
     regex: /(తీవ్రమైన\s*కడుపు\s*ఉబ్బరం|కడుపు\s*ఉబ్బరంతో\s*బాధ|కడుపు\s*ఉబ్బరం.*(రొప్పు|శ్వాస|ఆయాసం|నురుగు|నాలుక)|రొప్పు.*నాలుక|నాలుక\s*బయటకు|శ్వాస\s*తీసుకోలే|ఊపిరి\s*ఆడట్లే|(अत्यधिक|तेज|बहुत|गंभीर)\s*पेट\s*फूल|पेट.*फूल.*(सांस|तड़प|दिक्कत|तकलीफ|झाग)|सांस\s*लेने\s*में\s*(दिक्कत|तकलीफ|कठिनाई)|bloat.*gasp|severe\s*bloat|frothy\s*bloat|tympany.*breath|unable\s*to\s*breathe|difficulty\s*breathing|cannot\s*breathe|can'?t\s*breathe|hard\s*to\s*breathe|gasping\s+for\s+air|distended\s*flank)/i,
     title: {
       en: 'CRITICAL: Severe Bloat & Breathing Distress (Sec 3.1.09, pp. 60–62)',
@@ -64,7 +64,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   },
   {
     name: 'Dystocia & Calving Crisis / Prolapse',
-    sectionRef: 'Go Sanjeevani Sec 4.10.2 / 4.10.5, pp. 310–314',
+    sectionRef: 'Care Reference Sec 4.10.2 / 4.10.5, pp. 310–314',
     regex: /(ఈనడంలో\s*కష్టం|ఈనలేకపో|దూడ\s*ఇరుక్కు|గర్భాశయం\s*బయటకు|గర్భసంచి\s*బయట|మెయ్య\s*బయట|ఉమ్మనీరు.*రాలేదు|प्रसव\s*पीड़ा|प्रसव.*कठिन|बच्चा\s*फंस|गर्भाशय\s*बाहर|प्रोलैप्स|prolapse|calving\s*stuck|difficult\s*calving|dystocia|calf\s*stuck|water\s*bag.*not\s*deliver)/i,
     title: {
       en: 'URGENT: Calving Complication / Prolapse (Sec 4.10.2 / 4.10.5, pp. 310–314)',
@@ -79,7 +79,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   },
   {
     name: 'Suspected Anthrax / Unclotted Tarry Bleeding',
-    sectionRef: 'Go Sanjeevani Sec 3.12.4, pp. 201–202',
+    sectionRef: 'Care Reference Sec 3.12.4, pp. 201–202',
     regex: /(ముక్కు\s*(నుండి|వెంట)\s*రక్తం|నోటి\s*నుండి\s*రక్తం|మలద్వారం.*రక్తం|అకస్మాత్తుగా\s*మరణం|తారు\s*రంగు.*రక్తం|नाक\s*से\s*खून|मुंह\s*से\s*खून|काला.*खून|अचानक\s*मृत्यु|tarry\s*blood|unclotted\s*blood|bleeding\s*from\s*(nose|mouth|orifice|anus)|sudden\s*death|anthrax)/i,
     title: {
       en: 'HIGH ALERT: Suspected Anthrax / Severe Orifice Bleeding (Sec 3.12.4, pp. 201–202)',
@@ -94,7 +94,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   },
   {
     name: 'Acute High Fever with Throat Swelling / Frothing (HS)',
-    sectionRef: 'Go Sanjeevani Sec 3.12.2, pp. 197–199',
+    sectionRef: 'Care Reference Sec 3.12.2, pp. 197–199',
     regex: /(గొంతు\s*వాపు|గురక\s*జబ్బు|గుటక\s*వేయలే|గొంతు.*శ్వాస|నురుగు\s*కార|गलाघोंटू|गले\s*में\s*सूजन|सांस.*घुरघुराहट|मुंह\s*से\s*झाग|\b(?:temp(?:erature)?|fever|bukhar|jwaram)\b.{0,12}\b10[5-8]\b|\b10[5-8](?:\.\d+)?\s*(?:°\s*f|deg(?:rees?)?\s*f|fever|fahrenheit)\b|galghotu|froth.*mouth|heavy\s*salivation|swollen\s*throat|haemorrhagic\s*septicaemia)/i,
     title: {
       en: 'DANGER: Suspected Haemorrhagic Septicaemia (HS) or Extreme Fever (Sec 3.12.2, pp. 197–199)',
@@ -109,7 +109,7 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   },
   {
     name: 'Collapse, Inability to Stand, Snake Bite or Acute Poisoning',
-    sectionRef: 'Go Sanjeevani Sec 3.14.3 / 3.14.14 / 4.11.1',
+    sectionRef: 'Care Reference Sec 3.14.3 / 3.14.14 / 4.11.1',
     regex: /(లేవలేకపో|లేవడం\s*లేదు|లేవట్లేదు|నిలబడలేకపో|పడిపోయింది|పాము\s*కాటు|త్రాచుపాము|విషం\s*తిన్నది|లేత\s*జొన్న.*తూలి|ఖड़ी\s*नहीं|खड़ा\s*नहीं|उठ\s*नहीं\s*र|गिर\s*गई|सांप\s*ने\s*काटा|सर्पदंश|जहर|cannot\s*stand|can'?t\s*stand|not\s*standing|won'?t\s*stand|not\s*getting\s*up|collapsed|unable\s*to\s*stand|unable\s*to\s*rise|levatledu|levadam\s*ledu|khada\s*nahi|khadi\s*nahi|uth\s*nahi|ezhunthirikka|eluttilla|snake\s*bite|heavy\s*bleeding|severe\s*bleeding|cyanide|wilted\s*jowar|pesticide.*(?:ate|eat|drank|ingest)|poison(?:ed|ing))/i,
     title: {
       en: 'EMERGENCY: Collapse / Inability to Stand / Venom or Acute Poisoning',

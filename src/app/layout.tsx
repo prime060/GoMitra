@@ -5,7 +5,7 @@ import { AppShell } from '@/components/common/AppShell';
 
 export const metadata: Metadata = {
   title: 'GoMitra - Traditional Cattle Healthcare & Care Guide',
-  description: 'Production-ready rural cattle healthcare reference grounded strictly in verified traditional ethnoveterinary knowledge.',
+  description: 'Rural cattle healthcare reference grounded strictly in verified traditional ethnoveterinary knowledge.',
   manifest: '/manifest.json',
   icons: {
     apple: '/images/logo.png',

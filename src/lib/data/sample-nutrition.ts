@@ -20,9 +20,9 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "कैल्शियम 0.35%, फॉस्फोरस 0.42%"
     },
     book_reference: {
-      book_title: "Go Sanjeevani",
-      book_title_te: "గో-సంజీవని",
-      book_title_hi: "गो-संजीवनी",
+      book_title: "Care Reference",
+      book_title_te: "సంరక్షణ మార్గదర్శిని",
+      book_title_hi: "देखभाल संदर्भ",
       chapter_number: 4,
       page_number: 335,
       section: "Sec 4.12.6 Milk Production & Galactagogues",
@@ -53,9 +53,9 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "कैल्शियम 1.45%, प्राकृतिक टैनिन"
     },
     book_reference: {
-      book_title: "Go Sanjeevani",
-      book_title_te: "గో-సంజీవని",
-      book_title_hi: "गो-संजीवनी",
+      book_title: "Care Reference",
+      book_title_te: "సంరక్షణ మార్గదర్శిని",
+      book_title_hi: "देखभाल संदर्भ",
       chapter_number: 3,
       page_number: 171,
       section: "Sec 3.8.11 Ectoparasite Management",
@@ -86,9 +86,9 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "कैल्शियम 0.55%, पोटैशियम 1.8%"
     },
     book_reference: {
-      book_title: "Go Sanjeevani",
-      book_title_te: "గో-సంజీవని",
-      book_title_hi: "गो-संजीवनी",
+      book_title: "Care Reference",
+      book_title_te: "సంరక్షణ మార్గదర్శిని",
+      book_title_hi: "देखभाल संदर्भ",
       chapter_number: 3,
       page_number: 260,
       section: "Sec 3.20.1 Growing Cattle Forage & Feeding",
@@ -119,9 +119,9 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "सिलिका 12.0%, कैल्शियम 0.18%"
     },
     book_reference: {
-      book_title: "Go Sanjeevani",
-      book_title_te: "గో-సంజీవని",
-      book_title_hi: "गो-संजीवनी",
+      book_title: "Care Reference",
+      book_title_te: "సంరక్షణ మార్గదర్శిని",
+      book_title_hi: "देखभाल संदर्भ",
       chapter_number: 3,
       page_number: 260,
       section: "Sec 3.20.1 Roughage & Dry Fodder",
@@ -152,9 +152,9 @@ export const SAMPLE_NUTRITION_INGREDIENTS: NutritionIngredient[] = [
       minerals_hi: "आयरन 140 मिग्रा/किग्रा, मैग्नीशियम, पोटैशियम"
     },
     book_reference: {
-      book_title: "Go Sanjeevani",
-      book_title_te: "గో-సంజీవని",
-      book_title_hi: "गो-संजीवनी",
+      book_title: "Care Reference",
+      book_title_te: "సంరక్షణ మార్గదర్శిని",
+      book_title_hi: "देखभाल संदर्भ",
       chapter_number: 4,
       page_number: 302,
       section: "Sec 4.8.2 Bran & Jaggery Ration",

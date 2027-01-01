@@ -1,0 +1,512 @@
+{
+  "source": "NDDB · Ethnoveterinary Formulations for Important Ailments in Bovines · July 2021 · Technical inputs by Prof. N. Punniamurthy (Advisory only)",
+  "advisoryNote": "The July 2021 booklet notes that these common plants, spices, and materials are suggestive only and advises consulting a nearby veterinarian for proper disease diagnosis and management.",
+  "entries": [
+    {
+      "id": "nddb-mastitis",
+      "title": "Mastitis (All Types) — Water & Oil-based Preparations",
+      "pages": "PDF pp. 2–3",
+      "keywords": ["mastitis", "acute mastitis", "subclinical mastitis", "thanel", "thanaila", "hot udder", "swollen udder", "clots in milk", "flakes in milk", "pus in milk", "4.13.6", "aloe", "lime", "turmeric", "lemon"],
+      "urgentWarning": "Seek prompt veterinary evaluation for acute mastitis — especially with fever, hot hard painful udder, blood/pus/watery milk, or weakness. Milk healthy cows first and mastitic cow last; never infuse homemade pastes inside the teat canal.",
+      "caution": "Calcium hydroxide (slaked lime / chuna) is caustic and completely distinct from lemon — handle carefully and confirm dilution with a veterinarian before topical use. Aloe vera refers to the de-spined whole leaf, not cosmetic gel.",
+      "variants": [
+        {
+          "label": "Water-based preparation (PDF p. 2)",
+          "ingredientsFor": "For one day",
+          "ingredients": [
+            "Aloe vera (whole leaf): 250 g",
+            "Turmeric powder: 50 g",
+            "Calcium hydroxide (lime): 15 g",
+            "Lemon: 6 nos."
+          ],
+          "preparation": "(i) Cut Aloe vera whole leaf into small pieces (after removing the thorns). (ii) Blend along with turmeric powder and lime to form a reddish paste.",
+          "application": "(i) Wash, clean and completely milk out all quarters (including unaffected). (ii) Take a handful of the paste and add 200 ml of water to make it thin. (iii) Apply the paste diluted in water 10 times a day for 5 days each time after milking out. (iv) Last application of the day should be the oil-based preparation. (v) Feed 2 lemons at a time orally (cut into halves) thrice a day for 3 days."
+        },
+        {
+          "label": "Oil-based preparation (PDF p. 3)",
+          "ingredientsFor": "For one day",
+          "ingredients": [
+            "Aloe vera (whole leaf): 250 g",
+            "Turmeric powder: 50 g",
+            "Calcium hydroxide (lime): 15 g",
+            "Lemon: 6 nos.",
+            "Mustard or Gingelly oil: 600 ml"
+          ],
+          "preparation": "(i) Cut Aloe vera whole leaf into small pieces (after removing the thorns). (ii) Blend along with turmeric powder and lime to form a reddish paste.",
+          "application": "(i) Wash, clean and completely milk out all quarters (including unaffected) and dry the udder. (ii) Take a handful of the paste and add 200 ml of mustard or gingelly oil to make it thin. (iii) Apply the paste diluted in oil 3 times a day for 5 days each time after milking out. (iv) Feed 2 lemons orally at a time (cut into halves) thrice a day for 3 days."
+        }
+      ]
+    },
+    {
+      "id": "nddb-teat-obstruction",
+      "title": "Teat Obstruction",
+      "pages": "PDF p. 4",
+      "keywords": ["teat obstruction", "blocked teat", "no milk one teat", "hard milk flow", "neem leafstalk"],
+      "urgentWarning": "Do NOT insert a neem stalk, wire, needle, or any unsterile object into the teat opening at home — invasive teat insertion risks severe mastitis, permanent injury, and infection. Consult a qualified veterinarian today.",
+      "caution": "Invasive step withheld from actionable guidance for animal safety.",
+      "variants": [
+        {
+          "label": "Documented ingredients only (PDF p. 4)",
+          "ingredientsFor": "Reference listing",
+          "ingredients": [
+            "Freshly plucked & clean neem leafstalk: 1",
+            "Turmeric powder (exact quantity not specified in brochure)",
+            "Butter or Ghee (exact quantity not specified in brochure)"
+          ],
+          "preparation": "Detailed teat-insertion steps are withheld from public display for animal safety; have a qualified veterinarian examine and clear the blocked teat."
+        }
+      ]
+    },
+    {
+      "id": "nddb-udder-oedema",
+      "title": "Udder Oedema",
+      "pages": "PDF p. 5",
+      "keywords": ["udder oedema", "udder edema", "evenly puffy udder", "swelling around calving", "garlic turmeric oil"],
+      "urgentWarning": "Rule out mastitis before using any external formulation. If a quarter is hot, painful, hard, milk is abnormal, or the cow has fever, call a veterinarian promptly.",
+      "caution": "Allow oil to cool completely before applying externally. Avoid forceful massage over a painful or infected udder.",
+      "variants": [
+        {
+          "label": "Oil preparation (PDF p. 5)",
+          "ingredientsFor": "For one time",
+          "ingredients": [
+            "Sesame or mustard oil: 200 ml",
+            "Turmeric powder: 1 handful",
+            "Garlic: 2 pearls"
+          ],
+          "preparation": "(i) Heat oil, add turmeric powder and sliced garlic. (ii) Mix well and remove from flame just as the flavour develops (no need to boil). (iii) Allow to cool.",
+          "application": "(i) Apply in a circular manner over the oedematous region and udder (avoiding painful/forceful rubbing). (ii) Listed schedule: 4 times a day for 3 days. Rule out mastitis first."
+        }
+      ]
+    },
+    {
+      "id": "nddb-rop",
+      "title": "Retention of Placenta (ROP)",
+      "pages": "PDF p. 6",
+      "keywords": ["retention of placenta", "retained placenta", "afterbirth hanging", "rop", "radish", "bhindi", "okra", "lady's finger"],
+      "urgentWarning": "Contact a veterinarian today if the afterbirth has not passed after 24 hours, or immediately if the cow is weak, feverish, off feed, or has foul discharge. NEVER pull the retained placenta by hand.",
+      "caution": "Note: The brochure mentions tying a knot and cutting 2 inches below it at 12 hours — that invasive step is withheld here due to bleeding and uterine infection risks; ask a veterinarian instead.",
+      "variants": [
+        {
+          "label": "Oral supportive listing (PDF p. 6)",
+          "ingredientsFor": "Post-calving reference",
+          "ingredients": [
+            "White radish: 1 full tuber",
+            "Lady’s finger (okra / bhindi): 1.5 kg",
+            "Jaggery: as required",
+            "Salt: as required"
+          ],
+          "preparation": "(i) Cut each lady’s finger into 2 pieces.",
+          "application": "(i) Listed feeding: 1 full tuber radish within 2 hours of calving. (ii) 1.5 kg fresh lady’s finger with jaggery and salt if ROP persists after 8 hours. (iii) 1 full tuber radish once a week for 4 weeks. Do NOT pull the placenta by hand; invasive cutting/tying step withheld — call a vet."
+        }
+      ]
+    },
+    {
+      "id": "nddb-repeat-breeding",
+      "title": "Repeat Breeding",
+      "pages": "PDF p. 7",
+      "keywords": ["repeat breeding", "repeat breeder", "returns to heat", "three inseminations", "cannot conceive"],
+      "urgentWarning": "Arrange a veterinary fertility assessment before another service to check heat timing, uterine health, nutrition, and body condition.",
+      "caution": "Keep separate from Anoestrus (PDF p. 23). Do not give any treatment without checking pregnancy status first.",
+      "variants": [
+        {
+          "label": "Sequential oral listing (PDF p. 7)",
+          "ingredientsFor": "Once daily from 1st or 2nd day of heat (with jaggery and salt)",
+          "ingredients": [
+            "(a) White radish: 1 daily for 5 days",
+            "(b) Aloe vera leaf: 1 daily for 4 days",
+            "(c) Moringa leaves: 4 handfuls daily for 4 days",
+            "(d) Cissus stem: 4 handfuls daily for 4 days",
+            "(e) Curry leaves: 4 handfuls + Turmeric powder: 5 g daily for 4 days"
+          ],
+          "preparation": "No separate Ingredients or Preparation paragraph appears in the original booklet; feed orally in fresh form along with jaggery and salt in the listed order.",
+          "application": "Start on 1st or 2nd day of observed heat; feed once daily in sequence (a) through (e). Consult a vet if the animal does not conceive."
+        }
+      ]
+    },
+    {
+      "id": "nddb-fmd-mouth",
+      "title": "FMD Mouth Lesions",
+      "pages": "PDF p. 9",
+      "keywords": ["fmd mouth", "mouth blisters", "mouth ulcers", "drooling", "tongue blisters", "khurpaka muh paka"],
+      "urgentWarning": "Suspected Foot-and-Mouth Disease (FMD) is notifiable — contact the local government veterinarian immediately, stop animal movement, isolate the animal, and do NOT open blisters.",
+      "caution": "Separate from FMD foot lesions/wound (PDF p. 10). Traditional preparations do not cure the virus or replace outbreak control.",
+      "variants": [
+        {
+          "label": "Mouth paste (PDF p. 9)",
+          "ingredientsFor": "For one dose",
+          "ingredients": [
+            "Cumin seeds: 10 g",
+            "Fenugreek seeds: 10 g",
+            "Black pepper: 10 g",
+            "Turmeric powder: 10 g",
+            "Garlic: 4 pearls",
+            "Coconut: 1",
+            "Jaggery: 120 g"
+          ],
+          "preparation": "(i) Soak cumin, fenugreek and black pepper seeds in water for 20–30 minutes. (ii) Blend all ingredients to a fine paste. (iii) Add 1 full grated coconut to the paste and mix by hand only. (iv) Prepare dose freshly for each application.",
+          "application": "(i) Apply gently inside the mouth, tongue and palate. (ii) Listed schedule: thrice a day for 3 to 5 days."
+        }
+      ]
+    },
+    {
+      "id": "nddb-fmd-foot",
+      "title": "FMD Foot Lesions / Wound",
+      "pages": "PDF p. 10",
+      "keywords": ["fmd foot", "foot lesions", "foot wound", "hoof blisters", "sore feet", "acalypha", "mehndi"],
+      "urgentWarning": "Contact the local government veterinarian immediately for suspected FMD and restrict movement.",
+      "caution": "Separate from FMD mouth lesions (PDF p. 9). Verify botanical identity of 'Anona' before any use (identity flagged for veterinary review).",
+      "variants": [
+        {
+          "label": "Foot oil preparation (PDF p. 10)",
+          "ingredientsFor": "External oil batch",
+          "ingredients": [
+            "Acalypha indica leaves: 1 handful",
+            "Garlic: 10 pearls",
+            "Neem leaves: 1 handful",
+            "Coconut or Sesame oil: 500 ml",
+            "Turmeric powder: 20 g",
+            "Mehndi leaves: 1 handful",
+            "Tulsi leaves: 1 handful"
+          ],
+          "preparation": "(i) Blend all ingredients thoroughly. (ii) Mix with 500 ml coconut or sesame oil, boil, and allow to cool completely.",
+          "application": "(i) Clean the wound and apply directly or bandage with a clean medicated cloth. (If maggots are present, consult a vet immediately.)"
+        }
+      ]
+    },
+    {
+      "id": "nddb-fever",
+      "title": "Fever",
+      "pages": "PDF p. 11",
+      "keywords": ["fever", "bukhar", "high temperature", "hot body", "chirata", "sweet basil", "coriander"],
+      "urgentWarning": "Confirm temperature and consult a veterinarian today — fever can signal serious infections, tick fever, pneumonia, or mastitis. Difficult breathing or collapse is an emergency.",
+      "caution": "Sweet basil is distinct from Tulsi. Confirm botanical identity of 'Bay leaves' vs 'Dry cinnamon leaves' before use (flagged for review).",
+      "variants": [
+        {
+          "label": "Oral paste (PDF p. 11)",
+          "ingredientsFor": "For one day",
+          "ingredients": [
+            "Garlic: 2 pearls",
+            "Coriander: 10 g",
+            "Cumin: 10 g",
+            "Tulsi: 1 handful",
+            "Dry cinnamon leaves (also labelled Bay leaves in image): 10 g",
+            "Black pepper: 10 g",
+            "Betel leaves: 5 nos.",
+            "Shallots/Onion: 2 bulbs",
+            "Turmeric powder: 10 g",
+            "Chirata leaf powder: 20 g",
+            "Sweet basil: 1 handful",
+            "Neem leaves: 1 handful",
+            "Jaggery: 100 g"
+          ],
+          "preparation": "(i) Soak cumin, pepper and coriander seeds in water for 15 minutes. (ii) Blend and mix all ingredients to form a paste.",
+          "application": "(i) Listed schedule: administer orally in small portions in the morning and evening (never force liquids/pastes in weak or coughing animals)."
+        }
+      ]
+    },
+    {
+      "id": "nddb-diarrhoea",
+      "title": "Diarrhoea",
+      "pages": "PDF p. 12",
+      "keywords": ["diarrhoea", "diarrhea", "loose motion", "dast", "scours", "methi", "jeera", "hing", "poppy", "asafoetida"],
+      "urgentWarning": "Oral rehydration (calf electrolytes if calf is alert & suckling) and veterinary care take priority over spice pastes. Bloody dung, sunken eyes, inability to stand, or refusal to drink requires emergency veterinary care now.",
+      "caution": "Adult bovine quantities — NEVER halve or improvise a dose for newborn calves.",
+      "variants": [
+        {
+          "label": "Spice paste (PDF p. 12)",
+          "ingredientsFor": "For one day (adult bovine reference)",
+          "ingredients": [
+            "Fenugreek seeds: 10 g",
+            "Onion: 1 no.",
+            "Garlic: 1 pearl",
+            "Cumin seeds: 10 g",
+            "Turmeric powder: 10 g",
+            "Curry leaves: 1 handful",
+            "Poppy seeds: 5 g",
+            "Pepper: 10 g",
+            "Jaggery: 100 g",
+            "Asafoetida (hing): 5 g"
+          ],
+          "preparation": "(i) Dry fry cumin seeds, asafoetida, poppy seeds and fenugreek seeds till smoke emanates. (ii) Cool and powder the fried seeds. (iii) Blend with the rest of the ingredients to form a paste.",
+          "application": "(i) Roll paste into small balls. (ii) Listed schedule: administer orally in small portions once daily for 1–3 days."
+        }
+      ]
+    },
+    {
+      "id": "nddb-bloat",
+      "title": "Bloat and Indigestion",
+      "pages": "PDF p. 13",
+      "keywords": ["bloat", "indigestion", "afara", "gas", "swollen left belly", "ginger", "betel"],
+      "urgentWarning": "Rapid left-flank swelling with gasping or distress is an immediate emergency — call a veterinarian now and give NOTHING by mouth.",
+      "caution": "Do not confuse choking, grain overload, or frothy bloat with simple indigestion. Never puncture the flank or pass a tube yourself.",
+      "variants": [
+        {
+          "label": "Indigestion paste (PDF p. 13)",
+          "ingredientsFor": "For one day (adult bovine reference)",
+          "ingredients": [
+            "Onion: 100 g",
+            "Garlic: 10 pearls",
+            "Dry chilly: 2",
+            "Cumin seeds: 10 g",
+            "Turmeric powder: 10 g",
+            "Jaggery: 100 g",
+            "Pepper: 10 g",
+            "Betel leaves: 10 nos.",
+            "Ginger: 100 g"
+          ],
+          "preparation": "(i) Soak pepper and cumin seeds for 30 minutes. (ii) Blend along with other ingredients to form a paste.",
+          "application": "(i) Roll paste into small balls. (ii) Listed schedule: administer orally in small portions with salt 3–4 times a day for 3 days (non-emergency cases only, after vet guidance)."
+        }
+      ]
+    },
+    {
+      "id": "nddb-worms",
+      "title": "Worms",
+      "pages": "PDF p. 14",
+      "keywords": ["worms", "deworming", "karela", "bitter gourd", "banana stem", "common leucas", "mustard seeds"],
+      "urgentWarning": "Arrange a dung test and veterinary review for poor growth, weight loss, jaw swelling, or bloody dung (which may be coccidiosis rather than worms).",
+      "caution": "Traditional paste does not replace diagnostic dung testing or targeted deworming.",
+      "variants": [
+        {
+          "label": "Oral paste (PDF p. 14)",
+          "ingredientsFor": "For one day",
+          "ingredients": [
+            "Onion: 1 no.",
+            "Garlic: 5 pearls",
+            "Mustard seeds: 10 g",
+            "Neem leaves: 1 handful",
+            "Cumin: 10 g",
+            "Bitter gourd: 50 g",
+            "Turmeric powder: 5 g",
+            "Pepper: 5 g",
+            "Banana stem: 100 g",
+            "Common leucas: 1 handful",
+            "Jaggery: 100 g"
+          ],
+          "preparation": "(i) Soak pepper, cumin and mustard seeds for 30 minutes. (ii) Blend along with other ingredients to form a paste.",
+          "application": "(i) Roll into small balls. (ii) Listed schedule: administer in small portions with salt once daily for 3 days."
+        }
+      ]
+    },
+    {
+      "id": "nddb-ticks",
+      "title": "Tick / Ectoparasites",
+      "pages": "PDF p. 15",
+      "keywords": ["tick", "ticks", "ectoparasites", "lice", "kilni", "lantana", "acorus", "neem fruit"],
+      "urgentWarning": "EXTERNAL USE ONLY — contains Lantana leaves, which can poison cattle if eaten. Keep completely away from feed, water, eyes, ears, and nursing young calves. Fever with dark/tea-coloured urine requires emergency vet care for possible tick fever.",
+      "caution": "Neem leaf and neem fruit are listed separately. Confirm age safety before use on young calves.",
+      "variants": [
+        {
+          "label": "External spray wash (PDF p. 15)",
+          "ingredientsFor": "External batch (1 litre water)",
+          "ingredients": [
+            "Garlic: 10 pearls",
+            "Neem leaves: 1 handful",
+            "Neem fruit: 1 handful",
+            "Acorus calamus rhizome: 10 g",
+            "Turmeric powder: 20 g",
+            "Lantana leaves: 1 handful",
+            "Tulsi leaves: 1 handful",
+            "Clean water: 1 litre"
+          ],
+          "preparation": "(i) Blend all ingredients. (ii) Add 1 litre of clean water. (iii) Strain with a fine sieve or muslin cloth. (iv) Transfer to a sprayer bottle.",
+          "application": "(i) Spray externally on the body and on shed cracks/crevices during the sunny part of the day. (ii) May also apply with a dipped cloth. (iii) Listed schedule: once a week till resolved. NEVER feed orally."
+        }
+      ]
+    },
+    {
+      "id": "nddb-pox-cracks",
+      "title": "Pox / Wart / Cracks",
+      "pages": "PDF p. 16",
+      "keywords": ["pox", "wart", "warts", "teat cracks", "cracked teats", "butter", "ghee"],
+      "urgentWarning": "Rule out notifiable FMD or Lumpy Skin Disease if fever, mouth/foot blisters, or widespread body nodules are present. Do not tie, cut, or burn teat warts.",
+      "caution": "Sweet basil is distinct from Tulsi; butter (preferred) is distinct from ghee.",
+      "variants": [
+        {
+          "label": "Topical paste (PDF p. 16)",
+          "ingredientsFor": "External batch",
+          "ingredients": [
+            "Garlic: 5 pearls",
+            "Turmeric powder: 10 g",
+            "Cumin seeds: 15 g",
+            "Sweet basil: 1 handful",
+            "Neem leaves: 1 handful",
+            "Butter (preferred) or ghee: 50 g"
+          ],
+          "preparation": "(i) Soak cumin seeds in water for 15 minutes. (ii) Blend all ingredients to a fine paste. (iii) Add butter (or ghee) and mix well.",
+          "application": "(i) Apply externally on the affected dried skin surface as many times as possible till resolved."
+        }
+      ]
+    },
+    {
+      "id": "nddb-allergy",
+      "title": "Allergy / Poisoning / Venomous Sting or Bite",
+      "pages": "PDF p. 17",
+      "keywords": ["allergy", "poisoning", "snakebite", "venomous bite", "three kings", "anaphylaxis", "betel pepper salt"],
+      "urgentWarning": "Breathing difficulty, severe swelling, or suspected snakebite is an immediate life-threatening emergency — call a veterinarian now. Do NOT cut, suck, apply a tourniquet, or put anything into the eyes.",
+      "caution": "CRITICAL SAFETY HOLD: The brochure's alternative note about instilling pepper/salt drops into the **eye** is strictly withheld and strongly discouraged (risk of severe corneal burn and blindness).",
+      "variants": [
+        {
+          "label": "Oral 'Three Kings' reference (PDF p. 17)",
+          "ingredientsFor": "For one dose (Tamil traditional Siddha lore)",
+          "ingredients": [
+            "Betel leaves: 10 nos.",
+            "Black pepper: 10 g",
+            "Salt: 10 g",
+            "Jaggery: as required"
+          ],
+          "preparation": "(i) Blend the ingredients to form a paste. (ii) Mix with jaggery.",
+          "application": "(i) Listed schedule: 3 doses daily for 2 weeks (non-emergency adjunct only — NEVER delays antivenom or emergency care). Eye-drop instruction strictly withheld."
+        }
+      ]
+    },
+    {
+      "id": "nddb-hygroma",
+      "title": "Hygroma (Swelling of Joints)",
+      "pages": "PDF p. 18",
+      "keywords": ["hygroma", "swollen knee", "joint swelling", "front knee lump", "cissus", "pirandai"],
+      "urgentWarning": "Have a veterinarian rule out joint infection (especially hot/painful knees in young calves) or abscess before applying any topical paste. Do not puncture or lance.",
+      "caution": "Calcium hydroxide (slaked lime) is caustic — distinct from lemon. Allow boiled oil to cool completely before applying externally.",
+      "variants": [
+        {
+          "label": "Topical medicated oil (PDF p. 18)",
+          "ingredientsFor": "External oil batch",
+          "ingredients": [
+            "Aloe vera: 100 g",
+            "Lime (Calcium hydroxide): 10 g",
+            "Cissus quadrangularis stem: 100 g",
+            "Turmeric powder: 15 g",
+            "Garlic: 5 cloves",
+            "Gingelly oil: 1 litre"
+          ],
+          "preparation": "(i) Blend all ingredients to a paste. (ii) Boil in 1 litre gingelly oil and allow to cool completely.",
+          "application": "(i) Apply externally 4–5 times a day on affected part. (ii) Hot water fomentation twice daily (only after vet confirms non-infected hygroma)."
+        }
+      ]
+    },
+    {
+      "id": "nddb-cough",
+      "title": "Cough",
+      "pages": "PDF p. 19",
+      "keywords": ["cough", "coughing", "adusa", "adhathoda", "vasaka", "tulsi cough"],
+      "urgentWarning": "Persistent cough, nasal discharge, laboured breathing, or coughing after drenching requires veterinary evaluation today/immediately. Never force liquids or pastes during active coughing or difficult swallowing.",
+      "caution": "Do not use this entry as a substitute for pneumonia assessment in young calves.",
+      "variants": [
+        {
+          "label": "Oral paste (PDF p. 19)",
+          "ingredientsFor": "For one day",
+          "ingredients": [
+            "Adhathoda (Adusa): 1 leaf",
+            "Tulsi: 1 handful",
+            "Garlic: 5 cloves",
+            "Turmeric powder: 10 g",
+            "Pepper: 10 g",
+            "Jaggery: as required"
+          ],
+          "preparation": "(i) Soak pepper for 15–20 minutes and grind separately. (ii) Blend all ingredients together to form a paste with jaggery.",
+          "application": "(i) Listed schedule: feed orally 2–3 times daily till resolved (only if animal swallows normally without respiratory distress)."
+        }
+      ]
+    },
+    {
+      "id": "nddb-downer",
+      "title": "Downer (Not Able to Get Up)",
+      "pages": "PDF p. 20",
+      "keywords": ["downer", "not able to get up", "cannot stand", "desi eggs", "moringa cissus"],
+      "urgentWarning": "An animal unable to stand is an EMERGENCY — call a veterinarian now (1962 in India where available). Do NOT delay care until day 4, drag the animal, or force oral mixtures.",
+      "caution": "Provided strictly as a historical/traditional brochure record; professional diagnosis (milk fever, injury, sepsis, nerve damage) is essential.",
+      "variants": [
+        {
+          "label": "Documented reference listing (PDF p. 20)",
+          "ingredientsFor": "For one dose (brochure record only)",
+          "ingredients": [
+            "Desi chicken eggs (unboiled): 2",
+            "Moringa leaves: 4 handfuls",
+            "Cissus quadrangularis: 4 handfuls",
+            "Jaggery: as required"
+          ],
+          "preparation": "(i) Fresh unboiled eggs. (ii) Make a paste of Moringa and Cissus stem separately with jaggery.",
+          "application": "Listed brochure schedule (2 eggs three times daily + alternating Moringa/Cissus pastes every 2 hours). Do NOT substitute this for immediate veterinary assessment or delay lifting/nursing guidance from your vet."
+        }
+      ]
+    },
+    {
+      "id": "nddb-toxicity",
+      "title": "Toxicity (Pesticide / HCN / Mycotoxin)",
+      "pages": "PDF p. 21",
+      "keywords": ["toxicity", "pesticide poisoning", "cyanide", "hcn", "prussic acid", "mycotoxin", "tamarind", "jowar poisoning"],
+      "urgentWarning": "Suspected poisoning or young-jowar (HCN/cyanide) staggering is an immediate EMERGENCY — call a veterinarian now and stop herd access to the suspect crop/chemical. Do NOT rely on oral tamarind as an antidote.",
+      "caution": "The brochure lists two distinct preparations — keep them strictly separate and never delay veterinary antidotes.",
+      "variants": [
+        {
+          "label": "Three Kings (PDF p. 21)",
+          "ingredientsFor": "For one dose",
+          "ingredients": [
+            "Betel leaves: 10 nos.",
+            "Black pepper: 10 g",
+            "Salt: 10 g",
+            "Jaggery: as required"
+          ],
+          "preparation": "(i) Blend Betel leaves, black pepper and salt to form a paste. (ii) Mix with jaggery."
+        },
+        {
+          "label": "Tamarind–Moringa preparation (PDF p. 21)",
+          "ingredientsFor": "For one day",
+          "ingredients": [
+            "Tamarind: 1 kg",
+            "Water: 1 litre",
+            "Moringa extract: from 1 kg leaves",
+            "Jaggery: as required"
+          ],
+          "preparation": "(i) Soak tamarind pulp for 15 minutes. (ii) Extract juice from pulp. (iii) Add water, moringa leaf extract and jaggery; mix thoroughly.",
+          "application": "Listed brochure reference: 200 ml thick slimy mixture every 2 hours with Three Kings doses in between (emergency veterinary care must come first; never force fluids if struggling to swallow)."
+        }
+      ]
+    },
+    {
+      "id": "nddb-blood-in-milk",
+      "title": "Blood in Milk",
+      "pages": "PDF p. 22",
+      "keywords": ["blood in milk", "red milk", "streaks of blood", "doodh mein khoon", "curry leaves lemon"],
+      "urgentWarning": "Separate the milk from sale and household use and call a veterinarian today (urgently if bleeding is heavy, quarter is painful, or fever is present). Rule out mastitis and teat injury.",
+      "caution": "Brochure notes: 'Carry out EVM treatment for mastitis also' — consult a vet first.",
+      "variants": [
+        {
+          "label": "Oral leaf paste & lemon (PDF p. 22)",
+          "ingredientsFor": "For one day",
+          "ingredients": [
+            "Curry leaves: 2 handfuls",
+            "Moringa leaves: 2 handfuls",
+            "Jaggery: 100 g",
+            "Lemon: 6 nos."
+          ],
+          "preparation": "Blend curry and moringa leaves to a paste along with jaggery. Cut the lemons in two halves.",
+          "application": "(i) Feed the paste twice daily till resolved. (ii) Feed 2 lemons at a time orally (cut in two halves) thrice a day for 3 days."
+        }
+      ]
+    },
+    {
+      "id": "nddb-anoestrus",
+      "title": "Anoestrus",
+      "pages": "PDF p. 23",
+      "keywords": ["anoestrus", "anestrus", "no heat", "not coming in heat", "silent heat"],
+      "urgentWarning": "Confirm pregnancy status with a veterinarian before giving any heat-inducing sequence, and review body condition, nutrition, and calving history.",
+      "caution": "Keep strictly separate from Repeat Breeding (PDF p. 7) — notice this entry uses twice-daily feeding and notes deworming 15 days prior.",
+      "variants": [
+        {
+          "label": "Sequential oral listing (PDF p. 23)",
+          "ingredientsFor": "Twice daily in fresh form along with jaggery and salt",
+          "ingredients": [
+            "(i) White radish: 1 twice a day for 5 days",
+            "(ii) Aloe vera whole leaf: 1 twice a day for 4 days",
+            "(iii) Moringa leaves: 4 handfuls twice a day for 4 days",
+            "(iv) Cissus stem: 4 handfuls twice a day for 4 days",
+            "(v) Curry leaves: 4 handfuls + Turmeric powder: 5 g twice a day for 4 days"
+          ],
+          "preparation": "No separate Ingredients or Preparation paragraph appears in the original booklet. Brochure notes: carry out deworming 15 days prior to start of treatment.",
+          "application": "Feed orally in fresh form along with jaggery and salt in order (i) through (v), twice daily."
+        }
+      ]
+    }
+  ]
+}
