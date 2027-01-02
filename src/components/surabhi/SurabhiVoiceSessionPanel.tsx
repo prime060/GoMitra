@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Mic, MicOff, VolumeX, Square, Keyboard, AlertCircle } from 'lucide-react';
+import { Mic, Volume2, VolumeX, Square, Keyboard, AlertCircle } from 'lucide-react';
 import { SurabhiAvatar, SurabhiExpression } from './SurabhiAvatar';
 
 export type VoiceSessionStatus =
@@ -162,8 +162,8 @@ export function SurabhiVoiceSessionPanel({
               : 'bg-[#FFFDF7] border-[#E2D4B7] text-[#173B29] hover:bg-[#F5EBD4]'
           }`}
         >
-          {isMuted ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-[#244735]" />}
-          <span>{isMuted ? 'Voice muted' : 'Mute reply'}</span>
+          {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#244735]" />}
+          <span>{isMuted ? 'Reply muted' : 'Read replies aloud'}</span>
         </button>
 
         {status === 'speaking' && (

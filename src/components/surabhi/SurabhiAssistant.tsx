@@ -196,6 +196,8 @@ export function SurabhiAssistant() {
   const isMountedRef = useRef(true);
   const stopSpeechRef = useRef(stopSpeech);
   const playSpeechRef = useRef(playSpeech);
+  const sendToSurabhiRef = useRef<any>(null);
+  const isRecognitionStoppingRef = useRef(false);
   stopSpeechRef.current = stopSpeech;
   playSpeechRef.current = playSpeech;
 
@@ -618,16 +620,34 @@ export function SurabhiAssistant() {
     },
     [connectedAnimal, isVoiceMuted, language, messages, stopSpeech, t.surabhi.networkError, t.surabhi.photoObservationEnquiry, t.surabhi.refusalText]
   );
+  sendToSurabhiRef.current = sendToSurabhi;
 
   // Real microphone activation + live transcript + auto-submit
-  const startVoiceListening = useCallback(async () => {
+  // IMPORTANT: Starts SpeechRecognition synchronously inside the click handler (without holding a
+  // competing getUserMedia stream lock), preserving browser user-gesture activation and Windows/
+  // mobile microphone capture.
+  const startVoiceListening = useCallback(() => {
     stopSpeech();
     releaseMicResources();
+    isRecognitionStoppingRef.current = false;
     setVoiceModeOpen(true);
     setLiveTranscript('');
     setVoiceError(null);
 
     if (typeof window === 'undefined') return;
+
+    // Warn honestly on insecure non-localhost HTTP origins (e.g., mobile LAN IP preview)
+    const isLocalhost =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === '[::1]';
+    if (!window.isSecureContext && !isLocalhost) {
+      setVoiceError(
+        'Browsers require HTTPS (or localhost) to access the microphone. Open https://gomitra-opal.vercel.app on your phone to use voice, or type your question below.'
+      );
+      setVoiceStatus('error');
+      return;
+    }
 
     const SpeechRecognitionCtor =
       (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
@@ -635,7 +655,7 @@ export function SurabhiAssistant() {
     if (!SpeechRecognitionCtor) {
       setVoiceError(
         t.surabhi.voiceUnsupported ||
-          'Voice recognition is not supported in this browser. Please use Chrome/Edge or type below.'
+          'Voice recognition is not supported in this browser. Please use Google Chrome or Microsoft Edge, or type your question below.'
       );
       setVoiceStatus('error');
       return;
@@ -643,39 +663,21 @@ export function SurabhiAssistant() {
 
     setVoiceStatus('requesting');
 
-    // Explicitly request microphone access so permission denial is caught cleanly & never simulated
-    if (navigator.mediaDevices?.getUserMedia) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (!isMountedRef.current) {
-          stream.getTracks().forEach(tr => tr.stop());
-          return;
-        }
-        micStreamRef.current = stream;
-      } catch (err: any) {
-        const errName = err?.name || '';
-        setVoiceError(
-          errName === 'NotAllowedError' || errName === 'PermissionDeniedError'
-            ? 'Microphone permission was denied. Allow microphone access in your browser settings or type your question below.'
-            : errName === 'NotFoundError'
-            ? 'No microphone device was detected. Please connect a microphone or type your question below.'
-            : 'Could not activate your microphone. Please check your device settings or type below.'
-        );
-        setVoiceStatus('error');
-        return;
-      }
-    }
-
     const recognition = new SpeechRecognitionCtor();
     recognition.continuous = false;
     recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
     recognition.lang = language === 'te' ? 'te-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
     recognitionRef.current = recognition;
 
     let finalTranscript = '';
+    let latestTranscript = '';
+    let errored = false;
+    let submitted = false;
 
     recognition.onstart = () => {
       if (!isMountedRef.current) return;
+      setVoiceError(null);
       setVoiceStatus('listening');
     };
 
@@ -684,51 +686,104 @@ export function SurabhiAssistant() {
       let interim = '';
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const result = event.results[i];
-        if (result.isFinal) finalTranscript += result[0].transcript;
-        else interim += result[0].transcript;
+        const piece = result[0]?.transcript || '';
+        if (result.isFinal) finalTranscript += (finalTranscript ? ' ' : '') + piece.trim();
+        else interim += (interim ? ' ' : '') + piece.trim();
       }
-      setLiveTranscript((finalTranscript + ' ' + interim).trim());
+      latestTranscript = [finalTranscript, interim].filter(Boolean).join(' ').trim();
+      setLiveTranscript(latestTranscript);
     };
 
     recognition.onerror = (event: any) => {
       if (!isMountedRef.current) return;
-      releaseMicResources();
       const code = event?.error;
-      if (code === 'not-allowed' || code === 'service-not-allowed') {
-        setVoiceError('Microphone access was blocked by the browser. Please allow access or type below.');
-      } else if (code === 'no-speech') {
-        setVoiceError('No speech was detected. Tap to speak again whenever you are ready.');
-      } else if (code === 'aborted') {
-        setVoiceStatus('ready');
+
+      // Ignore abort fired when user cancels or restarts intentionally
+      if (code === 'aborted') {
+        if (!isRecognitionStoppingRef.current) {
+          setVoiceStatus('ready');
+        }
         return;
+      }
+
+      errored = true;
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        setVoiceError(
+          'Microphone permission was denied or blocked. Click the lock/site icon in your browser address bar, set Microphone to Allow, then tap Start listening again.'
+        );
+      } else if (code === 'audio-capture') {
+        setVoiceError(
+          'No working microphone was detected (or another app is using it). Check your microphone connection and system sound settings, or type below.'
+        );
+      } else if (code === 'network') {
+        setVoiceError(
+          'Browser speech recognition could not reach the voice service. Check your internet connection or type your question below.'
+        );
+      } else if (code === 'no-speech') {
+        setVoiceError('No speech was heard. Move closer to the microphone and tap Start listening again.');
+      } else if (code === 'language-not-supported') {
+        setVoiceError(
+          'Selected language voice input is not supported on this browser. Try switching to English or typing below.'
+        );
       } else {
-        setVoiceError('Voice capture was interrupted. Please tap to speak again or type below.');
+        setVoiceError(`Voice capture stopped (${code || 'unknown error'}). Please tap Start listening again or type below.`);
       }
       setVoiceStatus('error');
     };
 
     recognition.onend = () => {
-      releaseMicResources();
-      if (!isMountedRef.current) return;
-      const confirmed = finalTranscript.trim();
+      // Clear ref without aborting (it already ended)
+      if (recognitionRef.current === recognition) {
+        recognition.onstart = null;
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        recognitionRef.current = null;
+      }
+      isRecognitionStoppingRef.current = false;
+
+      if (!isMountedRef.current || submitted) return;
+
+      // Use final transcript, falling back to latest interim speech so short utterances
+      // or tapping "Stop listening" never silently discard what the user said.
+      const confirmed = (finalTranscript.trim() || latestTranscript.trim()).trim();
       if (confirmed) {
+        submitted = true;
+        setVoiceError(null);
         setLiveTranscript(confirmed);
-        sendToSurabhi(confirmed, null, true, { speakReply: true });
-      } else {
-        setVoiceStatus(prev => (prev === 'error' || prev === 'understanding' || prev === 'speaking' ? prev : 'ready'));
+        sendToSurabhiRef.current?.(confirmed, null, true, { speakReply: true });
+      } else if (!errored) {
+        setVoiceStatus(prev =>
+          prev === 'error' || prev === 'understanding' || prev === 'speaking' ? prev : 'ready'
+        );
       }
     };
 
     try {
       recognition.start();
-    } catch {
+    } catch (err: any) {
       releaseMicResources();
-      setVoiceError('Could not start speech recognition. Please try again or type below.');
+      setVoiceError(
+        err?.name === 'InvalidStateError'
+          ? 'Microphone is already finishing a previous session. Please tap Start listening again in a moment.'
+          : 'Could not start speech recognition. Check browser permissions or type below.'
+      );
       setVoiceStatus('error');
     }
-  }, [language, releaseMicResources, sendToSurabhi, stopSpeech, t.surabhi.voiceUnsupported]);
+  }, [language, releaseMicResources, stopSpeech, t.surabhi.voiceUnsupported]);
 
+  // Gracefully stop listening so Chrome flushes final results and onend submits the transcript
   const stopVoiceListening = useCallback(() => {
+    const rec = recognitionRef.current;
+    if (rec) {
+      isRecognitionStoppingRef.current = true;
+      try {
+        rec.stop();
+        return;
+      } catch {
+        // Fall through to full release if already stopped
+      }
+    }
     releaseMicResources();
     setVoiceStatus(prev => (prev === 'listening' || prev === 'requesting' ? 'ready' : prev));
   }, [releaseMicResources]);
